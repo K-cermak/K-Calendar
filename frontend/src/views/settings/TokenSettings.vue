@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { Check, Copy } from '@lucide/vue'
 import { api, call } from '@/api/client'
 import type { components } from '@/api/schema'
-import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
@@ -16,7 +15,6 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 type Token = components['schemas']['ApiTokenInfo']
 
 const i18n = useI18n()
-const me = useMe()
 const confirm = useConfirmStore()
 const tokens = ref<Token[]>([])
 const name = ref('')
@@ -69,7 +67,7 @@ async function revoke(token: Token): Promise<void> {
 }
 
 function date(ms: string | null): string {
-  return ms === null ? i18n.t('settings.tokens.never') : relativeTime(ms, me.value?.locale ?? 'en')
+  return ms === null ? i18n.t('settings.tokens.never') : relativeTime(ms, i18n.locale.value)
 }
 
 onMounted(load)
@@ -116,7 +114,11 @@ onMounted(load)
         <UiField :label="$t('settings.tokens.expiry')" for="token-expiry">
           <select id="token-expiry" v-model="expiry" class="ui-select">
             <option v-for="days in EXPIRIES" :key="String(days)" :value="days">
-              {{ days ? $t('settings.tokens.days', { count: days }) : $t('settings.tokens.never') }}
+              {{
+                days
+                  ? $t('settings.tokens.days', { count: days }, days)
+                  : $t('settings.tokens.never')
+              }}
             </option>
           </select>
         </UiField>
