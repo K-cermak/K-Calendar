@@ -508,6 +508,12 @@
         "month": "Iga kuu | Iga {n} kuu järel",
         "year": "Igal aastal | Iga {n} aasta järel"
       },
+      "everyOne": {
+        "day": "Iga päev",
+        "week": "Iga nädal",
+        "month": "Iga kuu",
+        "year": "Igal aastal"
+      },
       "onDays": "({days})",
       "onMonthDay": "kuupäeval {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Värskendus",
     "minutes": "Iga minut | Iga {n} minuti järel",
     "hours": "Iga tund | Iga {n} tunni järel",
+    "everyHour": "Iga tund",
     "readOnly": "Tellitud kalendri sündmused on kirjutuskaitstud. Muudatused tulevad allikast.",
     "hasError": "Viimane värskendus ebaõnnestus"
   },

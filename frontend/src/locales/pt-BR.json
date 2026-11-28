@@ -508,6 +508,12 @@
         "month": "Todo mês | A cada {n} meses",
         "year": "Todo ano | A cada {n} anos"
       },
+      "everyOne": {
+        "day": "Todos os dias",
+        "week": "Toda semana",
+        "month": "Todo mês",
+        "year": "Todo ano"
+      },
       "onDays": "{days}",
       "onMonthDay": "no dia {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Atualização",
     "minutes": "A cada minuto | A cada {n} minutos",
     "hours": "A cada hora | A cada {n} horas",
+    "everyHour": "A cada hora",
     "readOnly": "Os eventos de uma agenda assinada são somente leitura. As alterações vêm da origem.",
     "hasError": "A última atualização falhou"
   },

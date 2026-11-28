@@ -508,6 +508,12 @@
         "month": "Ogni mese | Ogni {n} mesi",
         "year": "Ogni anno | Ogni {n} anni"
       },
+      "everyOne": {
+        "day": "Ogni giorno",
+        "week": "Ogni settimana",
+        "month": "Ogni mese",
+        "year": "Ogni anno"
+      },
       "onDays": "di {days}",
       "onMonthDay": "il giorno {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Aggiornamento",
     "minutes": "Ogni minuto | Ogni {n} minuti",
     "hours": "Ogni ora | Ogni {n} ore",
+    "everyHour": "Ogni ora",
     "readOnly": "Gli eventi di un calendario a cui sei iscritto sono in sola lettura. Le modifiche arrivano dalla fonte.",
     "hasError": "L’ultimo aggiornamento non è riuscito"
   },

@@ -508,6 +508,12 @@
         "month": "每 {n} 个月",
         "year": "每 {n} 年"
       },
+      "everyOne": {
+        "day": "每天",
+        "week": "每周",
+        "month": "每月",
+        "year": "每年"
+      },
       "onDays": "{days}",
       "onMonthDay": "{days} 日",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "刷新频率",
     "minutes": "每 {n} 分钟",
     "hours": "每 {n} 小时",
+    "everyHour": "每小时",
     "readOnly": "订阅日历中的活动为只读。更改来自数据源。",
     "hasError": "上次刷新失败"
   },

@@ -508,6 +508,12 @@
         "month": "Co miesiąc | Co {n} miesiące | Co {n} miesięcy",
         "year": "Co roku | Co {n} lata | Co {n} lat"
       },
+      "everyOne": {
+        "day": "Codziennie",
+        "week": "Co tydzień",
+        "month": "Co miesiąc",
+        "year": "Co roku"
+      },
       "onDays": "{days}",
       "onMonthDay": "w dniu {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Odświeżanie",
     "minutes": "Co minutę | Co {n} minuty | Co {n} minut",
     "hours": "Co godzinę | Co {n} godziny | Co {n} godzin",
+    "everyHour": "Co godzinę",
     "readOnly": "Wydarzenia w subskrybowanym kalendarzu są tylko do odczytu. Zmiany pochodzą ze źródła.",
     "hasError": "Ostatnie odświeżenie się nie powiodło"
   },

@@ -508,6 +508,12 @@
         "month": "Mỗi {n} tháng",
         "year": "Mỗi {n} năm"
       },
+      "everyOne": {
+        "day": "Hằng ngày",
+        "week": "Hằng tuần",
+        "month": "Hằng tháng",
+        "year": "Hằng năm"
+      },
       "onDays": "vào {days}",
       "onMonthDay": "vào ngày {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Làm mới",
     "minutes": "Mỗi {n} phút",
     "hours": "Mỗi {n} giờ",
+    "everyHour": "Mỗi giờ",
     "readOnly": "Sự kiện trong lịch đăng ký chỉ đọc. Thay đổi đến từ nguồn.",
     "hasError": "Lần làm mới gần nhất không thành công"
   },

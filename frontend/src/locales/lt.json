@@ -508,6 +508,12 @@
         "month": "Kas {n} mėnesį | Kas {n} mėnesius | Kas {n} mėnesių",
         "year": "Kas {n} metus | Kas {n} metus | Kas {n} metų"
       },
+      "everyOne": {
+        "day": "Kasdien",
+        "week": "Kas savaitę",
+        "month": "Kas mėnesį",
+        "year": "Kasmet"
+      },
       "onDays": "dienos: {days}",
       "onMonthDay": "mėnesio diena: {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Atnaujinimas",
     "minutes": "Kas {n} minutę | Kas {n} minutes | Kas {n} minučių",
     "hours": "Kas {n} valandą | Kas {n} valandas | Kas {n} valandų",
+    "everyHour": "Kas valandą",
     "readOnly": "Prenumeruojamo kalendoriaus įvykiai yra tik skaitomi. Pakeitimai gaunami iš šaltinio.",
     "hasError": "Paskutinis atnaujinimas nepavyko"
   },

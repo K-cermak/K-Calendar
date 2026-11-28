@@ -105,6 +105,14 @@ describe('summarize', () => {
     expect(summarize('FREQ=MONTHLY;BYDAY=-1FR', words)).toBe('Every month, on the last Friday')
   })
 
+  it('says "every day" with a key of its own, not a plural form with the number 1', () => {
+    const record: Words = { ...words, t: (key, _values, plural) => `${key}:${plural ?? ''}` }
+    expect([summarize('FREQ=DAILY', record), summarize('FREQ=DAILY;INTERVAL=21', record)]).toEqual([
+      'repeat.summary.everyOne.day:',
+      'repeat.summary.every.day:21',
+    ])
+  })
+
   it('names what it cannot describe instead of hiding it', () => {
     expect(summarize('FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', words)).toBe(
       'Every year, on the last Sunday, with BYMONTH',

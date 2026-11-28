@@ -508,6 +508,12 @@
         "month": "Každý měsíc | Každé {n} měsíce | Každých {n} měsíců",
         "year": "Každý rok | Každé {n} roky | Každých {n} let"
       },
+      "everyOne": {
+        "day": "Každý den",
+        "week": "Každý týden",
+        "month": "Každý měsíc",
+        "year": "Každý rok"
+      },
       "onDays": "{days}",
       "onMonthDay": "{days}. den v měsíci",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Obnovování",
     "minutes": "Každou minutu | Každé {n} minuty | Každých {n} minut",
     "hours": "Každou hodinu | Každé {n} hodiny | Každých {n} hodin",
+    "everyHour": "Každou hodinu",
     "readOnly": "Události v odebíraném kalendáři jsou jen ke čtení. Změny přicházejí ze zdroje.",
     "hasError": "Poslední obnovení selhalo"
   },

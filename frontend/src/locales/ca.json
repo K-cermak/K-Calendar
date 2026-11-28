@@ -508,6 +508,12 @@
         "month": "Cada mes | Cada {n} mesos",
         "year": "Cada any | Cada {n} anys"
       },
+      "everyOne": {
+        "day": "Cada dia",
+        "week": "Cada setmana",
+        "month": "Cada mes",
+        "year": "Cada any"
+      },
       "onDays": "el {days}",
       "onMonthDay": "el dia {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Actualització",
     "minutes": "Cada minut | Cada {n} minuts",
     "hours": "Cada hora | Cada {n} hores",
+    "everyHour": "Cada hora",
     "readOnly": "Els esdeveniments d’un calendari subscrit són de només lectura. Els canvis vénen de l’origen.",
     "hasError": "La darrera actualització ha fallat"
   },

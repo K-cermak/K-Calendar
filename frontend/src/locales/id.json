@@ -508,6 +508,12 @@
         "month": "Setiap {n} bulan",
         "year": "Setiap {n} tahun"
       },
+      "everyOne": {
+        "day": "Setiap hari",
+        "week": "Setiap minggu",
+        "month": "Setiap bulan",
+        "year": "Setiap tahun"
+      },
       "onDays": "pada {days}",
       "onMonthDay": "pada tanggal {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Perbarui",
     "minutes": "Setiap {n} menit",
     "hours": "Setiap {n} jam",
+    "everyHour": "Setiap jam",
     "readOnly": "Acara di kalender langganan hanya baca. Perubahan berasal dari sumbernya.",
     "hasError": "Pembaruan terakhir gagal"
   },

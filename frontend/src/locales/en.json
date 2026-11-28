@@ -508,6 +508,12 @@
         "month": "Every month | Every {n} months",
         "year": "Every year | Every {n} years"
       },
+      "everyOne": {
+        "day": "Every day",
+        "week": "Every week",
+        "month": "Every month",
+        "year": "Every year"
+      },
       "onDays": "on {days}",
       "onMonthDay": "on day {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Refresh",
     "minutes": "Every minute | Every {n} minutes",
     "hours": "Every hour | Every {n} hours",
+    "everyHour": "Every hour",
     "readOnly": "Events in a subscribed calendar are read-only. Changes come from the source.",
     "hasError": "The last refresh failed"
   },

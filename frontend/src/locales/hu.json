@@ -508,6 +508,12 @@
         "month": "Minden hónapban | {n} havonta",
         "year": "Minden évben | {n} évente"
       },
+      "everyOne": {
+        "day": "Minden nap",
+        "week": "Minden héten",
+        "month": "Minden hónapban",
+        "year": "Minden évben"
+      },
       "onDays": "({days})",
       "onMonthDay": "a hónap {days}. napján",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Frissítés",
     "minutes": "Percenként | {n} percenként",
     "hours": "Óránként | {n} óránként",
+    "everyHour": "Óránként",
     "readOnly": "A feliratkozott naptárak eseményei csak olvashatók. A módosítások a forrásból érkeznek.",
     "hasError": "A legutóbbi frissítés nem sikerült"
   },

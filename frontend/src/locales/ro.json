@@ -508,6 +508,12 @@
         "month": "Lunar | La fiecare {n} luni | La fiecare {n} de luni",
         "year": "Anual | La fiecare {n} ani | La fiecare {n} de ani"
       },
+      "everyOne": {
+        "day": "Zilnic",
+        "week": "Săptămânal",
+        "month": "Lunar",
+        "year": "Anual"
+      },
       "onDays": "({days})",
       "onMonthDay": "în ziua {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Actualizare",
     "minutes": "În fiecare minut | La fiecare {n} minute | La fiecare {n} de minute",
     "hours": "În fiecare oră | La fiecare {n} ore | La fiecare {n} de ore",
+    "everyHour": "În fiecare oră",
     "readOnly": "Evenimentele dintr-un calendar la care v-ați abonat sunt doar în citire. Modificările vin de la sursă.",
     "hasError": "Ultima actualizare a eșuat"
   },

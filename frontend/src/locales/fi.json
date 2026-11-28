@@ -508,6 +508,12 @@
         "month": "Joka kuukausi | {n} kuukauden välein",
         "year": "Joka vuosi | {n} vuoden välein"
       },
+      "everyOne": {
+        "day": "Joka päivä",
+        "week": "Joka viikko",
+        "month": "Joka kuukausi",
+        "year": "Joka vuosi"
+      },
       "onDays": "({days})",
       "onMonthDay": "päivänä {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Päivitys",
     "minutes": "Minuutin välein | {n} minuutin välein",
     "hours": "Tunnin välein | {n} tunnin välein",
+    "everyHour": "Tunnin välein",
     "readOnly": "Tilatun kalenterin tapahtumat ovat vain luku -tilassa. Muutokset tulevat lähteestä.",
     "hasError": "Viimeisin päivitys epäonnistui"
   },

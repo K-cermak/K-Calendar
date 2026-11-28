@@ -508,6 +508,12 @@
         "month": "Her ay | {n} ayda bir",
         "year": "Her yıl | {n} yılda bir"
       },
+      "everyOne": {
+        "day": "Her gün",
+        "week": "Her hafta",
+        "month": "Her ay",
+        "year": "Her yıl"
+      },
       "onDays": "{days}",
       "onMonthDay": "ayın {days}. günü",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Yenileme",
     "minutes": "Her dakika | {n} dakikada bir",
     "hours": "Her saat | {n} saatte bir",
+    "everyHour": "Her saat",
     "readOnly": "Abone olunan takvimdeki etkinlikler salt okunurdur. Değişiklikler kaynaktan gelir.",
     "hasError": "Son yenileme başarısız oldu"
   },

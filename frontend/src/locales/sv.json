@@ -508,6 +508,12 @@
         "month": "Varje månad | Var {n}:e månad",
         "year": "Varje år | Vart {n}:e år"
       },
+      "everyOne": {
+        "day": "Varje dag",
+        "week": "Varje vecka",
+        "month": "Varje månad",
+        "year": "Varje år"
+      },
       "onDays": "på {days}",
       "onMonthDay": "på dag {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Uppdatering",
     "minutes": "Varje minut | Var {n}:e minut",
     "hours": "Varje timme | Var {n}:e timme",
+    "everyHour": "Varje timme",
     "readOnly": "Händelser i en prenumererad kalender är skrivskyddade. Ändringar kommer från källan.",
     "hasError": "Den senaste uppdateringen misslyckades"
   },

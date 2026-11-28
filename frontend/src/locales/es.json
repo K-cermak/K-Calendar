@@ -508,6 +508,12 @@
         "month": "Cada mes | Cada {n} meses",
         "year": "Cada año | Cada {n} años"
       },
+      "everyOne": {
+        "day": "Cada día",
+        "week": "Cada semana",
+        "month": "Cada mes",
+        "year": "Cada año"
+      },
       "onDays": "el {days}",
       "onMonthDay": "el día {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Actualización",
     "minutes": "Cada minuto | Cada {n} minutos",
     "hours": "Cada hora | Cada {n} horas",
+    "everyHour": "Cada hora",
     "readOnly": "Los eventos de un calendario suscrito son de solo lectura. Los cambios llegan desde el origen.",
     "hasError": "La última actualización ha fallado"
   },

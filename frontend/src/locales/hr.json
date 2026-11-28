@@ -508,6 +508,12 @@
         "month": "Svaki {n} mjesec | Svaka {n} mjeseca | Svakih {n} mjeseci",
         "year": "Svake {n} godine | Svake {n} godine | Svakih {n} godina"
       },
+      "everyOne": {
+        "day": "Svaki dan",
+        "week": "Svaki tjedan",
+        "month": "Svaki mjesec",
+        "year": "Svake godine"
+      },
       "onDays": "dani: {days}",
       "onMonthDay": "dan u mjesecu: {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Osvježavanje",
     "minutes": "Svaku {n} minutu | Svake {n} minute | Svakih {n} minuta",
     "hours": "Svaki {n} sat | Svaka {n} sata | Svakih {n} sati",
+    "everyHour": "Svaki sat",
     "readOnly": "Događaji u pretplaćenom kalendaru samo su za čitanje. Promjene dolaze iz izvora.",
     "hasError": "Zadnje osvježavanje nije uspjelo"
   },

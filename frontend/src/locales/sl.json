@@ -508,6 +508,12 @@
         "month": "Vsak {n} mesec | Vsaka {n} meseca | Vsake {n} mesece | Vsakih {n} mesecev",
         "year": "Vsako {n} leto | Vsaki {n} leti | Vsaka {n} leta | Vsakih {n} let"
       },
+      "everyOne": {
+        "day": "Vsak dan",
+        "week": "Vsak teden",
+        "month": "Vsak mesec",
+        "year": "Vsako leto"
+      },
       "onDays": "dnevi: {days}",
       "onMonthDay": "dan v mesecu: {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Osveževanje",
     "minutes": "Vsako {n} minuto | Vsaki {n} minuti | Vsake {n} minute | Vsakih {n} minut",
     "hours": "Vsako {n} uro | Vsaki {n} uri | Vsake {n} ure | Vsakih {n} ur",
+    "everyHour": "Vsako uro",
     "readOnly": "Dogodki v naročenem koledarju so samo za branje. Spremembe prihajajo iz vira.",
     "hasError": "Zadnja osvežitev ni uspela"
   },

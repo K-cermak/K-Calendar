@@ -70,7 +70,8 @@ async function setDefaultReminder(value: string): Promise<void> {
 function intervalLabel(minutes: number): string {
   if (minutes < 60) return t('subscription.minutes', { n: minutes }, minutes)
   const hours = minutes / 60
-  return t('subscription.hours', { n: hours }, hours)
+  // Its own key, as in the repeat summary: a plural form cannot mean exactly one hour.
+  return hours === 1 ? t('subscription.everyHour') : t('subscription.hours', { n: hours }, hours)
 }
 
 async function save(): Promise<void> {

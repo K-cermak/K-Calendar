@@ -508,6 +508,12 @@
         "month": "Jeden Monat | Alle {n} Monate",
         "year": "Jedes Jahr | Alle {n} Jahre"
       },
+      "everyOne": {
+        "day": "Jeden Tag",
+        "week": "Jede Woche",
+        "month": "Jeden Monat",
+        "year": "Jedes Jahr"
+      },
       "onDays": "am {days}",
       "onMonthDay": "am Tag {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Aktualisieren",
     "minutes": "Jede Minute | Alle {n} Minuten",
     "hours": "Jede Stunde | Alle {n} Stunden",
+    "everyHour": "Jede Stunde",
     "readOnly": "Termine in einem abonnierten Kalender sind schreibgeschützt. Änderungen kommen aus der Quelle.",
     "hasError": "Die letzte Aktualisierung ist fehlgeschlagen"
   },

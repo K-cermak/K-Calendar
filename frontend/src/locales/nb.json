@@ -508,6 +508,12 @@
         "month": "Hver måned | Hver {n}. måned",
         "year": "Hvert år | Hvert {n}. år"
       },
+      "everyOne": {
+        "day": "Hver dag",
+        "week": "Hver uke",
+        "month": "Hver måned",
+        "year": "Hvert år"
+      },
       "onDays": "på {days}",
       "onMonthDay": "på dag {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Oppdatering",
     "minutes": "Hvert minutt | Hvert {n}. minutt",
     "hours": "Hver time | Hver {n}. time",
+    "everyHour": "Hver time",
     "readOnly": "Hendelser i en abonnert kalender er skrivebeskyttet. Endringer kommer fra kilden.",
     "hasError": "Den siste oppdateringen mislyktes"
   },

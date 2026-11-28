@@ -508,6 +508,12 @@
         "month": "{n}か月ごと",
         "year": "{n}年ごと"
       },
+      "everyOne": {
+        "day": "毎日",
+        "week": "毎週",
+        "month": "毎月",
+        "year": "毎年"
+      },
       "onDays": "{days}",
       "onMonthDay": "{days}日",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "更新間隔",
     "minutes": "{n}分ごと",
     "hours": "{n}時間ごと",
+    "everyHour": "1時間ごと",
     "readOnly": "購読カレンダーの予定は閲覧のみです。変更は配信元から反映されます。",
     "hasError": "前回の更新に失敗しました"
   },

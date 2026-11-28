@@ -508,6 +508,12 @@
         "month": "Elke maand | Om de {n} maanden",
         "year": "Elk jaar | Om de {n} jaar"
       },
+      "everyOne": {
+        "day": "Elke dag",
+        "week": "Elke week",
+        "month": "Elke maand",
+        "year": "Elk jaar"
+      },
       "onDays": "op {days}",
       "onMonthDay": "op dag {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Verversen",
     "minutes": "Elke minuut | Om de {n} minuten",
     "hours": "Elk uur | Om de {n} uur",
+    "everyHour": "Elk uur",
     "readOnly": "Afspraken in een geabonneerde agenda zijn alleen-lezen. Wijzigingen komen van de bron.",
     "hasError": "De laatste verversing is mislukt"
   },

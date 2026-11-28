@@ -508,6 +508,12 @@
         "month": "Tous les mois | Tous les {n} mois",
         "year": "Tous les ans | Tous les {n} ans"
       },
+      "everyOne": {
+        "day": "Tous les jours",
+        "week": "Toutes les semaines",
+        "month": "Tous les mois",
+        "year": "Tous les ans"
+      },
       "onDays": "le {days}",
       "onMonthDay": "le {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Actualisation",
     "minutes": "Toutes les minutes | Toutes les {n} minutes",
     "hours": "Toutes les heures | Toutes les {n} heures",
+    "everyHour": "Toutes les heures",
     "readOnly": "Les événements d’un agenda auquel vous êtes abonné sont en lecture seule. Les modifications proviennent de la source.",
     "hasError": "La dernière actualisation a échoué"
   },

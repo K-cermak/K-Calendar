@@ -508,6 +508,12 @@
         "month": "{n}개월마다",
         "year": "{n}년마다"
       },
+      "everyOne": {
+        "day": "매일",
+        "week": "매주",
+        "month": "매월",
+        "year": "매년"
+      },
       "onDays": "{days}",
       "onMonthDay": "{days}일",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "새로고침 주기",
     "minutes": "{n}분마다",
     "hours": "{n}시간마다",
+    "everyHour": "매시간",
     "readOnly": "구독한 캘린더의 일정은 읽기 전용입니다. 변경사항은 원본에서 반영됩니다.",
     "hasError": "마지막 새로고침에 실패했습니다"
   },

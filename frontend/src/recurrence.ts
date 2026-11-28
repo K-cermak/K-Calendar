@@ -172,7 +172,13 @@ export function summarize(rule: string, words: Words): string {
   const interval = Number(parts.get('INTERVAL') ?? '1')
   const unit = { DAILY: 'day', WEEKLY: 'week', MONTHLY: 'month', YEARLY: 'year' }[freq]
   if (!unit) return words.t('repeat.summary.raw', { rule })
-  const pieces = [words.t(`repeat.summary.every.${unit}`, { n: interval }, interval)]
+  // A key of its own for 1, because a plural form cannot mean exactly one: Russian "one" also
+  // covers 21, and languages without plurals have a single form that keeps the number.
+  const pieces = [
+    interval === 1
+      ? words.t(`repeat.summary.everyOne.${unit}`)
+      : words.t(`repeat.summary.every.${unit}`, { n: interval }, interval),
+  ]
 
   const byDay = parts.get('BYDAY')
   if (byDay) {

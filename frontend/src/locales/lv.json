@@ -508,6 +508,12 @@
         "month": "Ik pēc {n} mēnešiem | Ik pēc {n} mēneša | Ik pēc {n} mēnešiem",
         "year": "Ik pēc {n} gadiem | Ik pēc {n} gada | Ik pēc {n} gadiem"
       },
+      "everyOne": {
+        "day": "Katru dienu",
+        "week": "Katru nedēļu",
+        "month": "Katru mēnesi",
+        "year": "Katru gadu"
+      },
       "onDays": "dienas: {days}",
       "onMonthDay": "mēneša datums: {days}",
       "ordinal": {
@@ -569,6 +575,7 @@
     "interval": "Atsvaidzināšana",
     "minutes": "Ik pēc {n} minūtēm | Ik pēc {n} minūtes | Ik pēc {n} minūtēm",
     "hours": "Ik pēc {n} stundām | Ik pēc {n} stundas | Ik pēc {n} stundām",
+    "everyHour": "Katru stundu",
     "readOnly": "Abonēta kalendāra notikumi ir tikai lasāmi. Izmaiņas nāk no avota.",
     "hasError": "Pēdējā atsvaidzināšana neizdevās"
   },
