@@ -35,7 +35,7 @@ backend/
     api/             routers, one module per resource
     services/        business logic; auth/ and notify/ are subpackages
     cli.py           admin commands (reset-password, disable-totp, make-admin, disable-captcha)
-    locales/en.json  texts for e-mails and push notifications
+    locales/         texts for e-mails and push notifications: en.json (source), one JSON file per language
   tests/
 frontend/
   src/
@@ -44,7 +44,7 @@ frontend/
     components/
     views/
     stores/          Pinia, UI state only
-    locales/en.json
+    locales/         en.json (source), one JSON file per language, index.ts (the list)
     styles/          tokens.css, base.css, ui.css (plain, shared with K-Notes); main.css, palette.css, fullcalendar.css
     sw.ts            service worker
   captcha.html       the page the captcha widget runs in, framed by the sign-in forms
@@ -62,12 +62,12 @@ private/             the owner's local notes; ignored by git, never commit or pu
 - Backend: `ruff` for lint and format, `pyright` for types. Frontend: `eslint`, `prettier`, `vue-tsc`.
 - The look is specified in SPEC section 11 "Visual design" and built into `tokens.css` and `ui.css`. Colours come from the design tokens only, corners are square, and surfaces are separated by hairlines rather than shadows.
 - The shared design files `frontend/src/styles/tokens.css`, `base.css` and `ui.css` come from the owner's K-Notes project and stay plain CSS so they can be kept in step with it. Use the `.ui-*` classes before styling an element by hand. Calendar-only styles go in `main.css` and `palette.css`.
-- Every string a user can see goes through i18n: `frontend/src/locales/en.json` for the UI, `backend/app/locales/en.json` for e-mails and push notifications.
+- Every string a user can see goes through i18n: `frontend/src/locales/en.json` for the UI, `backend/app/locales/en.json` for e-mails and push notifications. English is the source; every language listed in `frontend/src/locales/index.ts` ships on both sides, and a new or changed string must be translated into all of them in the same change.
 - Backend layering: routers in `app/api` stay thin, logic lives in `app/services`, routers do not query the database directly.
 - Migrations: every schema change is an Alembic migration, and a released migration is never edited. Until the first release the app is deployed nowhere, so the existing migrations are changed in place instead of adding new ones.
 - Comments explain why, never what. No comments that restate the code.
 - Commits: small, one logical change each, Conventional Commits format (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Commit to the active branch, including `main`, unless told otherwise.
-- Everything in the repository is written in English: code, comments, docs, commit messages.
+- Everything in the repository is written in English: code, comments, docs, commit messages, and the source strings in `en.json`. The other locale files are the only exception.
 
 ## Commands
 

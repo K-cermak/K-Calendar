@@ -20,7 +20,7 @@ Thanks for helping. This file covers how the project is put together and what a 
 
 ## Interface
 
-- Every string a user sees goes through i18n: `frontend/src/locales/en.json` for the interface, `backend/app/locales/en.json` for e-mails and push notifications.
+- Every string a user sees goes through i18n: `frontend/src/locales/en.json` for the interface, `backend/app/locales/en.json` for e-mails and push notifications. A new or changed string needs the same change in every other language file on that side; the locale tests fail until each has the key.
 - The app name lives only in `branding.json`. Do not write it anywhere in the code.
 - The look follows SPEC section 11, "Visual design": colours only from the tokens and the calendar palette, square corners, hairlines instead of shadows, the monospace face for times and numbers.
 - `frontend/src/styles/tokens.css`, `base.css` and `ui.css` are shared with another project and stay plain CSS so the two can be kept in step. Use the `.ui-*` classes before styling an element by hand. Styles only this app needs go in `main.css`, the palette in `palette.css`, FullCalendar's in `fullcalendar.css`.

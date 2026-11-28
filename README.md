@@ -38,6 +38,7 @@ A small, self-hosted personal calendar: month, week, day and agenda views, repea
 - Accounts: first-run setup, invite links, optional open registration, password reset, two-step verification (TOTP) with recovery codes, optional single sign-on through OIDC, an optional captcha on sign-in and registration, and deleting one's own account.
 - Personal API tokens with read or read and write access.
 - Light and dark theme.
+- 40 languages, in the app and in its e-mails and notifications. The app follows the device's language until you pick one. The translations other than English were machine-made; corrections from native speakers are welcome.
 
 Not included on purpose: sharing calendars or events with other people, CalDAV and two-way sync with Google or Microsoft, attendees and invitations, creating or changing events while offline.
 
@@ -217,9 +218,10 @@ Times without an offset are wall-clock times in the event's zone, which defaults
 
 ## Adding a translation
 
-1. Copy `frontend/src/locales/en.json` to `frontend/src/locales/<code>.json`, for example `de.json`, and translate the values. Keep the keys.
-2. Add the language to `LOCALES` in `frontend/src/i18n.ts`, under the same code, with its name in that language: `{ en: 'English', de: 'Deutsch' }`.
-3. For e-mails and push notifications, copy `backend/app/locales/en.json` to `backend/app/locales/<code>.json` and translate it too. Keys that are missing fall back to English.
+1. Copy `frontend/src/locales/en.json` to `frontend/src/locales/<code>.json`, for example `eu.json`, and translate the values. Keep the keys and the `{placeholders}`, and write `@` as `{'@'}`.
+2. Copy `backend/app/locales/en.json`, the texts of e-mails and push notifications, to `backend/app/locales/<code>.json` and translate it too. `date.day` is the pattern of a short date, so put its parts in the order the language uses.
+3. Add the language to `locales` in `frontend/src/locales/index.ts`, under the same code, with its English and native names and the plural categories it uses for whole numbers ([CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)). A message with a plural (` | ` in English) then has one form per category, in that order.
+4. `just check` runs tests that every language has both files, with the same keys, placeholders and number of plural forms as English.
 
 People can then pick the language under Settings → Profile.
 
