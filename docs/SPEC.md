@@ -23,7 +23,7 @@ The people who will use it:
 - Working hours per day, with breaks, shaded in the week and day views
 - ICS: import a file, export a calendar, a secret read-only feed URL per calendar, and read-only subscriptions to external ICS URLs
 - PWA: installable, and already-loaded data stays readable offline
-- English UI built on i18n so that other languages can be added by dropping in a file
+- The interface in many languages, following the device's by default
 - Light and dark theme
 
 The app's name lives only in `branding.json` at the repository root (app name, short name, description, theme colour); the backend, the frontend and the web manifest all read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the logo in the top bar and the phone drawer; the app shows it next to the name rather than using the wordmark, so a rename needs no new artwork in the app, and as a picture it is exempt from the colour rules of section 11. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
@@ -128,7 +128,7 @@ docs/
 
 Integer primary keys. Every timestamp column whose name ends in `_utc` holds UTC. All tables that hold user data carry `user_id` directly or reach it through one foreign key, and deleting a user cascades to everything they own.
 
-**users**: `email` (unique, stored lowercased), `display_name`, `password_hash` (null for accounts that only use OIDC), `is_admin`, `is_active`, `timezone` (IANA name), `locale`, `week_start` (monday or sunday), `time_format` (12 or 24), `default_view`, `theme` (system, light, dark), `event_tags` (hidden, markers or names; default markers), `working_hours_enabled` (default false), `working_hours` (section 7), `email_reminders_enabled` (default false), `totp_secret_encrypted`, `totp_enabled_at_utc`, `totp_last_step`, `oidc_issuer`, `oidc_subject` (unique together).
+**users**: `email` (unique, stored lowercased), `display_name`, `password_hash` (null for accounts that only use OIDC), `is_admin`, `is_active`, `timezone` (IANA name), `locale` (`system` or a language code, default `system`), `device_locale` (the language the app picked for `system` on the user's device, null until known), `week_start` (monday or sunday), `time_format` (12 or 24), `default_view`, `theme` (system, light, dark), `event_tags` (hidden, markers or names; default markers), `working_hours_enabled` (default false), `working_hours` (section 7), `email_reminders_enabled` (default false), `totp_secret_encrypted`, `totp_enabled_at_utc`, `totp_last_step`, `oidc_issuer`, `oidc_subject` (unique together).
 
 **recovery_codes**: `user_id`, `code_hash`, `used_at_utc`.
 
@@ -453,7 +453,14 @@ Dates and times are formatted with `Intl` according to the user's locale and the
 
 ### Internationalisation
 
-All UI text lives in `frontend/src/locales/en.json` and is used through vue-i18n, with plural forms where counts appear. Adding a language must need nothing more than a new JSON file on each side and one entry in a list of available locales. English is the only language shipped. The README explains how to contribute a translation.
+All UI text is written in `frontend/src/locales/en.json` and used through vue-i18n, with plural forms where counts appear; English is the source and the fallback. The app ships every language listed in `frontend/src/locales/index.ts`, each as a JSON file with the same keys as `en.json` in `frontend/src/locales/` and in `backend/app/locales/`. Adding a language must need nothing more than a new JSON file on each side and one entry in that list, which gives the code, the English and the native name, the plural categories and, for right-to-left scripts, the direction. The README explains how to contribute a translation. (Many languages added by the owner in 0.4, the same set as K-Notes.)
+
+- **Choosing.** The chosen language is saved in the profile as `locale`. Its default, `system`, follows the device: the first of the browser's preferred languages the app has, matched exactly, then by script and region (`zh-TW` gives Traditional Chinese, `pt` Brazilian Portuguese), then by base language, else English. The sign-in pages, which have no profile yet, follow the device the same way. The language picker offers "Same as the device" first, then the languages sorted by English name and shown as the English name and the native one ("Czech - čeština"); English is shown once. Dates and times are formatted in the language the interface is shown in.
+- **Texts from the server.** E-mails, push notifications and the name of the first calendar are written by the server, which cannot see the device. While `locale` is `system`, the app stores the language it picked as `device_locale`: the sign-up forms send it with the time zone, and the app updates it when it starts and finds it changed. The server writes in `locale`, else `device_locale`, else English.
+- **Plurals.** Plural messages have one form per plural category the language uses for whole numbers, in CLDR order (zero, one, two, few, many, other), as listed for the language. The form is picked with `Intl.PluralRules`; a category the list leaves out falls back to `other`.
+- **Loading.** English is bundled; the other languages are separate chunks loaded when chosen and precached by the service worker, so switching works offline.
+- **Right-to-left.** For Arabic, Hebrew and Persian the document gets `dir="rtl"` and FullCalendar is told the direction. Support is best effort: spacing uses logical properties where that is a simple swap, but elements placed explicitly, such as the phone drawer that slides in from the left, are not mirrored.
+- **Third-party widgets.** The captcha frame passes the language on to the provider; ALTCHA uses its bundled translations.
 
 ## 12. PWA and offline
 
