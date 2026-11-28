@@ -19,6 +19,22 @@ const provider = params.get('provider') as CaptchaProvider | null
 const siteKey = params.get('sitekey') ?? ''
 const theme = params.get('theme') === 'dark' ? 'dark' : 'light'
 const language = params.get('lang') ?? 'en'
+
+// The app's language codes, as each provider spells the ones it names differently.
+const providerLanguages: Record<CaptchaProvider, Record<string, string>> = {
+  recaptcha: { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', he: 'iw', nb: 'no' },
+  hcaptcha: { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', nb: 'no' },
+  turnstile: { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' },
+  altcha: {
+    'zh-Hans': 'zh-cn',
+    'zh-Hant': 'zh-tw',
+    es: 'es-es',
+    fr: 'fr-fr',
+    'pt-BR': 'pt-br',
+    'pt-PT': 'pt-pt',
+  },
+}
+const providerLanguage = (provider && providerLanguages[provider]?.[language]) || language
 const root = document.getElementById('captcha') as HTMLElement
 
 document.documentElement.lang = language
@@ -77,6 +93,7 @@ async function renderAltcha(): Promise<void> {
     import('altcha/external'),
     import('altcha/workers/pbkdf2?worker'),
     import('altcha/altcha.css'),
+    import('altcha/i18n/all'),
   ])
   // The external build keeps workers and styles out of the script, as a strict CSP needs.
   $altcha.algorithms.set('PBKDF2/SHA-256', () => new Pbkdf2Worker())
@@ -84,6 +101,7 @@ async function renderAltcha(): Promise<void> {
   widget.setAttribute('challenge', '/api/v1/auth/captcha/challenge')
   // Starts the work as the page opens, so it is usually done before the form is filled in.
   widget.setAttribute('auto', 'onload')
+  widget.setAttribute('language', providerLanguage)
   widget.addEventListener('statechange', (event) => {
     const { state, payload } = (event as CustomEvent<{ state: string; payload?: string }>).detail
     if (state === 'verified' && payload) post({ type: 'token', token: payload })
@@ -101,13 +119,13 @@ async function render(): Promise<void> {
     case 'recaptcha':
       return renderHosted(
         'grecaptcha',
-        `https://www.google.com/recaptcha/api.js?${query({ hl: language })}`,
+        `https://www.google.com/recaptcha/api.js?${query({ hl: providerLanguage })}`,
         { size },
       )
     case 'hcaptcha':
       return renderHosted(
         'hcaptcha',
-        `https://js.hcaptcha.com/1/api.js?${query({ hl: language })}`,
+        `https://js.hcaptcha.com/1/api.js?${query({ hl: providerLanguage })}`,
         {
           size,
           'chalexpired-callback': callbacks['expired-callback'],
@@ -117,7 +135,11 @@ async function render(): Promise<void> {
       return renderHosted(
         'turnstile',
         `https://challenges.cloudflare.com/turnstile/v0/api.js?${query({})}`,
-        { size: 'flexible', language, 'timeout-callback': callbacks['expired-callback'] },
+        {
+          size: 'flexible',
+          language: providerLanguage,
+          'timeout-callback': callbacks['expired-callback'],
+        },
       )
     case 'altcha':
       return renderAltcha()
