@@ -503,10 +503,10 @@
     },
     "summary": {
       "every": {
-        "day": "Varje dag | Var {n}:e dag",
-        "week": "Varje vecka | Var {n}:e vecka",
-        "month": "Varje månad | Var {n}:e månad",
-        "year": "Varje år | Vart {n}:e år"
+        "day": "Varje dag | Med {n} dagars intervall",
+        "week": "Varje vecka | Med {n} veckors intervall",
+        "month": "Varje månad | Med {n} månaders intervall",
+        "year": "Varje år | Med {n} års intervall"
       },
       "everyOne": {
         "day": "Varje dag",
