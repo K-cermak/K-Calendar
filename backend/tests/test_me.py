@@ -1,8 +1,12 @@
 from collections.abc import Callable
+from typing import Any
 
+import pytest
 from fastapi.testclient import TestClient
 
-from tests.conftest import ADMIN, PASSWORD, Clock
+from app import i18n
+from app.models import User
+from tests.conftest import ADMIN, PASSWORD, Clock, invite_url, token_of
 
 
 def test_profile_update(admin: TestClient) -> None:
@@ -40,6 +44,49 @@ def test_profile_rejects_unknown_values(admin: TestClient) -> None:
     zone = admin.patch("/api/v1/me", json={"timezone": "Europe/Atlantis"})
     assert zone.status_code == 422
     assert zone.json()["code"] == "invalid_timezone"
+
+
+def test_language_follows_the_device_until_one_is_chosen(client: TestClient) -> None:
+    created = client.post("/api/v1/auth/setup", json={**ADMIN, "device_locale": "pt-BR"}).json()
+    assert (created["locale"], created["device_locale"]) == ("system", "pt-BR")
+    assert client.patch("/api/v1/me", json={"device_locale": "cs"}).json()["device_locale"] == "cs"
+    assert client.patch("/api/v1/me", json={"locale": "de"}).json()["locale"] == "de"
+    assert client.patch("/api/v1/me", json={"locale": "system"}).json()["locale"] == "system"
+    assert client.patch("/api/v1/me", json={"device_locale": "system"}).status_code == 422
+    assert client.patch("/api/v1/me", json={"device_locale": "a" * 17}).status_code == 422
+
+
+def test_server_texts_use_the_chosen_language_then_the_device_one() -> None:
+    user = User(locale="system", device_locale=None)
+    assert i18n.message_locale(user) == "en"
+    user.device_locale = "cs"
+    assert i18n.message_locale(user) == "cs"
+    user.locale = "de"
+    assert i18n.message_locale(user) == "de"
+
+
+def test_first_calendar_is_named_in_the_device_language(
+    admin: TestClient, new_client: Callable[[], TestClient], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def messages(locale: str) -> dict[str, Any]:
+        if locale == "xx":
+            return {"calendar": {"default_name": "Osobní"}}
+        return {"calendar": {"default_name": "Personal"}}
+
+    monkeypatch.setattr(i18n, "_messages", messages)
+    user = new_client()
+    response = user.post(
+        "/api/v1/auth/invite/accept",
+        json={
+            "token": token_of(invite_url(admin)),
+            "email": "user@example.com",
+            "display_name": "User",
+            "password": PASSWORD,
+            "device_locale": "xx",
+        },
+    )
+    assert response.status_code == 201, response.text
+    assert [c["name"] for c in user.get("/api/v1/calendars").json()] == ["Osobní"]
 
 
 def test_change_password_revokes_other_sessions(

@@ -54,6 +54,7 @@ def create_user(
     display_name: str,
     password: str | None,
     timezone: str | None = None,
+    device_locale: str | None = None,
     is_admin: bool = False,
 ) -> User:
     email = normalize_email(email)
@@ -71,6 +72,7 @@ def create_user(
         is_admin=is_admin,
         is_active=True,
         timezone=zone,
+        device_locale=device_locale,
         created_at_utc=clock.now(),
     )
     db.add(user)
@@ -79,11 +81,25 @@ def create_user(
     return user
 
 
-def setup_admin(db: Session, *, email: str, display_name: str, password: str, timezone: str | None) -> User:
+def setup_admin(
+    db: Session,
+    *,
+    email: str,
+    display_name: str,
+    password: str,
+    timezone: str | None,
+    device_locale: str | None,
+) -> User:
     if user_count(db) > 0:
         raise ConflictError("setup_done", "The instance is already set up")
     return create_user(
-        db, email=email, display_name=display_name, password=password, timezone=timezone, is_admin=True
+        db,
+        email=email,
+        display_name=display_name,
+        password=password,
+        timezone=timezone,
+        device_locale=device_locale,
+        is_admin=True,
     )
 
 
@@ -115,6 +131,7 @@ def to_me(user: User) -> Me:
             "is_admin": user.is_admin,
             "timezone": user.timezone,
             "locale": user.locale,
+            "device_locale": user.device_locale,
             "week_start": user.week_start,
             "time_format": user.time_format,
             "default_view": user.default_view,
@@ -138,6 +155,8 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.timezone = zones.check_zone(update.timezone)
     if update.locale is not None:
         user.locale = update.locale
+    if update.device_locale is not None:
+        user.device_locale = update.device_locale
     if update.week_start is not None:
         user.week_start = update.week_start
     if update.time_format is not None:

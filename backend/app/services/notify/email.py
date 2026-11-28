@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.branding import get_branding
 from app.config import Settings
-from app.i18n import t
+from app.i18n import message_locale, t
 from app.services import smtp
 from app.services.notify import messages
 from app.services.reminders import Delivery, DeliveryError
@@ -174,7 +174,7 @@ def _signature(locale: str, settings: Settings) -> str:
 
 def send_reminder(db: Session, settings: Settings, delivery: Delivery) -> None:
     user, event = delivery.user, delivery.shown
-    locale, app = user.locale, get_branding().name
+    locale, app = message_locale(user), get_branding().name
     title = messages.title(user, event)
     rows = [(t(locale, "email.reminder.when"), messages.when(user, event, delivery.start))]
     if event.location:

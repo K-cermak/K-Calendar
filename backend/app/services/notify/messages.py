@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from app.i18n import t
+from app.i18n import message_locale, t
 from app.models import Event, User
 from app.services import zones
 
@@ -13,23 +13,25 @@ MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", 
 def format_time(user: User, local: datetime) -> str:
     if user.time_format == "12":
         hour = local.hour % 12 or 12
+        locale = message_locale(user)
         return t(
-            user.locale,
+            locale,
             "time.twelve",
             hour=hour,
             minute=f"{local.minute:02d}",
-            half=t(user.locale, "time.am" if local.hour < 12 else "time.pm"),
+            half=t(locale, "time.am" if local.hour < 12 else "time.pm"),
         )
     return f"{local.hour:02d}:{local.minute:02d}"
 
 
 def format_day(user: User, local: datetime) -> str:
+    locale = message_locale(user)
     return t(
-        user.locale,
+        locale,
         "date.day",
-        weekday=t(user.locale, f"date.weekday.{WEEKDAYS[local.weekday()]}"),
+        weekday=t(locale, f"date.weekday.{WEEKDAYS[local.weekday()]}"),
         day=local.day,
-        month=t(user.locale, f"date.month.{MONTHS[local.month - 1]}"),
+        month=t(locale, f"date.month.{MONTHS[local.month - 1]}"),
     )
 
 
@@ -38,11 +40,13 @@ def when(user: User, event: Event, start_utc: datetime) -> str:
     if event.all_day:
         return format_day(user, event.start_local)
     local = zones.to_local(start_utc, user.timezone)
-    return t(user.locale, "date.day_time", day=format_day(user, local), time=format_time(user, local))
+    return t(
+        message_locale(user), "date.day_time", day=format_day(user, local), time=format_time(user, local)
+    )
 
 
 def title(user: User, event: Event) -> str:
-    return event.title or t(user.locale, "event.no_title")
+    return event.title or t(message_locale(user), "event.no_title")
 
 
 def reminder_body(user: User, event: Event, start_utc: datetime) -> str:

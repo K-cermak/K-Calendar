@@ -3,6 +3,7 @@ from fastapi import APIRouter, Request, status
 from app.api.deps import AdminAuth, AppSettings, Captcha, client_ip
 from app.db import DbSession
 from app.errors import AppError
+from app.i18n import message_locale
 from app.schemas.admin import (
     AdminUser,
     AdminUserUpdate,
@@ -110,6 +111,6 @@ def send_test_email(auth: AdminAuth, db: DbSession, settings: AppSettings) -> No
     if not smtp.enabled(db):
         raise AppError(409, "email_disabled", "E-mail is not configured")
     try:
-        email.send_test(db, settings, auth.user.locale, auth.user.email)
+        email.send_test(db, settings, message_locale(auth.user), auth.user.email)
     except DeliveryError as exc:
         raise AppError(502, "email_failed", str(exc)) from None

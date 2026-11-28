@@ -72,7 +72,12 @@ def setup(
     """Creates the first admin. Only works while the instance has no users."""
     _require_password_login(settings)
     user = accounts.setup_admin(
-        db, email=body.email, display_name=body.display_name, password=body.password, timezone=body.timezone
+        db,
+        email=body.email,
+        display_name=body.display_name,
+        password=body.password,
+        timezone=body.timezone,
+        device_locale=body.device_locale,
     )
     return _sign_in(db, settings, request, response, user)
 
@@ -144,7 +149,12 @@ def register(
     _require_password_login(settings)
     captcha.require(db, verifier, "registration", body.captcha_token, client_ip(request))
     user = invites.register(
-        db, email=body.email, display_name=body.display_name, password=body.password, timezone=body.timezone
+        db,
+        email=body.email,
+        display_name=body.display_name,
+        password=body.password,
+        timezone=body.timezone,
+        device_locale=body.device_locale,
     )
     return _sign_in(db, settings, request, response, user)
 
@@ -172,6 +182,7 @@ def accept_invite(
         display_name=body.display_name,
         password=body.password,
         timezone=body.timezone,
+        device_locale=body.device_locale,
     )
     return _sign_in(db, settings, request, response, user)
 

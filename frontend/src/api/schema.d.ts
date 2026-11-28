@@ -1597,6 +1597,11 @@ export interface components {
             password: string;
             /** Timezone */
             timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Captcha Token */
             captcha_token?: string | null;
         };
@@ -1633,6 +1638,8 @@ export interface components {
             timezone: string;
             /** Locale */
             locale: string;
+            /** Device Locale */
+            device_locale: string | null;
             /**
              * Week Start
              * @enum {string}
@@ -1784,6 +1791,11 @@ export interface components {
             timezone?: string | null;
             /** Locale */
             locale?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Week Start */
             week_start?: ("monday" | "sunday") | null;
             /** Time Format */
@@ -1879,6 +1891,11 @@ export interface components {
              * @description The browser's zone, if known
              */
             timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Captcha Token */
             captcha_token?: string | null;
         };
@@ -1969,6 +1986,11 @@ export interface components {
              * @description The browser's zone, if known
              */
             timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
         };
         /** SmtpSettings */
         SmtpSettings: {

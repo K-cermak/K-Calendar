@@ -14,6 +14,7 @@ from app.errors import (
     NotFoundError,
     TooManyRequestsError,
 )
+from app.i18n import message_locale
 from app.models import Invite, User
 from app.schemas.admin import CreatedLink, PendingInvite
 from app.services import accounts, clock, instance, smtp
@@ -70,7 +71,7 @@ def create_invite(db: Session, settings: Settings, admin: User, address: str | N
     if normalized and smtp.enabled(db):
         # The link is shown either way, so a mail server that refuses is not an error here.
         try:
-            email.send_link(db, settings, admin.locale, normalized, "invite", link.url)
+            email.send_link(db, settings, message_locale(admin), normalized, "invite", link.url)
             link.emailed = True
         except DeliveryError as exc:
             logger.warning("Invite e-mail could not be sent: %s", exc)
@@ -97,7 +98,7 @@ def request_reset(db: Session, settings: Settings, throttle: LoginThrottle, *, e
 
 
 def _send_reset(db: Session, settings: Settings, user: User, url: str) -> None:
-    email.send_link(db, settings, user.locale, user.email, "reset", url)
+    email.send_link(db, settings, message_locale(user), user.email, "reset", url)
 
 
 def create_reset_link(db: Session, settings: Settings, admin: User | None, user_id: int) -> CreatedLink:
@@ -127,24 +128,49 @@ def invite_email(db: Session, token: str) -> str | None:
 
 
 def accept_invite(
-    db: Session, token: str, *, email: str | None, display_name: str, password: str, timezone: str | None
+    db: Session,
+    token: str,
+    *,
+    email: str | None,
+    display_name: str,
+    password: str,
+    timezone: str | None,
+    device_locale: str | None,
 ) -> User:
     invite = _find(db, token, "invite")
     chosen = invite.email or email
     if not chosen:
         raise InvalidInputError("invalid_email", "Enter a valid e-mail address")
     user = accounts.create_user(
-        db, email=chosen, display_name=display_name, password=password, timezone=timezone
+        db,
+        email=chosen,
+        display_name=display_name,
+        password=password,
+        timezone=timezone,
+        device_locale=device_locale,
     )
     invite.used_at_utc = clock.now()
     return user
 
 
-def register(db: Session, *, email: str, display_name: str, password: str, timezone: str | None) -> User:
+def register(
+    db: Session,
+    *,
+    email: str,
+    display_name: str,
+    password: str,
+    timezone: str | None,
+    device_locale: str | None,
+) -> User:
     if not instance.registration_enabled(db):
         raise ForbiddenError("registration_closed", "Registration is closed")
     return accounts.create_user(
-        db, email=email, display_name=display_name, password=password, timezone=timezone
+        db,
+        email=email,
+        display_name=display_name,
+        password=password,
+        timezone=timezone,
+        device_locale=device_locale,
     )
 
 

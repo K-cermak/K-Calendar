@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.errors import ConflictError, InvalidInputError, NotFoundError
-from app.i18n import t
+from app.i18n import message_locale, t
 from app.models import Calendar, CalendarSubscription, User
 from app.schemas.calendar import CalendarCreate, CalendarOrder, CalendarOut, CalendarUpdate, SubscriptionInfo
 
@@ -91,7 +91,7 @@ def next_sort_order(db: Session, user: User) -> int:
 def create_default(db: Session, user: User) -> Calendar:
     calendar = Calendar(
         user_id=user.id,
-        name=t(user.locale, "calendar.default_name"),
+        name=t(message_locale(user), "calendar.default_name"),
         color=DEFAULT_COLOR,
         kind="local",
         is_visible=True,
