@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Tagasi",
+    "cancel": "Tühista",
+    "close": "Sulge",
+    "undo": "Võta tagasi",
+    "save": "Salvesta",
+    "saved": "Muudatused on salvestatud",
+    "add": "Lisa",
+    "done": "Valmis",
+    "loading": "Laadimine…",
+    "noTimezone": "Ükski ajavöönd ei sobi."
+  },
+  "home": {
+    "version": "Versioon {version}"
+  },
+  "notFound": "Seda lehte pole olemas.",
+  "account": {
+    "displayName": "Kuvatav nimi",
+    "email": "E-post",
+    "password": "Parool",
+    "passwordHint": "Vähemalt 10 märki.",
+    "menu": "Konto",
+    "signOut": "Logi välja"
+  },
+  "login": {
+    "title": "Logi sisse",
+    "submit": "Logi sisse",
+    "invalid": "E-posti aadress või parool on vale.",
+    "forgot": "Unustasid parooli? Küsi administraatorilt lähtestamislinki.",
+    "noAccount": "Pole veel kontot?",
+    "forgotLink": "Unustasid parooli?",
+    "resetTitle": "Lähtesta parool",
+    "resetIntro": "Sisesta oma e-posti aadress. Kui see kuulub mõnele kontole, saadetakse sulle link uue parooli määramiseks.",
+    "resetSubmit": "Saada link",
+    "resetSent": "Kui aadressiga on seotud konto, on link teel. See töötab 24 tundi.",
+    "codeTitle": "Kaheastmeline kinnitamine",
+    "codeHint": "Sisesta autentimisrakenduse 6-kohaline kood või üks oma taastekoodidest.",
+    "code": "Kood",
+    "verify": "Kontrolli",
+    "invalidCode": "Kood on vale."
+  },
+  "setup": {
+    "title": "Rakenduse {name} seadistamine",
+    "description": "Loo administraatori konto. Teisi inimesi saad kutsuda hiljem.",
+    "submit": "Loo konto",
+    "ssoDescription": "Logi sisse ühekordse sisselogimisega. Esimesest kontost saab administraator."
+  },
+  "invite": {
+    "title": "Sind on kutsutud",
+    "description": "Alustamiseks loo oma konto.",
+    "submit": "Loo konto"
+  },
+  "reset": {
+    "title": "Määra uus parool",
+    "description": "Konto: {email}. Sinu teistes seadmetes logitakse sind välja.",
+    "newPassword": "Uus parool",
+    "submit": "Määra parool"
+  },
+  "register": {
+    "title": "Loo konto",
+    "submit": "Loo konto",
+    "haveAccount": "Sul on juba konto?"
+  },
+  "errors": {
+    "account_disabled": "See konto on desaktiveeritud.",
+    "calendar_for_series": "Teisalda kogu sari teise kalendrisse.",
+    "cross_origin": "Päring lükati tagasi: rakendus on avatud muul aadressil kui see, mille jaoks see on seadistatud. Ava see seadistatud aadressil.",
+    "display_name_required": "Sisesta kuvatav nimi.",
+    "email_disabled": "Selles serveris pole e-posti seadistatud.",
+    "smtp_incomplete": "Täida nii meiliserver kui ka saatja aadress või jäta mõlemad tühjaks.",
+    "smtp_host_invalid": "Sisesta meiliserveri nimi ilma tühikuteta.",
+    "email_failed": "E-kirja ei õnnestunud saata. Kontrolli SMTP-seadeid.",
+    "email_taken": "Selle e-posti aadressiga konto on juba olemas.",
+    "file_too_large": "Fail on suurem kui 10 MB.",
+    "insufficient_scope": "Selle tõendiga saab ainult lugeda.",
+    "invalid_code": "Kood on vale.",
+    "invalid_date": "Sisesta kehtiv kuupäev.",
+    "invalid_datetime": "Sisesta kehtiv kuupäev ja kellaaeg.",
+    "invalid_email": "Sisesta kehtiv e-posti aadress.",
+    "invalid_endpoint": "Selle brauseri tõukemärguannete aadress pole lubatud.",
+    "invalid_ics": "See pole iCalendari (.ics) fail.",
+    "invalid_link": "See link on vigane, aegunud või juba kasutatud.",
+    "invalid_occurrence": "Seda kordumist pole olemas.",
+    "invalid_order": "Järjestust ei õnnestunud salvestada.",
+    "invalid_range": "See vahemik pole kehtiv.",
+    "invalid_reminder": "Meeldetuletus võib olla kõige rohkem neli nädalat ette.",
+    "invalid_rrule": "See kordus pole kehtiv.",
+    "invalid_span": "Lõpp peab olema pärast algust.",
+    "invalid_timezone": "Vali ajavöönd loendist.",
+    "invalid_url": "Sisesta http-, https- või webcal-aadress.",
+    "last_admin": "Eksemplaril peab olema vähemalt üks aktiivne administraator.",
+    "last_calendar": "Jäta alles vähemalt üks oma kalender.",
+    "last_login_method": "See on sinu ainus sisselogimisviis.",
+    "login_expired": "Sisselogimine võttis liiga kaua aega. Alusta uuesti.",
+    "name_required": "Sisesta nimi.",
+    "network": "Serveriga ei saadud ühendust. Kontrolli oma võrguühendust.",
+    "no_password": "Ühekordset sisselogimist kasutavad kontod saavad kaheastmelise kinnitamise sealt.",
+    "not_admin": "Seda saavad teha ainult administraatorid.",
+    "not_found": "Seda pole enam olemas.",
+    "not_subscription": "See kalender pole tellimus.",
+    "oidc_failed": "Ühekordne sisselogimine ei õnnestunud. Proovi uuesti.",
+    "oidc_no_account": "Sul pole veel kontot. Palu administraatoril see luua.",
+    "oidc_taken": "See ühekordse sisselogimise konto on juba seotud teise kontoga.",
+    "password_login_disabled": "Logi sisse ühekordse sisselogimisega.",
+    "password_too_short": "Kasuta vähemalt 10 märki.",
+    "range_too_long": "See vahemik on liiga pikk.",
+    "read_only_calendar": "Tellitud kalendri sündmusi ei saa muuta.",
+    "registration_closed": "Registreerimine on suletud. Küsi administraatorilt kutset.",
+    "rule_for_series": "Muuda kordust kogu sarja jaoks.",
+    "scope_required": "Vali, milliseid sündmusi muuta.",
+    "self_change": "Oma kontoga ei saa sa seda teha.",
+    "setup_done": "See eksemplar on juba seadistatud.",
+    "setup_required": "Seadista kõigepealt eksemplar.",
+    "tag_exists": "Sellenimeline silt on juba olemas.",
+    "times_required": "Määra algus ja lõpp.",
+    "token_not_allowed": "Selleks ei saa API-tõendeid kasutada.",
+    "too_many_requests": "Liiga palju katseid. Proovi uuesti {seconds} s pärast.",
+    "totp_disabled": "Kaheastmeline kinnitamine on välja lülitatud.",
+    "totp_enabled": "Kaheastmeline kinnitamine on juba sisse lülitatud.",
+    "totp_not_started": "Alusta kõigepealt kaheastmelise kinnitamise seadistamist.",
+    "totp_unreadable": "Kaheastmelist kinnitamist ei saa selles serveris lugeda. Palu administraatoril see sinu jaoks välja lülitada.",
+    "unauthorized": "Sinu seanss on lõppenud. Logi uuesti sisse.",
+    "unknown": "Midagi läks valesti. Proovi uuesti.",
+    "unsupported_rrule": "Seda kordust ei toetata.",
+    "validation_error": "Mõned väärtused pole kehtivad.",
+    "wrong_password": "Praegune parool on vale.",
+    "wrong_email": "E-posti aadress ei vasta sellele kontole.",
+    "captcha_failed": "Läbi captcha kontroll.",
+    "captcha_unavailable": "Captcha-teenusega ei saadud ühendust. Proovi uuesti.",
+    "captcha_secret_invalid": "Captcha pakkuja ei aktsepteeri seda salajast võtit.",
+    "captcha_site_key_required": "Sisesta saidi võti.",
+    "captcha_secret_key_required": "Sisesta salajane võti."
+  },
+  "shell": {
+    "openMenu": "Ava menüü",
+    "toggleSidebar": "Näita või peida külgriba",
+    "today": "Täna",
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "search": "Otsi",
+    "newEvent": "Uus sündmus",
+    "calendars": "Kalendrid",
+    "tags": "Sildid",
+    "previousMonth": "Eelmine kuu",
+    "nextMonth": "Järgmine kuu",
+    "drawerDescription": "Vaated, kalendrid ja sildid."
+  },
+  "settings": {
+    "title": "Seaded",
+    "profile": {
+      "title": "Profiil",
+      "timezone": "Ajavöönd",
+      "timezoneHint": "Sinu kalendrit näidatakse selles ajavööndis ja uued sündmused kasutavad seda.",
+      "language": "Keel",
+      "languageSystem": "Sama mis seadmes",
+      "weekStart": "Nädala esimene päev",
+      "monday": "Esmaspäev",
+      "sunday": "Pühapäev",
+      "timeFormat": "Kellaaja vorming",
+      "hours24": "24-tunnine",
+      "hours12": "12-tunnine",
+      "defaultView": "Vaikevaade",
+      "defaultViewHint": "Automaatne tähendab suurel ekraanil nädalavaadet ja telefonis ajakava.",
+      "auto": "Automaatne",
+      "eventTags": "Sildid sündmustel",
+      "eventTagsHint": "Nädala-, päeva- ja ajakavavaates. Sündmuse üksikasjades on sildid alati näha.",
+      "eventTags_hidden": "Väljas",
+      "eventTags_markers": "Ruudud",
+      "eventTags_names": "Nimed",
+      "emailReminders": "Saada meeldetuletused ka e-postiga",
+      "emailRemindersHint": "Aadressile {email}, lisaks märguannetele."
+    },
+    "workingHours": {
+      "title": "Tööaeg",
+      "show": "Näita tööaega kalendris",
+      "showHint": "Tööajaväline aeg on nädala- ja päevavaates varjutatud.",
+      "off": "Puhkepäev",
+      "from": "{day}, alates",
+      "to": "{day}, kuni",
+      "remove": "Eemalda see aeg: {day}",
+      "add": "Lisa aeg",
+      "invalid": "Iga aeg peab lõppema pärast algust ja sama päeva ajad ei tohi kattuda.",
+      "save": "Salvesta tööaeg"
+    },
+    "security": {
+      "title": "Turvalisus"
+    },
+    "password": {
+      "title": "Parool",
+      "current": "Praegune parool",
+      "new": "Uus parool",
+      "submit": "Muuda parooli",
+      "changed": "Parool on muudetud. Sinu teistest seanssidest logiti välja."
+    },
+    "sessions": {
+      "title": "Seansid",
+      "current": "See seade",
+      "lastUsed": "Viimati kasutatud {time}",
+      "signOut": "Logi välja",
+      "signOutOthers": "Logi välja kõigist teistest seadmetest",
+      "unknown": "Tundmatu seade",
+      "sso": "ühekordne sisselogimine"
+    },
+    "device": {
+      "title": "See seade",
+      "intro": "Need seaded kehtivad ainult selles brauseris.",
+      "install": "Installi rakendus",
+      "installed": "Rakendus on selles seadmes installitud.",
+      "iosIntro": "iPhone'is ja iPadis installimiseks lisa rakendus avakuvale. Märguanded töötavad ainult seal.",
+      "iosShare": "Puuduta Safaris nuppu Jaga.",
+      "iosAdd": "Vali Lisa avakuvale.",
+      "installButton": "Installi",
+      "browserMenu": "Sinu brauser saab rakenduse installida oma menüüst, näiteks valikuga Installi rakendus või Lisa avakuvale.",
+      "notifications": "Märguanded",
+      "notificationsIntro": "Meeldetuletused kuvatakse märguannetena igas seadmes, kus need sisse lülitad.",
+      "iosPush": "iPhone'is ja iPadis töötavad märguanded ainult siis, kui rakendus on avakuval. Lisa see allpool näidatud viisil, ava see sealt ja lülita märguanded sisse.",
+      "noPush": "See brauser ei toeta märguandeid.",
+      "pushDenied": "Märguanded on selle saidi jaoks blokeeritud. Luba need brauseri saidiseadetes ja tule siis tagasi.",
+      "pushOn": "Meeldetuletused jõuavad sellesse seadmesse.",
+      "pushTurnOn": "Lülita märguanded sisse",
+      "pushTurnOff": "Lülita märguanded välja"
+    },
+    "totp": {
+      "title": "Kaheastmeline kinnitamine",
+      "intro": "Küsib pärast parooli autentimisrakenduse koodi.",
+      "setUp": "Seadista",
+      "scan": "Skanni see kood oma autentimisrakendusega.",
+      "qr": "QR-kood autentimisrakenduse jaoks",
+      "manual": "Või sisesta see võti käsitsi:",
+      "enterCode": "Sisesta rakenduses kuvatav 6-kohaline kood",
+      "confirm": "Lülita sisse",
+      "saveCodes": "Salvesta need taastekoodid turvalisse kohta. Kui kaotad telefoni, saad igaühega ühe korra sisse logida. Neid näidatakse ainult praegu.",
+      "on": "Sees",
+      "codesLeft": "Alles on {count} taastekood | Alles on {count} taastekoodi",
+      "codeOrRecovery": "Rakenduse kood või taastekood",
+      "renew": "Uued taastekoodid",
+      "turnOff": "Lülita välja"
+    },
+    "sso": {
+      "title": "Ühekordne sisselogimine ({provider})",
+      "isLinked": "Sinu konto on seotud teenusega {provider}. Saad sellega sisse logida.",
+      "notLinked": "Seo oma konto teenusega {provider}, et sellega sisse logida.",
+      "unlink": "Eemalda seos",
+      "onlyWay": "See on sinu ainus sisselogimisviis, seega ei saa seost eemaldada.",
+      "linked": "Seotud. Nüüd saad ühekordse sisselogimisega sisse logida."
+    },
+    "tokens": {
+      "title": "API-tõendid",
+      "intro": "Tõendite abil saavad skriptid REST API kaudu sinu kalendreid lugeda või muuta. Sinu kontole, turvaseadetele ega haldusele need ligi ei pääse.",
+      "docs": "Loe API dokumentatsiooni.",
+      "name": "Nimi",
+      "scope": "Juurdepääs",
+      "read": "Lugemine",
+      "write": "Lugemine ja kirjutamine",
+      "expiry": "Aegub",
+      "days": "{count} päeva pärast | {count} päeva pärast",
+      "never": "Mitte kunagi",
+      "create": "Loo tõend",
+      "once": "Kopeeri tõend kohe. Seda rohkem ei näidata.",
+      "expires": "aegub {date}",
+      "used": "kasutatud {date}",
+      "unused": "pole kasutatud",
+      "revoke": "Tühista",
+      "revokeTitle": "Kas tühistada „{name}“?",
+      "revokeMessage": "Seda tõendit kasutavad skriptid lakkavad kohe töötamast."
+    },
+    "deleteAccount": {
+      "title": "Kustuta konto",
+      "intro": "Kustutab sinu konto koos kõigi kalendrite, sündmuste, siltide ja meeldetuletustega. Teistele rakendustele antud voo aadressid lakkavad töötamast. Seda ei saa tagasi võtta.",
+      "email": "Sinu e-posti aadress",
+      "submit": "Kustuta konto",
+      "confirmTitle": "Kas kustutada sinu konto?",
+      "confirmMessage": "Kõik sinu kalendrid, sündmused, sildid ja meeldetuletused kustutatakse jäädavalt.",
+      "lastAdmin": "Sa oled ainus administraator. Määra kõigepealt keegi teine administraatoriks."
+    }
+  },
+  "admin": {
+    "title": "Haldus",
+    "invite": {
+      "title": "Kutsu inimesi",
+      "description": "Loo link ja anna see edasi või sisesta e-posti aadress, et see ka sinna saata. See töötab ühe korra ja aegub 7 päeva pärast.",
+      "email": "E-posti aadress (valikuline)",
+      "create": "Loo kutselink",
+      "copy": "Kopeeri link",
+      "once": "Töötab ühe korra. Aegub {when}.",
+      "anyone": "Igaüks, kellel on link",
+      "expires": "aegub {when}",
+      "revoke": "Tühista kutse",
+      "emailed": "Link saadeti ka e-postiga."
+    },
+    "users": {
+      "title": "Kasutajad",
+      "admin": "Admin",
+      "inactive": "Desaktiveeritud",
+      "lastSeen": "Viimati nähtud {when}",
+      "actions": "Toimingud: {name}",
+      "resetLink": "Loo parooli lähtestamise link",
+      "resetLinkFor": "Parooli lähtestamise link kasutajale {name}. Anna see edasi; see töötab ühe korra.",
+      "resetOnce": "Aegub {when}.",
+      "makeAdmin": "Määra adminiks",
+      "revokeAdmin": "Eemalda adminiõigused",
+      "deactivate": "Desaktiveeri",
+      "reactivate": "Aktiveeri uuesti",
+      "delete": "Kustuta konto",
+      "deleteTitle": "Kas kustutada kasutaja {name}?",
+      "deleteMessage": "Tema konto, kalendrid ja sündmused kustutatakse jäädavalt.",
+      "resetTotp": "Lülita kaheastmeline kinnitamine välja",
+      "resetTotpTitle": "Kas lülitada kasutaja {name} kaheastmeline kinnitamine välja?",
+      "resetTotpMessage": "Kasuta seda, kui kasutaja on kaotanud nii telefoni kui ka taastekoodid. Ta saab selle uuesti seadistada.",
+      "twoStep": "Kaheastmeline"
+    },
+    "registration": {
+      "title": "Registreerimine",
+      "label": "Luba kõigil konto luua",
+      "hint": "Kui see on välja lülitatud, saab liituda ainult kutselingiga."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Palu sisselogijatel ja konto loojatel tõestada, et nad pole robotid. Ühekordset sisselogimist see ei mõjuta.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Väljas",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (töötab selles serveris)"
+      },
+      "hints": {
+        "none": "Igaüks saab proovida sisse logida või registreeruda ilma kontrollita.",
+        "recaptcha": "Kasuta v2 märkeruudu „Ma ei ole robot“ võtit. Google näeb kõigi vormi avajate aadressi ja brauserit.",
+        "turnstile": "Cloudflare näeb kõigi vormi avajate aadressi ja brauserit.",
+        "hcaptcha": "hCaptcha näeb kõigi vormi avajate aadressi ja brauserit.",
+        "altcha": "Lühike arvutus brauseris, mida kontrollib see server. Võtmeid pole vaja ja kolmandatele osapooltele ei avaldata midagi."
+      },
+      "placement": "Küsi",
+      "placements": {
+        "login": "Sisselogimisel",
+        "registration": "Registreerimine",
+        "both": "Mõlemal"
+      },
+      "siteKey": "Saidi võti",
+      "secretKey": "Salajane võti",
+      "secretKeyKept": "Salajane võti on salvestatud. Selle säilitamiseks jäta väli tühjaks.",
+      "test": "Lahenda captcha, et kontrollida, kas võtmed töötavad"
+    },
+    "limits": {
+      "title": "Piirangud",
+      "range": "Sisesta täisarv vahemikus {min}–{max}.",
+      "session_days": {
+        "label": "Logi mitteaktiivsed kasutajad välja (päeva pärast)",
+        "hint": "Kui kaua jäävad kasutajad sisselogituks, kui nad rakendust ei ava. Iga külastus alustab arvestust uuesti."
+      }
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "Meiliserver meeldetuletuste, kutselinkide ja parooli lähtestamise jaoks. Ilma selleta rakendus e-kirju ei saada.",
+      "host": "Meiliserver",
+      "hostHint": "E-posti väljalülitamiseks jäta see ja saatja aadress tühjaks.",
+      "security": "Turvalisus",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Puudub"
+      },
+      "port": "Port",
+      "portHint": "Tühja välja korral kasutatakse valitud turvalisuse tavalist porti.",
+      "username": "Kasutajanimi",
+      "password": "Parool",
+      "passwordKept": "Parool on salvestatud. Selle säilitamiseks jäta väli tühjaks.",
+      "from": "Saatja aadress"
+    },
+    "status": {
+      "title": "Eksemplar",
+      "version": "Versioon",
+      "users": "Kontod",
+      "email": "E-post",
+      "oidc": "Ühekordne sisselogimine",
+      "passwordLogin": "Parooliga sisselogimine",
+      "yes": "Seadistatud",
+      "no": "Seadistamata",
+      "on": "Sees",
+      "off": "Väljas",
+      "push": "Tõukemärguanded",
+      "testMail": "Saada testkiri",
+      "testMailSent": "Testkiri on teel aadressile {email}."
+    }
+  },
+  "theme": {
+    "label": "Teema",
+    "system": "Süsteem",
+    "light": "Hele",
+    "dark": "Tume"
+  },
+  "views": {
+    "label": "Vaade",
+    "month": "Kuu",
+    "week": "Nädal",
+    "day": "Päev",
+    "agenda": "Ajakava"
+  },
+  "palette": {
+    "red": "Punane",
+    "orange": "Oranž",
+    "amber": "Merevaik",
+    "lime": "Laimiroheline",
+    "green": "Roheline",
+    "teal": "Sinakasroheline",
+    "cyan": "Tsüaan",
+    "blue": "Sinine",
+    "indigo": "Indigo",
+    "violet": "Violetne",
+    "pink": "Roosa",
+    "brown": "Pruun",
+    "graphite": "Grafiit",
+    "none": "Kalendri värv"
+  },
+  "event": {
+    "noTitle": "(Pealkirjata)",
+    "newTitle": "Uus sündmus",
+    "editTitle": "Muuda sündmust",
+    "unsavedTitle": "Kas salvestada muudatused?",
+    "unsavedMessage": "Muutsid seda sündmust. Salvesta muudatused või loobu neist ja sulge redaktor.",
+    "discard": "Loobu",
+    "title": "Pealkiri",
+    "titlePlaceholder": "Lisa pealkiri",
+    "calendar": "Kalender",
+    "allDay": "Terve päev",
+    "starts": "Algab",
+    "ends": "Lõpeb",
+    "lastDay": "Viimane päev",
+    "startTime": "Algusaeg",
+    "endTime": "Lõpuaeg",
+    "endBeforeStart": "Lõpp on enne algust.",
+    "location": "Asukoht",
+    "description": "Kirjeldus",
+    "tags": "Sildid",
+    "moreOptions": "Rohkem valikuid",
+    "timezone": "Ajavöönd",
+    "timezoneHint": "Ülaltoodud ajad on selles ajavööndis. Uued sündmused kasutavad sinu profiili ajavööndit.",
+    "color": "Värv",
+    "delete": "Kustuta",
+    "edit": "Muuda",
+    "readOnly": "Kirjutuskaitstud",
+    "deleted": "Sündmus on kustutatud",
+    "moved": "Sündmus on teisaldatud",
+    "moveFailed": "Sündmust ei õnnestunud teisaldada. {reason}"
+  },
+  "calendars": {
+    "new": "Uus kalender",
+    "newTitle": "Uus kalender",
+    "editTitle": "Muuda kalendrit",
+    "name": "Nimi",
+    "color": "Värv",
+    "actions": "Toimingud: {name}",
+    "delete": "Kustuta kalender",
+    "deleteTitle": "Kas kustutada {name}?",
+    "deleteMessage": "Kalender ja kõik selle sündmused kustutatakse jäädavalt.",
+    "description": "Vali kalendrile nimi ja värv.",
+    "add": "Lisa kalender",
+    "settings": "Seaded",
+    "settingsTitle": "Kalendri seaded",
+    "defaultReminder": "Vaikimisi meeldetuletus",
+    "defaultReminderHint": "Selle kalendri uutel sündmustel on alguses see meeldetuletus."
+  },
+  "tags": {
+    "empty": "Sündmustele lisatud sildid kuvatakse siin.",
+    "actions": "Toimingud: {name}",
+    "edit": "Muuda",
+    "editTitle": "Muuda silti",
+    "name": "Nimi",
+    "color": "Värv",
+    "delete": "Kustuta silt",
+    "deleteTitle": "Kas kustutada silt {name}?",
+    "deleteMessage": "See eemaldatakse oma sündmustelt. Sündmused jäävad alles.",
+    "clearFilter": "Näita kõiki sündmusi",
+    "remove": "Eemalda {name}",
+    "placeholder": "Lisa silte",
+    "createHint": "Vajuta Enter, et luua „{name}“",
+    "description": "Vali sildile nimi ja värv."
+  },
+  "agenda": {
+    "empty": "Eesootavaid sündmusi pole.",
+    "nothing": "Sündmusi pole.",
+    "more": "Veel {count} | Veel {count}",
+    "moreHint": "Näita veel {count} sündmus | Näita veel {count} sündmust"
+  },
+  "zone": {
+    "differs": "See seade on ajavööndis {device}; sinu kalender näitab ajavööndit {profile}.",
+    "switch": "Kasuta ajavööndit {device}"
+  },
+  "repeat": {
+    "label": "Kordus",
+    "preset": {
+      "none": "Ei kordu",
+      "daily": "Iga päev",
+      "weekdays": "Igal tööpäeval (esmaspäevast reedeni)",
+      "weekly": "Iga nädal: {day}",
+      "monthlyDay": "Iga kuu {date}. kuupäeval",
+      "monthlyWeekday": "Iga kuu: {nth}",
+      "yearly": "Igal aastal: {month}",
+      "custom": "Kohandatud…"
+    },
+    "summary": {
+      "every": {
+        "day": "Iga päev | Iga {n} päeva järel",
+        "week": "Iga nädal | Iga {n} nädala järel",
+        "month": "Iga kuu | Iga {n} kuu järel",
+        "year": "Igal aastal | Iga {n} aasta järel"
+      },
+      "onDays": "({days})",
+      "onMonthDay": "kuupäeval {days}",
+      "ordinal": {
+        "first": "esimene {day}",
+        "second": "teine {day}",
+        "third": "kolmas {day}",
+        "fourth": "neljas {day}",
+        "last": "viimane {day}"
+      },
+      "count": "üks kord | {n} korda",
+      "until": "kuni {date}",
+      "more": "lisaks {parts}",
+      "raw": "Kohandatud reegel: {rule}"
+    },
+    "custom": {
+      "every": "Kordusintervall",
+      "unit": {
+        "DAILY": "päev | päeva",
+        "WEEKLY": "nädal | nädalat",
+        "MONTHLY": "kuu | kuud",
+        "YEARLY": "aasta | aastat"
+      },
+      "on": "Päevadel",
+      "ends": "Lõpeb",
+      "never": "Mitte kunagi",
+      "onDate": "Kuupäeval",
+      "after": "Pärast",
+      "times": "kordust | kordust"
+    },
+    "unsupported": "See reegel pärineb teisest kalendrist ja jäetakse muutmata, kui sa ei vali teist.",
+    "keep": "Jäta alles: {summary}"
+  },
+  "scope": {
+    "editTitle": "Muuda korduvat sündmust",
+    "deleteTitle": "Kustuta korduv sündmus",
+    "moveTitle": "Teisalda korduv sündmus",
+    "this": "See sündmus",
+    "following": "See ja järgmised sündmused",
+    "all": "Kõik sündmused"
+  },
+  "search": {
+    "placeholder": "Otsi sündmusi",
+    "none": "Sündmusi ei leitud."
+  },
+  "subscription": {
+    "title": "Tellimus",
+    "newTitle": "Telli kalender",
+    "newDescription": "Lisa kalender aadressilt, näiteks riigipühade kalender. See on kirjutuskaitstud ja värskendub ise.",
+    "url": "Kalendri aadress",
+    "name": "Nimi",
+    "nameHint": "Kui jätad tühjaks, kasutatakse aadressi hostinime.",
+    "subscribe": "Telli",
+    "added": "Tellitud.",
+    "addedWithError": "Tellitud, kuid esimene värskendus ebaõnnestus: {error}",
+    "failed": "Viimane värskendus ebaõnnestus: {error}",
+    "lastRefresh": "Viimati värskendatud {when}",
+    "never": "Pole veel värskendatud",
+    "refresh": "Värskenda kohe",
+    "interval": "Värskendus",
+    "minutes": "Iga minut | Iga {n} minuti järel",
+    "hours": "Iga tund | Iga {n} tunni järel",
+    "readOnly": "Tellitud kalendri sündmused on kirjutuskaitstud. Muudatused tulevad allikast.",
+    "hasError": "Viimane värskendus ebaõnnestus"
+  },
+  "transfer": {
+    "title": "Import ja eksport",
+    "description": "Too sündmused .ics-failist või laadi see kalender .ics-failina alla.",
+    "export": "Ekspordi .ics",
+    "import": "Impordi .ics",
+    "result": "Loodud {created}, uuendatud {updated}, vahele jäetud {skipped}."
+  },
+  "feed": {
+    "title": "Salajane aadress",
+    "description": "Lisa see kalender mõnda teise kalendrirakendusse, näiteks Google'i kalendrisse või telefoni. Seal on see kirjutuskaitstud.",
+    "on": "Loo salajane aadress",
+    "copy": "Kopeeri aadress",
+    "secret": "Igaüks, kellel on see aadress, näeb sündmusi. Hoia see privaatsena.",
+    "replace": "Uus aadress",
+    "replaceTitle": "Kas asendada salajane aadress?",
+    "replaceMessage": "Praegune aadress lakkab töötamast. Seda kasutavad rakendused vajavad uut aadressi.",
+    "off": "Lülita välja"
+  },
+  "offline": {
+    "banner": "Sa oled võrguühenduseta. Saad lugeda varem laaditud sisu; muudatusi ei saa teha enne, kui oled taas võrgus."
+  },
+  "pwa": {
+    "updateReady": "Saadaval on uus versioon.",
+    "reload": "Laadi uuesti"
+  },
+  "reminders": {
+    "label": "Meeldetuletused",
+    "add": "Lisa meeldetuletus",
+    "custom": "Kohandatud…",
+    "remove": "Eemalda meeldetuletus",
+    "atStart": "Alguses",
+    "before": {
+      "minutes": "{n} minut enne | {n} minutit enne",
+      "hours": "{n} tund enne | {n} tundi enne",
+      "days": "{n} päev enne | {n} päeva enne"
+    },
+    "sameDay": "Samal päeval kell {time}",
+    "dayBefore": "Eelmisel päeval kell {time}",
+    "none": "Meeldetuletusi pole",
+    "unit": {
+      "minutes": "minutit",
+      "hours": "tundi",
+      "days": "päeva"
+    },
+    "beforeWord": "enne",
+    "onTheDay": "Samal päeval",
+    "theDayBefore": "Eelmisel päeval",
+    "at": "kell"
+  },
+  "oidc": {
+    "signIn": "Logi sisse teenusega {provider}",
+    "link": "Seo teenusega {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchat ei õnnestunud laadida.",
+    "retry": "Proovi uuesti"
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Atgal",
+    "cancel": "Atšaukti",
+    "close": "Uždaryti",
+    "undo": "Anuliuoti",
+    "save": "Išsaugoti",
+    "saved": "Pakeitimai išsaugoti",
+    "add": "Pridėti",
+    "done": "Atlikta",
+    "loading": "Įkeliama…",
+    "noTimezone": "Neatitinka jokia laiko juosta."
+  },
+  "home": {
+    "version": "Versija {version}"
+  },
+  "notFound": "Šis puslapis neegzistuoja.",
+  "account": {
+    "displayName": "Rodomas vardas",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "passwordHint": "Bent 10 simbolių.",
+    "menu": "Paskyra",
+    "signOut": "Atsijungti"
+  },
+  "login": {
+    "title": "Prisijungimas",
+    "submit": "Prisijungti",
+    "invalid": "El. pašto adresas arba slaptažodis neteisingas.",
+    "forgot": "Pamiršote slaptažodį? Paprašykite administratoriaus nuorodos slaptažodžiui nustatyti iš naujo.",
+    "noAccount": "Dar neturite paskyros?",
+    "forgotLink": "Pamiršote slaptažodį?",
+    "resetTitle": "Slaptažodžio nustatymas iš naujo",
+    "resetIntro": "Įveskite savo el. pašto adresą. Jei jis priklauso paskyrai, į jį bus išsiųsta nuoroda naujam slaptažodžiui nustatyti.",
+    "resetSubmit": "Siųsti nuorodą",
+    "resetSent": "Jei šiuo adresu yra paskyra, nuoroda jau siunčiama. Ji galioja 24 valandas.",
+    "codeTitle": "Patvirtinimas dviem veiksmais",
+    "codeHint": "Įveskite 6 skaitmenų kodą iš autentifikavimo programos arba vieną iš atkūrimo kodų.",
+    "code": "Kodas",
+    "verify": "Patvirtinti",
+    "invalidCode": "Kodas neteisingas."
+  },
+  "setup": {
+    "title": "{name} sąranka",
+    "description": "Sukurkite administratoriaus paskyrą. Kitus žmones galėsite pakviesti vėliau.",
+    "submit": "Sukurti paskyrą",
+    "ssoDescription": "Prisijunkite per SSO. Pirmoji paskyra tampa administratoriaus paskyra."
+  },
+  "invite": {
+    "title": "Esate pakviesti",
+    "description": "Sukurkite paskyrą ir pradėkite.",
+    "submit": "Sukurti paskyrą"
+  },
+  "reset": {
+    "title": "Naujo slaptažodžio nustatymas",
+    "description": "Paskyra {email}. Kituose įrenginiuose būsite atjungti.",
+    "newPassword": "Naujas slaptažodis",
+    "submit": "Nustatyti slaptažodį"
+  },
+  "register": {
+    "title": "Paskyros kūrimas",
+    "submit": "Sukurti paskyrą",
+    "haveAccount": "Jau turite paskyrą?"
+  },
+  "errors": {
+    "account_disabled": "Ši paskyra deaktyvuota.",
+    "calendar_for_series": "Perkelkite į kitą kalendorių visą seriją.",
+    "cross_origin": "Užklausa atmesta: programa atidaryta kitu adresu, nei sukonfigūruota. Atidarykite ją sukonfigūruotu adresu.",
+    "display_name_required": "Įveskite rodomą vardą.",
+    "email_disabled": "Šiame serveryje el. paštas nenustatytas.",
+    "smtp_incomplete": "Užpildykite ir pašto serverį, ir siuntėjo adresą arba nė vieno.",
+    "smtp_host_invalid": "Įveskite pašto serverio pavadinimą be tarpų.",
+    "email_failed": "El. laiško išsiųsti nepavyko. Patikrinkite SMTP nustatymus.",
+    "email_taken": "Paskyra su šiuo el. pašto adresu jau yra.",
+    "file_too_large": "Failas didesnis nei 10 MB.",
+    "insufficient_scope": "Šis prieigos raktas leidžia tik skaityti.",
+    "invalid_code": "Kodas neteisingas.",
+    "invalid_date": "Įveskite tinkamą datą.",
+    "invalid_datetime": "Įveskite tinkamą datą ir laiką.",
+    "invalid_email": "Įveskite tinkamą el. pašto adresą.",
+    "invalid_endpoint": "Šios naršyklės tiesioginių pranešimų adresas neleidžiamas.",
+    "invalid_ics": "Tai ne iCalendar (.ics) failas.",
+    "invalid_link": "Ši nuoroda netinkama, nebegalioja arba jau buvo panaudota.",
+    "invalid_occurrence": "Tokio įvykio pasikartojimo nėra.",
+    "invalid_order": "Tvarkos išsaugoti nepavyko.",
+    "invalid_range": "Šis intervalas netinkamas.",
+    "invalid_reminder": "Priminimas gali būti ne anksčiau kaip prieš keturias savaites.",
+    "invalid_rrule": "Šis kartojimas netinkamas.",
+    "invalid_span": "Pabaiga turi būti po pradžios.",
+    "invalid_timezone": "Pasirinkite laiko juostą iš sąrašo.",
+    "invalid_url": "Įveskite http, https arba webcal adresą.",
+    "last_admin": "Serveryje turi likti bent vienas aktyvus administratorius.",
+    "last_calendar": "Turi likti bent vienas jūsų kalendorius.",
+    "last_login_method": "Tai vienintelis jūsų prisijungimo būdas.",
+    "login_expired": "Prisijungimas užtruko per ilgai. Pradėkite iš naujo.",
+    "name_required": "Įveskite pavadinimą.",
+    "network": "Nepavyko pasiekti serverio. Patikrinkite ryšį.",
+    "no_password": "Paskyroms, kurios naudoja SSO, patvirtinimą dviem veiksmais užtikrina SSO teikėjas.",
+    "not_admin": "Tai gali atlikti tik administratoriai.",
+    "not_found": "Šio elemento nebėra.",
+    "not_subscription": "Šis kalendorius nėra prenumerata.",
+    "oidc_failed": "Prisijungti per SSO nepavyko. Bandykite dar kartą.",
+    "oidc_no_account": "Jums dar nesukurta paskyra. Paprašykite administratoriaus ją sukurti.",
+    "oidc_taken": "Ši SSO paskyra jau susieta su kita paskyra.",
+    "password_login_disabled": "Prisijunkite per SSO.",
+    "password_too_short": "Naudokite bent 10 simbolių.",
+    "range_too_long": "Šis intervalas per ilgas.",
+    "read_only_calendar": "Prenumeruojamo kalendoriaus įvykių keisti negalima.",
+    "registration_closed": "Registracija uždaryta. Paprašykite administratoriaus pakvietimo.",
+    "rule_for_series": "Pakeiskite kartojimą visai serijai.",
+    "scope_required": "Pasirinkite, kuriuos įvykius keisti.",
+    "self_change": "Negalite to atlikti su savo paskyra.",
+    "setup_done": "Šis serveris jau sukonfigūruotas.",
+    "setup_required": "Pirmiausia sukonfigūruokite serverį.",
+    "tag_exists": "Žyma tokiu pavadinimu jau yra.",
+    "times_required": "Nustatykite pradžią ir pabaigą.",
+    "token_not_allowed": "API prieigos raktų tam naudoti negalima.",
+    "too_many_requests": "Per daug bandymų. Bandykite dar kartą po {seconds} s.",
+    "totp_disabled": "Patvirtinimas dviem veiksmais išjungtas.",
+    "totp_enabled": "Patvirtinimas dviem veiksmais jau įjungtas.",
+    "totp_not_started": "Pirmiausia pradėkite nustatyti patvirtinimą dviem veiksmais.",
+    "totp_unreadable": "Šiame serveryje nepavyksta nuskaityti patvirtinimo dviem veiksmais duomenų. Paprašykite administratoriaus jį jums išjungti.",
+    "unauthorized": "Jūsų seansas baigėsi. Prisijunkite iš naujo.",
+    "unknown": "Kažkas nepavyko. Bandykite dar kartą.",
+    "unsupported_rrule": "Šis kartojimas nepalaikomas.",
+    "validation_error": "Kai kurios reikšmės netinkamos.",
+    "wrong_password": "Dabartinis slaptažodis neteisingas.",
+    "wrong_email": "El. pašto adresas neatitinka šios paskyros.",
+    "captcha_failed": "Atlikite captcha patikrą.",
+    "captcha_unavailable": "Nepavyko pasiekti captcha paslaugos. Bandykite dar kartą.",
+    "captcha_secret_invalid": "Captcha teikėjas nepriima šio slaptojo rakto.",
+    "captcha_site_key_required": "Įveskite svetainės raktą.",
+    "captcha_secret_key_required": "Įveskite slaptąjį raktą."
+  },
+  "shell": {
+    "openMenu": "Atidaryti meniu",
+    "toggleSidebar": "Rodyti arba slėpti šoninę juostą",
+    "today": "Šiandien",
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "search": "Ieškoti",
+    "newEvent": "Naujas įvykis",
+    "calendars": "Kalendoriai",
+    "tags": "Žymos",
+    "previousMonth": "Ankstesnis mėnuo",
+    "nextMonth": "Kitas mėnuo",
+    "drawerDescription": "Rodiniai, kalendoriai ir žymos."
+  },
+  "settings": {
+    "title": "Nustatymai",
+    "profile": {
+      "title": "Profilis",
+      "timezone": "Laiko juosta",
+      "timezoneHint": "Kalendorius rodomas šioje juostoje, ją naudoja ir nauji įvykiai.",
+      "language": "Kalba",
+      "languageSystem": "Kaip įrenginyje",
+      "weekStart": "Savaitės pradžia",
+      "monday": "Pirmadienis",
+      "sunday": "Sekmadienis",
+      "timeFormat": "Laiko formatas",
+      "hours24": "24 valandų",
+      "hours12": "12 valandų",
+      "defaultView": "Numatytasis rodinys",
+      "defaultViewHint": "Automatiškai reiškia savaitę dideliame ekrane ir darbotvarkę telefone.",
+      "auto": "Automatiškai",
+      "eventTags": "Žymos prie įvykių",
+      "eventTagsHint": "Savaitės, dienos ir darbotvarkės rodiniuose. Įvykio informacijoje žymos rodomos visada.",
+      "eventTags_hidden": "Išjungta",
+      "eventTags_markers": "Kvadratėliai",
+      "eventTags_names": "Pavadinimai",
+      "emailReminders": "Priminimus siųsti ir el. paštu",
+      "emailRemindersHint": "Adresu {email}, be pranešimų."
+    },
+    "workingHours": {
+      "title": "Darbo valandos",
+      "show": "Rodyti darbo valandas kalendoriuje",
+      "showHint": "Savaitės ir dienos rodiniuose laikas už jų ribų patamsintas.",
+      "off": "Nedarbo diena",
+      "from": "{day}, nuo",
+      "to": "{day}, iki",
+      "remove": "Pašalinti šį laiką ({day})",
+      "add": "Pridėti laiką",
+      "invalid": "Kiekvienas laikas turi baigtis po pradžios, o tos pačios dienos laikai negali persidengti.",
+      "save": "Išsaugoti darbo valandas"
+    },
+    "security": {
+      "title": "Sauga"
+    },
+    "password": {
+      "title": "Slaptažodis",
+      "current": "Dabartinis slaptažodis",
+      "new": "Naujas slaptažodis",
+      "submit": "Keisti slaptažodį",
+      "changed": "Slaptažodis pakeistas. Kiti jūsų seansai atjungti."
+    },
+    "sessions": {
+      "title": "Seansai",
+      "current": "Šis įrenginys",
+      "lastUsed": "Paskutinį kartą naudota {time}",
+      "signOut": "Atsijungti",
+      "signOutOthers": "Atsijungti visur kitur",
+      "unknown": "Nežinomas įrenginys",
+      "sso": "SSO"
+    },
+    "device": {
+      "title": "Šis įrenginys",
+      "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
+      "install": "Įdiegti programą",
+      "installed": "Programa įdiegta šiame įrenginyje.",
+      "iosIntro": "„iPhone“ ir „iPad“ įrenginiuose programa įdiegiama pridedant ją prie pagrindinio ekrano. Pranešimai veikia tik ten.",
+      "iosShare": "„Safari“ palieskite mygtuką „Bendrinti“.",
+      "iosAdd": "Pasirinkite „Pridėti prie pagrindinio ekrano“.",
+      "installButton": "Įdiegti",
+      "browserMenu": "Naršyklė gali įdiegti programą per savo meniu, pavyzdžiui, „Įdiegti programą“ arba „Pridėti prie pagrindinio ekrano“.",
+      "notifications": "Pranešimai",
+      "notificationsIntro": "Priminimai rodomi kaip pranešimai kiekviename įrenginyje, kuriame juos įjungiate.",
+      "iosPush": "„iPhone“ ir „iPad“ įrenginiuose pranešimai veikia tik tada, kai programa yra pagrindiniame ekrane. Pridėkite ją, kaip parodyta toliau, atidarykite iš ten ir įjunkite pranešimus.",
+      "noPush": "Ši naršyklė nepalaiko pranešimų.",
+      "pushDenied": "Šios svetainės pranešimai užblokuoti. Leiskite juos naršyklės svetainės nustatymuose ir grįžkite.",
+      "pushOn": "Priminimai gaunami šiame įrenginyje.",
+      "pushTurnOn": "Įjungti pranešimus",
+      "pushTurnOff": "Išjungti pranešimus"
+    },
+    "totp": {
+      "title": "Patvirtinimas dviem veiksmais",
+      "intro": "Po slaptažodžio prašoma kodo iš autentifikavimo programos.",
+      "setUp": "Nustatyti",
+      "scan": "Nuskaitykite šį kodą autentifikavimo programa.",
+      "qr": "QR kodas autentifikavimo programai",
+      "manual": "Arba įveskite šį raktą rankiniu būdu:",
+      "enterCode": "Įveskite programoje rodomą 6 skaitmenų kodą",
+      "confirm": "Įjungti",
+      "saveCodes": "Išsaugokite šiuos atkūrimo kodus saugioje vietoje. Jei prarasite telefoną, kiekvienu kodu galėsite vieną kartą prisijungti. Jie rodomi tik dabar.",
+      "on": "Įjungta",
+      "codesLeft": "Liko {count} atkūrimo kodas | Liko {count} atkūrimo kodai | Liko {count} atkūrimo kodų",
+      "codeOrRecovery": "Kodas iš programos arba atkūrimo kodas",
+      "renew": "Nauji atkūrimo kodai",
+      "turnOff": "Išjungti"
+    },
+    "sso": {
+      "title": "Vieningas prisijungimas ({provider})",
+      "isLinked": "Jūsų paskyra susieta su teikėju {provider}. Galite prisijungti per jį.",
+      "notLinked": "Susiekite savo {provider} paskyrą, kad galėtumėte per ją prisijungti.",
+      "unlink": "Atsieti",
+      "onlyWay": "Tai vienintelis jūsų prisijungimo būdas, todėl jo atsieti negalima.",
+      "linked": "Susieta. Dabar galite prisijungti per SSO."
+    },
+    "tokens": {
+      "title": "API prieigos raktai",
+      "intro": "Prieigos raktai leidžia scenarijams skaityti ar keisti jūsų kalendorius per REST API. Jais negalima pasiekti jūsų paskyros, saugos nustatymų ar administravimo.",
+      "docs": "Skaityti API dokumentaciją.",
+      "name": "Pavadinimas",
+      "scope": "Prieiga",
+      "read": "Skaitymas",
+      "write": "Skaitymas ir rašymas",
+      "expiry": "Galiojimo pabaiga",
+      "days": "Po {count} dienos | Po {count} dienų | Po {count} dienų",
+      "never": "Niekada",
+      "create": "Sukurti prieigos raktą",
+      "once": "Nukopijuokite prieigos raktą dabar. Jis daugiau nebus rodomas.",
+      "expires": "galioja iki {date}",
+      "used": "naudotas {date}",
+      "unused": "niekada nenaudotas",
+      "revoke": "Atšaukti",
+      "revokeTitle": "Atšaukti „{name}“?",
+      "revokeMessage": "Šį prieigos raktą naudojantys scenarijai iškart nustos veikti."
+    },
+    "deleteAccount": {
+      "title": "Paskyros ištrynimas",
+      "intro": "Ištrina jūsų paskyrą su visais kalendoriais, įvykiais, žymomis ir priminimais. Slaptieji adresai, kuriuos davėte kitoms programoms, nustos veikti. Šio veiksmo anuliuoti negalima.",
+      "email": "Jūsų el. pašto adresas",
+      "submit": "Ištrinti paskyrą",
+      "confirmTitle": "Ištrinti jūsų paskyrą?",
+      "confirmMessage": "Visi jūsų kalendoriai, įvykiai, žymos ir priminimai bus ištrinti visam laikui.",
+      "lastAdmin": "Esate vienintelis administratorius. Pirmiausia paskirkite administratoriumi ką nors kitą."
+    }
+  },
+  "admin": {
+    "title": "Administravimas",
+    "invite": {
+      "title": "Kviesti žmones",
+      "description": "Sukurkite nuorodą ir perduokite ją arba įveskite el. pašto adresą, kad ji būtų išsiųsta ir ten. Ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
+      "email": "El. pašto adresas (nebūtina)",
+      "create": "Sukurti pakvietimo nuorodą",
+      "copy": "Kopijuoti nuorodą",
+      "once": "Veikia vieną kartą. Nustos galioti {when}.",
+      "anyone": "Bet kas, turintis nuorodą",
+      "expires": "nustos galioti {when}",
+      "revoke": "Atšaukti pakvietimą",
+      "emailed": "Nuoroda taip pat išsiųsta el. paštu."
+    },
+    "users": {
+      "title": "Naudotojai",
+      "admin": "Administratorius",
+      "inactive": "Deaktyvuota",
+      "lastSeen": "Paskutinį kartą aktyvus {when}",
+      "actions": "Veiksmai: {name}",
+      "resetLink": "Sukurti slaptažodžio nustatymo iš naujo nuorodą",
+      "resetLinkFor": "Slaptažodžio nustatymo iš naujo nuoroda naudotojui {name}. Perduokite ją; ji veikia vieną kartą.",
+      "resetOnce": "Nustos galioti {when}.",
+      "makeAdmin": "Paskirti administratoriumi",
+      "revokeAdmin": "Atimti administratoriaus teises",
+      "deactivate": "Deaktyvuoti",
+      "reactivate": "Vėl aktyvuoti",
+      "delete": "Ištrinti paskyrą",
+      "deleteTitle": "Ištrinti naudotoją {name}?",
+      "deleteMessage": "Naudotojo paskyra, kalendoriai ir įvykiai bus ištrinti visam laikui.",
+      "resetTotp": "Išjungti patvirtinimą dviem veiksmais",
+      "resetTotpTitle": "Išjungti patvirtinimą dviem veiksmais naudotojui {name}?",
+      "resetTotpMessage": "Naudokite, kai naudotojas prarado telefoną ir atkūrimo kodus. Vėliau jis galės jį nustatyti iš naujo.",
+      "twoStep": "Dviem veiksmais"
+    },
+    "registration": {
+      "title": "Registracija",
+      "label": "Leisti bet kam susikurti paskyrą",
+      "hint": "Kai išjungta, užsiregistruoti galima tik per pakvietimo nuorodą."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Prašykite prisijungiančių ar paskyrą kuriančių žmonių įrodyti, kad jie nėra robotai. Prisijungimui per SSO tai netaikoma.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Išjungta",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (veikia šiame serveryje)"
+      },
+      "hints": {
+        "none": "Bet kas gali bandyti prisijungti ar užsiregistruoti be patikros.",
+        "recaptcha": "Naudokite v2 žymimojo langelio „Nesu robotas“ raktą. „Google“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "turnstile": "„Cloudflare“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "hcaptcha": "„hCaptcha“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "altcha": "Trumpas skaičiavimas naršyklėje, kurį patikrina šis serveris. Raktų nereikia, o trečiosioms šalims nieko neperduodama."
+      },
+      "placement": "Kada klausti",
+      "placements": {
+        "login": "Prisijungiant",
+        "registration": "Registruojantis",
+        "both": "Abiem atvejais"
+      },
+      "siteKey": "Svetainės raktas",
+      "secretKey": "Slaptasis raktas",
+      "secretKeyKept": "Slaptasis raktas išsaugotas. Jei norite jį palikti, šio lauko nepildykite.",
+      "test": "Išspręskite captcha ir patvirtinkite, kad raktai veikia"
+    },
+    "limits": {
+      "title": "Apribojimai",
+      "range": "Įveskite sveikąjį skaičių nuo {min} iki {max}.",
+      "session_days": {
+        "label": "Atjungti po neaktyvumo (dienų)",
+        "hint": "Kiek laiko žmonės lieka prisijungę neatidarę programos. Kiekvienas apsilankymas laiką skaičiuoja iš naujo."
+      }
+    },
+    "smtp": {
+      "title": "El. paštas",
+      "intro": "Pašto serveris priminimams, pakvietimo nuorodoms ir slaptažodžių nustatymui iš naujo. Be jo programa nesiunčia el. laiškų.",
+      "host": "Pašto serveris",
+      "hostHint": "Kad išjungtumėte el. paštą, palikite tuščią šį lauką ir siuntėjo adresą.",
+      "security": "Sauga",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nėra"
+      },
+      "port": "Prievadas",
+      "portHint": "Jei tuščia, naudojamas įprastas pasirinktos saugos prievadas.",
+      "username": "Naudotojo vardas",
+      "password": "Slaptažodis",
+      "passwordKept": "Slaptažodis išsaugotas. Jei norite jį palikti, šio lauko nepildykite.",
+      "from": "Siuntėjo adresas"
+    },
+    "status": {
+      "title": "Serveris",
+      "version": "Versija",
+      "users": "Paskyros",
+      "email": "El. paštas",
+      "oidc": "Vieningas prisijungimas (SSO)",
+      "passwordLogin": "Prisijungimas slaptažodžiu",
+      "yes": "Sukonfigūruota",
+      "no": "Nesukonfigūruota",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "push": "Tiesioginiai pranešimai",
+      "testMail": "Siųsti bandomąjį el. laišką",
+      "testMailSent": "Bandomasis el. laiškas siunčiamas adresu {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Pagal sistemą",
+    "light": "Šviesi",
+    "dark": "Tamsi"
+  },
+  "views": {
+    "label": "Rodinys",
+    "month": "Mėnuo",
+    "week": "Savaitė",
+    "day": "Diena",
+    "agenda": "Darbotvarkė"
+  },
+  "palette": {
+    "red": "Raudona",
+    "orange": "Oranžinė",
+    "amber": "Gintarinė",
+    "lime": "Salotinė",
+    "green": "Žalia",
+    "teal": "Žalsvai mėlyna",
+    "cyan": "Žydra",
+    "blue": "Mėlyna",
+    "indigo": "Indigo",
+    "violet": "Violetinė",
+    "pink": "Rožinė",
+    "brown": "Ruda",
+    "graphite": "Grafito",
+    "none": "Kalendoriaus spalva"
+  },
+  "event": {
+    "noTitle": "(Be pavadinimo)",
+    "newTitle": "Naujas įvykis",
+    "editTitle": "Redaguoti įvykį",
+    "unsavedTitle": "Išsaugoti pakeitimus?",
+    "unsavedMessage": "Pakeitėte šį įvykį. Išsaugokite pakeitimus arba juos atmeskite ir uždarykite redaktorių.",
+    "discard": "Atmesti",
+    "title": "Pavadinimas",
+    "titlePlaceholder": "Pridėkite pavadinimą",
+    "calendar": "Kalendorius",
+    "allDay": "Visą dieną",
+    "starts": "Pradžia",
+    "ends": "Pabaiga",
+    "lastDay": "Paskutinė diena",
+    "startTime": "Pradžios laikas",
+    "endTime": "Pabaigos laikas",
+    "endBeforeStart": "Pabaiga yra prieš pradžią.",
+    "location": "Vieta",
+    "description": "Aprašas",
+    "tags": "Žymos",
+    "moreOptions": "Daugiau parinkčių",
+    "timezone": "Laiko juosta",
+    "timezoneHint": "Aukščiau nurodyti laikai yra šioje juostoje. Nauji įvykiai naudoja jūsų profilio juostą.",
+    "color": "Spalva",
+    "delete": "Ištrinti",
+    "edit": "Redaguoti",
+    "readOnly": "Tik skaityti",
+    "deleted": "Įvykis ištrintas",
+    "moved": "Įvykis perkeltas",
+    "moveFailed": "Įvykio perkelti nepavyko. {reason}"
+  },
+  "calendars": {
+    "new": "Naujas kalendorius",
+    "newTitle": "Naujas kalendorius",
+    "editTitle": "Redaguoti kalendorių",
+    "name": "Pavadinimas",
+    "color": "Spalva",
+    "actions": "Veiksmai: {name}",
+    "delete": "Ištrinti kalendorių",
+    "deleteTitle": "Ištrinti {name}?",
+    "deleteMessage": "Kalendorius ir visi jo įvykiai bus ištrinti visam laikui.",
+    "description": "Pasirinkite kalendoriaus pavadinimą ir spalvą.",
+    "add": "Pridėti kalendorių",
+    "settings": "Nustatymai",
+    "settingsTitle": "Kalendoriaus nustatymai",
+    "defaultReminder": "Numatytasis priminimas",
+    "defaultReminderHint": "Nauji šio kalendoriaus įvykiai iš pradžių turi šį priminimą."
+  },
+  "tags": {
+    "empty": "Čia bus rodomos žymos, kurias pridedate prie įvykių.",
+    "actions": "Veiksmai: {name}",
+    "edit": "Redaguoti",
+    "editTitle": "Redaguoti žymą",
+    "name": "Pavadinimas",
+    "color": "Spalva",
+    "delete": "Ištrinti žymą",
+    "deleteTitle": "Ištrinti žymą {name}?",
+    "deleteMessage": "Ji bus pašalinta iš savo įvykių. Įvykiai liks.",
+    "clearFilter": "Rodyti visus įvykius",
+    "remove": "Pašalinti {name}",
+    "placeholder": "Pridėti žymų",
+    "createHint": "Paspauskite Enter, kad sukurtumėte „{name}“",
+    "description": "Pasirinkite žymos pavadinimą ir spalvą."
+  },
+  "agenda": {
+    "empty": "Artėjančių įvykių nėra.",
+    "nothing": "Įvykių nėra.",
+    "more": "Dar {count} | Dar {count} | Dar {count}",
+    "moreHint": "Rodyti dar {count} įvykį | Rodyti dar {count} įvykius | Rodyti dar {count} įvykių"
+  },
+  "zone": {
+    "differs": "Šis įrenginys yra laiko juostoje {device}; jūsų kalendorius rodo {profile}.",
+    "switch": "Naudoti {device}"
+  },
+  "repeat": {
+    "label": "Kartojimas",
+    "preset": {
+      "none": "Nesikartoja",
+      "daily": "Kasdien",
+      "weekdays": "Kiekvieną darbo dieną (nuo pirmadienio iki penktadienio)",
+      "weekly": "Kas savaitę: {day}",
+      "monthlyDay": "Kas mėnesį {date} d.",
+      "monthlyWeekday": "Kas mėnesį: {nth}",
+      "yearly": "Kasmet {month}",
+      "custom": "Pasirinktinai…"
+    },
+    "summary": {
+      "every": {
+        "day": "Kas {n} dieną | Kas {n} dienas | Kas {n} dienų",
+        "week": "Kas {n} savaitę | Kas {n} savaites | Kas {n} savaičių",
+        "month": "Kas {n} mėnesį | Kas {n} mėnesius | Kas {n} mėnesių",
+        "year": "Kas {n} metus | Kas {n} metus | Kas {n} metų"
+      },
+      "onDays": "dienos: {days}",
+      "onMonthDay": "mėnesio diena: {days}",
+      "ordinal": {
+        "first": "pirmas {day}",
+        "second": "antras {day}",
+        "third": "trečias {day}",
+        "fourth": "ketvirtas {day}",
+        "last": "paskutinis {day}"
+      },
+      "count": "{n} kartą | {n} kartus | {n} kartų",
+      "until": "iki {date}",
+      "more": "su papildomomis taisyklėmis: {parts}",
+      "raw": "Pasirinktinė taisyklė: {rule}"
+    },
+    "custom": {
+      "every": "Kartoti kas",
+      "unit": {
+        "DAILY": "dieną | dienas | dienų",
+        "WEEKLY": "savaitę | savaites | savaičių",
+        "MONTHLY": "mėnesį | mėnesius | mėnesių",
+        "YEARLY": "metus | metus | metų"
+      },
+      "on": "Dienos",
+      "ends": "Baigiasi",
+      "never": "Niekada",
+      "onDate": "Data",
+      "after": "Po",
+      "times": "karto | kartų | kartų"
+    },
+    "unsupported": "Ši taisyklė gauta iš kito kalendoriaus ir paliekama nepakeista, nebent pasirinksite kitą.",
+    "keep": "Palikti: {summary}"
+  },
+  "scope": {
+    "editTitle": "Pasikartojančio įvykio keitimas",
+    "deleteTitle": "Pasikartojančio įvykio ištrynimas",
+    "moveTitle": "Pasikartojančio įvykio perkėlimas",
+    "this": "Šis įvykis",
+    "following": "Šis ir vėlesni įvykiai",
+    "all": "Visi įvykiai"
+  },
+  "search": {
+    "placeholder": "Ieškoti įvykių",
+    "none": "Įvykių nerasta."
+  },
+  "subscription": {
+    "title": "Prenumerata",
+    "newTitle": "Prenumeruoti kalendorių",
+    "newDescription": "Pridėkite kalendorių iš adreso, pavyzdžiui, valstybinių švenčių kalendorių. Jis lieka tik skaitomas ir atnaujinamas automatiškai.",
+    "url": "Kalendoriaus adresas",
+    "name": "Pavadinimas",
+    "nameHint": "Jei paliksite tuščią, bus naudojamas adreso serverio pavadinimas.",
+    "subscribe": "Prenumeruoti",
+    "added": "Prenumeruojama.",
+    "addedWithError": "Prenumeruojama, bet pirmas atnaujinimas nepavyko: {error}",
+    "failed": "Paskutinis atnaujinimas nepavyko: {error}",
+    "lastRefresh": "Atnaujinta {when}",
+    "never": "Dar neatnaujinta",
+    "refresh": "Atnaujinti dabar",
+    "interval": "Atnaujinimas",
+    "minutes": "Kas {n} minutę | Kas {n} minutes | Kas {n} minučių",
+    "hours": "Kas {n} valandą | Kas {n} valandas | Kas {n} valandų",
+    "readOnly": "Prenumeruojamo kalendoriaus įvykiai yra tik skaitomi. Pakeitimai gaunami iš šaltinio.",
+    "hasError": "Paskutinis atnaujinimas nepavyko"
+  },
+  "transfer": {
+    "title": "Importas ir eksportas",
+    "description": "Įkelkite įvykius iš .ics failo arba atsisiųskite šį kalendorių kaip tokį failą.",
+    "export": "Eksportuoti .ics",
+    "import": "Importuoti .ics",
+    "result": "Sukurta: {created}, atnaujinta: {updated}, praleista: {skipped}."
+  },
+  "feed": {
+    "title": "Slaptasis adresas",
+    "description": "Pridėkite šį kalendorių prie kitos kalendoriaus programos, pavyzdžiui, „Google“ kalendoriaus ar telefono. Ten jis bus tik skaitomas.",
+    "on": "Sukurti slaptąjį adresą",
+    "copy": "Kopijuoti adresą",
+    "secret": "Bet kas, turintis šį adresą, gali matyti įvykius. Laikykite jį paslaptyje.",
+    "replace": "Naujas adresas",
+    "replaceTitle": "Pakeisti slaptąjį adresą?",
+    "replaceMessage": "Dabartinis adresas nustos veikti. Jį naudojančioms programoms reikės naujojo.",
+    "off": "Išjungti"
+  },
+  "offline": {
+    "banner": "Esate neprisijungę prie interneto. Galite skaityti tai, kas įkelta anksčiau; keisti nieko negalima, kol vėl neprisijungsite."
+  },
+  "pwa": {
+    "updateReady": "Yra nauja versija.",
+    "reload": "Įkelti iš naujo"
+  },
+  "reminders": {
+    "label": "Priminimai",
+    "add": "Pridėti priminimą",
+    "custom": "Pasirinktinai…",
+    "remove": "Pašalinti priminimą",
+    "atStart": "Pradžioje",
+    "before": {
+      "minutes": "Prieš {n} minutę | Prieš {n} minutes | Prieš {n} minučių",
+      "hours": "Prieš {n} valandą | Prieš {n} valandas | Prieš {n} valandų",
+      "days": "Prieš {n} dieną | Prieš {n} dienas | Prieš {n} dienų"
+    },
+    "sameDay": "Įvykio dieną, {time}",
+    "dayBefore": "Dieną prieš, {time}",
+    "none": "Priminimų nėra",
+    "unit": {
+      "minutes": "min.",
+      "hours": "val.",
+      "days": "d."
+    },
+    "beforeWord": "prieš",
+    "onTheDay": "Įvykio dieną",
+    "theDayBefore": "Dieną prieš",
+    "at": "laiku"
+  },
+  "oidc": {
+    "signIn": "Prisijungti per {provider}",
+    "link": "Susieti {provider} paskyrą"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Nepavyko įkelti captcha.",
+    "retry": "Bandyti dar kartą"
+  }
+}

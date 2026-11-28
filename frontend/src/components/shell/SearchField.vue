@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { keepPreviousData, useQuery } from '@tanstack/vue-query'
@@ -16,6 +17,7 @@ const props = defineProps<{ compact: boolean }>()
 
 const router = useRouter()
 const me = useMe()
+const { locale } = useI18n()
 const text = ref('')
 const query = ref('')
 const open = ref(false)
@@ -48,7 +50,7 @@ const results = useQuery(
 const items = computed(() => (query.value ? (results.data.value ?? []) : []))
 
 function when(item: (typeof items.value)[number]): string {
-  return me.value ? describeSpan(item, me.value.locale, me.value.time_format) : ''
+  return me.value ? describeSpan(item, locale.value, me.value.time_format) : ''
 }
 
 function choose(index: number): void {

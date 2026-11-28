@@ -6,6 +6,7 @@ import { signedIn } from '@/api/session'
 import { useCaptcha } from '@/composables/useCaptcha'
 import { useSubmit } from '@/composables/useSubmit'
 import { deviceTimeZone } from '@/device'
+import { deviceLocale } from '@/i18n'
 import AccountForm from '@/components/AccountForm.vue'
 import AuthLayout from '@/components/AuthLayout.vue'
 import CaptchaFrame from '@/components/CaptchaFrame.vue'
@@ -41,6 +42,7 @@ async function submit(): Promise<void> {
           display_name: displayName.value,
           password: password.value,
           timezone: deviceTimeZone(),
+          device_locale: deviceLocale(),
           captcha_token: captchaToken.value,
         },
       }),

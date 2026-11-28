@@ -156,7 +156,7 @@ async function revokeOthers(): Promise<void> {
 }
 
 function when(iso: string): string {
-  return relativeTime(iso, me.value?.locale ?? 'en')
+  return relativeTime(iso, i18n.locale.value)
 }
 
 function device(agent: string | null): string {

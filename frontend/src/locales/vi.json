@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "undo": "Hoàn tác",
+    "save": "Lưu",
+    "saved": "Đã lưu thay đổi",
+    "add": "Thêm",
+    "done": "Xong",
+    "loading": "Đang tải…",
+    "noTimezone": "Không có múi giờ nào phù hợp."
+  },
+  "home": {
+    "version": "Phiên bản {version}"
+  },
+  "notFound": "Trang này không tồn tại.",
+  "account": {
+    "displayName": "Tên hiển thị",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 10 ký tự.",
+    "menu": "Tài khoản",
+    "signOut": "Đăng xuất"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "submit": "Đăng nhập",
+    "invalid": "Địa chỉ email hoặc mật khẩu không đúng.",
+    "forgot": "Bạn quên mật khẩu? Hãy đề nghị quản trị viên cấp đường liên kết đặt lại.",
+    "noAccount": "Chưa có tài khoản?",
+    "forgotLink": "Bạn quên mật khẩu?",
+    "resetTitle": "Đặt lại mật khẩu",
+    "resetIntro": "Nhập địa chỉ email của bạn. Nếu địa chỉ này thuộc về một tài khoản, đường liên kết để đặt mật khẩu mới sẽ được gửi đến.",
+    "resetSubmit": "Gửi đường liên kết",
+    "resetSent": "Nếu địa chỉ này có tài khoản, đường liên kết đang được gửi đến. Đường liên kết có hiệu lực trong 24 giờ.",
+    "codeTitle": "Xác minh 2 bước",
+    "codeHint": "Nhập mã 6 chữ số từ ứng dụng xác thực hoặc một trong các mã khôi phục của bạn.",
+    "code": "Mã",
+    "verify": "Xác minh",
+    "invalidCode": "Mã không đúng."
+  },
+  "setup": {
+    "title": "Thiết lập {name}",
+    "description": "Tạo tài khoản quản trị viên. Sau đó, bạn có thể mời người khác.",
+    "submit": "Tạo tài khoản",
+    "ssoDescription": "Đăng nhập bằng tính năng đăng nhập một lần. Tài khoản đầu tiên sẽ trở thành quản trị viên."
+  },
+  "invite": {
+    "title": "Bạn được mời tham gia",
+    "description": "Hãy tạo tài khoản để bắt đầu.",
+    "submit": "Tạo tài khoản"
+  },
+  "reset": {
+    "title": "Đặt mật khẩu mới",
+    "description": "Cho {email}. Bạn sẽ bị đăng xuất trên các thiết bị khác.",
+    "newPassword": "Mật khẩu mới",
+    "submit": "Đặt mật khẩu"
+  },
+  "register": {
+    "title": "Tạo tài khoản",
+    "submit": "Tạo tài khoản",
+    "haveAccount": "Bạn đã có tài khoản?"
+  },
+  "errors": {
+    "account_disabled": "Tài khoản này đã bị vô hiệu hóa.",
+    "calendar_for_series": "Hãy chuyển cả chuỗi sự kiện sang lịch khác.",
+    "cross_origin": "Yêu cầu bị từ chối: ứng dụng đang được mở ở một địa chỉ khác với địa chỉ đã thiết lập. Hãy mở ứng dụng ở đúng địa chỉ đã định cấu hình.",
+    "display_name_required": "Hãy nhập tên hiển thị.",
+    "email_disabled": "Email chưa được thiết lập trên máy chủ này.",
+    "smtp_incomplete": "Hãy điền cả máy chủ thư và địa chỉ người gửi, hoặc để trống cả hai.",
+    "smtp_host_invalid": "Hãy nhập tên máy chủ thư không có dấu cách.",
+    "email_failed": "Không thể gửi email. Hãy kiểm tra cài đặt SMTP.",
+    "email_taken": "Đã có tài khoản dùng địa chỉ email này.",
+    "file_too_large": "Tệp lớn hơn 10 MB.",
+    "insufficient_scope": "Mã thông báo này chỉ có quyền đọc.",
+    "invalid_code": "Mã không đúng.",
+    "invalid_date": "Hãy nhập ngày hợp lệ.",
+    "invalid_datetime": "Hãy nhập ngày và giờ hợp lệ.",
+    "invalid_email": "Hãy nhập địa chỉ email hợp lệ.",
+    "invalid_endpoint": "Địa chỉ thông báo đẩy của trình duyệt này không được phép.",
+    "invalid_ics": "Đây không phải là tệp iCalendar (.ics).",
+    "invalid_link": "Đường liên kết này không hợp lệ, đã hết hạn hoặc đã được sử dụng.",
+    "invalid_occurrence": "Lần lặp này của sự kiện không tồn tại.",
+    "invalid_order": "Không thể lưu thứ tự.",
+    "invalid_range": "Khoảng thời gian này không hợp lệ.",
+    "invalid_reminder": "Lời nhắc chỉ có thể đặt trước tối đa bốn tuần.",
+    "invalid_rrule": "Quy tắc lặp lại này không hợp lệ.",
+    "invalid_span": "Thời điểm kết thúc phải sau thời điểm bắt đầu.",
+    "invalid_timezone": "Hãy chọn một múi giờ trong danh sách.",
+    "invalid_url": "Hãy nhập địa chỉ http, https hoặc webcal.",
+    "last_admin": "Hệ thống phải có ít nhất một quản trị viên đang hoạt động.",
+    "last_calendar": "Hãy giữ lại ít nhất một lịch của riêng bạn.",
+    "last_login_method": "Đây là cách đăng nhập duy nhất của bạn.",
+    "login_expired": "Quá trình đăng nhập mất quá nhiều thời gian. Hãy bắt đầu lại.",
+    "name_required": "Hãy nhập tên.",
+    "network": "Không thể kết nối với máy chủ. Hãy kiểm tra kết nối mạng.",
+    "no_password": "Tài khoản dùng đăng nhập một lần sẽ nhận xác minh 2 bước từ dịch vụ đăng nhập đó.",
+    "not_admin": "Chỉ quản trị viên mới có thể thực hiện thao tác này.",
+    "not_found": "Mục này không còn tồn tại.",
+    "not_subscription": "Lịch này không phải là lịch đăng ký.",
+    "oidc_failed": "Đăng nhập một lần không thành công. Hãy thử lại.",
+    "oidc_no_account": "Bạn chưa có tài khoản. Hãy đề nghị quản trị viên tạo tài khoản cho bạn.",
+    "oidc_taken": "Tài khoản đăng nhập một lần đó đã được liên kết với một tài khoản khác.",
+    "password_login_disabled": "Hãy đăng nhập bằng tính năng đăng nhập một lần.",
+    "password_too_short": "Hãy dùng ít nhất 10 ký tự.",
+    "range_too_long": "Khoảng thời gian này quá dài.",
+    "read_only_calendar": "Không thể thay đổi sự kiện trong lịch đăng ký.",
+    "registration_closed": "Tính năng đăng ký đã đóng. Hãy đề nghị quản trị viên gửi lời mời.",
+    "rule_for_series": "Hãy thay đổi quy tắc lặp lại cho cả chuỗi sự kiện.",
+    "scope_required": "Hãy chọn những sự kiện cần thay đổi.",
+    "self_change": "Bạn không thể thực hiện thao tác này với tài khoản của chính mình.",
+    "setup_done": "Hệ thống này đã được thiết lập.",
+    "setup_required": "Hãy thiết lập hệ thống trước.",
+    "tag_exists": "Đã có thẻ trùng tên.",
+    "times_required": "Hãy đặt thời điểm bắt đầu và kết thúc.",
+    "token_not_allowed": "Không thể dùng mã thông báo API cho thao tác này.",
+    "too_many_requests": "Bạn đã thử quá nhiều lần. Hãy thử lại sau {seconds} giây.",
+    "totp_disabled": "Xác minh 2 bước đang tắt.",
+    "totp_enabled": "Xác minh 2 bước đã được bật.",
+    "totp_not_started": "Hãy bắt đầu thiết lập xác minh 2 bước trước.",
+    "totp_unreadable": "Máy chủ này không đọc được dữ liệu xác minh 2 bước. Hãy đề nghị quản trị viên tắt tính năng này cho bạn.",
+    "unauthorized": "Phiên của bạn đã hết hạn. Hãy đăng nhập lại.",
+    "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "unsupported_rrule": "Quy tắc lặp lại này không được hỗ trợ.",
+    "validation_error": "Một số giá trị không hợp lệ.",
+    "wrong_password": "Mật khẩu hiện tại không đúng.",
+    "wrong_email": "Địa chỉ email không khớp với tài khoản này.",
+    "captcha_failed": "Hãy hoàn tất bước kiểm tra captcha.",
+    "captcha_unavailable": "Không thể kết nối với dịch vụ captcha. Hãy thử lại.",
+    "captcha_secret_invalid": "Nhà cung cấp captcha không chấp nhận khóa bí mật này.",
+    "captcha_site_key_required": "Hãy nhập khóa trang web.",
+    "captcha_secret_key_required": "Hãy nhập khóa bí mật."
+  },
+  "shell": {
+    "openMenu": "Mở trình đơn",
+    "toggleSidebar": "Hiện hoặc ẩn thanh bên",
+    "today": "Hôm nay",
+    "previous": "Trước",
+    "next": "Sau",
+    "search": "Tìm kiếm",
+    "newEvent": "Sự kiện mới",
+    "calendars": "Lịch",
+    "tags": "Thẻ",
+    "previousMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "drawerDescription": "Chế độ xem, lịch và thẻ."
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "profile": {
+      "title": "Hồ sơ",
+      "timezone": "Múi giờ",
+      "timezoneHint": "Lịch của bạn hiển thị theo múi giờ này và các sự kiện mới cũng dùng múi giờ này.",
+      "language": "Ngôn ngữ",
+      "languageSystem": "Giống với thiết bị",
+      "weekStart": "Tuần bắt đầu vào",
+      "monday": "Thứ Hai",
+      "sunday": "Chủ Nhật",
+      "timeFormat": "Định dạng giờ",
+      "hours24": "24 giờ",
+      "hours12": "12 giờ",
+      "defaultView": "Chế độ xem mặc định",
+      "defaultViewHint": "Tự động nghĩa là chế độ xem tuần trên màn hình lớn và lịch biểu trên điện thoại.",
+      "auto": "Tự động",
+      "eventTags": "Thẻ trên sự kiện",
+      "eventTagsHint": "Trong chế độ xem tuần, ngày và lịch biểu. Chi tiết sự kiện luôn liệt kê các thẻ.",
+      "eventTags_hidden": "Tắt",
+      "eventTags_markers": "Ô vuông",
+      "eventTags_names": "Tên",
+      "emailReminders": "Gửi cả lời nhắc qua email",
+      "emailRemindersHint": "Đến {email}, ngoài thông báo."
+    },
+    "workingHours": {
+      "title": "Giờ làm việc",
+      "show": "Hiển thị giờ làm việc trên lịch",
+      "showHint": "Thời gian ngoài giờ làm việc được tô mờ trong chế độ xem tuần và ngày.",
+      "off": "Nghỉ",
+      "from": "{day}, từ",
+      "to": "{day}, đến",
+      "remove": "Xóa khoảng thời gian này vào {day}",
+      "add": "Thêm khoảng thời gian",
+      "invalid": "Mỗi khoảng thời gian phải kết thúc sau khi bắt đầu và các khoảng thời gian trong cùng một ngày không được chồng lên nhau.",
+      "save": "Lưu giờ làm việc"
+    },
+    "security": {
+      "title": "Bảo mật"
+    },
+    "password": {
+      "title": "Mật khẩu",
+      "current": "Mật khẩu hiện tại",
+      "new": "Mật khẩu mới",
+      "submit": "Đổi mật khẩu",
+      "changed": "Đã đổi mật khẩu. Các phiên đăng nhập khác của bạn đã bị đăng xuất."
+    },
+    "sessions": {
+      "title": "Phiên đăng nhập",
+      "current": "Thiết bị này",
+      "lastUsed": "Sử dụng lần cuối {time}",
+      "signOut": "Đăng xuất",
+      "signOutOthers": "Đăng xuất khỏi mọi nơi khác",
+      "unknown": "Thiết bị không xác định",
+      "sso": "đăng nhập một lần"
+    },
+    "device": {
+      "title": "Thiết bị này",
+      "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
+      "install": "Cài đặt ứng dụng",
+      "installed": "Ứng dụng đã được cài đặt trên thiết bị này.",
+      "iosIntro": "Trên iPhone và iPad, hãy thêm ứng dụng vào Màn hình chính để cài đặt. Thông báo chỉ hoạt động ở đó.",
+      "iosShare": "Nhấn nút Chia sẻ trong Safari.",
+      "iosAdd": "Chọn “Thêm vào MH chính”.",
+      "installButton": "Cài đặt",
+      "browserMenu": "Trình duyệt của bạn có thể cài đặt ứng dụng từ trình đơn, chẳng hạn như “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.",
+      "notifications": "Thông báo",
+      "notificationsIntro": "Lời nhắc xuất hiện dưới dạng thông báo trên mọi thiết bị mà bạn bật thông báo.",
+      "iosPush": "Trên iPhone và iPad, thông báo chỉ hoạt động khi ứng dụng đã có trên Màn hình chính. Hãy thêm ứng dụng theo hướng dẫn bên dưới, mở ứng dụng từ đó rồi bật thông báo.",
+      "noPush": "Trình duyệt này không hỗ trợ thông báo.",
+      "pushDenied": "Thông báo đã bị chặn cho trang web này. Hãy cho phép trong phần cài đặt trang web của trình duyệt, rồi quay lại.",
+      "pushOn": "Lời nhắc sẽ được gửi đến thiết bị này.",
+      "pushTurnOn": "Bật thông báo",
+      "pushTurnOff": "Tắt thông báo"
+    },
+    "totp": {
+      "title": "Xác minh 2 bước",
+      "intro": "Yêu cầu nhập mã từ ứng dụng xác thực sau khi nhập mật khẩu.",
+      "setUp": "Thiết lập",
+      "scan": "Quét mã này bằng ứng dụng xác thực của bạn.",
+      "qr": "Mã QR cho ứng dụng xác thực",
+      "manual": "Hoặc nhập khóa này theo cách thủ công:",
+      "enterCode": "Nhập mã 6 chữ số hiển thị trong ứng dụng",
+      "confirm": "Bật",
+      "saveCodes": "Hãy lưu các mã khôi phục này ở nơi an toàn. Nếu bạn mất điện thoại, mỗi mã giúp bạn đăng nhập được một lần. Các mã chỉ hiển thị lúc này.",
+      "on": "Bật",
+      "codesLeft": "Còn {count} mã khôi phục",
+      "codeOrRecovery": "Mã từ ứng dụng hoặc mã khôi phục",
+      "renew": "Tạo mã khôi phục mới",
+      "turnOff": "Tắt"
+    },
+    "sso": {
+      "title": "Đăng nhập một lần ({provider})",
+      "isLinked": "Tài khoản của bạn đã được liên kết với {provider}. Bạn có thể đăng nhập bằng tài khoản đó.",
+      "notLinked": "Liên kết tài khoản {provider} để đăng nhập bằng tài khoản đó.",
+      "unlink": "Hủy liên kết",
+      "onlyWay": "Đây là cách đăng nhập duy nhất của bạn nên không thể hủy liên kết.",
+      "linked": "Đã liên kết. Giờ bạn có thể đăng nhập bằng tính năng đăng nhập một lần."
+    },
+    "tokens": {
+      "title": "Mã thông báo API",
+      "intro": "Mã thông báo cho phép các tập lệnh đọc hoặc thay đổi lịch của bạn qua REST API. Mã thông báo không thể truy cập tài khoản, cài đặt bảo mật hoặc phần quản trị.",
+      "docs": "Đọc tài liệu API.",
+      "name": "Tên",
+      "scope": "Quyền truy cập",
+      "read": "Chỉ đọc",
+      "write": "Đọc và ghi",
+      "expiry": "Hết hạn",
+      "days": "Sau {count} ngày",
+      "never": "Không bao giờ",
+      "create": "Tạo mã thông báo",
+      "once": "Hãy sao chép mã thông báo ngay. Mã này sẽ không hiển thị lại.",
+      "expires": "hết hạn {date}",
+      "used": "đã dùng {date}",
+      "unused": "chưa từng dùng",
+      "revoke": "Thu hồi",
+      "revokeTitle": "Thu hồi “{name}”?",
+      "revokeMessage": "Các tập lệnh dùng mã thông báo này sẽ ngừng hoạt động ngay lập tức."
+    },
+    "deleteAccount": {
+      "title": "Xóa tài khoản",
+      "intro": "Xóa tài khoản của bạn cùng toàn bộ lịch, sự kiện, thẻ và lời nhắc. Các địa chỉ nguồn cấp dữ liệu bạn đã cung cấp cho ứng dụng khác sẽ ngừng hoạt động. Không thể hoàn tác thao tác này.",
+      "email": "Địa chỉ email của bạn",
+      "submit": "Xóa tài khoản",
+      "confirmTitle": "Xóa tài khoản của bạn?",
+      "confirmMessage": "Toàn bộ lịch, sự kiện, thẻ và lời nhắc của bạn sẽ bị xóa vĩnh viễn.",
+      "lastAdmin": "Bạn là quản trị viên duy nhất. Hãy đặt người khác làm quản trị viên trước."
+    }
+  },
+  "admin": {
+    "title": "Quản trị",
+    "invite": {
+      "title": "Mời người khác",
+      "description": "Tạo đường liên kết rồi chuyển cho người khác, hoặc nhập địa chỉ email để gửi đường liên kết đến đó. Đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
+      "email": "Địa chỉ email (không bắt buộc)",
+      "create": "Tạo đường liên kết mời",
+      "copy": "Sao chép đường liên kết",
+      "once": "Chỉ dùng được một lần. Hết hạn {when}.",
+      "anyone": "Bất kỳ ai có đường liên kết",
+      "expires": "hết hạn {when}",
+      "revoke": "Thu hồi lời mời",
+      "emailed": "Đường liên kết cũng đã được gửi qua email."
+    },
+    "users": {
+      "title": "Người dùng",
+      "admin": "Quản trị viên",
+      "inactive": "Đã vô hiệu hóa",
+      "lastSeen": "Hoạt động lần cuối {when}",
+      "actions": "Thao tác cho {name}",
+      "resetLink": "Tạo đường liên kết đặt lại mật khẩu",
+      "resetLinkFor": "Đường liên kết đặt lại mật khẩu cho {name}. Hãy chuyển cho người đó; đường liên kết chỉ dùng được một lần.",
+      "resetOnce": "Hết hạn {when}.",
+      "makeAdmin": "Đặt làm quản trị viên",
+      "revokeAdmin": "Xóa quyền quản trị",
+      "deactivate": "Vô hiệu hóa",
+      "reactivate": "Kích hoạt lại",
+      "delete": "Xóa tài khoản",
+      "deleteTitle": "Xóa {name}?",
+      "deleteMessage": "Tài khoản, lịch và sự kiện của người này sẽ bị xóa vĩnh viễn.",
+      "resetTotp": "Tắt xác minh 2 bước",
+      "resetTotpTitle": "Tắt xác minh 2 bước cho {name}?",
+      "resetTotpMessage": "Dùng khi người này bị mất cả điện thoại lẫn mã khôi phục. Họ có thể thiết lập lại sau.",
+      "twoStep": "2 bước"
+    },
+    "registration": {
+      "title": "Đăng ký",
+      "label": "Cho phép bất kỳ ai tạo tài khoản",
+      "hint": "Khi tắt, mọi người chỉ có thể tham gia qua đường liên kết mời."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Yêu cầu người đăng nhập hoặc tạo tài khoản chứng minh họ không phải là bot. Không ảnh hưởng đến đăng nhập một lần.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Tắt",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (chạy trên máy chủ này)"
+      },
+      "hints": {
+        "none": "Bất kỳ ai cũng có thể thử đăng nhập hoặc đăng ký mà không bị kiểm tra.",
+        "recaptcha": "Dùng khóa cho hộp kiểm v2 “Tôi không phải là người máy”. Google sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "turnstile": "Cloudflare sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "hcaptcha": "hCaptcha sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "altcha": "Một phép tính ngắn trong trình duyệt, được máy chủ này kiểm tra. Không cần khóa và không chia sẻ gì với bên thứ ba."
+      },
+      "placement": "Áp dụng khi",
+      "placements": {
+        "login": "Đăng nhập",
+        "registration": "Đăng ký",
+        "both": "Cả hai"
+      },
+      "siteKey": "Khóa trang web",
+      "secretKey": "Khóa bí mật",
+      "secretKeyKept": "Đã lưu khóa bí mật. Để trống ô này nếu muốn giữ nguyên.",
+      "test": "Giải captcha để xác nhận các khóa hoạt động"
+    },
+    "limits": {
+      "title": "Giới hạn",
+      "range": "Nhập một số nguyên từ {min} đến {max}.",
+      "session_days": {
+        "label": "Tự động đăng xuất sau thời gian không hoạt động (ngày)",
+        "hint": "Khoảng thời gian người dùng vẫn được đăng nhập mà không cần mở ứng dụng. Mỗi lần truy cập sẽ tính lại từ đầu."
+      }
+    },
+    "smtp": {
+      "title": "Email",
+      "intro": "Máy chủ thư dùng cho lời nhắc, đường liên kết mời và đặt lại mật khẩu. Nếu không có, ứng dụng sẽ không gửi email nào.",
+      "host": "Máy chủ thư",
+      "hostHint": "Để trống ô này và địa chỉ người gửi để tắt email.",
+      "security": "Bảo mật",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Không"
+      },
+      "port": "Cổng",
+      "portHint": "Để trống sẽ dùng cổng thông thường cho kiểu bảo mật đã chọn.",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "passwordKept": "Đã lưu mật khẩu. Để trống ô này nếu muốn giữ nguyên.",
+      "from": "Địa chỉ người gửi"
+    },
+    "status": {
+      "title": "Hệ thống",
+      "version": "Phiên bản",
+      "users": "Tài khoản",
+      "email": "Email",
+      "oidc": "Đăng nhập một lần",
+      "passwordLogin": "Đăng nhập bằng mật khẩu",
+      "yes": "Đã cấu hình",
+      "no": "Chưa cấu hình",
+      "on": "Bật",
+      "off": "Tắt",
+      "push": "Thông báo đẩy",
+      "testMail": "Gửi email thử",
+      "testMailSent": "Email thử đang được gửi đến {email}."
+    }
+  },
+  "theme": {
+    "label": "Giao diện",
+    "system": "Theo hệ thống",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "views": {
+    "label": "Chế độ xem",
+    "month": "Tháng",
+    "week": "Tuần",
+    "day": "Ngày",
+    "agenda": "Lịch biểu"
+  },
+  "palette": {
+    "red": "Đỏ",
+    "orange": "Cam",
+    "amber": "Hổ phách",
+    "lime": "Xanh vỏ chanh",
+    "green": "Xanh lá",
+    "teal": "Xanh mòng két",
+    "cyan": "Xanh lơ",
+    "blue": "Xanh dương",
+    "indigo": "Chàm",
+    "violet": "Tím",
+    "pink": "Hồng",
+    "brown": "Nâu",
+    "graphite": "Than chì",
+    "none": "Màu của lịch"
+  },
+  "event": {
+    "noTitle": "(Không có tiêu đề)",
+    "newTitle": "Sự kiện mới",
+    "editTitle": "Chỉnh sửa sự kiện",
+    "unsavedTitle": "Lưu thay đổi?",
+    "unsavedMessage": "Bạn đã thay đổi sự kiện này. Hãy lưu thay đổi, hoặc bỏ chúng và đóng trình chỉnh sửa.",
+    "discard": "Bỏ",
+    "title": "Tiêu đề",
+    "titlePlaceholder": "Thêm tiêu đề",
+    "calendar": "Lịch",
+    "allDay": "Cả ngày",
+    "starts": "Bắt đầu",
+    "ends": "Kết thúc",
+    "lastDay": "Ngày cuối",
+    "startTime": "Giờ bắt đầu",
+    "endTime": "Giờ kết thúc",
+    "endBeforeStart": "Thời điểm kết thúc đang trước thời điểm bắt đầu.",
+    "location": "Địa điểm",
+    "description": "Mô tả",
+    "tags": "Thẻ",
+    "moreOptions": "Tùy chọn khác",
+    "timezone": "Múi giờ",
+    "timezoneHint": "Thời gian ở trên theo múi giờ này. Sự kiện mới dùng múi giờ trong hồ sơ của bạn.",
+    "color": "Màu",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "readOnly": "Chỉ đọc",
+    "deleted": "Đã xóa sự kiện",
+    "moved": "Đã di chuyển sự kiện",
+    "moveFailed": "Không thể di chuyển sự kiện. {reason}"
+  },
+  "calendars": {
+    "new": "Lịch mới",
+    "newTitle": "Lịch mới",
+    "editTitle": "Chỉnh sửa lịch",
+    "name": "Tên",
+    "color": "Màu",
+    "actions": "Thao tác cho {name}",
+    "delete": "Xóa lịch",
+    "deleteTitle": "Xóa {name}?",
+    "deleteMessage": "Lịch và toàn bộ sự kiện trong lịch sẽ bị xóa vĩnh viễn.",
+    "description": "Chọn tên và màu cho lịch.",
+    "add": "Thêm lịch",
+    "settings": "Cài đặt",
+    "settingsTitle": "Cài đặt lịch",
+    "defaultReminder": "Lời nhắc mặc định",
+    "defaultReminderHint": "Sự kiện mới trong lịch này sẽ có sẵn lời nhắc này."
+  },
+  "tags": {
+    "empty": "Các thẻ bạn thêm vào sự kiện sẽ xuất hiện ở đây.",
+    "actions": "Thao tác cho {name}",
+    "edit": "Chỉnh sửa",
+    "editTitle": "Chỉnh sửa thẻ",
+    "name": "Tên",
+    "color": "Màu",
+    "delete": "Xóa thẻ",
+    "deleteTitle": "Xóa thẻ {name}?",
+    "deleteMessage": "Thẻ sẽ được gỡ khỏi các sự kiện. Các sự kiện vẫn được giữ lại.",
+    "clearFilter": "Hiện tất cả sự kiện",
+    "remove": "Gỡ {name}",
+    "placeholder": "Thêm thẻ",
+    "createHint": "Nhấn Enter để tạo “{name}”",
+    "description": "Chọn tên và màu cho thẻ."
+  },
+  "agenda": {
+    "empty": "Không có sự kiện sắp tới.",
+    "nothing": "Không có sự kiện.",
+    "more": "+{count} sự kiện khác",
+    "moreHint": "Hiện thêm {count} sự kiện"
+  },
+  "zone": {
+    "differs": "Thiết bị này đang ở múi giờ {device}; lịch của bạn hiển thị theo {profile}.",
+    "switch": "Dùng {device}"
+  },
+  "repeat": {
+    "label": "Lặp lại",
+    "preset": {
+      "none": "Không lặp lại",
+      "daily": "Hằng ngày",
+      "weekdays": "Mọi ngày trong tuần (từ Thứ Hai đến Thứ Sáu)",
+      "weekly": "Hằng tuần vào {day}",
+      "monthlyDay": "Hằng tháng vào ngày {date}",
+      "monthlyWeekday": "Hằng tháng vào {nth}",
+      "yearly": "Hằng năm vào {month}",
+      "custom": "Tùy chỉnh…"
+    },
+    "summary": {
+      "every": {
+        "day": "Mỗi {n} ngày",
+        "week": "Mỗi {n} tuần",
+        "month": "Mỗi {n} tháng",
+        "year": "Mỗi {n} năm"
+      },
+      "onDays": "vào {days}",
+      "onMonthDay": "vào ngày {days}",
+      "ordinal": {
+        "first": "{day} đầu tiên",
+        "second": "{day} thứ hai",
+        "third": "{day} thứ ba",
+        "fourth": "{day} thứ tư",
+        "last": "{day} cuối cùng"
+      },
+      "count": "{n} lần",
+      "until": "cho đến {date}",
+      "more": "kèm {parts}",
+      "raw": "Quy tắc tùy chỉnh: {rule}"
+    },
+    "custom": {
+      "every": "Mỗi",
+      "unit": {
+        "DAILY": "ngày",
+        "WEEKLY": "tuần",
+        "MONTHLY": "tháng",
+        "YEARLY": "năm"
+      },
+      "on": "Vào",
+      "ends": "Kết thúc",
+      "never": "Không bao giờ",
+      "onDate": "Vào ngày",
+      "after": "Sau",
+      "times": "lần"
+    },
+    "unsupported": "Quy tắc này đến từ một lịch khác và sẽ được giữ nguyên trừ khi bạn chọn quy tắc khác.",
+    "keep": "Giữ nguyên: {summary}"
+  },
+  "scope": {
+    "editTitle": "Thay đổi sự kiện định kỳ",
+    "deleteTitle": "Xóa sự kiện định kỳ",
+    "moveTitle": "Di chuyển sự kiện định kỳ",
+    "this": "Sự kiện này",
+    "following": "Sự kiện này và các sự kiện tiếp theo",
+    "all": "Tất cả sự kiện"
+  },
+  "search": {
+    "placeholder": "Tìm kiếm sự kiện",
+    "none": "Không tìm thấy sự kiện nào."
+  },
+  "subscription": {
+    "title": "Đăng ký",
+    "newTitle": "Đăng ký lịch",
+    "newDescription": "Thêm lịch từ một địa chỉ, chẳng hạn như lịch ngày lễ. Lịch này chỉ đọc và tự động làm mới.",
+    "url": "Địa chỉ lịch",
+    "name": "Tên",
+    "nameHint": "Nếu để trống, tên máy chủ của địa chỉ sẽ được dùng.",
+    "subscribe": "Đăng ký",
+    "added": "Đã đăng ký.",
+    "addedWithError": "Đã đăng ký, nhưng lần làm mới đầu tiên không thành công: {error}",
+    "failed": "Lần làm mới gần nhất không thành công: {error}",
+    "lastRefresh": "Làm mới lần cuối {when}",
+    "never": "Chưa làm mới lần nào",
+    "refresh": "Làm mới ngay",
+    "interval": "Làm mới",
+    "minutes": "Mỗi {n} phút",
+    "hours": "Mỗi {n} giờ",
+    "readOnly": "Sự kiện trong lịch đăng ký chỉ đọc. Thay đổi đến từ nguồn.",
+    "hasError": "Lần làm mới gần nhất không thành công"
+  },
+  "transfer": {
+    "title": "Nhập và xuất",
+    "description": "Nhập sự kiện từ tệp .ics, hoặc tải lịch này xuống dưới dạng tệp .ics.",
+    "export": "Xuất .ics",
+    "import": "Nhập .ics",
+    "result": "Đã tạo {created}, cập nhật {updated}, bỏ qua {skipped}."
+  },
+  "feed": {
+    "title": "Địa chỉ bí mật",
+    "description": "Thêm lịch này vào một ứng dụng lịch khác, chẳng hạn như Google Calendar hoặc điện thoại. Ở đó lịch chỉ đọc.",
+    "on": "Tạo địa chỉ bí mật",
+    "copy": "Sao chép địa chỉ",
+    "secret": "Bất kỳ ai có địa chỉ này đều xem được các sự kiện. Hãy giữ bí mật.",
+    "replace": "Địa chỉ mới",
+    "replaceTitle": "Thay địa chỉ bí mật?",
+    "replaceMessage": "Địa chỉ hiện tại sẽ ngừng hoạt động. Các ứng dụng đang dùng địa chỉ này cần địa chỉ mới.",
+    "off": "Tắt"
+  },
+  "offline": {
+    "banner": "Bạn đang ngoại tuyến. Bạn có thể xem những gì đã tải trước đó; chưa thể thay đổi gì cho đến khi bạn có kết nối trở lại."
+  },
+  "pwa": {
+    "updateReady": "Đã có phiên bản mới.",
+    "reload": "Tải lại"
+  },
+  "reminders": {
+    "label": "Lời nhắc",
+    "add": "Thêm lời nhắc",
+    "custom": "Tùy chỉnh…",
+    "remove": "Xóa lời nhắc",
+    "atStart": "Khi bắt đầu",
+    "before": {
+      "minutes": "{n} phút trước",
+      "hours": "{n} giờ trước",
+      "days": "{n} ngày trước"
+    },
+    "sameDay": "Trong ngày lúc {time}",
+    "dayBefore": "Ngày hôm trước lúc {time}",
+    "none": "Không có lời nhắc",
+    "unit": {
+      "minutes": "phút",
+      "hours": "giờ",
+      "days": "ngày"
+    },
+    "beforeWord": "trước",
+    "onTheDay": "Trong ngày",
+    "theDayBefore": "Ngày hôm trước",
+    "at": "lúc"
+  },
+  "oidc": {
+    "signIn": "Đăng nhập bằng {provider}",
+    "link": "Liên kết {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Không thể tải captcha.",
+    "retry": "Thử lại"
+  }
+}

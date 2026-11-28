@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Natrag",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "undo": "Poništi",
+    "save": "Spremi",
+    "saved": "Promjene su spremljene",
+    "add": "Dodaj",
+    "done": "Gotovo",
+    "loading": "Učitavanje…",
+    "noTimezone": "Nijedna vremenska zona ne odgovara."
+  },
+  "home": {
+    "version": "Verzija {version}"
+  },
+  "notFound": "Ova stranica ne postoji.",
+  "account": {
+    "displayName": "Ime za prikaz",
+    "email": "E-pošta",
+    "password": "Zaporka",
+    "passwordHint": "Najmanje 10 znakova.",
+    "menu": "Račun",
+    "signOut": "Odjavi se"
+  },
+  "login": {
+    "title": "Prijava",
+    "submit": "Prijavi se",
+    "invalid": "Adresa e-pošte ili zaporka nije točna.",
+    "forgot": "Zaboravili ste zaporku? Zatražite od administratora poveznicu za ponovno postavljanje.",
+    "noAccount": "Još nemate račun?",
+    "forgotLink": "Zaboravili ste zaporku?",
+    "resetTitle": "Ponovno postavljanje zaporke",
+    "resetIntro": "Unesite svoju adresu e-pošte. Ako pripada nekom računu, na nju stiže poveznica za postavljanje nove zaporke.",
+    "resetSubmit": "Pošalji poveznicu",
+    "resetSent": "Ako za tu adresu postoji račun, poveznica je na putu. Vrijedi 24 sata.",
+    "codeTitle": "Potvrda u dva koraka",
+    "codeHint": "Unesite 6-znamenkasti kôd iz aplikacije za autentifikaciju ili jedan od svojih pričuvnih kodova.",
+    "code": "Kôd",
+    "verify": "Potvrdi",
+    "invalidCode": "Kôd nije točan."
+  },
+  "setup": {
+    "title": "Postavljanje aplikacije {name}",
+    "description": "Izradite administratorski račun. Druge osobe možete pozvati poslije.",
+    "submit": "Izradi račun",
+    "ssoDescription": "Prijavite se jedinstvenom prijavom. Prvi račun postaje administratorski."
+  },
+  "invite": {
+    "title": "Pozvani ste",
+    "description": "Izradite račun da biste započeli.",
+    "submit": "Izradi račun"
+  },
+  "reset": {
+    "title": "Postavite novu zaporku",
+    "description": "Za {email}. Bit ćete odjavljeni na ostalim uređajima.",
+    "newPassword": "Nova zaporka",
+    "submit": "Postavi zaporku"
+  },
+  "register": {
+    "title": "Izradite račun",
+    "submit": "Izradi račun",
+    "haveAccount": "Već imate račun?"
+  },
+  "errors": {
+    "account_disabled": "Ovaj je račun deaktiviran.",
+    "calendar_for_series": "Premjestite cijelu seriju u drugi kalendar.",
+    "cross_origin": "Zahtjev je odbijen: aplikacija je otvorena na drugoj adresi od one za koju je postavljena. Otvorite je na konfiguriranoj adresi.",
+    "display_name_required": "Unesite ime za prikaz.",
+    "email_disabled": "E-pošta nije postavljena na ovom poslužitelju.",
+    "smtp_incomplete": "Ispunite i poslužitelj e-pošte i adresu pošiljatelja ili nijedno od toga.",
+    "smtp_host_invalid": "Unesite naziv poslužitelja e-pošte bez razmaka.",
+    "email_failed": "E-poruku nije bilo moguće poslati. Provjerite postavke SMTP-a.",
+    "email_taken": "Račun s ovom adresom e-pošte već postoji.",
+    "file_too_large": "Datoteka je veća od 10 MB.",
+    "insufficient_scope": "Ovaj token može samo čitati.",
+    "invalid_code": "Kôd nije točan.",
+    "invalid_date": "Unesite valjan datum.",
+    "invalid_datetime": "Unesite valjan datum i vrijeme.",
+    "invalid_email": "Unesite valjanu adresu e-pošte.",
+    "invalid_endpoint": "Push adresa ovog preglednika nije dopuštena.",
+    "invalid_ics": "Ovo nije datoteka iCalendar (.ics).",
+    "invalid_link": "Ova poveznica nije valjana, istekla je ili je već iskorištena.",
+    "invalid_occurrence": "Ovo ponavljanje događaja ne postoji.",
+    "invalid_order": "Redoslijed nije bilo moguće spremiti.",
+    "invalid_range": "Taj raspon nije valjan.",
+    "invalid_reminder": "Podsjetnik može biti najviše četiri tjedna unaprijed.",
+    "invalid_rrule": "Ovo ponavljanje nije valjano.",
+    "invalid_span": "Završetak mora biti nakon početka.",
+    "invalid_timezone": "Odaberite vremensku zonu s popisa.",
+    "invalid_url": "Unesite adresu http, https ili webcal.",
+    "last_admin": "Instanca mora imati barem jednog aktivnog administratora.",
+    "last_calendar": "Zadržite barem jedan vlastiti kalendar.",
+    "last_login_method": "Ovo je vaš jedini način prijave.",
+    "login_expired": "Prijava je predugo trajala. Počnite ispočetka.",
+    "name_required": "Unesite naziv.",
+    "network": "Poslužitelj nije dostupan. Provjerite vezu.",
+    "no_password": "Računi koji upotrebljavaju jedinstvenu prijavu dobivaju potvrdu u dva koraka putem nje.",
+    "not_admin": "To mogu učiniti samo administratori.",
+    "not_found": "Ovo više ne postoji.",
+    "not_subscription": "Ovaj kalendar nije pretplata.",
+    "oidc_failed": "Jedinstvena prijava nije uspjela. Pokušajte ponovno.",
+    "oidc_no_account": "Još nemate račun. Zatražite od administratora da vam ga izradi.",
+    "oidc_taken": "Taj račun jedinstvene prijave već je povezan s drugim računom.",
+    "password_login_disabled": "Prijavite se jedinstvenom prijavom.",
+    "password_too_short": "Upotrijebite najmanje 10 znakova.",
+    "range_too_long": "Taj je raspon predug.",
+    "read_only_calendar": "Događaji u pretplaćenom kalendaru ne mogu se mijenjati.",
+    "registration_closed": "Registracija je zatvorena. Zatražite pozivnicu od administratora.",
+    "rule_for_series": "Promijenite ponavljanje za cijelu seriju.",
+    "scope_required": "Odaberite koje događaje želite promijeniti.",
+    "self_change": "To ne možete učiniti vlastitom računu.",
+    "setup_done": "Ova je instanca već postavljena.",
+    "setup_required": "Najprije postavite instancu.",
+    "tag_exists": "Oznaka s tim nazivom već postoji.",
+    "times_required": "Postavite početak i završetak.",
+    "token_not_allowed": "API tokeni ne mogu se upotrijebiti za ovo.",
+    "too_many_requests": "Previše pokušaja. Pokušajte ponovno za {seconds} s.",
+    "totp_disabled": "Potvrda u dva koraka je isključena.",
+    "totp_enabled": "Potvrda u dva koraka već je uključena.",
+    "totp_not_started": "Najprije započnite postavljanje potvrde u dva koraka.",
+    "totp_unreadable": "Potvrdu u dva koraka nije moguće pročitati na ovom poslužitelju. Zatražite od administratora da vam je isključi.",
+    "unauthorized": "Sesija je istekla. Ponovno se prijavite.",
+    "unknown": "Nešto nije u redu. Pokušajte ponovno.",
+    "unsupported_rrule": "Ovo ponavljanje nije podržano.",
+    "validation_error": "Neke vrijednosti nisu valjane.",
+    "wrong_password": "Trenutačna zaporka nije točna.",
+    "wrong_email": "Adresa e-pošte ne odgovara ovom računu.",
+    "captcha_failed": "Dovršite captcha provjeru.",
+    "captcha_unavailable": "Usluga captcha nije dostupna. Pokušajte ponovno.",
+    "captcha_secret_invalid": "Pružatelj usluge captcha ne prihvaća ovaj tajni ključ.",
+    "captcha_site_key_required": "Unesite ključ web-mjesta.",
+    "captcha_secret_key_required": "Unesite tajni ključ."
+  },
+  "shell": {
+    "openMenu": "Otvori izbornik",
+    "toggleSidebar": "Prikaži ili sakrij bočnu traku",
+    "today": "Danas",
+    "previous": "Prethodno",
+    "next": "Sljedeće",
+    "search": "Pretraži",
+    "newEvent": "Novi događaj",
+    "calendars": "Kalendari",
+    "tags": "Oznake",
+    "previousMonth": "Prethodni mjesec",
+    "nextMonth": "Sljedeći mjesec",
+    "drawerDescription": "Prikazi, kalendari i oznake."
+  },
+  "settings": {
+    "title": "Postavke",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Vremenska zona",
+      "timezoneHint": "Kalendar se prikazuje u ovoj zoni i novi događaji je upotrebljavaju.",
+      "language": "Jezik",
+      "languageSystem": "Kao na uređaju",
+      "weekStart": "Prvi dan tjedna",
+      "monday": "Ponedjeljak",
+      "sunday": "Nedjelja",
+      "timeFormat": "Format vremena",
+      "hours24": "24-satni",
+      "hours12": "12-satni",
+      "defaultView": "Zadani prikaz",
+      "defaultViewHint": "Automatski znači tjedan na velikom zaslonu i raspored na telefonu.",
+      "auto": "Automatski",
+      "eventTags": "Oznake na događajima",
+      "eventTagsHint": "U prikazima tjedna, dana i rasporeda. Pojedinosti događaja uvijek navode oznake.",
+      "eventTags_hidden": "Isključeno",
+      "eventTags_markers": "Kvadratići",
+      "eventTags_names": "Nazivi",
+      "emailReminders": "Šalji podsjetnike i e-poštom",
+      "emailRemindersHint": "Na {email}, uz obavijesti."
+    },
+    "workingHours": {
+      "title": "Radno vrijeme",
+      "show": "Prikaži radno vrijeme u kalendaru",
+      "showHint": "Vrijeme izvan njega zasjenjeno je u prikazima tjedna i dana.",
+      "off": "Neradni dan",
+      "from": "{day}, od",
+      "to": "{day}, do",
+      "remove": "Ukloni ovo vrijeme ({day})",
+      "add": "Dodaj vrijeme",
+      "invalid": "Svako vrijeme mora završiti nakon što počne, a vremena istog dana ne smiju se preklapati.",
+      "save": "Spremi radno vrijeme"
+    },
+    "security": {
+      "title": "Sigurnost"
+    },
+    "password": {
+      "title": "Zaporka",
+      "current": "Trenutačna zaporka",
+      "new": "Nova zaporka",
+      "submit": "Promijeni zaporku",
+      "changed": "Zaporka je promijenjena. Ostale sesije su odjavljene."
+    },
+    "sessions": {
+      "title": "Sesije",
+      "current": "Ovaj uređaj",
+      "lastUsed": "Zadnja upotreba: {time}",
+      "signOut": "Odjavi",
+      "signOutOthers": "Odjavi se sa svih ostalih uređaja",
+      "unknown": "Nepoznat uređaj",
+      "sso": "jedinstvena prijava"
+    },
+    "device": {
+      "title": "Ovaj uređaj",
+      "intro": "Ove postavke vrijede samo za ovaj preglednik.",
+      "install": "Instaliraj aplikaciju",
+      "installed": "Aplikacija je instalirana na ovom uređaju.",
+      "iosIntro": "Na iPhoneu i iPadu aplikaciju instalirate tako da je dodate na početni zaslon. Obavijesti rade samo ondje.",
+      "iosShare": "U Safariju dodirnite gumb Dijeli.",
+      "iosAdd": "Odaberite Dodaj na početni zaslon.",
+      "installButton": "Instaliraj",
+      "browserMenu": "Preglednik može instalirati aplikaciju iz svojeg izbornika, primjerice putem stavke Instaliraj aplikaciju ili Dodaj na početni zaslon.",
+      "notifications": "Obavijesti",
+      "notificationsIntro": "Podsjetnici se prikazuju kao obavijesti na svakom uređaju na kojem ih uključite.",
+      "iosPush": "Na iPhoneu i iPadu obavijesti rade tek kada je aplikacija na početnom zaslonu. Dodajte je kako je prikazano u nastavku, otvorite je odande i uključite obavijesti.",
+      "noPush": "Ovaj preglednik ne podržava obavijesti.",
+      "pushDenied": "Obavijesti su blokirane za ovo web-mjesto. Dopustite ih u postavkama web-mjesta u pregledniku pa se vratite.",
+      "pushOn": "Podsjetnici stižu na ovaj uređaj.",
+      "pushTurnOn": "Uključi obavijesti",
+      "pushTurnOff": "Isključi obavijesti"
+    },
+    "totp": {
+      "title": "Potvrda u dva koraka",
+      "intro": "Nakon zaporke traži kôd iz aplikacije za autentifikaciju.",
+      "setUp": "Postavi",
+      "scan": "Skenirajte ovaj kôd aplikacijom za autentifikaciju.",
+      "qr": "QR kôd za aplikaciju za autentifikaciju",
+      "manual": "Ili ručno unesite ovaj ključ:",
+      "enterCode": "Unesite 6-znamenkasti kôd koji prikazuje aplikacija",
+      "confirm": "Uključi",
+      "saveCodes": "Spremite ove pričuvne kodove na sigurno mjesto. Ako izgubite telefon, svakim se kodom možete jednom prijaviti. Prikazuju se samo sada.",
+      "on": "Uključeno",
+      "codesLeft": "Preostao je {count} pričuvni kôd | Preostala su {count} pričuvna koda | Preostalo je {count} pričuvnih kodova",
+      "codeOrRecovery": "Kôd iz aplikacije ili pričuvni kôd",
+      "renew": "Novi pričuvni kodovi",
+      "turnOff": "Isključi"
+    },
+    "sso": {
+      "title": "Jedinstvena prijava ({provider})",
+      "isLinked": "Vaš je račun povezan s uslugom {provider}. Putem nje se možete prijaviti.",
+      "notLinked": "Povežite svoj račun usluge {provider} da biste se mogli prijavljivati putem njega.",
+      "unlink": "Prekini vezu",
+      "onlyWay": "Ovo je vaš jedini način prijave pa se veza ne može prekinuti.",
+      "linked": "Povezano. Sada se možete prijaviti jedinstvenom prijavom."
+    },
+    "tokens": {
+      "title": "API tokeni",
+      "intro": "Tokeni omogućuju skriptama da čitaju ili mijenjaju vaše kalendare putem REST API-ja. Ne mogu pristupiti vašem računu, sigurnosnim postavkama ni administraciji.",
+      "docs": "Pročitajte dokumentaciju API-ja.",
+      "name": "Naziv",
+      "scope": "Pristup",
+      "read": "Čitanje",
+      "write": "Čitanje i pisanje",
+      "expiry": "Istječe",
+      "days": "Za {count} dan | Za {count} dana | Za {count} dana",
+      "never": "Nikad",
+      "create": "Izradi token",
+      "once": "Kopirajte token sada. Više se neće prikazati.",
+      "expires": "istječe {date}",
+      "used": "korišten {date}",
+      "unused": "nikad korišten",
+      "revoke": "Opozovi",
+      "revokeTitle": "Opozvati „{name}”?",
+      "revokeMessage": "Skripte koje upotrebljavaju ovaj token odmah će prestati raditi."
+    },
+    "deleteAccount": {
+      "title": "Brisanje računa",
+      "intro": "Briše vaš račun sa svim kalendarima, događajima, oznakama i podsjetnicima. Tajne adrese koje ste dali drugim aplikacijama prestat će raditi. To se ne može poništiti.",
+      "email": "Vaša adresa e-pošte",
+      "submit": "Izbriši račun",
+      "confirmTitle": "Izbrisati vaš račun?",
+      "confirmMessage": "Svi vaši kalendari, događaji, oznake i podsjetnici trajno će se izbrisati.",
+      "lastAdmin": "Vi ste jedini administrator. Najprije postavite nekog drugog za administratora."
+    }
+  },
+  "admin": {
+    "title": "Administracija",
+    "invite": {
+      "title": "Pozovite osobe",
+      "description": "Izradite poveznicu i proslijedite je ili unesite adresu e-pošte da bi se poslala i onamo. Vrijedi jednom i istječe nakon 7 dana.",
+      "email": "Adresa e-pošte (nije obavezno)",
+      "create": "Izradi pozivnu poveznicu",
+      "copy": "Kopiraj poveznicu",
+      "once": "Vrijedi jednom. Istječe {when}.",
+      "anyone": "Svatko s poveznicom",
+      "expires": "istječe {when}",
+      "revoke": "Opozovi pozivnicu",
+      "emailed": "Poveznica je poslana i e-poštom."
+    },
+    "users": {
+      "title": "Korisnici",
+      "admin": "Administrator",
+      "inactive": "Deaktiviran",
+      "lastSeen": "Zadnja aktivnost {when}",
+      "actions": "Radnje za korisnika {name}",
+      "resetLink": "Izradi poveznicu za ponovno postavljanje zaporke",
+      "resetLinkFor": "Poveznica za ponovno postavljanje zaporke za korisnika {name}. Proslijedite je; vrijedi jednom.",
+      "resetOnce": "Istječe {when}.",
+      "makeAdmin": "Postavi za administratora",
+      "revokeAdmin": "Ukloni administratorska prava",
+      "deactivate": "Deaktiviraj",
+      "reactivate": "Ponovno aktiviraj",
+      "delete": "Izbriši račun",
+      "deleteTitle": "Izbrisati korisnika {name}?",
+      "deleteMessage": "Račun, kalendari i događaji tog korisnika trajno će se izbrisati.",
+      "resetTotp": "Isključi potvrdu u dva koraka",
+      "resetTotpTitle": "Isključiti potvrdu u dva koraka za korisnika {name}?",
+      "resetTotpMessage": "Upotrijebite ovo kada korisnik izgubi telefon i pričuvne kodove. Poslije je može ponovno postaviti.",
+      "twoStep": "Dva koraka"
+    },
+    "registration": {
+      "title": "Registracija",
+      "label": "Dopusti svima izradu računa",
+      "hint": "Kada je isključeno, pridružiti se može samo putem pozivne poveznice."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Od osoba koje se prijavljuju ili izrađuju račun traži se da dokažu da nisu bot. Ne odnosi se na jedinstvenu prijavu.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Isključeno",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (radi na ovom poslužitelju)"
+      },
+      "hints": {
+        "none": "Svatko se može pokušati prijaviti ili registrirati bez provjere.",
+        "recaptcha": "Upotrijebite ključ za v2 potvrdni okvir „Nisam robot”. Google vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "turnstile": "Cloudflare vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "hcaptcha": "hCaptcha vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "altcha": "Kratak izračun u pregledniku koji provjerava ovaj poslužitelj. Ne trebaju mu ključevi i ništa ne dijeli s trećim stranama."
+      },
+      "placement": "Kada tražiti",
+      "placements": {
+        "login": "Prijava",
+        "registration": "Registracija",
+        "both": "Oboje"
+      },
+      "siteKey": "Ključ web-mjesta",
+      "secretKey": "Tajni ključ",
+      "secretKeyKept": "Tajni ključ je spremljen. Ostavite ovo polje prazno da biste ga zadržali.",
+      "test": "Riješite captcha provjeru da biste potvrdili da ključevi rade"
+    },
+    "limits": {
+      "title": "Ograničenja",
+      "range": "Unesite cijeli broj od {min} do {max}.",
+      "session_days": {
+        "label": "Odjava nakon neaktivnosti (dana)",
+        "hint": "Koliko dugo osobe ostaju prijavljene bez otvaranja aplikacije. Svaki posjet ponovno pokreće odbrojavanje."
+      }
+    },
+    "smtp": {
+      "title": "E-pošta",
+      "intro": "Poslužitelj e-pošte za podsjetnike, pozivne poveznice i ponovno postavljanje zaporki. Bez njega aplikacija ne šalje e-poštu.",
+      "host": "Poslužitelj e-pošte",
+      "hostHint": "Ostavite ovo polje i adresu pošiljatelja prazne da biste isključili e-poštu.",
+      "security": "Sigurnost",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Bez zaštite"
+      },
+      "port": "Port",
+      "portHint": "Ako je prazno, upotrebljava se uobičajeni port za odabranu zaštitu.",
+      "username": "Korisničko ime",
+      "password": "Zaporka",
+      "passwordKept": "Zaporka je spremljena. Ostavite ovo polje prazno da biste je zadržali.",
+      "from": "Adresa pošiljatelja"
+    },
+    "status": {
+      "title": "Instanca",
+      "version": "Verzija",
+      "users": "Računi",
+      "email": "E-pošta",
+      "oidc": "Jedinstvena prijava",
+      "passwordLogin": "Prijava zaporkom",
+      "yes": "Konfigurirano",
+      "no": "Nije konfigurirano",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "push": "Push obavijesti",
+      "testMail": "Pošalji probnu e-poruku",
+      "testMailSent": "Probna e-poruka šalje se na {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sustavska",
+    "light": "Svijetla",
+    "dark": "Tamna"
+  },
+  "views": {
+    "label": "Prikaz",
+    "month": "Mjesec",
+    "week": "Tjedan",
+    "day": "Dan",
+    "agenda": "Raspored"
+  },
+  "palette": {
+    "red": "Crvena",
+    "orange": "Narančasta",
+    "amber": "Jantarna",
+    "lime": "Žutozelena",
+    "green": "Zelena",
+    "teal": "Plavozelena",
+    "cyan": "Cijan",
+    "blue": "Plava",
+    "indigo": "Indigo",
+    "violet": "Ljubičasta",
+    "pink": "Ružičasta",
+    "brown": "Smeđa",
+    "graphite": "Grafitna",
+    "none": "Boja kalendara"
+  },
+  "event": {
+    "noTitle": "(Bez naslova)",
+    "newTitle": "Novi događaj",
+    "editTitle": "Uredi događaj",
+    "unsavedTitle": "Spremiti promjene?",
+    "unsavedMessage": "Promijenili ste ovaj događaj. Spremite promjene ili ih odbacite i zatvorite uređivač.",
+    "discard": "Odbaci",
+    "title": "Naslov",
+    "titlePlaceholder": "Dodajte naslov",
+    "calendar": "Kalendar",
+    "allDay": "Cijeli dan",
+    "starts": "Početak",
+    "ends": "Završetak",
+    "lastDay": "Zadnji dan",
+    "startTime": "Vrijeme početka",
+    "endTime": "Vrijeme završetka",
+    "endBeforeStart": "Završetak je prije početka.",
+    "location": "Lokacija",
+    "description": "Opis",
+    "tags": "Oznake",
+    "moreOptions": "Više mogućnosti",
+    "timezone": "Vremenska zona",
+    "timezoneHint": "Gornja vremena su u ovoj zoni. Novi događaji upotrebljavaju zonu iz vašeg profila.",
+    "color": "Boja",
+    "delete": "Izbriši",
+    "edit": "Uredi",
+    "readOnly": "Samo za čitanje",
+    "deleted": "Događaj je izbrisan",
+    "moved": "Događaj je premješten",
+    "moveFailed": "Događaj nije bilo moguće premjestiti. {reason}"
+  },
+  "calendars": {
+    "new": "Novi kalendar",
+    "newTitle": "Novi kalendar",
+    "editTitle": "Uredi kalendar",
+    "name": "Naziv",
+    "color": "Boja",
+    "actions": "Radnje za {name}",
+    "delete": "Izbriši kalendar",
+    "deleteTitle": "Izbrisati {name}?",
+    "deleteMessage": "Kalendar i svi njegovi događaji trajno će se izbrisati.",
+    "description": "Odaberite naziv i boju kalendara.",
+    "add": "Dodaj kalendar",
+    "settings": "Postavke",
+    "settingsTitle": "Postavke kalendara",
+    "defaultReminder": "Zadani podsjetnik",
+    "defaultReminderHint": "Novi događaji u ovom kalendaru dobivaju ovaj podsjetnik."
+  },
+  "tags": {
+    "empty": "Ovdje se prikazuju oznake koje dodate događajima.",
+    "actions": "Radnje za {name}",
+    "edit": "Uredi",
+    "editTitle": "Uredi oznaku",
+    "name": "Naziv",
+    "color": "Boja",
+    "delete": "Izbriši oznaku",
+    "deleteTitle": "Izbrisati oznaku {name}?",
+    "deleteMessage": "Uklonit će se sa svojih događaja. Događaji ostaju.",
+    "clearFilter": "Prikaži sve događaje",
+    "remove": "Ukloni {name}",
+    "placeholder": "Dodajte oznake",
+    "createHint": "Pritisnite Enter za izradu oznake „{name}”",
+    "description": "Odaberite naziv i boju oznake."
+  },
+  "agenda": {
+    "empty": "Nema nadolazećih događaja.",
+    "nothing": "Nema događaja.",
+    "more": "Još {count} | Još {count} | Još {count}",
+    "moreHint": "Prikaži još {count} događaj | Prikaži još {count} događaja | Prikaži još {count} događaja"
+  },
+  "zone": {
+    "differs": "Ovaj je uređaj u zoni {device}; vaš kalendar prikazuje {profile}.",
+    "switch": "Upotrijebi {device}"
+  },
+  "repeat": {
+    "label": "Ponavljanje",
+    "preset": {
+      "none": "Ne ponavlja se",
+      "daily": "Svaki dan",
+      "weekdays": "Svaki radni dan (od ponedjeljka do petka)",
+      "weekly": "Svaki tjedan na dan: {day}",
+      "monthlyDay": "Svaki mjesec {date}. dana",
+      "monthlyWeekday": "Svaki mjesec: {nth}",
+      "yearly": "Svake godine {month}",
+      "custom": "Prilagođeno…"
+    },
+    "summary": {
+      "every": {
+        "day": "Svaki {n} dan | Svaka {n} dana | Svakih {n} dana",
+        "week": "Svaki {n} tjedan | Svaka {n} tjedna | Svakih {n} tjedana",
+        "month": "Svaki {n} mjesec | Svaka {n} mjeseca | Svakih {n} mjeseci",
+        "year": "Svake {n} godine | Svake {n} godine | Svakih {n} godina"
+      },
+      "onDays": "dani: {days}",
+      "onMonthDay": "dan u mjesecu: {days}",
+      "ordinal": {
+        "first": "1. {day}",
+        "second": "2. {day}",
+        "third": "3. {day}",
+        "fourth": "4. {day}",
+        "last": "{day} u zadnjem tjednu"
+      },
+      "count": "{n} put | {n} puta | {n} puta",
+      "until": "do {date}",
+      "more": "s dodatnim pravilima: {parts}",
+      "raw": "Prilagođeno pravilo: {rule}"
+    },
+    "custom": {
+      "every": "Ponavljaj svakih",
+      "unit": {
+        "DAILY": "dan | dana | dana",
+        "WEEKLY": "tjedan | tjedna | tjedana",
+        "MONTHLY": "mjesec | mjeseca | mjeseci",
+        "YEARLY": "godinu | godine | godina"
+      },
+      "on": "Dani",
+      "ends": "Završava",
+      "never": "Nikad",
+      "onDate": "Na dan",
+      "after": "Nakon",
+      "times": "ponavljanja | ponavljanja | ponavljanja"
+    },
+    "unsupported": "Ovo pravilo dolazi iz drugog kalendara i zadržava se kakvo jest, osim ako ne odaberete drugo.",
+    "keep": "Zadrži: {summary}"
+  },
+  "scope": {
+    "editTitle": "Promjena ponavljajućeg događaja",
+    "deleteTitle": "Brisanje ponavljajućeg događaja",
+    "moveTitle": "Premještanje ponavljajućeg događaja",
+    "this": "Ovaj događaj",
+    "following": "Ovaj i sljedeći događaji",
+    "all": "Svi događaji"
+  },
+  "search": {
+    "placeholder": "Pretraži događaje",
+    "none": "Nije pronađen nijedan događaj."
+  },
+  "subscription": {
+    "title": "Pretplata",
+    "newTitle": "Pretplata na kalendar",
+    "newDescription": "Dodajte kalendar s adrese, primjerice kalendar državnih praznika. Ostaje samo za čitanje i sam se osvježava.",
+    "url": "Adresa kalendara",
+    "name": "Naziv",
+    "nameHint": "Ako ostane prazno, upotrebljava se naziv poslužitelja iz adrese.",
+    "subscribe": "Pretplati se",
+    "added": "Pretplata je dodana.",
+    "addedWithError": "Pretplata je dodana, ali prvo osvježavanje nije uspjelo: {error}",
+    "failed": "Zadnje osvježavanje nije uspjelo: {error}",
+    "lastRefresh": "Osvježeno {when}",
+    "never": "Još nije osvježeno",
+    "refresh": "Osvježi sada",
+    "interval": "Osvježavanje",
+    "minutes": "Svaku {n} minutu | Svake {n} minute | Svakih {n} minuta",
+    "hours": "Svaki {n} sat | Svaka {n} sata | Svakih {n} sati",
+    "readOnly": "Događaji u pretplaćenom kalendaru samo su za čitanje. Promjene dolaze iz izvora.",
+    "hasError": "Zadnje osvježavanje nije uspjelo"
+  },
+  "transfer": {
+    "title": "Uvoz i izvoz",
+    "description": "Uvezite događaje iz datoteke .ics ili preuzmite ovaj kalendar kao takvu datoteku.",
+    "export": "Izvezi .ics",
+    "import": "Uvezi .ics",
+    "result": "Izrađeno: {created}, ažurirano: {updated}, preskočeno: {skipped}."
+  },
+  "feed": {
+    "title": "Tajna adresa",
+    "description": "Dodajte ovaj kalendar u drugu aplikaciju za kalendar, primjerice u Google kalendar ili na telefon. Ondje je samo za čitanje.",
+    "on": "Izradi tajnu adresu",
+    "copy": "Kopiraj adresu",
+    "secret": "Svatko s ovom adresom može vidjeti događaje. Čuvajte je u tajnosti.",
+    "replace": "Nova adresa",
+    "replaceTitle": "Zamijeniti tajnu adresu?",
+    "replaceMessage": "Trenutačna adresa prestat će raditi. Aplikacijama koje je upotrebljavaju trebat će nova.",
+    "off": "Isključi"
+  },
+  "offline": {
+    "banner": "Niste povezani s mrežom. Možete čitati ono što je prethodno učitano; promjene nisu moguće dok se ponovno ne povežete."
+  },
+  "pwa": {
+    "updateReady": "Dostupna je nova verzija.",
+    "reload": "Ponovno učitaj"
+  },
+  "reminders": {
+    "label": "Podsjetnici",
+    "add": "Dodaj podsjetnik",
+    "custom": "Prilagođeno…",
+    "remove": "Ukloni podsjetnik",
+    "atStart": "Na početku",
+    "before": {
+      "minutes": "{n} minutu prije | {n} minute prije | {n} minuta prije",
+      "hours": "{n} sat prije | {n} sata prije | {n} sati prije",
+      "days": "{n} dan prije | {n} dana prije | {n} dana prije"
+    },
+    "sameDay": "Na dan događaja u {time}",
+    "dayBefore": "Dan prije u {time}",
+    "none": "Nema podsjetnika",
+    "unit": {
+      "minutes": "minuta",
+      "hours": "sati",
+      "days": "dana"
+    },
+    "beforeWord": "prije",
+    "onTheDay": "Na dan događaja",
+    "theDayBefore": "Dan prije",
+    "at": "u"
+  },
+  "oidc": {
+    "signIn": "Prijavi se putem usluge {provider}",
+    "link": "Poveži {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha se nije mogla učitati.",
+    "retry": "Pokušaj ponovno"
+  }
+}

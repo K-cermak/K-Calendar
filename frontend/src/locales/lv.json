@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Atpakaļ",
+    "cancel": "Atcelt",
+    "close": "Aizvērt",
+    "undo": "Atsaukt",
+    "save": "Saglabāt",
+    "saved": "Izmaiņas saglabātas",
+    "add": "Pievienot",
+    "done": "Gatavs",
+    "loading": "Notiek ielāde…",
+    "noTimezone": "Neviena laika josla neatbilst."
+  },
+  "home": {
+    "version": "Versija {version}"
+  },
+  "notFound": "Šī lapa nepastāv.",
+  "account": {
+    "displayName": "Parādāmais vārds",
+    "email": "E-pasts",
+    "password": "Parole",
+    "passwordHint": "Vismaz 10 rakstzīmes.",
+    "menu": "Konts",
+    "signOut": "Izrakstīties"
+  },
+  "login": {
+    "title": "Pierakstīšanās",
+    "submit": "Pierakstīties",
+    "invalid": "E-pasta adrese vai parole nav pareiza.",
+    "forgot": "Aizmirsāt paroli? Lūdziet administratoram paroles atiestatīšanas saiti.",
+    "noAccount": "Vēl nav konta?",
+    "forgotLink": "Aizmirsāt paroli?",
+    "resetTitle": "Paroles atiestatīšana",
+    "resetIntro": "Ievadiet savu e-pasta adresi. Ja tā pieder kādam kontam, uz to tiks nosūtīta saite jaunas paroles iestatīšanai.",
+    "resetSubmit": "Nosūtīt saiti",
+    "resetSent": "Ja šai adresei ir konts, saite jau ir ceļā. Tā ir derīga 24 stundas.",
+    "codeTitle": "Divpakāpju verifikācija",
+    "codeHint": "Ievadiet 6 ciparu kodu no autentificētāja lietotnes vai kādu no saviem atkopšanas kodiem.",
+    "code": "Kods",
+    "verify": "Apstiprināt",
+    "invalidCode": "Kods nav pareizs."
+  },
+  "setup": {
+    "title": "{name} iestatīšana",
+    "description": "Izveidojiet administratora kontu. Pēc tam varēsiet uzaicināt citus.",
+    "submit": "Izveidot kontu",
+    "ssoDescription": "Pierakstieties ar vienoto pierakstīšanos. Pirmais konts kļūst par administratora kontu."
+  },
+  "invite": {
+    "title": "Jums ir uzaicinājums",
+    "description": "Lai sāktu, izveidojiet savu kontu.",
+    "submit": "Izveidot kontu"
+  },
+  "reset": {
+    "title": "Jaunas paroles iestatīšana",
+    "description": "Kontam {email}. Citās ierīcēs notiks izrakstīšanās.",
+    "newPassword": "Jaunā parole",
+    "submit": "Iestatīt paroli"
+  },
+  "register": {
+    "title": "Konta izveide",
+    "submit": "Izveidot kontu",
+    "haveAccount": "Jau ir konts?"
+  },
+  "errors": {
+    "account_disabled": "Šis konts ir deaktivizēts.",
+    "calendar_for_series": "Pārvietojiet uz citu kalendāru visu sēriju.",
+    "cross_origin": "Pieprasījums tika noraidīts: lietotne ir atvērta citā adresē, nevis tajā, kurai tā ir iestatīta. Atveriet to konfigurētajā adresē.",
+    "display_name_required": "Ievadiet parādāmo vārdu.",
+    "email_disabled": "Šajā serverī e-pasts nav iestatīts.",
+    "smtp_incomplete": "Aizpildiet gan pasta serveri, gan sūtītāja adresi vai neko no tiem.",
+    "smtp_host_invalid": "Ievadiet pasta servera nosaukumu bez atstarpēm.",
+    "email_failed": "E-pastu neizdevās nosūtīt. Pārbaudiet SMTP iestatījumus.",
+    "email_taken": "Konts ar šo e-pasta adresi jau pastāv.",
+    "file_too_large": "Fails ir lielāks par 10 MB.",
+    "insufficient_scope": "Šim marķierim ir tikai lasīšanas piekļuve.",
+    "invalid_code": "Kods nav pareizs.",
+    "invalid_date": "Ievadiet derīgu datumu.",
+    "invalid_datetime": "Ievadiet derīgu datumu un laiku.",
+    "invalid_email": "Ievadiet derīgu e-pasta adresi.",
+    "invalid_endpoint": "Šīs pārlūkprogrammas push adrese nav atļauta.",
+    "invalid_ics": "Šis nav iCalendar (.ics) fails.",
+    "invalid_link": "Šī saite nav derīga, tai ir beidzies derīgums vai tā jau ir izmantota.",
+    "invalid_occurrence": "Šāda notikuma atkārtojuma nav.",
+    "invalid_order": "Secību neizdevās saglabāt.",
+    "invalid_range": "Šis diapazons nav derīgs.",
+    "invalid_reminder": "Atgādinājums var būt ne agrāk kā četras nedēļas iepriekš.",
+    "invalid_rrule": "Šis atkārtojums nav derīgs.",
+    "invalid_span": "Beigām jābūt pēc sākuma.",
+    "invalid_timezone": "Izvēlieties laika joslu no saraksta.",
+    "invalid_url": "Ievadiet http, https vai webcal adresi.",
+    "last_admin": "Instancei jābūt vismaz vienam aktīvam administratoram.",
+    "last_calendar": "Paturiet vismaz vienu savu kalendāru.",
+    "last_login_method": "Šis ir vienīgais veids, kā varat pierakstīties.",
+    "login_expired": "Pierakstīšanās ilga pārāk ilgi. Sāciet no jauna.",
+    "name_required": "Ievadiet nosaukumu.",
+    "network": "Neizdevās sazināties ar serveri. Pārbaudiet savienojumu.",
+    "no_password": "Konti, kas izmanto vienoto pierakstīšanos, divpakāpju verifikāciju saņem no tās.",
+    "not_admin": "To var darīt tikai administratori.",
+    "not_found": "Tas vairs nepastāv.",
+    "not_subscription": "Šis kalendārs nav abonements.",
+    "oidc_failed": "Vienotā pierakstīšanās neizdevās. Mēģiniet vēlreiz.",
+    "oidc_no_account": "Jums vēl nav konta. Lūdziet administratoram to izveidot.",
+    "oidc_taken": "Šis vienotās pierakstīšanās konts jau ir saistīts ar citu kontu.",
+    "password_login_disabled": "Pierakstieties ar vienoto pierakstīšanos.",
+    "password_too_short": "Izmantojiet vismaz 10 rakstzīmes.",
+    "range_too_long": "Šis diapazons ir pārāk garš.",
+    "read_only_calendar": "Abonēta kalendāra notikumus nevar mainīt.",
+    "registration_closed": "Reģistrācija ir slēgta. Lūdziet administratoram uzaicinājumu.",
+    "rule_for_series": "Mainiet atkārtojumu visai sērijai.",
+    "scope_required": "Izvēlieties, kurus notikumus mainīt.",
+    "self_change": "To nevar darīt ar savu kontu.",
+    "setup_done": "Šī instance jau ir iestatīta.",
+    "setup_required": "Vispirms iestatiet instanci.",
+    "tag_exists": "Birka ar šādu nosaukumu jau pastāv.",
+    "times_required": "Iestatiet sākumu un beigas.",
+    "token_not_allowed": "Šim nolūkam API marķierus nevar izmantot.",
+    "too_many_requests": "Pārāk daudz mēģinājumu. Mēģiniet vēlreiz pēc {seconds} s.",
+    "totp_disabled": "Divpakāpju verifikācija ir izslēgta.",
+    "totp_enabled": "Divpakāpju verifikācija jau ir ieslēgta.",
+    "totp_not_started": "Vispirms sāciet divpakāpju verifikācijas iestatīšanu.",
+    "totp_unreadable": "Šajā serverī divpakāpju verifikāciju nevar nolasīt. Lūdziet administratoram to jums izslēgt.",
+    "unauthorized": "Jūsu sesija ir beigusies. Pierakstieties vēlreiz.",
+    "unknown": "Radās kļūda. Lūdzu, mēģiniet vēlreiz.",
+    "unsupported_rrule": "Šis atkārtojums netiek atbalstīts.",
+    "validation_error": "Dažas vērtības nav derīgas.",
+    "wrong_password": "Pašreizējā parole nav pareiza.",
+    "wrong_email": "E-pasta adrese neatbilst šim kontam.",
+    "captcha_failed": "Izpildiet captcha pārbaudi.",
+    "captcha_unavailable": "Neizdevās sazināties ar captcha pakalpojumu. Mēģiniet vēlreiz.",
+    "captcha_secret_invalid": "Captcha nodrošinātājs nepieņem šo slepeno atslēgu.",
+    "captcha_site_key_required": "Ievadiet vietnes atslēgu.",
+    "captcha_secret_key_required": "Ievadiet slepeno atslēgu."
+  },
+  "shell": {
+    "openMenu": "Atvērt izvēlni",
+    "toggleSidebar": "Rādīt vai paslēpt sānjoslu",
+    "today": "Šodien",
+    "previous": "Iepriekšējais",
+    "next": "Nākamais",
+    "search": "Meklēt",
+    "newEvent": "Jauns notikums",
+    "calendars": "Kalendāri",
+    "tags": "Birkas",
+    "previousMonth": "Iepriekšējais mēnesis",
+    "nextMonth": "Nākamais mēnesis",
+    "drawerDescription": "Skati, kalendāri un birkas."
+  },
+  "settings": {
+    "title": "Iestatījumi",
+    "profile": {
+      "title": "Profils",
+      "timezone": "Laika josla",
+      "timezoneHint": "Kalendārs tiek rādīts šajā joslā, un jauni notikumi to izmanto.",
+      "language": "Valoda",
+      "languageSystem": "Tāda pati kā ierīcē",
+      "weekStart": "Nedēļas pirmā diena",
+      "monday": "Pirmdiena",
+      "sunday": "Svētdiena",
+      "timeFormat": "Laika formāts",
+      "hours24": "24 stundu",
+      "hours12": "12 stundu",
+      "defaultView": "Noklusējuma skats",
+      "defaultViewHint": "Automātiski nozīmē nedēļu lielā ekrānā un grafiku tālrunī.",
+      "auto": "Automātiski",
+      "eventTags": "Birkas pie notikumiem",
+      "eventTagsHint": "Nedēļas, dienas un grafika skatā. Notikuma informācijā birkas tiek rādītas vienmēr.",
+      "eventTags_hidden": "Izslēgtas",
+      "eventTags_markers": "Kvadrātiņi",
+      "eventTags_names": "Nosaukumi",
+      "emailReminders": "Sūtīt atgādinājumus arī pa e-pastu",
+      "emailRemindersHint": "Uz {email}, papildus paziņojumiem."
+    },
+    "workingHours": {
+      "title": "Darba laiks",
+      "show": "Rādīt darba laiku kalendārā",
+      "showHint": "Laiks ārpus tā nedēļas un dienas skatā ir iekrāsots tumšāk.",
+      "off": "Brīvdiena",
+      "from": "{day}, no",
+      "to": "{day}, līdz",
+      "remove": "Noņemt šo laiku ({day})",
+      "add": "Pievienot laiku",
+      "invalid": "Katram laikam jābeidzas pēc tā sākuma, un vienas dienas laiki nedrīkst pārklāties.",
+      "save": "Saglabāt darba laiku"
+    },
+    "security": {
+      "title": "Drošība"
+    },
+    "password": {
+      "title": "Parole",
+      "current": "Pašreizējā parole",
+      "new": "Jaunā parole",
+      "submit": "Mainīt paroli",
+      "changed": "Parole nomainīta. Pārējās sesijas ir izrakstītas."
+    },
+    "sessions": {
+      "title": "Sesijas",
+      "current": "Šī ierīce",
+      "lastUsed": "Pēdējoreiz izmantota {time}",
+      "signOut": "Izrakstīt",
+      "signOutOthers": "Izrakstīties visur citur",
+      "unknown": "Nezināma ierīce",
+      "sso": "vienotā pierakstīšanās"
+    },
+    "device": {
+      "title": "Šī ierīce",
+      "intro": "Šie iestatījumi attiecas tikai uz šo pārlūkprogrammu.",
+      "install": "Instalēt lietotni",
+      "installed": "Lietotne ir instalēta šajā ierīcē.",
+      "iosIntro": "iPhone un iPad ierīcēs lietotni instalē, pievienojot to sākuma ekrānam. Paziņojumi darbojas tikai tur.",
+      "iosShare": "Safari pārlūkā pieskarieties pogai Kopīgot.",
+      "iosAdd": "Izvēlieties Pievienot sākuma ekrānam.",
+      "installButton": "Instalēt",
+      "browserMenu": "Pārlūkprogramma var instalēt lietotni no savas izvēlnes, piemēram, ar komandu Instalēt lietotni vai Pievienot sākuma ekrānam.",
+      "notifications": "Paziņojumi",
+      "notificationsIntro": "Atgādinājumi tiek rādīti kā paziņojumi katrā ierīcē, kurā tos ieslēdzat.",
+      "iosPush": "iPhone un iPad ierīcēs paziņojumi darbojas tikai tad, kad lietotne ir sākuma ekrānā. Pievienojiet to, kā parādīts tālāk, atveriet to no turienes un ieslēdziet paziņojumus.",
+      "noPush": "Šī pārlūkprogramma neatbalsta paziņojumus.",
+      "pushDenied": "Paziņojumi šai vietnei ir bloķēti. Atļaujiet tos pārlūkprogrammas vietnes iestatījumos un pēc tam atgriezieties.",
+      "pushOn": "Atgādinājumi tiek saņemti šajā ierīcē.",
+      "pushTurnOn": "Ieslēgt paziņojumus",
+      "pushTurnOff": "Izslēgt paziņojumus"
+    },
+    "totp": {
+      "title": "Divpakāpju verifikācija",
+      "intro": "Pēc paroles prasa kodu no autentificētāja lietotnes.",
+      "setUp": "Iestatīt",
+      "scan": "Skenējiet šo kodu ar autentificētāja lietotni.",
+      "qr": "QR kods autentificētāja lietotnei",
+      "manual": "Vai ievadiet šo atslēgu manuāli:",
+      "enterCode": "Ievadiet tajā redzamo 6 ciparu kodu",
+      "confirm": "Ieslēgt",
+      "saveCodes": "Saglabājiet šos atkopšanas kodus drošā vietā. Ja pazaudēsiet tālruni, ar katru no tiem varēsiet vienreiz pierakstīties. Tie tiek rādīti tikai tagad.",
+      "on": "Ieslēgta",
+      "codesLeft": "Atlikuši {count} atkopšanas kodi | Atlicis {count} atkopšanas kods | Atlikuši {count} atkopšanas kodi",
+      "codeOrRecovery": "Kods no lietotnes vai atkopšanas kods",
+      "renew": "Jauni atkopšanas kodi",
+      "turnOff": "Izslēgt"
+    },
+    "sso": {
+      "title": "Vienotā pierakstīšanās ({provider})",
+      "isLinked": "Jūsu konts ir saistīts ar {provider}. Varat ar to pierakstīties.",
+      "notLinked": "Saistiet savu {provider} kontu, lai varētu ar to pierakstīties.",
+      "unlink": "Atsaistīt",
+      "onlyWay": "Šis ir vienīgais veids, kā varat pierakstīties, tāpēc to nevar atsaistīt.",
+      "linked": "Saistīts. Tagad varat pierakstīties ar vienoto pierakstīšanos."
+    },
+    "tokens": {
+      "title": "API marķieri",
+      "intro": "Marķieri ļauj skriptiem lasīt vai mainīt jūsu kalendārus, izmantojot REST API. Tiem nav piekļuves jūsu kontam, drošības iestatījumiem un administrēšanai.",
+      "docs": "Lasīt API dokumentāciju.",
+      "name": "Nosaukums",
+      "scope": "Piekļuve",
+      "read": "Lasīšana",
+      "write": "Lasīšana un rakstīšana",
+      "expiry": "Derīguma termiņš",
+      "days": "Pēc {count} dienām | Pēc {count} dienas | Pēc {count} dienām",
+      "never": "Nekad",
+      "create": "Izveidot marķieri",
+      "once": "Nokopējiet marķieri tagad. Tas vairs netiks parādīts.",
+      "expires": "derīgs līdz {date}",
+      "used": "izmantots {date}",
+      "unused": "nekad nav izmantots",
+      "revoke": "Atsaukt",
+      "revokeTitle": "Vai atsaukt „{name}”?",
+      "revokeMessage": "Skripti, kas izmanto šo marķieri, nekavējoties pārstās darboties."
+    },
+    "deleteAccount": {
+      "title": "Konta dzēšana",
+      "intro": "Dzēš jūsu kontu ar visiem kalendāriem, notikumiem, birkām un atgādinājumiem. Slepenās adreses, ko esat devis citām lietotnēm, pārstās darboties. Šo darbību nevar atsaukt.",
+      "email": "Jūsu e-pasta adrese",
+      "submit": "Dzēst kontu",
+      "confirmTitle": "Vai dzēst savu kontu?",
+      "confirmMessage": "Visi jūsu kalendāri, notikumi, birkas un atgādinājumi tiks neatgriezeniski dzēsti.",
+      "lastAdmin": "Jūs esat vienīgais administrators. Vispirms padariet par administratoru kādu citu."
+    }
+  },
+  "admin": {
+    "title": "Administrēšana",
+    "invite": {
+      "title": "Uzaicināt cilvēkus",
+      "description": "Izveidojiet saiti un nododiet to tālāk vai ievadiet e-pasta adresi, lai to nosūtītu arī uz turieni. Tā darbojas vienu reizi un zaudē derīgumu pēc 7 dienām.",
+      "email": "E-pasta adrese (nav obligāta)",
+      "create": "Izveidot uzaicinājuma saiti",
+      "copy": "Kopēt saiti",
+      "once": "Derīga vienu reizi. Derīgums beigsies {when}.",
+      "anyone": "Ikviens, kam ir saite",
+      "expires": "derīgums beigsies {when}",
+      "revoke": "Atsaukt uzaicinājumu",
+      "emailed": "Saite tika nosūtīta arī pa e-pastu."
+    },
+    "users": {
+      "title": "Lietotāji",
+      "admin": "Administrators",
+      "inactive": "Deaktivizēts",
+      "lastSeen": "Pēdējā aktivitāte {when}",
+      "actions": "Darbības: {name}",
+      "resetLink": "Izveidot paroles atiestatīšanas saiti",
+      "resetLinkFor": "Paroles atiestatīšanas saite lietotājam {name}. Nododiet to tālāk; tā darbojas vienu reizi.",
+      "resetOnce": "Derīgums beigsies {when}.",
+      "makeAdmin": "Padarīt par administratoru",
+      "revokeAdmin": "Atņemt administratora tiesības",
+      "deactivate": "Deaktivizēt",
+      "reactivate": "Aktivizēt atkārtoti",
+      "delete": "Dzēst kontu",
+      "deleteTitle": "Vai dzēst lietotāju {name}?",
+      "deleteMessage": "Lietotāja konts, kalendāri un notikumi tiks neatgriezeniski dzēsti.",
+      "resetTotp": "Izslēgt divpakāpju verifikāciju",
+      "resetTotpTitle": "Vai izslēgt divpakāpju verifikāciju lietotājam {name}?",
+      "resetTotpMessage": "Izmantojiet šo, ja lietotājs ir pazaudējis tālruni un atkopšanas kodus. Vēlāk to var iestatīt no jauna.",
+      "twoStep": "Divpakāpju"
+    },
+    "registration": {
+      "title": "Reģistrācija",
+      "label": "Ļaut ikvienam izveidot kontu",
+      "hint": "Ja izslēgts, pievienoties var tikai ar uzaicinājuma saiti."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Lūgt cilvēkiem, kuri pierakstās vai izveido kontu, pierādīt, ka viņi nav roboti. Uz vienoto pierakstīšanos tas neattiecas.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Izslēgta",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (darbojas šajā serverī)"
+      },
+      "hints": {
+        "none": "Ikviens var mēģināt pierakstīties vai reģistrēties bez pārbaudes.",
+        "recaptcha": "Izmantojiet v2 atslēgu ar izvēles rūtiņu „Es neesmu robots”. Google redz katra formas atvērēja adresi un pārlūkprogrammu.",
+        "turnstile": "Cloudflare redz katra formas atvērēja adresi un pārlūkprogrammu.",
+        "hcaptcha": "hCaptcha redz katra formas atvērēja adresi un pārlūkprogrammu.",
+        "altcha": "Īss aprēķins pārlūkprogrammā, ko pārbauda šis serveris. Nav vajadzīgas atslēgas, un nekas netiek nodots trešajām personām."
+      },
+      "placement": "Kad prasīt",
+      "placements": {
+        "login": "Pierakstoties",
+        "registration": "Reģistrējoties",
+        "both": "Abos gadījumos"
+      },
+      "siteKey": "Vietnes atslēga",
+      "secretKey": "Slepenā atslēga",
+      "secretKeyKept": "Slepenā atslēga ir saglabāta. Atstājiet šo lauku tukšu, lai to paturētu.",
+      "test": "Atrisiniet captcha, lai pārbaudītu, vai atslēgas darbojas"
+    },
+    "limits": {
+      "title": "Ierobežojumi",
+      "range": "Ievadiet veselu skaitli no {min} līdz {max}.",
+      "session_days": {
+        "label": "Izrakstīt pēc neaktivitātes (dienām)",
+        "hint": "Cik ilgi lietotāji paliek pierakstīti, neatverot lietotni. Katrs apmeklējums sāk skaitīšanu no jauna."
+      }
+    },
+    "smtp": {
+      "title": "E-pasts",
+      "intro": "Pasta serveris atgādinājumiem, uzaicinājuma saitēm un paroļu atiestatīšanai. Bez tā lietotne nesūta e-pastus.",
+      "host": "Pasta serveris",
+      "hostHint": "Lai izslēgtu e-pastu, atstājiet šo lauku un sūtītāja adresi tukšu.",
+      "security": "Drošība",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nav"
+      },
+      "port": "Ports",
+      "portHint": "Ja tukšs, tiek izmantots izvēlētajai drošībai ierastais ports.",
+      "username": "Lietotājvārds",
+      "password": "Parole",
+      "passwordKept": "Parole ir saglabāta. Atstājiet šo lauku tukšu, lai to paturētu.",
+      "from": "Sūtītāja adrese"
+    },
+    "status": {
+      "title": "Instance",
+      "version": "Versija",
+      "users": "Konti",
+      "email": "E-pasts",
+      "oidc": "Vienotā pierakstīšanās",
+      "passwordLogin": "Pierakstīšanās ar paroli",
+      "yes": "Konfigurēts",
+      "no": "Nav konfigurēts",
+      "on": "Ieslēgta",
+      "off": "Izslēgta",
+      "push": "Push paziņojumi",
+      "testMail": "Nosūtīt testa e-pastu",
+      "testMailSent": "Testa e-pasts ir ceļā uz {email}."
+    }
+  },
+  "theme": {
+    "label": "Motīvs",
+    "system": "Sistēmas",
+    "light": "Gaišs",
+    "dark": "Tumšs"
+  },
+  "views": {
+    "label": "Skats",
+    "month": "Mēnesis",
+    "week": "Nedēļa",
+    "day": "Diena",
+    "agenda": "Grafiks"
+  },
+  "palette": {
+    "red": "Sarkana",
+    "orange": "Oranža",
+    "amber": "Dzintara",
+    "lime": "Dzeltenzaļa",
+    "green": "Zaļa",
+    "teal": "Zilganzaļa",
+    "cyan": "Ciāna",
+    "blue": "Zila",
+    "indigo": "Indigo",
+    "violet": "Violeta",
+    "pink": "Rozā",
+    "brown": "Brūna",
+    "graphite": "Grafīta",
+    "none": "Kalendāra krāsa"
+  },
+  "event": {
+    "noTitle": "(Bez nosaukuma)",
+    "newTitle": "Jauns notikums",
+    "editTitle": "Rediģēt notikumu",
+    "unsavedTitle": "Vai saglabāt izmaiņas?",
+    "unsavedMessage": "Jūs mainījāt šo notikumu. Saglabājiet izmaiņas vai atmetiet tās un aizveriet redaktoru.",
+    "discard": "Atmest",
+    "title": "Nosaukums",
+    "titlePlaceholder": "Pievienojiet nosaukumu",
+    "calendar": "Kalendārs",
+    "allDay": "Visu dienu",
+    "starts": "Sākums",
+    "ends": "Beigas",
+    "lastDay": "Pēdējā diena",
+    "startTime": "Sākuma laiks",
+    "endTime": "Beigu laiks",
+    "endBeforeStart": "Beigas ir pirms sākuma.",
+    "location": "Vieta",
+    "description": "Apraksts",
+    "tags": "Birkas",
+    "moreOptions": "Citas iespējas",
+    "timezone": "Laika josla",
+    "timezoneHint": "Iepriekš norādītie laiki ir šajā joslā. Jauni notikumi izmanto jūsu profila joslu.",
+    "color": "Krāsa",
+    "delete": "Dzēst",
+    "edit": "Rediģēt",
+    "readOnly": "Tikai lasāms",
+    "deleted": "Notikums dzēsts",
+    "moved": "Notikums pārvietots",
+    "moveFailed": "Notikumu neizdevās pārvietot. {reason}"
+  },
+  "calendars": {
+    "new": "Jauns kalendārs",
+    "newTitle": "Jauns kalendārs",
+    "editTitle": "Rediģēt kalendāru",
+    "name": "Nosaukums",
+    "color": "Krāsa",
+    "actions": "Darbības: {name}",
+    "delete": "Dzēst kalendāru",
+    "deleteTitle": "Vai dzēst {name}?",
+    "deleteMessage": "Kalendārs un visi tā notikumi tiks neatgriezeniski dzēsti.",
+    "description": "Izvēlieties kalendāra nosaukumu un krāsu.",
+    "add": "Pievienot kalendāru",
+    "settings": "Iestatījumi",
+    "settingsTitle": "Kalendāra iestatījumi",
+    "defaultReminder": "Noklusējuma atgādinājums",
+    "defaultReminderHint": "Jauniem notikumiem šajā kalendārā sākotnēji ir šis atgādinājums."
+  },
+  "tags": {
+    "empty": "Šeit tiek rādītas birkas, ko pievienojat notikumiem.",
+    "actions": "Darbības: {name}",
+    "edit": "Rediģēt",
+    "editTitle": "Rediģēt birku",
+    "name": "Nosaukums",
+    "color": "Krāsa",
+    "delete": "Dzēst birku",
+    "deleteTitle": "Vai dzēst birku {name}?",
+    "deleteMessage": "Tā tiks noņemta no saviem notikumiem. Notikumi paliks.",
+    "clearFilter": "Rādīt visus notikumus",
+    "remove": "Noņemt {name}",
+    "placeholder": "Pievienot birkas",
+    "createHint": "Nospiediet Enter, lai izveidotu „{name}”",
+    "description": "Izvēlieties birkas nosaukumu un krāsu."
+  },
+  "agenda": {
+    "empty": "Nekas nav gaidāms.",
+    "nothing": "Nav notikumu.",
+    "more": "Vēl {count} | Vēl {count} | Vēl {count}",
+    "moreHint": "Rādīt vēl {count} notikumus | Rādīt vēl {count} notikumu | Rādīt vēl {count} notikumus"
+  },
+  "zone": {
+    "differs": "Šī ierīce ir joslā {device}; jūsu kalendārs rāda {profile}.",
+    "switch": "Izmantot {device}"
+  },
+  "repeat": {
+    "label": "Atkārtot",
+    "preset": {
+      "none": "Neatkārtot",
+      "daily": "Katru dienu",
+      "weekdays": "Katru darbdienu (no pirmdienas līdz piektdienai)",
+      "weekly": "Katru nedēļu: {day}",
+      "monthlyDay": "Katra mēneša {date}. datumā",
+      "monthlyWeekday": "Katru mēnesi: {nth}",
+      "yearly": "Katru gadu: {month}",
+      "custom": "Pielāgots…"
+    },
+    "summary": {
+      "every": {
+        "day": "Ik pēc {n} dienām | Ik pēc {n} dienas | Ik pēc {n} dienām",
+        "week": "Ik pēc {n} nedēļām | Ik pēc {n} nedēļas | Ik pēc {n} nedēļām",
+        "month": "Ik pēc {n} mēnešiem | Ik pēc {n} mēneša | Ik pēc {n} mēnešiem",
+        "year": "Ik pēc {n} gadiem | Ik pēc {n} gada | Ik pēc {n} gadiem"
+      },
+      "onDays": "dienas: {days}",
+      "onMonthDay": "mēneša datums: {days}",
+      "ordinal": {
+        "first": "{day} (pirmā)",
+        "second": "{day} (otrā)",
+        "third": "{day} (trešā)",
+        "fourth": "{day} (ceturtā)",
+        "last": "{day} (pēdējā)"
+      },
+      "count": "{n} reizes | {n} reizi | {n} reizes",
+      "until": "beigu datums: {date}",
+      "more": "ar papildu noteikumiem: {parts}",
+      "raw": "Pielāgots noteikums: {rule}"
+    },
+    "custom": {
+      "every": "Atkārtot ik pēc",
+      "unit": {
+        "DAILY": "dienām | dienas | dienām",
+        "WEEKLY": "nedēļām | nedēļas | nedēļām",
+        "MONTHLY": "mēnešiem | mēneša | mēnešiem",
+        "YEARLY": "gadiem | gada | gadiem"
+      },
+      "on": "Dienas",
+      "ends": "Beidzas",
+      "never": "Nekad",
+      "onDate": "Datumā",
+      "after": "Pēc",
+      "times": "reizēm | reizes | reizēm"
+    },
+    "unsupported": "Šis noteikums ir no cita kalendāra un tiek saglabāts nemainīts, ja vien neizvēlaties citu.",
+    "keep": "Paturēt: {summary}"
+  },
+  "scope": {
+    "editTitle": "Atkārtota notikuma mainīšana",
+    "deleteTitle": "Atkārtota notikuma dzēšana",
+    "moveTitle": "Atkārtota notikuma pārvietošana",
+    "this": "Šis notikums",
+    "following": "Šis un turpmākie notikumi",
+    "all": "Visi notikumi"
+  },
+  "search": {
+    "placeholder": "Meklēt notikumus",
+    "none": "Nav atrasts neviens notikums."
+  },
+  "subscription": {
+    "title": "Abonements",
+    "newTitle": "Abonēt kalendāru",
+    "newDescription": "Pievienojiet kalendāru no adreses, piemēram, svētku dienu kalendāru. Tas ir tikai lasāms un atsvaidzinās pats.",
+    "url": "Kalendāra adrese",
+    "name": "Nosaukums",
+    "nameHint": "Ja atstāts tukšs, tiek izmantots adreses resursdatora nosaukums.",
+    "subscribe": "Abonēt",
+    "added": "Abonēts.",
+    "addedWithError": "Abonēts, bet pirmā atsvaidzināšana neizdevās: {error}",
+    "failed": "Pēdējā atsvaidzināšana neizdevās: {error}",
+    "lastRefresh": "Atsvaidzināts {when}",
+    "never": "Vēl nav atsvaidzināts",
+    "refresh": "Atsvaidzināt tagad",
+    "interval": "Atsvaidzināšana",
+    "minutes": "Ik pēc {n} minūtēm | Ik pēc {n} minūtes | Ik pēc {n} minūtēm",
+    "hours": "Ik pēc {n} stundām | Ik pēc {n} stundas | Ik pēc {n} stundām",
+    "readOnly": "Abonēta kalendāra notikumi ir tikai lasāmi. Izmaiņas nāk no avota.",
+    "hasError": "Pēdējā atsvaidzināšana neizdevās"
+  },
+  "transfer": {
+    "title": "Importēšana un eksportēšana",
+    "description": "Ielādējiet notikumus no .ics faila vai lejupielādējiet šo kalendāru kā šādu failu.",
+    "export": "Eksportēt .ics",
+    "import": "Importēt .ics",
+    "result": "Izveidoti: {created}, atjaunināti: {updated}, izlaisti: {skipped}."
+  },
+  "feed": {
+    "title": "Slepenā adrese",
+    "description": "Pievienojiet šo kalendāru citai kalendāra lietotnei, piemēram, Google kalendāram vai tālrunim. Tur tas ir tikai lasāms.",
+    "on": "Izveidot slepeno adresi",
+    "copy": "Kopēt adresi",
+    "secret": "Ikviens, kam ir šī adrese, var redzēt notikumus. Glabājiet to noslēpumā.",
+    "replace": "Jauna adrese",
+    "replaceTitle": "Vai aizstāt slepeno adresi?",
+    "replaceMessage": "Pašreizējā adrese pārstās darboties. Lietotnēm, kas to izmanto, būs vajadzīga jaunā.",
+    "off": "Izslēgt"
+  },
+  "offline": {
+    "banner": "Jūs esat bezsaistē. Varat lasīt iepriekš ielādēto saturu; izmaiņas nav iespējamas, līdz atjaunosies savienojums."
+  },
+  "pwa": {
+    "updateReady": "Pieejama jauna versija.",
+    "reload": "Pārlādēt"
+  },
+  "reminders": {
+    "label": "Atgādinājumi",
+    "add": "Pievienot atgādinājumu",
+    "custom": "Pielāgots…",
+    "remove": "Noņemt atgādinājumu",
+    "atStart": "Sākumā",
+    "before": {
+      "minutes": "{n} minūtes iepriekš | {n} minūti iepriekš | {n} minūtes iepriekš",
+      "hours": "{n} stundas iepriekš | {n} stundu iepriekš | {n} stundas iepriekš",
+      "days": "{n} dienas iepriekš | {n} dienu iepriekš | {n} dienas iepriekš"
+    },
+    "sameDay": "Notikuma dienā plkst. {time}",
+    "dayBefore": "Dienu iepriekš plkst. {time}",
+    "none": "Nav atgādinājumu",
+    "unit": {
+      "minutes": "minūtes",
+      "hours": "stundas",
+      "days": "dienas"
+    },
+    "beforeWord": "iepriekš",
+    "onTheDay": "Notikuma dienā",
+    "theDayBefore": "Dienu iepriekš",
+    "at": "plkst."
+  },
+  "oidc": {
+    "signIn": "Pierakstīties ar {provider}",
+    "link": "Saistīt {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Neizdevās ielādēt captcha.",
+    "retry": "Mēģināt vēlreiz"
+  }
+}

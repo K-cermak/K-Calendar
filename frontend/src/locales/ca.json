@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Enrere",
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "undo": "Desfés",
+    "save": "Desa",
+    "saved": "S’han desat els canvis",
+    "add": "Afegeix",
+    "done": "Fet",
+    "loading": "S’està carregant…",
+    "noTimezone": "No hi ha cap zona horària que coincideixi."
+  },
+  "home": {
+    "version": "Versió {version}"
+  },
+  "notFound": "Aquesta pàgina no existeix.",
+  "account": {
+    "displayName": "Nom visible",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "passwordHint": "Almenys 10 caràcters.",
+    "menu": "Compte",
+    "signOut": "Tanca la sessió"
+  },
+  "login": {
+    "title": "Inicia la sessió",
+    "submit": "Inicia la sessió",
+    "invalid": "L’adreça electrònica o la contrasenya no són correctes.",
+    "forgot": "Has oblidat la contrasenya? Demana a l’administrador un enllaç per restablir-la.",
+    "noAccount": "Encara no tens compte?",
+    "forgotLink": "Has oblidat la contrasenya?",
+    "resetTitle": "Restableix la contrasenya",
+    "resetIntro": "Introdueix la teva adreça electrònica. Si pertany a un compte, t’enviarem un enllaç per definir una contrasenya nova.",
+    "resetSubmit": "Envia l’enllaç",
+    "resetSent": "Si l’adreça té un compte, l’enllaç ja és de camí. És vàlid durant 24 hores.",
+    "codeTitle": "Verificació en dos passos",
+    "codeHint": "Introdueix el codi de 6 xifres de l’aplicació d’autenticació o un dels teus codis de recuperació.",
+    "code": "Codi",
+    "verify": "Verifica",
+    "invalidCode": "El codi no és correcte."
+  },
+  "setup": {
+    "title": "Configura {name}",
+    "description": "Crea el compte d’administrador. Després podràs convidar altres persones.",
+    "submit": "Crea el compte",
+    "ssoDescription": "Inicia la sessió amb l’inici de sessió únic. El primer compte serà l’administrador."
+  },
+  "invite": {
+    "title": "Has rebut una invitació",
+    "description": "Crea el teu compte per començar.",
+    "submit": "Crea el compte"
+  },
+  "reset": {
+    "title": "Defineix una contrasenya nova",
+    "description": "Per a {email}. Es tancarà la sessió als altres dispositius.",
+    "newPassword": "Contrasenya nova",
+    "submit": "Defineix la contrasenya"
+  },
+  "register": {
+    "title": "Crea un compte",
+    "submit": "Crea el compte",
+    "haveAccount": "Ja tens un compte?"
+  },
+  "errors": {
+    "account_disabled": "Aquest compte s’ha desactivat.",
+    "calendar_for_series": "Mou tota la sèrie a un altre calendari.",
+    "cross_origin": "S’ha rebutjat la sol·licitud: l’aplicació està oberta en una adreça diferent de la que té configurada. Obre-la a la seva adreça configurada.",
+    "display_name_required": "Introdueix un nom visible.",
+    "email_disabled": "El correu electrònic no està configurat en aquest servidor.",
+    "smtp_incomplete": "Omple tant el servidor de correu com l’adreça del remitent, o cap dels dos.",
+    "smtp_host_invalid": "Introdueix el nom del servidor de correu sense espais.",
+    "email_failed": "No s’ha pogut enviar el correu. Comprova la configuració SMTP.",
+    "email_taken": "Ja existeix un compte amb aquesta adreça electrònica.",
+    "file_too_large": "El fitxer ocupa més de 10 MB.",
+    "insufficient_scope": "Aquest testimoni només permet la lectura.",
+    "invalid_code": "El codi no és correcte.",
+    "invalid_date": "Introdueix una data vàlida.",
+    "invalid_datetime": "Introdueix una data i una hora vàlides.",
+    "invalid_email": "Introdueix una adreça electrònica vàlida.",
+    "invalid_endpoint": "L’adreça de notificacions d’aquest navegador no està permesa.",
+    "invalid_ics": "No és un fitxer iCalendar (.ics).",
+    "invalid_link": "Aquest enllaç no és vàlid, ha caducat o ja s’ha fet servir.",
+    "invalid_occurrence": "Aquesta repetició no existeix.",
+    "invalid_order": "No s’ha pogut desar l’ordre.",
+    "invalid_range": "Aquest interval no és vàlid.",
+    "invalid_reminder": "Un recordatori pot ser com a màxim quatre setmanes abans.",
+    "invalid_rrule": "Aquesta repetició no és vàlida.",
+    "invalid_span": "El final ha de ser posterior a l’inici.",
+    "invalid_timezone": "Tria una zona horària de la llista.",
+    "invalid_url": "Introdueix una adreça http, https o webcal.",
+    "last_admin": "La instància ha de mantenir com a mínim un administrador actiu.",
+    "last_calendar": "Has de conservar com a mínim un calendari propi.",
+    "last_login_method": "És l’única manera que tens d’iniciar la sessió.",
+    "login_expired": "L’inici de sessió ha trigat massa. Torna a començar.",
+    "name_required": "Introdueix un nom.",
+    "network": "No s’ha pogut connectar amb el servidor. Comprova la connexió.",
+    "no_password": "Als comptes que fan servir l’inici de sessió únic, la verificació en dos passos la gestiona el mateix inici de sessió únic.",
+    "not_admin": "Només els administradors poden fer això.",
+    "not_found": "Ja no existeix.",
+    "not_subscription": "Aquest calendari no és una subscripció.",
+    "oidc_failed": "L’inici de sessió únic no ha funcionat. Torna-ho a provar.",
+    "oidc_no_account": "Encara no tens cap compte. Demana a un administrador que te’n creï un.",
+    "oidc_taken": "Aquest compte d’inici de sessió únic ja està vinculat a un altre compte.",
+    "password_login_disabled": "Inicia la sessió amb l’inici de sessió únic.",
+    "password_too_short": "Fes servir almenys 10 caràcters.",
+    "range_too_long": "Aquest interval és massa llarg.",
+    "read_only_calendar": "Els esdeveniments d’un calendari subscrit no es poden modificar.",
+    "registration_closed": "El registre està tancat. Demana una invitació a un administrador.",
+    "rule_for_series": "Canvia la repetició de tota la sèrie.",
+    "scope_required": "Tria quins esdeveniments vols canviar.",
+    "self_change": "No pots fer això al teu propi compte.",
+    "setup_done": "Aquesta instància ja està configurada.",
+    "setup_required": "Primer configura la instància.",
+    "tag_exists": "Ja existeix una etiqueta amb aquest nom.",
+    "times_required": "Indica un inici i un final.",
+    "token_not_allowed": "Els testimonis d’API no es poden fer servir per a això.",
+    "too_many_requests": "Massa intents. Torna-ho a provar d’aquí a {seconds} s.",
+    "totp_disabled": "La verificació en dos passos està desactivada.",
+    "totp_enabled": "La verificació en dos passos ja està activada.",
+    "totp_not_started": "Primer comença a configurar la verificació en dos passos.",
+    "totp_unreadable": "La verificació en dos passos no es pot llegir en aquest servidor. Demana a l’administrador que te la desactivi.",
+    "unauthorized": "La sessió ha caducat. Torna a iniciar la sessió.",
+    "unknown": "Alguna cosa no ha funcionat. Torna-ho a provar.",
+    "unsupported_rrule": "Aquesta repetició no és compatible.",
+    "validation_error": "Alguns valors no són vàlids.",
+    "wrong_password": "La contrasenya actual no és correcta.",
+    "wrong_email": "L’adreça electrònica no coincideix amb aquest compte.",
+    "captcha_failed": "Completa la comprovació del captcha.",
+    "captcha_unavailable": "No s’ha pogut connectar amb el servei de captcha. Torna-ho a provar.",
+    "captcha_secret_invalid": "El proveïdor del captcha no accepta aquesta clau secreta.",
+    "captcha_site_key_required": "Introdueix la clau del lloc.",
+    "captcha_secret_key_required": "Introdueix la clau secreta."
+  },
+  "shell": {
+    "openMenu": "Obre el menú",
+    "toggleSidebar": "Mostra o amaga la barra lateral",
+    "today": "Avui",
+    "previous": "Anterior",
+    "next": "Següent",
+    "search": "Cerca",
+    "newEvent": "Esdeveniment nou",
+    "calendars": "Calendaris",
+    "tags": "Etiquetes",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "drawerDescription": "Visualitzacions, calendaris i etiquetes."
+  },
+  "settings": {
+    "title": "Configuració",
+    "profile": {
+      "title": "Perfil",
+      "timezone": "Zona horària",
+      "timezoneHint": "El calendari es mostra en aquesta zona, i els esdeveniments nous la fan servir.",
+      "language": "Llengua",
+      "languageSystem": "La mateixa que el dispositiu",
+      "weekStart": "La setmana comença el",
+      "monday": "Dilluns",
+      "sunday": "Diumenge",
+      "timeFormat": "Format de l’hora",
+      "hours24": "24 hores",
+      "hours12": "12 hores",
+      "defaultView": "Visualització per defecte",
+      "defaultViewHint": "En mode automàtic, es mostra la setmana en pantalles grans i l’agenda al telèfon.",
+      "auto": "Automàtica",
+      "eventTags": "Etiquetes als esdeveniments",
+      "eventTagsHint": "A les visualitzacions de setmana, dia i agenda. Els detalls de l’esdeveniment sempre mostren les etiquetes.",
+      "eventTags_hidden": "Amagades",
+      "eventTags_markers": "Quadrats",
+      "eventTags_names": "Noms",
+      "emailReminders": "Envia també els recordatoris per correu electrònic",
+      "emailRemindersHint": "A {email}, a més de les notificacions."
+    },
+    "workingHours": {
+      "title": "Horari laboral",
+      "show": "Mostra l’horari laboral al calendari",
+      "showHint": "Les hores de fora de l’horari apareixen ombrejades a les visualitzacions de setmana i dia.",
+      "off": "No laborable",
+      "from": "{day}, des de",
+      "to": "{day}, fins a",
+      "remove": "Elimina aquesta franja de {day}",
+      "add": "Afegeix una franja",
+      "invalid": "Cada franja ha d’acabar després de començar, i les franges d’un mateix dia no es poden superposar.",
+      "save": "Desa l’horari laboral"
+    },
+    "security": {
+      "title": "Seguretat"
+    },
+    "password": {
+      "title": "Contrasenya",
+      "current": "Contrasenya actual",
+      "new": "Contrasenya nova",
+      "submit": "Canvia la contrasenya",
+      "changed": "S’ha canviat la contrasenya. S’han tancat les altres sessions."
+    },
+    "sessions": {
+      "title": "Sessions",
+      "current": "Aquest dispositiu",
+      "lastUsed": "Darrer ús: {time}",
+      "signOut": "Tanca la sessió",
+      "signOutOthers": "Tanca la sessió a tots els altres dispositius",
+      "unknown": "Dispositiu desconegut",
+      "sso": "inici de sessió únic"
+    },
+    "device": {
+      "title": "Aquest dispositiu",
+      "intro": "Aquesta configuració només s’aplica a aquest navegador.",
+      "install": "Instal·la l’aplicació",
+      "installed": "L’aplicació està instal·lada en aquest dispositiu.",
+      "iosIntro": "A l’iPhone i l’iPad, afegeix l’aplicació a la pantalla d’inici per instal·lar-la. Les notificacions només funcionen així.",
+      "iosShare": "Toca el botó Comparteix al Safari.",
+      "iosAdd": "Tria Afegeix a la pantalla d’inici.",
+      "installButton": "Instal·la",
+      "browserMenu": "El navegador pot instal·lar l’aplicació des del seu menú, per exemple amb Instal·la l’aplicació o Afegeix a la pantalla d’inici.",
+      "notifications": "Notificacions",
+      "notificationsIntro": "Els recordatoris apareixen com a notificacions a cada dispositiu on les activis.",
+      "iosPush": "A l’iPhone i l’iPad, les notificacions només funcionen quan l’aplicació és a la pantalla d’inici. Afegeix-la com s’indica a continuació, obre-la des d’allà i activa les notificacions.",
+      "noPush": "Aquest navegador no admet notificacions.",
+      "pushDenied": "Les notificacions estan bloquejades per a aquest lloc. Permet-les a la configuració del lloc del navegador i després torna aquí.",
+      "pushOn": "Els recordatoris arriben a aquest dispositiu.",
+      "pushTurnOn": "Activa les notificacions",
+      "pushTurnOff": "Desactiva les notificacions"
+    },
+    "totp": {
+      "title": "Verificació en dos passos",
+      "intro": "Després de la contrasenya, demana un codi d’una aplicació d’autenticació.",
+      "setUp": "Configura",
+      "scan": "Escaneja aquest codi amb l’aplicació d’autenticació.",
+      "qr": "Codi QR per a l’aplicació d’autenticació",
+      "manual": "O introdueix aquesta clau manualment:",
+      "enterCode": "Introdueix el codi de 6 xifres que mostra",
+      "confirm": "Activa",
+      "saveCodes": "Desa aquests codis de recuperació en un lloc segur. Cadascun et permet iniciar la sessió una vegada si perds el telèfon. Només es mostren ara.",
+      "on": "Activada",
+      "codesLeft": "Queda {count} codi de recuperació | Queden {count} codis de recuperació",
+      "codeOrRecovery": "Codi de l’aplicació o codi de recuperació",
+      "renew": "Codis de recuperació nous",
+      "turnOff": "Desactiva"
+    },
+    "sso": {
+      "title": "Inici de sessió únic ({provider})",
+      "isLinked": "El teu compte està vinculat a {provider}. Pots iniciar la sessió amb aquest servei.",
+      "notLinked": "Vincula el teu compte de {provider} per iniciar la sessió amb aquest servei.",
+      "unlink": "Desvincula",
+      "onlyWay": "És l’única manera que tens d’iniciar la sessió, així que no es pot desvincular.",
+      "linked": "S’ha vinculat. Ara pots iniciar la sessió amb l’inici de sessió únic."
+    },
+    "tokens": {
+      "title": "Testimonis d’API",
+      "intro": "Els testimonis permeten que els scripts llegeixin o modifiquin els teus calendaris a través de l’API REST. No poden accedir al teu compte, a la configuració de seguretat ni a l’administració.",
+      "docs": "Llegeix la documentació de l’API.",
+      "name": "Nom",
+      "scope": "Accés",
+      "read": "Lectura",
+      "write": "Lectura i escriptura",
+      "expiry": "Caducitat",
+      "days": "D’aquí a {count} dia | D’aquí a {count} dies",
+      "never": "Mai",
+      "create": "Crea un testimoni",
+      "once": "Copia el testimoni ara. No es tornarà a mostrar.",
+      "expires": "caducitat: {date}",
+      "used": "darrer ús: {date}",
+      "unused": "no s’ha fet servir mai",
+      "revoke": "Revoca",
+      "revokeTitle": "Vols revocar «{name}»?",
+      "revokeMessage": "Els scripts que fan servir aquest testimoni deixaran de funcionar immediatament."
+    },
+    "deleteAccount": {
+      "title": "Suprimeix el compte",
+      "intro": "Suprimeix el teu compte amb tots els calendaris, esdeveniments, etiquetes i recordatoris. Les adreces de calendari que hagis donat a altres aplicacions deixaran de funcionar. Aquesta acció no es pot desfer.",
+      "email": "La teva adreça electrònica",
+      "submit": "Suprimeix el compte",
+      "confirmTitle": "Vols suprimir el teu compte?",
+      "confirmMessage": "Tots els teus calendaris, esdeveniments, etiquetes i recordatoris se suprimiran definitivament.",
+      "lastAdmin": "Ets l’únic administrador. Primer fes administrador algú altre."
+    }
+  },
+  "admin": {
+    "title": "Administració",
+    "invite": {
+      "title": "Convida persones",
+      "description": "Crea un enllaç i passa’l, o introdueix una adreça electrònica per enviar-lo-hi també. Funciona una sola vegada i caduca al cap de 7 dies.",
+      "email": "Adreça electrònica (opcional)",
+      "create": "Crea un enllaç d’invitació",
+      "copy": "Copia l’enllaç",
+      "once": "Funciona una sola vegada. Caduca {when}.",
+      "anyone": "Qualsevol persona amb l’enllaç",
+      "expires": "caduca {when}",
+      "revoke": "Revoca la invitació",
+      "emailed": "L’enllaç també s’ha enviat per correu electrònic."
+    },
+    "users": {
+      "title": "Usuaris",
+      "admin": "Admin",
+      "inactive": "Desactivat",
+      "lastSeen": "Darrera activitat: {when}",
+      "actions": "Accions per a {name}",
+      "resetLink": "Crea un enllaç per restablir la contrasenya",
+      "resetLinkFor": "Enllaç per restablir la contrasenya de {name}. Passa’l; funciona una sola vegada.",
+      "resetOnce": "Caduca {when}.",
+      "makeAdmin": "Fes administrador",
+      "revokeAdmin": "Retira els drets d’administrador",
+      "deactivate": "Desactiva",
+      "reactivate": "Reactiva",
+      "delete": "Suprimeix el compte",
+      "deleteTitle": "Vols suprimir {name}?",
+      "deleteMessage": "El seu compte, els seus calendaris i els seus esdeveniments se suprimiran definitivament.",
+      "resetTotp": "Desactiva la verificació en dos passos",
+      "resetTotpTitle": "Vols desactivar la verificació en dos passos per a {name}?",
+      "resetTotpMessage": "Fes-ho servir si ha perdut el telèfon i els codis de recuperació. La podrà tornar a configurar.",
+      "twoStep": "Dos passos"
+    },
+    "registration": {
+      "title": "Registre",
+      "label": "Permet que qualsevol persona creï un compte",
+      "hint": "Si està desactivat, només es pot crear un compte amb un enllaç d’invitació."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Demana a qui inicia la sessió o crea un compte que demostri que no és un bot. L’inici de sessió únic no es veu afectat.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Desactivat",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (s’executa en aquest servidor)"
+      },
+      "hints": {
+        "none": "Qualsevol persona pot intentar iniciar la sessió o registrar-se sense cap comprovació.",
+        "recaptcha": "Fes servir una clau de casella de selecció v2 «No soc un robot». Google veu l’adreça i el navegador de tothom que obre el formulari.",
+        "turnstile": "Cloudflare veu l’adreça i el navegador de tothom que obre el formulari.",
+        "hcaptcha": "hCaptcha veu l’adreça i el navegador de tothom que obre el formulari.",
+        "altcha": "Un càlcul breu al navegador, comprovat per aquest servidor. No necessita claus i no comunica res a tercers."
+      },
+      "placement": "Quan demanar-ho",
+      "placements": {
+        "login": "Inici de sessió",
+        "registration": "Registre",
+        "both": "Tots dos"
+      },
+      "siteKey": "Clau del lloc",
+      "secretKey": "Clau secreta",
+      "secretKeyKept": "Hi ha una clau secreta desada. Deixa-ho en blanc per mantenir-la.",
+      "test": "Resol el captcha per confirmar que les claus funcionen"
+    },
+    "limits": {
+      "title": "Límits",
+      "range": "Introdueix un nombre enter de {min} a {max}.",
+      "session_days": {
+        "label": "Tanca la sessió després d’un període d’inactivitat (dies)",
+        "hint": "Quant de temps es manté la sessió iniciada sense obrir l’aplicació. Cada visita torna a començar el recompte."
+      }
+    },
+    "smtp": {
+      "title": "Correu electrònic",
+      "intro": "El servidor de correu per als recordatoris, els enllaços d’invitació i el restabliment de contrasenyes. Sense servidor, l’aplicació no envia cap correu.",
+      "host": "Servidor de correu",
+      "hostHint": "Deixa’l buit, juntament amb l’adreça del remitent, per desactivar el correu electrònic.",
+      "security": "Seguretat",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Cap"
+      },
+      "port": "Port",
+      "portHint": "Si és buit, es fa servir el port habitual per a aquesta seguretat.",
+      "username": "Nom d’usuari",
+      "password": "Contrasenya",
+      "passwordKept": "Hi ha una contrasenya desada. Deixa aquest camp buit per conservar-la.",
+      "from": "Adreça del remitent"
+    },
+    "status": {
+      "title": "Instància",
+      "version": "Versió",
+      "users": "Comptes",
+      "email": "Correu electrònic",
+      "oidc": "Inici de sessió únic",
+      "passwordLogin": "Inici de sessió amb contrasenya",
+      "yes": "Configurat",
+      "no": "Sense configurar",
+      "on": "Activat",
+      "off": "Desactivat",
+      "push": "Notificacions push",
+      "testMail": "Envia un correu de prova",
+      "testMailSent": "S’ha enviat un correu de prova a {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Clar",
+    "dark": "Fosc"
+  },
+  "views": {
+    "label": "Visualització",
+    "month": "Mes",
+    "week": "Setmana",
+    "day": "Dia",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Vermell",
+    "orange": "Taronja",
+    "amber": "Ambre",
+    "lime": "Llima",
+    "green": "Verd",
+    "teal": "Verd blavós",
+    "cyan": "Cian",
+    "blue": "Blau",
+    "indigo": "Indi",
+    "violet": "Violeta",
+    "pink": "Rosa",
+    "brown": "Marró",
+    "graphite": "Grafit",
+    "none": "Color del calendari"
+  },
+  "event": {
+    "noTitle": "(Sense títol)",
+    "newTitle": "Esdeveniment nou",
+    "editTitle": "Edita l’esdeveniment",
+    "unsavedTitle": "Vols desar els canvis?",
+    "unsavedMessage": "Has modificat aquest esdeveniment. Desa els canvis, o descarta’ls i tanca l’editor.",
+    "discard": "Descarta",
+    "title": "Títol",
+    "titlePlaceholder": "Afegeix un títol",
+    "calendar": "Calendari",
+    "allDay": "Tot el dia",
+    "starts": "Comença",
+    "ends": "Acaba",
+    "lastDay": "Darrer dia",
+    "startTime": "Hora d’inici",
+    "endTime": "Hora de finalització",
+    "endBeforeStart": "El final és anterior a l’inici.",
+    "location": "Ubicació",
+    "description": "Descripció",
+    "tags": "Etiquetes",
+    "moreOptions": "Més opcions",
+    "timezone": "Zona horària",
+    "timezoneHint": "Les hores de dalt són en aquesta zona. Els esdeveniments nous fan servir la zona del teu perfil.",
+    "color": "Color",
+    "delete": "Suprimeix",
+    "edit": "Edita",
+    "readOnly": "Només lectura",
+    "deleted": "S’ha suprimit l’esdeveniment",
+    "moved": "S’ha mogut l’esdeveniment",
+    "moveFailed": "No s’ha pogut moure l’esdeveniment. {reason}"
+  },
+  "calendars": {
+    "new": "Calendari nou",
+    "newTitle": "Calendari nou",
+    "editTitle": "Edita el calendari",
+    "name": "Nom",
+    "color": "Color",
+    "actions": "Accions per a {name}",
+    "delete": "Suprimeix el calendari",
+    "deleteTitle": "Vols suprimir {name}?",
+    "deleteMessage": "El calendari i tots els seus esdeveniments se suprimiran definitivament.",
+    "description": "Tria un nom i un color per al calendari.",
+    "add": "Afegeix un calendari",
+    "settings": "Configuració",
+    "settingsTitle": "Configuració del calendari",
+    "defaultReminder": "Recordatori per defecte",
+    "defaultReminderHint": "Els esdeveniments nous d’aquest calendari comencen amb aquest recordatori."
+  },
+  "tags": {
+    "empty": "Les etiquetes que afegeixis als esdeveniments apareixeran aquí.",
+    "actions": "Accions per a {name}",
+    "edit": "Edita",
+    "editTitle": "Edita l’etiqueta",
+    "name": "Nom",
+    "color": "Color",
+    "delete": "Suprimeix l’etiqueta",
+    "deleteTitle": "Vols suprimir l’etiqueta {name}?",
+    "deleteMessage": "Es traurà dels seus esdeveniments. Els esdeveniments es conserven.",
+    "clearFilter": "Mostra tots els esdeveniments",
+    "remove": "Treu {name}",
+    "placeholder": "Afegeix etiquetes",
+    "createHint": "Prem Retorn per crear «{name}»",
+    "description": "Tria un nom i un color per a l’etiqueta."
+  },
+  "agenda": {
+    "empty": "No hi ha res properament.",
+    "nothing": "No hi ha esdeveniments.",
+    "more": "+{count} més | +{count} més",
+    "moreHint": "Mostra {count} esdeveniment més | Mostra {count} esdeveniments més"
+  },
+  "zone": {
+    "differs": "Aquest dispositiu és a {device}; el teu calendari mostra {profile}.",
+    "switch": "Fes servir {device}"
+  },
+  "repeat": {
+    "label": "Repetició",
+    "preset": {
+      "none": "No es repeteix",
+      "daily": "Cada dia",
+      "weekdays": "Tots els dies feiners (de dilluns a divendres)",
+      "weekly": "Cada setmana el {day}",
+      "monthlyDay": "Cada mes el dia {date}",
+      "monthlyWeekday": "Cada mes el {nth}",
+      "yearly": "Cada any el {month}",
+      "custom": "Personalitza…"
+    },
+    "summary": {
+      "every": {
+        "day": "Cada dia | Cada {n} dies",
+        "week": "Cada setmana | Cada {n} setmanes",
+        "month": "Cada mes | Cada {n} mesos",
+        "year": "Cada any | Cada {n} anys"
+      },
+      "onDays": "el {days}",
+      "onMonthDay": "el dia {days}",
+      "ordinal": {
+        "first": "primer {day}",
+        "second": "segon {day}",
+        "third": "tercer {day}",
+        "fourth": "quart {day}",
+        "last": "darrer {day}"
+      },
+      "count": "una vegada | {n} vegades",
+      "until": "fins al {date}",
+      "more": "amb {parts}",
+      "raw": "Regla personalitzada: {rule}"
+    },
+    "custom": {
+      "every": "Repeteix cada",
+      "unit": {
+        "DAILY": "dia | dies",
+        "WEEKLY": "setmana | setmanes",
+        "MONTHLY": "mes | mesos",
+        "YEARLY": "any | anys"
+      },
+      "on": "Dies",
+      "ends": "Acaba",
+      "never": "Mai",
+      "onDate": "El",
+      "after": "Després de",
+      "times": "repetició | repeticions"
+    },
+    "unsupported": "Aquesta regla prové d’un altre calendari i es manté tal com és, tret que en triïs una altra.",
+    "keep": "Mantén: {summary}"
+  },
+  "scope": {
+    "editTitle": "Canvia un esdeveniment periòdic",
+    "deleteTitle": "Suprimeix un esdeveniment periòdic",
+    "moveTitle": "Mou un esdeveniment periòdic",
+    "this": "Aquest esdeveniment",
+    "following": "Aquest esdeveniment i els següents",
+    "all": "Tots els esdeveniments"
+  },
+  "search": {
+    "placeholder": "Cerca esdeveniments",
+    "none": "No s’ha trobat cap esdeveniment."
+  },
+  "subscription": {
+    "title": "Subscripció",
+    "newTitle": "Subscriu-te a un calendari",
+    "newDescription": "Afegeix un calendari des d’una adreça, com ara un calendari de festius. És de només lectura i s’actualitza sol.",
+    "url": "Adreça del calendari",
+    "name": "Nom",
+    "nameHint": "Si el deixes buit, es fa servir el nom d’amfitrió de l’adreça.",
+    "subscribe": "Subscriu-t’hi",
+    "added": "S’ha afegit la subscripció.",
+    "addedWithError": "S’ha afegit la subscripció, però la primera actualització ha fallat: {error}",
+    "failed": "La darrera actualització ha fallat: {error}",
+    "lastRefresh": "Darrera actualització: {when}",
+    "never": "Encara no s’ha actualitzat",
+    "refresh": "Actualitza ara",
+    "interval": "Actualització",
+    "minutes": "Cada minut | Cada {n} minuts",
+    "hours": "Cada hora | Cada {n} hores",
+    "readOnly": "Els esdeveniments d’un calendari subscrit són de només lectura. Els canvis vénen de l’origen.",
+    "hasError": "La darrera actualització ha fallat"
+  },
+  "transfer": {
+    "title": "Importació i exportació",
+    "description": "Importa esdeveniments d’un fitxer .ics, o baixa aquest calendari en aquest format.",
+    "export": "Exporta .ics",
+    "import": "Importa .ics",
+    "result": "Creats: {created}; actualitzats: {updated}; omesos: {skipped}."
+  },
+  "feed": {
+    "title": "Adreça secreta",
+    "description": "Afegeix aquest calendari a una altra aplicació de calendari, com ara Google Calendar o la del telèfon. Allà serà de només lectura.",
+    "on": "Crea una adreça secreta",
+    "copy": "Copia l’adreça",
+    "secret": "Qualsevol persona amb aquesta adreça pot veure els esdeveniments. Mantén-la en privat.",
+    "replace": "Adreça nova",
+    "replaceTitle": "Vols substituir l’adreça secreta?",
+    "replaceMessage": "L’adreça actual deixarà de funcionar. Les aplicacions que la fan servir necessitaran la nova.",
+    "off": "Desactiva"
+  },
+  "offline": {
+    "banner": "No tens connexió. Pots consultar el que s’havia carregat abans; no podràs fer canvis fins que tornis a estar en línia."
+  },
+  "pwa": {
+    "updateReady": "Hi ha una versió nova disponible.",
+    "reload": "Torna a carregar"
+  },
+  "reminders": {
+    "label": "Recordatoris",
+    "add": "Afegeix un recordatori",
+    "custom": "Personalitza…",
+    "remove": "Elimina el recordatori",
+    "atStart": "En començar",
+    "before": {
+      "minutes": "{n} minut abans | {n} minuts abans",
+      "hours": "{n} hora abans | {n} hores abans",
+      "days": "{n} dia abans | {n} dies abans"
+    },
+    "sameDay": "El mateix dia a les {time}",
+    "dayBefore": "El dia abans a les {time}",
+    "none": "Cap recordatori",
+    "unit": {
+      "minutes": "minuts",
+      "hours": "hores",
+      "days": "dies"
+    },
+    "beforeWord": "abans",
+    "onTheDay": "El mateix dia",
+    "theDayBefore": "El dia abans",
+    "at": "a les"
+  },
+  "oidc": {
+    "signIn": "Inicia la sessió amb {provider}",
+    "link": "Vincula {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "No s’ha pogut carregar el captcha.",
+    "retry": "Torna-ho a provar"
+  }
+}

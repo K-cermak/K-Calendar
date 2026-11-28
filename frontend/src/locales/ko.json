@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "뒤로",
+    "cancel": "취소",
+    "close": "닫기",
+    "undo": "실행취소",
+    "save": "저장",
+    "saved": "변경사항을 저장했습니다",
+    "add": "추가",
+    "done": "완료",
+    "loading": "불러오는 중…",
+    "noTimezone": "일치하는 시간대가 없습니다."
+  },
+  "home": {
+    "version": "버전 {version}"
+  },
+  "notFound": "존재하지 않는 페이지입니다.",
+  "account": {
+    "displayName": "표시 이름",
+    "email": "이메일",
+    "password": "비밀번호",
+    "passwordHint": "10자 이상.",
+    "menu": "계정",
+    "signOut": "로그아웃"
+  },
+  "login": {
+    "title": "로그인",
+    "submit": "로그인",
+    "invalid": "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
+    "forgot": "비밀번호를 잊으셨나요? 관리자에게 재설정 링크를 요청하세요.",
+    "noAccount": "아직 계정이 없으신가요?",
+    "forgotLink": "비밀번호를 잊으셨나요?",
+    "resetTitle": "비밀번호 재설정",
+    "resetIntro": "이메일 주소를 입력하세요. 해당 주소로 된 계정이 있으면 새 비밀번호를 설정할 수 있는 링크가 발송됩니다.",
+    "resetSubmit": "링크 보내기",
+    "resetSent": "해당 주소로 된 계정이 있으면 링크가 발송됩니다. 링크는 24시간 동안 유효합니다.",
+    "codeTitle": "2단계 인증",
+    "codeHint": "인증 앱에 표시된 6자리 코드 또는 복구 코드 중 하나를 입력하세요.",
+    "code": "코드",
+    "verify": "확인",
+    "invalidCode": "코드가 올바르지 않습니다."
+  },
+  "setup": {
+    "title": "{name} 설정",
+    "description": "관리자 계정을 만드세요. 다른 사용자는 나중에 초대할 수 있습니다.",
+    "submit": "계정 만들기",
+    "ssoDescription": "싱글 사인온으로 로그인하세요. 첫 번째 계정이 관리자가 됩니다."
+  },
+  "invite": {
+    "title": "초대를 받으셨습니다",
+    "description": "계정을 만들어 시작하세요.",
+    "submit": "계정 만들기"
+  },
+  "reset": {
+    "title": "새 비밀번호 설정",
+    "description": "{email} 계정의 비밀번호입니다. 다른 기기에서는 로그아웃됩니다.",
+    "newPassword": "새 비밀번호",
+    "submit": "비밀번호 설정"
+  },
+  "register": {
+    "title": "계정 만들기",
+    "submit": "계정 만들기",
+    "haveAccount": "이미 계정이 있으신가요?"
+  },
+  "errors": {
+    "account_disabled": "이 계정은 비활성화되었습니다.",
+    "calendar_for_series": "반복 일정 전체를 다른 캘린더로 옮기세요.",
+    "cross_origin": "요청이 거부되었습니다. 앱이 설정된 주소와 다른 주소에서 열려 있습니다. 설정된 주소로 앱을 여세요.",
+    "display_name_required": "표시 이름을 입력하세요.",
+    "email_disabled": "이 서버에는 이메일이 설정되어 있지 않습니다.",
+    "smtp_incomplete": "메일 서버와 보내는 사람 주소를 모두 입력하거나 모두 비워 두세요.",
+    "smtp_host_invalid": "메일 서버 이름을 공백 없이 입력하세요.",
+    "email_failed": "이메일을 보낼 수 없습니다. SMTP 설정을 확인하세요.",
+    "email_taken": "이 이메일 주소로 된 계정이 이미 있습니다.",
+    "file_too_large": "파일이 10MB보다 큽니다.",
+    "insufficient_scope": "이 토큰은 읽기만 할 수 있습니다.",
+    "invalid_code": "코드가 올바르지 않습니다.",
+    "invalid_date": "올바른 날짜를 입력하세요.",
+    "invalid_datetime": "올바른 날짜와 시간을 입력하세요.",
+    "invalid_email": "올바른 이메일 주소를 입력하세요.",
+    "invalid_endpoint": "이 브라우저의 푸시 주소는 허용되지 않습니다.",
+    "invalid_ics": "iCalendar(.ics) 파일이 아닙니다.",
+    "invalid_link": "이 링크는 잘못되었거나, 만료되었거나, 이미 사용되었습니다.",
+    "invalid_occurrence": "해당 일정이 존재하지 않습니다.",
+    "invalid_order": "순서를 저장할 수 없습니다.",
+    "invalid_range": "올바르지 않은 기간입니다.",
+    "invalid_reminder": "리마인더는 최대 4주 전까지만 설정할 수 있습니다.",
+    "invalid_rrule": "올바르지 않은 반복 설정입니다.",
+    "invalid_span": "종료는 시작 이후여야 합니다.",
+    "invalid_timezone": "목록에서 시간대를 선택하세요.",
+    "invalid_url": "http, https 또는 webcal 주소를 입력하세요.",
+    "last_admin": "인스턴스에는 활성 관리자가 한 명 이상 있어야 합니다.",
+    "last_calendar": "내 캘린더를 하나 이상 남겨 두어야 합니다.",
+    "last_login_method": "유일한 로그인 방법입니다.",
+    "login_expired": "로그인 시간이 초과되었습니다. 처음부터 다시 시작하세요.",
+    "name_required": "이름을 입력하세요.",
+    "network": "서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요.",
+    "no_password": "싱글 사인온을 사용하는 계정은 싱글 사인온에서 2단계 인증을 제공합니다.",
+    "not_admin": "관리자만 할 수 있는 작업입니다.",
+    "not_found": "더 이상 존재하지 않습니다.",
+    "not_subscription": "이 캘린더는 구독 캘린더가 아닙니다.",
+    "oidc_failed": "싱글 사인온에 실패했습니다. 다시 시도하세요.",
+    "oidc_no_account": "아직 계정이 없습니다. 관리자에게 계정을 만들어 달라고 요청하세요.",
+    "oidc_taken": "해당 싱글 사인온 계정은 이미 다른 계정에 연결되어 있습니다.",
+    "password_login_disabled": "싱글 사인온으로 로그인하세요.",
+    "password_too_short": "10자 이상 입력하세요.",
+    "range_too_long": "기간이 너무 깁니다.",
+    "read_only_calendar": "구독한 캘린더의 일정은 변경할 수 없습니다.",
+    "registration_closed": "가입이 닫혀 있습니다. 관리자에게 초대를 요청하세요.",
+    "rule_for_series": "반복 설정은 반복 일정 전체에 대해 변경하세요.",
+    "scope_required": "변경할 일정을 선택하세요.",
+    "self_change": "본인 계정에는 이 작업을 할 수 없습니다.",
+    "setup_done": "이 인스턴스는 이미 설정되었습니다.",
+    "setup_required": "먼저 인스턴스를 설정하세요.",
+    "tag_exists": "같은 이름의 태그가 이미 있습니다.",
+    "times_required": "시작과 종료를 설정하세요.",
+    "token_not_allowed": "이 작업에는 API 토큰을 사용할 수 없습니다.",
+    "too_many_requests": "시도 횟수가 너무 많습니다. {seconds}초 후에 다시 시도하세요.",
+    "totp_disabled": "2단계 인증이 사용 중지되어 있습니다.",
+    "totp_enabled": "2단계 인증이 이미 사용 중입니다.",
+    "totp_not_started": "먼저 2단계 인증 설정을 시작하세요.",
+    "totp_unreadable": "이 서버에서 2단계 인증 정보를 읽을 수 없습니다. 관리자에게 2단계 인증을 사용 중지해 달라고 요청하세요.",
+    "unauthorized": "세션이 만료되었습니다. 다시 로그인하세요.",
+    "unknown": "문제가 발생했습니다. 다시 시도하세요.",
+    "unsupported_rrule": "지원되지 않는 반복 설정입니다.",
+    "validation_error": "일부 값이 올바르지 않습니다.",
+    "wrong_password": "현재 비밀번호가 올바르지 않습니다.",
+    "wrong_email": "이메일 주소가 이 계정과 일치하지 않습니다.",
+    "captcha_failed": "CAPTCHA 확인을 완료하세요.",
+    "captcha_unavailable": "CAPTCHA 서비스에 연결할 수 없습니다. 다시 시도하세요.",
+    "captcha_secret_invalid": "CAPTCHA 제공업체가 이 비밀 키를 허용하지 않습니다.",
+    "captcha_site_key_required": "사이트 키를 입력하세요.",
+    "captcha_secret_key_required": "비밀 키를 입력하세요."
+  },
+  "shell": {
+    "openMenu": "메뉴 열기",
+    "toggleSidebar": "사이드바 표시/숨기기",
+    "today": "오늘",
+    "previous": "이전",
+    "next": "다음",
+    "search": "검색",
+    "newEvent": "새 일정",
+    "calendars": "캘린더",
+    "tags": "태그",
+    "previousMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "drawerDescription": "보기, 캘린더 및 태그."
+  },
+  "settings": {
+    "title": "설정",
+    "profile": {
+      "title": "프로필",
+      "timezone": "시간대",
+      "timezoneHint": "캘린더가 이 시간대로 표시되며, 새 일정에도 이 시간대가 사용됩니다.",
+      "language": "언어",
+      "languageSystem": "기기 설정과 동일",
+      "weekStart": "한 주의 시작",
+      "monday": "월요일",
+      "sunday": "일요일",
+      "timeFormat": "시간 형식",
+      "hours24": "24시간",
+      "hours12": "12시간",
+      "defaultView": "기본 보기",
+      "defaultViewHint": "자동으로 설정하면 큰 화면에서는 주, 휴대전화에서는 일정 목록으로 표시됩니다.",
+      "auto": "자동",
+      "eventTags": "일정의 태그",
+      "eventTagsHint": "주, 일, 일정 목록 보기에 적용됩니다. 일정 세부정보에는 항상 태그가 표시됩니다.",
+      "eventTags_hidden": "사용 안함",
+      "eventTags_markers": "사각형",
+      "eventTags_names": "이름",
+      "emailReminders": "리마인더를 이메일로도 보내기",
+      "emailRemindersHint": "알림과 함께 {email}(으)로 보냅니다."
+    },
+    "workingHours": {
+      "title": "근무 시간",
+      "show": "캘린더에 근무 시간 표시",
+      "showHint": "주 및 일 보기에서 근무 시간 외의 시간이 음영으로 표시됩니다.",
+      "off": "근무 안 함",
+      "from": "{day}, 시작",
+      "to": "{day}, 종료",
+      "remove": "{day}의 이 시간 삭제",
+      "add": "시간 추가",
+      "invalid": "각 시간은 종료가 시작보다 늦어야 하며, 같은 날의 시간끼리 겹치면 안 됩니다.",
+      "save": "근무 시간 저장"
+    },
+    "security": {
+      "title": "보안"
+    },
+    "password": {
+      "title": "비밀번호",
+      "current": "현재 비밀번호",
+      "new": "새 비밀번호",
+      "submit": "비밀번호 변경",
+      "changed": "비밀번호를 변경했습니다. 다른 세션은 모두 로그아웃되었습니다."
+    },
+    "sessions": {
+      "title": "세션",
+      "current": "이 기기",
+      "lastUsed": "마지막 사용: {time}",
+      "signOut": "로그아웃",
+      "signOutOthers": "다른 모든 기기에서 로그아웃",
+      "unknown": "알 수 없는 기기",
+      "sso": "싱글 사인온"
+    },
+    "device": {
+      "title": "이 기기",
+      "intro": "이 설정은 이 브라우저에만 적용됩니다.",
+      "install": "앱 설치",
+      "installed": "이 기기에 앱이 설치되어 있습니다.",
+      "iosIntro": "iPhone과 iPad에서는 앱을 홈 화면에 추가하여 설치합니다. 알림은 홈 화면에 추가한 앱에서만 작동합니다.",
+      "iosShare": "Safari에서 공유 버튼을 탭하세요.",
+      "iosAdd": "‘홈 화면에 추가’를 선택하세요.",
+      "installButton": "설치",
+      "browserMenu": "브라우저 메뉴에서 앱을 설치할 수 있습니다(예: ‘앱 설치’ 또는 ‘홈 화면에 추가’).",
+      "notifications": "알림",
+      "notificationsIntro": "리마인더는 알림을 켠 모든 기기에 알림으로 표시됩니다.",
+      "iosPush": "iPhone과 iPad에서는 앱을 홈 화면에 추가해야 알림이 작동합니다. 아래 안내에 따라 추가한 다음, 홈 화면에서 앱을 열고 알림을 켜세요.",
+      "noPush": "이 브라우저는 알림을 지원하지 않습니다.",
+      "pushDenied": "이 사이트의 알림이 차단되어 있습니다. 브라우저의 사이트 설정에서 알림을 허용한 다음 다시 돌아오세요.",
+      "pushOn": "이 기기로 리마인더가 전송됩니다.",
+      "pushTurnOn": "알림 켜기",
+      "pushTurnOff": "알림 끄기"
+    },
+    "totp": {
+      "title": "2단계 인증",
+      "intro": "비밀번호를 입력한 후 인증 앱의 코드를 요청합니다.",
+      "setUp": "설정",
+      "scan": "인증 앱으로 이 코드를 스캔하세요.",
+      "qr": "인증 앱용 QR 코드",
+      "manual": "또는 이 키를 직접 입력하세요.",
+      "enterCode": "앱에 표시된 6자리 코드 입력",
+      "confirm": "사용 설정",
+      "saveCodes": "이 복구 코드를 안전한 곳에 보관하세요. 휴대전화를 잃어버린 경우 코드마다 한 번씩 로그인할 수 있습니다. 코드는 지금만 표시됩니다.",
+      "on": "사용",
+      "codesLeft": "남은 복구 코드 {count}개",
+      "codeOrRecovery": "앱의 코드 또는 복구 코드",
+      "renew": "복구 코드 새로 만들기",
+      "turnOff": "사용 중지"
+    },
+    "sso": {
+      "title": "싱글 사인온({provider})",
+      "isLinked": "계정이 {provider}에 연결되어 있습니다. {provider}(으)로 로그인할 수 있습니다.",
+      "notLinked": "{provider} 계정을 연결하면 해당 계정으로 로그인할 수 있습니다.",
+      "unlink": "연결 해제",
+      "onlyWay": "유일한 로그인 방법이므로 연결을 해제할 수 없습니다.",
+      "linked": "연결되었습니다. 이제 싱글 사인온으로 로그인할 수 있습니다."
+    },
+    "tokens": {
+      "title": "API 토큰",
+      "intro": "토큰을 사용하면 스크립트가 REST API를 통해 캘린더를 읽거나 변경할 수 있습니다. 토큰으로는 계정, 보안 설정, 관리 기능에 접근할 수 없습니다.",
+      "docs": "API 문서를 확인하세요.",
+      "name": "이름",
+      "scope": "권한",
+      "read": "읽기",
+      "write": "읽기 및 쓰기",
+      "expiry": "만료",
+      "days": "{count}일 후",
+      "never": "없음",
+      "create": "토큰 만들기",
+      "once": "지금 토큰을 복사하세요. 다시 표시되지 않습니다.",
+      "expires": "만료: {date}",
+      "used": "마지막 사용: {date}",
+      "unused": "사용한 적 없음",
+      "revoke": "폐기",
+      "revokeTitle": "‘{name}’ 토큰을 폐기하시겠습니까?",
+      "revokeMessage": "이 토큰을 사용하는 스크립트는 즉시 작동을 멈춥니다."
+    },
+    "deleteAccount": {
+      "title": "계정 삭제",
+      "intro": "계정과 모든 캘린더, 일정, 태그, 리마인더를 삭제합니다. 다른 앱에 등록한 피드 주소는 더 이상 작동하지 않습니다. 되돌릴 수 없습니다.",
+      "email": "내 이메일 주소",
+      "submit": "계정 삭제",
+      "confirmTitle": "계정을 삭제하시겠습니까?",
+      "confirmMessage": "모든 캘린더, 일정, 태그, 리마인더가 영구적으로 삭제됩니다.",
+      "lastAdmin": "관리자가 나뿐입니다. 먼저 다른 사용자를 관리자로 지정하세요."
+    }
+  },
+  "admin": {
+    "title": "관리",
+    "invite": {
+      "title": "사용자 초대",
+      "description": "링크를 만들어 직접 전달하거나, 이메일 주소를 입력해 해당 주소로도 보내세요. 링크는 한 번만 사용할 수 있으며 7일 후에 만료됩니다.",
+      "email": "이메일 주소(선택사항)",
+      "create": "초대 링크 만들기",
+      "copy": "링크 복사",
+      "once": "한 번만 사용할 수 있습니다. 만료: {when}.",
+      "anyone": "링크가 있는 모든 사용자",
+      "expires": "만료: {when}",
+      "revoke": "초대 취소",
+      "emailed": "링크를 이메일로도 보냈습니다."
+    },
+    "users": {
+      "title": "사용자",
+      "admin": "관리자",
+      "inactive": "비활성화됨",
+      "lastSeen": "마지막 접속: {when}",
+      "actions": "{name} 님에 대한 작업",
+      "resetLink": "비밀번호 재설정 링크 만들기",
+      "resetLinkFor": "{name} 님의 비밀번호 재설정 링크입니다. 직접 전달하세요. 링크는 한 번만 사용할 수 있습니다.",
+      "resetOnce": "만료: {when}.",
+      "makeAdmin": "관리자로 지정",
+      "revokeAdmin": "관리자 권한 해제",
+      "deactivate": "비활성화",
+      "reactivate": "다시 활성화",
+      "delete": "계정 삭제",
+      "deleteTitle": "{name} 님을 삭제하시겠습니까?",
+      "deleteMessage": "이 사용자의 계정, 캘린더, 일정이 영구적으로 삭제됩니다.",
+      "resetTotp": "2단계 인증 사용 중지",
+      "resetTotpTitle": "{name} 님의 2단계 인증을 사용 중지하시겠습니까?",
+      "resetTotpMessage": "사용자가 휴대전화와 복구 코드를 모두 잃어버렸을 때 사용하세요. 나중에 다시 설정할 수 있습니다.",
+      "twoStep": "2단계 인증"
+    },
+    "registration": {
+      "title": "가입",
+      "label": "누구나 계정을 만들 수 있도록 허용",
+      "hint": "사용 중지하면 초대 링크를 통해서만 가입할 수 있습니다."
+    },
+    "captcha": {
+      "title": "CAPTCHA",
+      "description": "로그인하거나 계정을 만드는 사용자에게 봇이 아님을 증명하도록 요청합니다. 싱글 사인온에는 영향을 주지 않습니다.",
+      "provider": "CAPTCHA",
+      "providers": {
+        "none": "사용 안함",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA(이 서버에서 실행)"
+      },
+      "hints": {
+        "none": "누구나 확인 절차 없이 로그인이나 가입을 시도할 수 있습니다.",
+        "recaptcha": "v2 ‘로봇이 아닙니다’ 체크박스용 키를 사용하세요. 양식을 여는 모든 사용자의 IP 주소와 브라우저 정보가 Google에 전달됩니다.",
+        "turnstile": "양식을 여는 모든 사용자의 IP 주소와 브라우저 정보가 Cloudflare에 전달됩니다.",
+        "hcaptcha": "양식을 여는 모든 사용자의 IP 주소와 브라우저 정보가 hCaptcha에 전달됩니다.",
+        "altcha": "브라우저에서 간단한 계산을 하고 이 서버에서 확인합니다. 키가 필요 없으며 제3자에게 정보를 전달하지 않습니다."
+      },
+      "placement": "표시 위치",
+      "placements": {
+        "login": "로그인",
+        "registration": "가입",
+        "both": "모두"
+      },
+      "siteKey": "사이트 키",
+      "secretKey": "비밀 키",
+      "secretKeyKept": "비밀 키가 저장되어 있습니다. 유지하려면 비워 두세요.",
+      "test": "CAPTCHA를 풀어 키가 작동하는지 확인하세요"
+    },
+    "limits": {
+      "title": "제한",
+      "range": "{min}~{max} 사이의 정수를 입력하세요.",
+      "session_days": {
+        "label": "활동이 없을 때 로그아웃까지의 기간(일)",
+        "hint": "앱을 열지 않아도 로그인 상태가 유지되는 기간입니다. 앱을 열 때마다 다시 계산됩니다."
+      }
+    },
+    "smtp": {
+      "title": "이메일",
+      "intro": "리마인더, 초대 링크, 비밀번호 재설정 메일을 보낼 메일 서버입니다. 메일 서버가 없으면 앱에서 이메일을 보내지 않습니다.",
+      "host": "메일 서버",
+      "hostHint": "이 항목과 보내는 사람 주소를 비워 두면 이메일이 꺼집니다.",
+      "security": "보안",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "없음"
+      },
+      "port": "포트",
+      "portHint": "비워 두면 보안 방식에 맞는 기본 포트를 사용합니다.",
+      "username": "사용자 이름",
+      "password": "비밀번호",
+      "passwordKept": "비밀번호가 저장되어 있습니다. 유지하려면 비워 두세요.",
+      "from": "보내는 사람 주소"
+    },
+    "status": {
+      "title": "인스턴스",
+      "version": "버전",
+      "users": "계정 수",
+      "email": "이메일",
+      "oidc": "싱글 사인온",
+      "passwordLogin": "비밀번호 로그인",
+      "yes": "설정됨",
+      "no": "설정 안 됨",
+      "on": "사용",
+      "off": "사용 안함",
+      "push": "푸시 알림",
+      "testMail": "테스트 이메일 보내기",
+      "testMailSent": "{email}(으)로 테스트 이메일을 보냈습니다."
+    }
+  },
+  "theme": {
+    "label": "테마",
+    "system": "시스템",
+    "light": "밝게",
+    "dark": "어둡게"
+  },
+  "views": {
+    "label": "보기",
+    "month": "월",
+    "week": "주",
+    "day": "일",
+    "agenda": "일정 목록"
+  },
+  "palette": {
+    "red": "빨간색",
+    "orange": "주황색",
+    "amber": "호박색",
+    "lime": "라임색",
+    "green": "초록색",
+    "teal": "청록색",
+    "cyan": "하늘색",
+    "blue": "파란색",
+    "indigo": "남색",
+    "violet": "보라색",
+    "pink": "분홍색",
+    "brown": "갈색",
+    "graphite": "흑연색",
+    "none": "캘린더 색상"
+  },
+  "event": {
+    "noTitle": "(제목 없음)",
+    "newTitle": "새 일정",
+    "editTitle": "일정 수정",
+    "unsavedTitle": "변경사항을 저장하시겠습니까?",
+    "unsavedMessage": "이 일정이 변경되었습니다. 변경사항을 저장하거나, 버리고 편집기를 닫으세요.",
+    "discard": "버리기",
+    "title": "제목",
+    "titlePlaceholder": "제목 추가",
+    "calendar": "캘린더",
+    "allDay": "종일",
+    "starts": "시작",
+    "ends": "종료",
+    "lastDay": "마지막 날",
+    "startTime": "시작 시간",
+    "endTime": "종료 시간",
+    "endBeforeStart": "종료가 시작보다 이릅니다.",
+    "location": "위치",
+    "description": "설명",
+    "tags": "태그",
+    "moreOptions": "옵션 더보기",
+    "timezone": "시간대",
+    "timezoneHint": "위의 시간은 이 시간대 기준입니다. 새 일정에는 프로필의 시간대가 사용됩니다.",
+    "color": "색상",
+    "delete": "삭제",
+    "edit": "수정",
+    "readOnly": "읽기 전용",
+    "deleted": "일정을 삭제했습니다",
+    "moved": "일정을 옮겼습니다",
+    "moveFailed": "일정을 옮길 수 없습니다. {reason}"
+  },
+  "calendars": {
+    "new": "새 캘린더",
+    "newTitle": "새 캘린더",
+    "editTitle": "캘린더 수정",
+    "name": "이름",
+    "color": "색상",
+    "actions": "{name}에 대한 작업",
+    "delete": "캘린더 삭제",
+    "deleteTitle": "{name}을(를) 삭제하시겠습니까?",
+    "deleteMessage": "캘린더와 모든 일정이 영구적으로 삭제됩니다.",
+    "description": "캘린더의 이름과 색상을 선택하세요.",
+    "add": "캘린더 추가",
+    "settings": "설정",
+    "settingsTitle": "캘린더 설정",
+    "defaultReminder": "기본 리마인더",
+    "defaultReminderHint": "이 캘린더의 새 일정에는 처음에 이 리마인더가 설정됩니다."
+  },
+  "tags": {
+    "empty": "일정에 추가한 태그가 여기에 표시됩니다.",
+    "actions": "{name}에 대한 작업",
+    "edit": "수정",
+    "editTitle": "태그 수정",
+    "name": "이름",
+    "color": "색상",
+    "delete": "태그 삭제",
+    "deleteTitle": "{name} 태그를 삭제하시겠습니까?",
+    "deleteMessage": "일정에서 태그가 제거됩니다. 일정은 그대로 유지됩니다.",
+    "clearFilter": "모든 일정 표시",
+    "remove": "{name} 제거",
+    "placeholder": "태그 추가",
+    "createHint": "Enter 키를 눌러 ‘{name}’ 만들기",
+    "description": "태그의 이름과 색상을 선택하세요."
+  },
+  "agenda": {
+    "empty": "예정된 일정이 없습니다.",
+    "nothing": "일정이 없습니다.",
+    "more": "{count}개 더보기",
+    "moreHint": "일정 {count}개 더 보기"
+  },
+  "zone": {
+    "differs": "이 기기는 {device} 시간대에 있지만, 캘린더는 {profile} 기준으로 표시됩니다.",
+    "switch": "{device} 사용"
+  },
+  "repeat": {
+    "label": "반복",
+    "preset": {
+      "none": "반복 안함",
+      "daily": "매일",
+      "weekdays": "주중 매일(월~금)",
+      "weekly": "매주 {day}",
+      "monthlyDay": "매월 {date}일",
+      "monthlyWeekday": "매월 {nth}",
+      "yearly": "매년 {month}",
+      "custom": "맞춤…"
+    },
+    "summary": {
+      "every": {
+        "day": "{n}일마다",
+        "week": "{n}주마다",
+        "month": "{n}개월마다",
+        "year": "{n}년마다"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "{days}일",
+      "ordinal": {
+        "first": "첫 번째 {day}",
+        "second": "두 번째 {day}",
+        "third": "세 번째 {day}",
+        "fourth": "네 번째 {day}",
+        "last": "마지막 {day}"
+      },
+      "count": "{n}회",
+      "until": "{date}까지",
+      "more": "추가 조건: {parts}",
+      "raw": "맞춤 규칙: {rule}"
+    },
+    "custom": {
+      "every": "반복 주기",
+      "unit": {
+        "DAILY": "일",
+        "WEEKLY": "주",
+        "MONTHLY": "개월",
+        "YEARLY": "년"
+      },
+      "on": "반복 요일",
+      "ends": "종료",
+      "never": "없음",
+      "onDate": "날짜",
+      "after": "횟수",
+      "times": "회"
+    },
+    "unsupported": "다른 캘린더에서 만든 규칙입니다. 다른 규칙을 선택하지 않으면 그대로 유지됩니다.",
+    "keep": "유지: {summary}"
+  },
+  "scope": {
+    "editTitle": "반복 일정 변경",
+    "deleteTitle": "반복 일정 삭제",
+    "moveTitle": "반복 일정 옮기기",
+    "this": "이 일정",
+    "following": "이 일정 및 향후 일정",
+    "all": "모든 일정"
+  },
+  "search": {
+    "placeholder": "일정 검색",
+    "none": "일정을 찾을 수 없습니다."
+  },
+  "subscription": {
+    "title": "구독",
+    "newTitle": "캘린더 구독",
+    "newDescription": "공휴일 캘린더처럼 주소로 제공되는 캘린더를 추가합니다. 읽기 전용이며 자동으로 새로고침됩니다.",
+    "url": "캘린더 주소",
+    "name": "이름",
+    "nameHint": "비워 두면 주소의 호스트 이름이 사용됩니다.",
+    "subscribe": "구독",
+    "added": "구독했습니다.",
+    "addedWithError": "구독했지만 첫 새로고침에 실패했습니다: {error}",
+    "failed": "마지막 새로고침에 실패했습니다: {error}",
+    "lastRefresh": "마지막 새로고침: {when}",
+    "never": "아직 새로고침하지 않음",
+    "refresh": "지금 새로고침",
+    "interval": "새로고침 주기",
+    "minutes": "{n}분마다",
+    "hours": "{n}시간마다",
+    "readOnly": "구독한 캘린더의 일정은 읽기 전용입니다. 변경사항은 원본에서 반영됩니다.",
+    "hasError": "마지막 새로고침에 실패했습니다"
+  },
+  "transfer": {
+    "title": "가져오기 및 내보내기",
+    "description": ".ics 파일에서 일정을 가져오거나, 이 캘린더를 .ics 파일로 다운로드하세요.",
+    "export": ".ics 내보내기",
+    "import": ".ics 가져오기",
+    "result": "{created}개 생성, {updated}개 업데이트, {skipped}개 건너뜀."
+  },
+  "feed": {
+    "title": "비공개 주소",
+    "description": "이 캘린더를 Google 캘린더나 휴대전화 등 다른 캘린더 앱에 추가할 수 있습니다. 추가한 앱에서는 읽기 전용입니다.",
+    "on": "비공개 주소 만들기",
+    "copy": "주소 복사",
+    "secret": "이 주소를 아는 사람은 누구나 일정을 볼 수 있습니다. 다른 사람에게 알리지 마세요.",
+    "replace": "새 주소",
+    "replaceTitle": "비공개 주소를 바꾸시겠습니까?",
+    "replaceMessage": "현재 주소는 더 이상 작동하지 않습니다. 이 주소를 사용하는 앱에는 새 주소가 필요합니다.",
+    "off": "사용 중지"
+  },
+  "offline": {
+    "banner": "오프라인 상태입니다. 이전에 불러온 내용은 볼 수 있지만, 다시 온라인 상태가 될 때까지 변경할 수 없습니다."
+  },
+  "pwa": {
+    "updateReady": "새 버전이 있습니다.",
+    "reload": "새로고침"
+  },
+  "reminders": {
+    "label": "리마인더",
+    "add": "리마인더 추가",
+    "custom": "맞춤…",
+    "remove": "리마인더 삭제",
+    "atStart": "시작 시",
+    "before": {
+      "minutes": "{n}분 전",
+      "hours": "{n}시간 전",
+      "days": "{n}일 전"
+    },
+    "sameDay": "당일 {time}",
+    "dayBefore": "전날 {time}",
+    "none": "리마인더 없음",
+    "unit": {
+      "minutes": "분",
+      "hours": "시간",
+      "days": "일"
+    },
+    "beforeWord": "전",
+    "onTheDay": "당일",
+    "theDayBefore": "전날",
+    "at": "시각"
+  },
+  "oidc": {
+    "signIn": "{provider}(으)로 로그인",
+    "link": "{provider} 연결"
+  },
+  "captcha": {
+    "title": "CAPTCHA",
+    "failed": "CAPTCHA를 불러올 수 없습니다.",
+    "retry": "다시 시도"
+  }
+}

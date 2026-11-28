@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useMe } from '@/api/session'
 import { formatDate, parseDate } from '@/dates'
 import {
   PRESETS,
@@ -26,8 +25,7 @@ const props = defineProps<{ startDate: string; allDay: boolean }>()
 const rule = defineModel<string | null>({ required: true })
 
 const i18n = useI18n()
-const me = useMe()
-const locale = computed(() => me.value?.locale ?? 'en')
+const locale = computed(() => i18n.locale.value)
 const start = computed(() => parseDate(props.startDate))
 
 // Monday 2024-01-01 gives every weekday its own name in the user's language.

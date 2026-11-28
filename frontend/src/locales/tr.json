@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Geri",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "undo": "Geri al",
+    "save": "Kaydet",
+    "saved": "Değişiklikler kaydedildi",
+    "add": "Ekle",
+    "done": "Bitti",
+    "loading": "Yükleniyor…",
+    "noTimezone": "Eşleşen saat dilimi yok."
+  },
+  "home": {
+    "version": "Sürüm {version}"
+  },
+  "notFound": "Bu sayfa mevcut değil.",
+  "account": {
+    "displayName": "Görünen ad",
+    "email": "E-posta",
+    "password": "Şifre",
+    "passwordHint": "En az 10 karakter.",
+    "menu": "Hesap",
+    "signOut": "Oturumu kapat"
+  },
+  "login": {
+    "title": "Oturum açın",
+    "submit": "Oturum aç",
+    "invalid": "E-posta adresi veya şifre yanlış.",
+    "forgot": "Şifrenizi mi unuttunuz? Yöneticinizden bir sıfırlama bağlantısı isteyin.",
+    "noAccount": "Hesabınız yok mu?",
+    "forgotLink": "Şifrenizi mi unuttunuz?",
+    "resetTitle": "Şifrenizi sıfırlayın",
+    "resetIntro": "E-posta adresinizi girin. Adres bir hesaba aitse yeni şifre belirlemeniz için bir bağlantı gönderilecek.",
+    "resetSubmit": "Bağlantıyı gönder",
+    "resetSent": "Bu adrese ait bir hesap varsa bağlantı gönderildi. Bağlantı 24 saat geçerlidir.",
+    "codeTitle": "İki adımlı doğrulama",
+    "codeHint": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu veya kurtarma kodlarınızdan birini girin.",
+    "code": "Kod",
+    "verify": "Doğrula",
+    "invalidCode": "Kod yanlış."
+  },
+  "setup": {
+    "title": "{name} kurulumu",
+    "description": "Yönetici hesabını oluşturun. Diğer kişileri daha sonra davet edebilirsiniz.",
+    "submit": "Hesap oluştur",
+    "ssoDescription": "SSO ile oturum açın. İlk hesap yönetici olur."
+  },
+  "invite": {
+    "title": "Davet edildiniz",
+    "description": "Başlamak için hesabınızı oluşturun.",
+    "submit": "Hesap oluştur"
+  },
+  "reset": {
+    "title": "Yeni şifre belirleyin",
+    "description": "Hesap: {email}. Diğer cihazlarınızdaki oturumlarınız kapatılacak.",
+    "newPassword": "Yeni şifre",
+    "submit": "Şifreyi belirle"
+  },
+  "register": {
+    "title": "Hesap oluşturun",
+    "submit": "Hesap oluştur",
+    "haveAccount": "Zaten hesabınız var mı?"
+  },
+  "errors": {
+    "account_disabled": "Bu hesap devre dışı bırakıldı.",
+    "calendar_for_series": "Serinin tamamını başka bir takvime taşıyın.",
+    "cross_origin": "İstek reddedildi: uygulama, yapılandırıldığı adresten farklı bir adreste açık. Uygulamayı yapılandırılmış adresinde açın.",
+    "display_name_required": "Bir görünen ad girin.",
+    "email_disabled": "Bu sunucuda e-posta ayarlanmamış.",
+    "smtp_incomplete": "Posta sunucusunu ve gönderen adresini birlikte doldurun ya da ikisini de boş bırakın.",
+    "smtp_host_invalid": "Posta sunucusunun adını boşluk olmadan girin.",
+    "email_failed": "E-posta gönderilemedi. SMTP ayarlarını kontrol edin.",
+    "email_taken": "Bu e-posta adresine sahip bir hesap zaten var.",
+    "file_too_large": "Dosya 10 MB'tan büyük.",
+    "insufficient_scope": "Bu token yalnızca okuma yapabilir.",
+    "invalid_code": "Kod yanlış.",
+    "invalid_date": "Geçerli bir tarih girin.",
+    "invalid_datetime": "Geçerli bir tarih ve saat girin.",
+    "invalid_email": "Geçerli bir e-posta adresi girin.",
+    "invalid_endpoint": "Bu tarayıcının anlık bildirim adresine izin verilmiyor.",
+    "invalid_ics": "Bu bir iCalendar (.ics) dosyası değil.",
+    "invalid_link": "Bu bağlantı geçersiz, süresi dolmuş veya daha önce kullanılmış.",
+    "invalid_occurrence": "Etkinliğin bu tekrarı mevcut değil.",
+    "invalid_order": "Sıralama kaydedilemedi.",
+    "invalid_range": "Bu aralık geçerli değil.",
+    "invalid_reminder": "Hatırlatıcı en fazla dört hafta önceye ayarlanabilir.",
+    "invalid_rrule": "Bu tekrarlama kuralı geçerli değil.",
+    "invalid_span": "Bitiş, başlangıçtan sonra olmalıdır.",
+    "invalid_timezone": "Listeden bir saat dilimi seçin.",
+    "invalid_url": "Bir http, https veya webcal adresi girin.",
+    "last_admin": "Sunucuda en az bir etkin yönetici kalmalıdır.",
+    "last_calendar": "Size ait en az bir takvim kalmalıdır.",
+    "last_login_method": "Bu, oturum açmanızın tek yolu.",
+    "login_expired": "Oturum açma çok uzun sürdü. Baştan başlayın.",
+    "name_required": "Bir ad girin.",
+    "network": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.",
+    "no_password": "SSO kullanan hesaplarda iki adımlı doğrulamayı SSO sağlayıcısı yönetir.",
+    "not_admin": "Bunu yalnızca yöneticiler yapabilir.",
+    "not_found": "Bu artık mevcut değil.",
+    "not_subscription": "Bu takvim bir abonelik değil.",
+    "oidc_failed": "SSO ile oturum açılamadı. Tekrar deneyin.",
+    "oidc_no_account": "Henüz sizin için bir hesap yok. Bir yöneticiden hesap oluşturmasını isteyin.",
+    "oidc_taken": "Bu SSO hesabı zaten başka bir hesaba bağlı.",
+    "password_login_disabled": "SSO ile oturum açın.",
+    "password_too_short": "En az 10 karakter kullanın.",
+    "range_too_long": "Bu aralık çok uzun.",
+    "read_only_calendar": "Abone olunan bir takvimdeki etkinlikler değiştirilemez.",
+    "registration_closed": "Kayıtlar kapalı. Bir yöneticiden davet isteyin.",
+    "rule_for_series": "Tekrarlamayı serinin tamamı için değiştirin.",
+    "scope_required": "Hangi etkinliklerin değiştirileceğini seçin.",
+    "self_change": "Bunu kendi hesabınıza uygulayamazsınız.",
+    "setup_done": "Bu sunucunun kurulumu zaten yapılmış.",
+    "setup_required": "Önce sunucunun kurulumunu yapın.",
+    "tag_exists": "Bu ada sahip bir etiket zaten var.",
+    "times_required": "Bir başlangıç ve bitiş belirleyin.",
+    "token_not_allowed": "API token'ları bunun için kullanılamaz.",
+    "too_many_requests": "Çok fazla deneme yapıldı. {seconds} sn sonra tekrar deneyin.",
+    "totp_disabled": "İki adımlı doğrulama kapalı.",
+    "totp_enabled": "İki adımlı doğrulama zaten açık.",
+    "totp_not_started": "Önce iki adımlı doğrulama kurulumunu başlatın.",
+    "totp_unreadable": "İki adımlı doğrulama bu sunucuda okunamıyor. Yöneticinizden sizin için kapatmasını isteyin.",
+    "unauthorized": "Oturumunuz sona erdi. Tekrar oturum açın.",
+    "unknown": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "unsupported_rrule": "Bu tekrarlama desteklenmiyor.",
+    "validation_error": "Değerlerin bazıları geçerli değil.",
+    "wrong_password": "Mevcut şifre yanlış.",
+    "wrong_email": "E-posta adresi bu hesapla eşleşmiyor.",
+    "captcha_failed": "Captcha doğrulamasını tamamlayın.",
+    "captcha_unavailable": "Captcha hizmetine ulaşılamadı. Tekrar deneyin.",
+    "captcha_secret_invalid": "Captcha sağlayıcısı bu gizli anahtarı kabul etmiyor.",
+    "captcha_site_key_required": "Site anahtarını girin.",
+    "captcha_secret_key_required": "Gizli anahtarı girin."
+  },
+  "shell": {
+    "openMenu": "Menüyü aç",
+    "toggleSidebar": "Kenar çubuğunu göster veya gizle",
+    "today": "Bugün",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "search": "Ara",
+    "newEvent": "Yeni etkinlik",
+    "calendars": "Takvimler",
+    "tags": "Etiketler",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "drawerDescription": "Görünümler, takvimler ve etiketler."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Saat dilimi",
+      "timezoneHint": "Takviminiz bu saat diliminde gösterilir ve yeni etkinlikler bu dilimi kullanır.",
+      "language": "Dil",
+      "languageSystem": "Cihazla aynı",
+      "weekStart": "Haftanın ilk günü",
+      "monday": "Pazartesi",
+      "sunday": "Pazar",
+      "timeFormat": "Saat biçimi",
+      "hours24": "24 saat",
+      "hours12": "12 saat",
+      "defaultView": "Varsayılan görünüm",
+      "defaultViewHint": "Otomatik seçenek büyük ekranda haftayı, telefonda programı gösterir.",
+      "auto": "Otomatik",
+      "eventTags": "Etkinliklerdeki etiketler",
+      "eventTagsHint": "Hafta, gün ve program görünümlerinde. Etkinlik ayrıntılarında etiketler her zaman listelenir.",
+      "eventTags_hidden": "Kapalı",
+      "eventTags_markers": "Kareler",
+      "eventTags_names": "Adlar",
+      "emailReminders": "Hatırlatıcıları e-postayla da gönder",
+      "emailRemindersHint": "Bildirimlere ek olarak {email} adresine."
+    },
+    "workingHours": {
+      "title": "Çalışma saatleri",
+      "show": "Çalışma saatlerini takvimde göster",
+      "showHint": "Bu saatlerin dışındaki zaman, hafta ve gün görünümlerinde gölgeli gösterilir.",
+      "off": "Çalışılmıyor",
+      "from": "{day}, başlangıç",
+      "to": "{day}, bitiş",
+      "remove": "{day} için bu aralığı kaldır",
+      "add": "Aralık ekle",
+      "invalid": "Her aralık başladıktan sonra bitmeli ve aynı günün aralıkları çakışmamalıdır.",
+      "save": "Çalışma saatlerini kaydet"
+    },
+    "security": {
+      "title": "Güvenlik"
+    },
+    "password": {
+      "title": "Şifre",
+      "current": "Mevcut şifre",
+      "new": "Yeni şifre",
+      "submit": "Şifreyi değiştir",
+      "changed": "Şifre değiştirildi. Diğer oturumlarınız kapatıldı."
+    },
+    "sessions": {
+      "title": "Oturumlar",
+      "current": "Bu cihaz",
+      "lastUsed": "Son kullanım: {time}",
+      "signOut": "Oturumu kapat",
+      "signOutOthers": "Diğer tüm oturumları kapat",
+      "unknown": "Bilinmeyen cihaz",
+      "sso": "SSO"
+    },
+    "device": {
+      "title": "Bu cihaz",
+      "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
+      "install": "Uygulamayı yükle",
+      "installed": "Uygulama bu cihazda yüklü.",
+      "iosIntro": "iPhone ve iPad'de uygulamayı yüklemek için Ana Ekran'a ekleyin. Bildirimler yalnızca orada çalışır.",
+      "iosShare": "Safari'de Paylaş düğmesine dokunun.",
+      "iosAdd": "Ana Ekrana Ekle'yi seçin.",
+      "installButton": "Yükle",
+      "browserMenu": "Tarayıcınız uygulamayı kendi menüsünden yükleyebilir; örneğin Uygulamayı yükle veya Ana ekrana ekle seçeneğiyle.",
+      "notifications": "Bildirimler",
+      "notificationsIntro": "Hatırlatıcılar, bildirimleri açtığınız her cihazda bildirim olarak görünür.",
+      "iosPush": "iPhone ve iPad'de bildirimler yalnızca uygulama Ana Ekran'dayken çalışır. Aşağıda gösterildiği gibi ekleyin, oradan açın ve bildirimleri açın.",
+      "noPush": "Bu tarayıcı bildirimleri desteklemiyor.",
+      "pushDenied": "Bu site için bildirimler engellendi. Tarayıcının site ayarlarından izin verin, ardından geri gelin.",
+      "pushOn": "Hatırlatıcılar bu cihaza gelir.",
+      "pushTurnOn": "Bildirimleri aç",
+      "pushTurnOff": "Bildirimleri kapat"
+    },
+    "totp": {
+      "title": "İki adımlı doğrulama",
+      "intro": "Şifrenizden sonra kimlik doğrulama uygulamasından bir kod ister.",
+      "setUp": "Kur",
+      "scan": "Bu kodu kimlik doğrulama uygulamanızla tarayın.",
+      "qr": "Kimlik doğrulama uygulaması için QR kodu",
+      "manual": "Veya bu anahtarı elle girin:",
+      "enterCode": "Uygulamanın gösterdiği 6 haneli kodu girin",
+      "confirm": "Aç",
+      "saveCodes": "Bu kurtarma kodlarını güvenli bir yere kaydedin. Telefonunuzu kaybederseniz her biriyle bir kez oturum açabilirsiniz. Kodlar yalnızca şimdi gösterilir.",
+      "on": "Açık",
+      "codesLeft": "{count} kurtarma kodu kaldı | {count} kurtarma kodu kaldı",
+      "codeOrRecovery": "Uygulamadaki kod veya bir kurtarma kodu",
+      "renew": "Yeni kurtarma kodları",
+      "turnOff": "Kapat"
+    },
+    "sso": {
+      "title": "Çoklu oturum açma ({provider})",
+      "isLinked": "Hesabınız {provider} ile bağlantılı. Bu hesapla oturum açabilirsiniz.",
+      "notLinked": "Oturum açmak için {provider} hesabınızı bağlayın.",
+      "unlink": "Bağlantıyı kaldır",
+      "onlyWay": "Bu, oturum açmanızın tek yolu olduğundan bağlantısı kaldırılamaz.",
+      "linked": "Bağlandı. Artık SSO ile oturum açabilirsiniz."
+    },
+    "tokens": {
+      "title": "API token'ları",
+      "intro": "Token'lar, betiklerin REST API üzerinden takvimlerinizi okumasına veya değiştirmesine olanak tanır. Hesabınıza, güvenlik ayarlarınıza veya yönetim bölümüne erişemezler.",
+      "docs": "API belgelerini okuyun.",
+      "name": "Ad",
+      "scope": "Erişim",
+      "read": "Okuma",
+      "write": "Okuma ve yazma",
+      "expiry": "Sona erme",
+      "days": "{count} gün sonra | {count} gün sonra",
+      "never": "Hiçbir zaman",
+      "create": "Token oluştur",
+      "once": "Token'ı şimdi kopyalayın. Tekrar gösterilmeyecek.",
+      "expires": "son geçerlilik: {date}",
+      "used": "son kullanım: {date}",
+      "unused": "hiç kullanılmadı",
+      "revoke": "İptal et",
+      "revokeTitle": "“{name}” iptal edilsin mi?",
+      "revokeMessage": "Bu token'ı kullanan betikler hemen çalışmayı durdurur."
+    },
+    "deleteAccount": {
+      "title": "Hesabı sil",
+      "intro": "Hesabınızı tüm takvimleriniz, etkinlikleriniz, etiketleriniz ve hatırlatıcılarınızla birlikte siler. Diğer uygulamalara verdiğiniz gizli adresler çalışmayı durdurur. Bu işlem geri alınamaz.",
+      "email": "E-posta adresiniz",
+      "submit": "Hesabı sil",
+      "confirmTitle": "Hesabınız silinsin mi?",
+      "confirmMessage": "Tüm takvimleriniz, etkinlikleriniz, etiketleriniz ve hatırlatıcılarınız kalıcı olarak silinecek.",
+      "lastAdmin": "Tek yönetici sizsiniz. Önce başka birini yönetici yapın."
+    }
+  },
+  "admin": {
+    "title": "Yönetim",
+    "invite": {
+      "title": "Kişileri davet edin",
+      "description": "Bir bağlantı oluşturup iletin veya bağlantının oraya da gönderilmesi için bir e-posta adresi girin. Bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
+      "email": "E-posta adresi (isteğe bağlı)",
+      "create": "Davet bağlantısı oluştur",
+      "copy": "Bağlantıyı kopyala",
+      "once": "Bir kez çalışır. Son geçerlilik: {when}.",
+      "anyone": "Bağlantıya sahip herkes",
+      "expires": "son geçerlilik: {when}",
+      "revoke": "Daveti iptal et",
+      "emailed": "Bağlantı e-postayla da gönderildi."
+    },
+    "users": {
+      "title": "Kullanıcılar",
+      "admin": "Yönetici",
+      "inactive": "Devre dışı",
+      "lastSeen": "Son görülme: {when}",
+      "actions": "{name} için işlemler",
+      "resetLink": "Şifre sıfırlama bağlantısı oluştur",
+      "resetLinkFor": "{name} için şifre sıfırlama bağlantısı. Kişiye iletin; bağlantı bir kez çalışır.",
+      "resetOnce": "Son geçerlilik: {when}.",
+      "makeAdmin": "Yönetici yap",
+      "revokeAdmin": "Yönetici yetkilerini kaldır",
+      "deactivate": "Devre dışı bırak",
+      "reactivate": "Yeniden etkinleştir",
+      "delete": "Hesabı sil",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteMessage": "Kullanıcının hesabı, takvimleri ve etkinlikleri kalıcı olarak silinir.",
+      "resetTotp": "İki adımlı doğrulamayı kapat",
+      "resetTotpTitle": "{name} için iki adımlı doğrulama kapatılsın mı?",
+      "resetTotpMessage": "Kullanıcı telefonunu ve kurtarma kodlarını kaybettiyse bunu kullanın. Doğrulamayı daha sonra yeniden kurabilir.",
+      "twoStep": "İki adım"
+    },
+    "registration": {
+      "title": "Kayıt",
+      "label": "Herkesin hesap oluşturmasına izin ver",
+      "hint": "Kapalıyken kişiler yalnızca davet bağlantısıyla kaydolabilir."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Oturum açan veya hesap oluşturan kişilerden bot olmadıklarını kanıtlamalarını isteyin. SSO ile oturum açma bundan etkilenmez.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Kapalı",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (bu sunucuda çalışır)"
+      },
+      "hints": {
+        "none": "Herkes herhangi bir kontrol olmadan oturum açmayı veya kaydolmayı deneyebilir.",
+        "recaptcha": "v2 “Ben robot değilim” onay kutusu anahtarı kullanın. Google, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "turnstile": "Cloudflare, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "hcaptcha": "hCaptcha, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "altcha": "Tarayıcıda yapılan ve bu sunucu tarafından kontrol edilen kısa bir hesaplama. Anahtar gerektirmez ve üçüncü taraflara bilgi göndermez."
+      },
+      "placement": "Nerede sorulsun",
+      "placements": {
+        "login": "Oturum açma",
+        "registration": "Kayıt",
+        "both": "Her ikisi"
+      },
+      "siteKey": "Site anahtarı",
+      "secretKey": "Gizli anahtar",
+      "secretKeyKept": "Kayıtlı bir gizli anahtar var. Korumak için bu alanı boş bırakın.",
+      "test": "Anahtarların çalıştığını doğrulamak için captcha'yı çözün"
+    },
+    "limits": {
+      "title": "Sınırlar",
+      "range": "{min} ile {max} arasında bir tam sayı girin.",
+      "session_days": {
+        "label": "Hareketsizlik sonrası oturumu kapatma süresi (gün)",
+        "hint": "Kişilerin uygulamayı açmadan ne kadar süre oturumunun açık kalacağı. Her ziyaret bu süreyi sıfırlar."
+      }
+    },
+    "smtp": {
+      "title": "E-posta",
+      "intro": "Hatırlatıcılar, davet bağlantıları ve şifre sıfırlamaları için posta sunucusu. Posta sunucusu olmadan uygulama e-posta göndermez.",
+      "host": "Posta sunucusu",
+      "hostHint": "E-postayı kapatmak için bunu ve gönderen adresini boş bırakın.",
+      "security": "Güvenlik",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Yok"
+      },
+      "port": "Bağlantı noktası",
+      "portHint": "Boş bırakılırsa seçilen güvenlik için olağan bağlantı noktası kullanılır.",
+      "username": "Kullanıcı adı",
+      "password": "Şifre",
+      "passwordKept": "Kayıtlı bir şifre var. Korumak için bu alanı boş bırakın.",
+      "from": "Gönderen adresi"
+    },
+    "status": {
+      "title": "Sunucu",
+      "version": "Sürüm",
+      "users": "Hesaplar",
+      "email": "E-posta",
+      "oidc": "Çoklu oturum açma (SSO)",
+      "passwordLogin": "Şifreyle oturum açma",
+      "yes": "Yapılandırıldı",
+      "no": "Yapılandırılmadı",
+      "on": "Açık",
+      "off": "Kapalı",
+      "push": "Anlık bildirimler",
+      "testMail": "Test e-postası gönder",
+      "testMailSent": "{email} adresine bir test e-postası gönderildi."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "views": {
+    "label": "Görünüm",
+    "month": "Ay",
+    "week": "Hafta",
+    "day": "Gün",
+    "agenda": "Program"
+  },
+  "palette": {
+    "red": "Kırmızı",
+    "orange": "Turuncu",
+    "amber": "Kehribar",
+    "lime": "Limon yeşili",
+    "green": "Yeşil",
+    "teal": "Petrol mavisi",
+    "cyan": "Camgöbeği",
+    "blue": "Mavi",
+    "indigo": "Çivit mavisi",
+    "violet": "Mor",
+    "pink": "Pembe",
+    "brown": "Kahverengi",
+    "graphite": "Grafit",
+    "none": "Takvim rengi"
+  },
+  "event": {
+    "noTitle": "(Başlıksız)",
+    "newTitle": "Yeni etkinlik",
+    "editTitle": "Etkinliği düzenle",
+    "unsavedTitle": "Değişiklikler kaydedilsin mi?",
+    "unsavedMessage": "Bu etkinliği değiştirdiniz. Değişiklikleri kaydedin veya yok sayıp düzenleyiciyi kapatın.",
+    "discard": "Yok say",
+    "title": "Başlık",
+    "titlePlaceholder": "Başlık ekleyin",
+    "calendar": "Takvim",
+    "allDay": "Tüm gün",
+    "starts": "Başlangıç",
+    "ends": "Bitiş",
+    "lastDay": "Son gün",
+    "startTime": "Başlangıç saati",
+    "endTime": "Bitiş saati",
+    "endBeforeStart": "Bitiş, başlangıçtan önce.",
+    "location": "Konum",
+    "description": "Açıklama",
+    "tags": "Etiketler",
+    "moreOptions": "Diğer seçenekler",
+    "timezone": "Saat dilimi",
+    "timezoneHint": "Yukarıdaki saatler bu saat dilimindedir. Yeni etkinlikler profilinizdeki saat dilimini kullanır.",
+    "color": "Renk",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "readOnly": "Salt okunur",
+    "deleted": "Etkinlik silindi",
+    "moved": "Etkinlik taşındı",
+    "moveFailed": "Etkinlik taşınamadı. {reason}"
+  },
+  "calendars": {
+    "new": "Yeni takvim",
+    "newTitle": "Yeni takvim",
+    "editTitle": "Takvimi düzenle",
+    "name": "Ad",
+    "color": "Renk",
+    "actions": "{name} için işlemler",
+    "delete": "Takvimi sil",
+    "deleteTitle": "{name} silinsin mi?",
+    "deleteMessage": "Takvim ve tüm etkinlikleri kalıcı olarak silinir.",
+    "description": "Takvim için bir ad ve renk seçin.",
+    "add": "Takvim ekle",
+    "settings": "Ayarlar",
+    "settingsTitle": "Takvim ayarları",
+    "defaultReminder": "Varsayılan hatırlatıcı",
+    "defaultReminderHint": "Bu takvimdeki yeni etkinlikler bu hatırlatıcıyla başlar."
+  },
+  "tags": {
+    "empty": "Etkinliklere eklediğiniz etiketler burada görünür.",
+    "actions": "{name} için işlemler",
+    "edit": "Düzenle",
+    "editTitle": "Etiketi düzenle",
+    "name": "Ad",
+    "color": "Renk",
+    "delete": "Etiketi sil",
+    "deleteTitle": "{name} etiketi silinsin mi?",
+    "deleteMessage": "Etiket, etkinliklerinden kaldırılır. Etkinlikler silinmez.",
+    "clearFilter": "Tüm etkinlikleri göster",
+    "remove": "{name} etiketini kaldır",
+    "placeholder": "Etiket ekleyin",
+    "createHint": "“{name}” etiketini oluşturmak için Enter'a basın",
+    "description": "Etiket için bir ad ve renk seçin."
+  },
+  "agenda": {
+    "empty": "Yaklaşan bir şey yok.",
+    "nothing": "Etkinlik yok.",
+    "more": "+{count} daha | +{count} daha",
+    "moreHint": "{count} etkinlik daha göster | {count} etkinlik daha göster"
+  },
+  "zone": {
+    "differs": "Bu cihaz {device} saat diliminde; takviminiz {profile} saat dilimini gösteriyor.",
+    "switch": "{device} saat dilimini kullan"
+  },
+  "repeat": {
+    "label": "Tekrarla",
+    "preset": {
+      "none": "Tekrarlanmaz",
+      "daily": "Her gün",
+      "weekdays": "Hafta içi her gün (Pazartesi–Cuma)",
+      "weekly": "Her hafta {day} günü",
+      "monthlyDay": "Her ayın {date}. günü",
+      "monthlyWeekday": "Her ayın {nth} günü",
+      "yearly": "Her yıl {month} tarihinde",
+      "custom": "Özel…"
+    },
+    "summary": {
+      "every": {
+        "day": "Her gün | {n} günde bir",
+        "week": "Her hafta | {n} haftada bir",
+        "month": "Her ay | {n} ayda bir",
+        "year": "Her yıl | {n} yılda bir"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "ayın {days}. günü",
+      "ordinal": {
+        "first": "ilk {day}",
+        "second": "ikinci {day}",
+        "third": "üçüncü {day}",
+        "fourth": "dördüncü {day}",
+        "last": "son {day}"
+      },
+      "count": "bir kez | {n} kez",
+      "until": "{date} tarihine kadar",
+      "more": "ek kurallar: {parts}",
+      "raw": "Özel kural: {rule}"
+    },
+    "custom": {
+      "every": "Her",
+      "unit": {
+        "DAILY": "gün | gün",
+        "WEEKLY": "hafta | hafta",
+        "MONTHLY": "ay | ay",
+        "YEARLY": "yıl | yıl"
+      },
+      "on": "Günler",
+      "ends": "Bitiş",
+      "never": "Hiçbir zaman",
+      "onDate": "Tarih",
+      "after": "Tekrar",
+      "times": "kez | kez"
+    },
+    "unsupported": "Bu kural başka bir takvimden geliyor ve başka bir seçenek seçmediğiniz sürece olduğu gibi korunur.",
+    "keep": "Koru: {summary}"
+  },
+  "scope": {
+    "editTitle": "Tekrarlanan etkinliği değiştir",
+    "deleteTitle": "Tekrarlanan etkinliği sil",
+    "moveTitle": "Tekrarlanan etkinliği taşı",
+    "this": "Bu etkinlik",
+    "following": "Bu ve sonraki etkinlikler",
+    "all": "Tüm etkinlikler"
+  },
+  "search": {
+    "placeholder": "Etkinliklerde ara",
+    "none": "Etkinlik bulunamadı."
+  },
+  "subscription": {
+    "title": "Abonelik",
+    "newTitle": "Bir takvime abone olun",
+    "newDescription": "Resmî tatiller takvimi gibi bir takvimi adresinden ekleyin. Takvim salt okunur kalır ve kendiliğinden yenilenir.",
+    "url": "Takvim adresi",
+    "name": "Ad",
+    "nameHint": "Boş bırakılırsa adresteki ana makine adı kullanılır.",
+    "subscribe": "Abone ol",
+    "added": "Abone olundu.",
+    "addedWithError": "Abone olundu ancak ilk yenileme başarısız oldu: {error}",
+    "failed": "Son yenileme başarısız oldu: {error}",
+    "lastRefresh": "Son yenileme: {when}",
+    "never": "Henüz yenilenmedi",
+    "refresh": "Şimdi yenile",
+    "interval": "Yenileme",
+    "minutes": "Her dakika | {n} dakikada bir",
+    "hours": "Her saat | {n} saatte bir",
+    "readOnly": "Abone olunan takvimdeki etkinlikler salt okunurdur. Değişiklikler kaynaktan gelir.",
+    "hasError": "Son yenileme başarısız oldu"
+  },
+  "transfer": {
+    "title": "İçe ve dışa aktarma",
+    "description": "Bir .ics dosyasından etkinlikleri içe aktarın veya bu takvimi .ics dosyası olarak indirin.",
+    "export": ".ics olarak dışa aktar",
+    "import": ".ics içe aktar",
+    "result": "{created} oluşturuldu, {updated} güncellendi, {skipped} atlandı."
+  },
+  "feed": {
+    "title": "Gizli adres",
+    "description": "Bu takvimi Google Takvim veya telefonunuz gibi başka bir takvim uygulamasına ekleyin. Takvim orada salt okunurdur.",
+    "on": "Gizli adres oluştur",
+    "copy": "Adresi kopyala",
+    "secret": "Bu adrese sahip olan herkes etkinlikleri görebilir. Adresi gizli tutun.",
+    "replace": "Yeni adres",
+    "replaceTitle": "Gizli adres değiştirilsin mi?",
+    "replaceMessage": "Mevcut adres çalışmayı durdurur. Bu adresi kullanan uygulamaların yeni adrese ihtiyacı olacak.",
+    "off": "Kapat"
+  },
+  "offline": {
+    "banner": "Çevrimdışısınız. Daha önce yüklenenleri okuyabilirsiniz; yeniden çevrimiçi olana kadar değişiklik yapılamaz."
+  },
+  "pwa": {
+    "updateReady": "Yeni bir sürüm mevcut.",
+    "reload": "Yeniden yükle"
+  },
+  "reminders": {
+    "label": "Hatırlatıcılar",
+    "add": "Hatırlatıcı ekle",
+    "custom": "Özel…",
+    "remove": "Hatırlatıcıyı kaldır",
+    "atStart": "Başlangıçta",
+    "before": {
+      "minutes": "{n} dakika önce | {n} dakika önce",
+      "hours": "{n} saat önce | {n} saat önce",
+      "days": "{n} gün önce | {n} gün önce"
+    },
+    "sameDay": "Aynı gün saat {time}",
+    "dayBefore": "Bir gün önce saat {time}",
+    "none": "Hatırlatıcı yok",
+    "unit": {
+      "minutes": "dakika",
+      "hours": "saat",
+      "days": "gün"
+    },
+    "beforeWord": "önce",
+    "onTheDay": "Aynı gün",
+    "theDayBefore": "Bir gün önce",
+    "at": "saat"
+  },
+  "oidc": {
+    "signIn": "{provider} ile oturum aç",
+    "link": "{provider} hesabını bağla"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha yüklenemedi.",
+    "retry": "Tekrar dene"
+  }
+}

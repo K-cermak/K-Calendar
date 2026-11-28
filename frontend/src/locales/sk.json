@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Späť",
+    "cancel": "Zrušiť",
+    "close": "Zavrieť",
+    "undo": "Vrátiť späť",
+    "save": "Uložiť",
+    "saved": "Zmeny boli uložené",
+    "add": "Pridať",
+    "done": "Hotovo",
+    "loading": "Načítava sa…",
+    "noTimezone": "Žiadne časové pásmo nezodpovedá."
+  },
+  "home": {
+    "version": "Verzia {version}"
+  },
+  "notFound": "Táto stránka neexistuje.",
+  "account": {
+    "displayName": "Zobrazované meno",
+    "email": "E-mail",
+    "password": "Heslo",
+    "passwordHint": "Aspoň 10 znakov.",
+    "menu": "Účet",
+    "signOut": "Odhlásiť sa"
+  },
+  "login": {
+    "title": "Prihlásenie",
+    "submit": "Prihlásiť sa",
+    "invalid": "E-mailová adresa alebo heslo nie sú správne.",
+    "forgot": "Zabudli ste heslo? Požiadajte správcu o odkaz na obnovenie.",
+    "noAccount": "Ešte nemáte účet?",
+    "forgotLink": "Zabudli ste heslo?",
+    "resetTitle": "Obnovenie hesla",
+    "resetIntro": "Zadajte svoju e-mailovú adresu. Ak patrí k nejakému účtu, pošleme na ňu odkaz na nastavenie nového hesla.",
+    "resetSubmit": "Poslať odkaz",
+    "resetSent": "Ak k adrese existuje účet, odkaz je na ceste. Platí 24 hodín.",
+    "codeTitle": "Dvojstupňové overenie",
+    "codeHint": "Zadajte šesťmiestny kód z overovacej aplikácie alebo jeden zo záložných kódov.",
+    "code": "Kód",
+    "verify": "Overiť",
+    "invalidCode": "Kód nie je správny."
+  },
+  "setup": {
+    "title": "Nastavenie aplikácie {name}",
+    "description": "Vytvorte účet správcu. Ďalších ľudí môžete pozvať neskôr.",
+    "submit": "Vytvoriť účet",
+    "ssoDescription": "Prihláste sa cez jednotné prihlásenie. Z prvého účtu sa stane správca."
+  },
+  "invite": {
+    "title": "Máte pozvánku",
+    "description": "Začnite tým, že si vytvoríte účet.",
+    "submit": "Vytvoriť účet"
+  },
+  "reset": {
+    "title": "Nastavenie nového hesla",
+    "description": "Pre {email}. Na ostatných zariadeniach budete odhlásení.",
+    "newPassword": "Nové heslo",
+    "submit": "Nastaviť heslo"
+  },
+  "register": {
+    "title": "Vytvorenie účtu",
+    "submit": "Vytvoriť účet",
+    "haveAccount": "Už máte účet?"
+  },
+  "errors": {
+    "account_disabled": "Tento účet bol deaktivovaný.",
+    "calendar_for_series": "Do iného kalendára presuňte celú sériu.",
+    "cross_origin": "Požiadavka bola odmietnutá: aplikácia je otvorená na inej adrese, než pre akú je nastavená. Otvorte ju na nastavenej adrese.",
+    "display_name_required": "Zadajte zobrazované meno.",
+    "email_disabled": "Na tomto serveri nie je nastavený e-mail.",
+    "smtp_incomplete": "Vyplňte poštový server aj adresu odosielateľa, alebo ani jedno.",
+    "smtp_host_invalid": "Zadajte názov poštového servera bez medzier.",
+    "email_failed": "E-mail sa nepodarilo odoslať. Skontrolujte nastavenia SMTP.",
+    "email_taken": "Účet s touto e-mailovou adresou už existuje.",
+    "file_too_large": "Súbor je väčší ako 10 MB.",
+    "insufficient_scope": "Tento token môže iba čítať.",
+    "invalid_code": "Kód nie je správny.",
+    "invalid_date": "Zadajte platný dátum.",
+    "invalid_datetime": "Zadajte platný dátum a čas.",
+    "invalid_email": "Zadajte platnú e-mailovú adresu.",
+    "invalid_endpoint": "Adresa pre push upozornenia z tohto prehliadača nie je povolená.",
+    "invalid_ics": "Toto nie je súbor iCalendar (.ics).",
+    "invalid_link": "Tento odkaz je neplatný, vypršal alebo už bol použitý.",
+    "invalid_occurrence": "Tento výskyt neexistuje.",
+    "invalid_order": "Poradie sa nepodarilo uložiť.",
+    "invalid_range": "Tento rozsah nie je platný.",
+    "invalid_reminder": "Pripomienka môže byť najviac štyri týždne vopred.",
+    "invalid_rrule": "Toto opakovanie nie je platné.",
+    "invalid_span": "Koniec musí byť až po začiatku.",
+    "invalid_timezone": "Vyberte časové pásmo zo zoznamu.",
+    "invalid_url": "Zadajte adresu http, https alebo webcal.",
+    "last_admin": "Inštancia musí mať aspoň jedného aktívneho správcu.",
+    "last_calendar": "Ponechajte si aspoň jeden vlastný kalendár.",
+    "last_login_method": "Toto je váš jediný spôsob prihlásenia.",
+    "login_expired": "Prihlasovanie trvalo príliš dlho. Začnite znova.",
+    "name_required": "Zadajte názov.",
+    "network": "Nepodarilo sa spojiť so serverom. Skontrolujte pripojenie.",
+    "no_password": "Účty s jednotným prihlásením majú dvojstupňové overenie od jeho poskytovateľa.",
+    "not_admin": "Toto môžu robiť iba správcovia.",
+    "not_found": "Toto už neexistuje.",
+    "not_subscription": "Tento kalendár nie je odber.",
+    "oidc_failed": "Jednotné prihlásenie sa nepodarilo. Skúste to znova.",
+    "oidc_no_account": "Zatiaľ pre vás neexistuje žiadny účet. Požiadajte správcu, aby vám ho vytvoril.",
+    "oidc_taken": "Tento účet jednotného prihlásenia už je prepojený s iným účtom.",
+    "password_login_disabled": "Prihláste sa cez jednotné prihlásenie.",
+    "password_too_short": "Použite aspoň 10 znakov.",
+    "range_too_long": "Tento rozsah je príliš dlhý.",
+    "read_only_calendar": "Udalosti v odoberanom kalendári sa nedajú meniť.",
+    "registration_closed": "Registrácia je uzavretá. Požiadajte správcu o pozvánku.",
+    "rule_for_series": "Opakovanie zmeňte pre celú sériu.",
+    "scope_required": "Vyberte, ktoré udalosti chcete zmeniť.",
+    "self_change": "Toto nemôžete urobiť so svojím vlastným účtom.",
+    "setup_done": "Táto inštancia už je nastavená.",
+    "setup_required": "Najprv nastavte inštanciu.",
+    "tag_exists": "Štítok s týmto názvom už existuje.",
+    "times_required": "Nastavte začiatok a koniec.",
+    "token_not_allowed": "Na toto sa nedajú použiť tokeny API.",
+    "too_many_requests": "Príliš veľa pokusov. Skúste to znova o {seconds} s.",
+    "totp_disabled": "Dvojstupňové overenie je vypnuté.",
+    "totp_enabled": "Dvojstupňové overenie už je zapnuté.",
+    "totp_not_started": "Najprv začnite nastavovať dvojstupňové overenie.",
+    "totp_unreadable": "Dvojstupňové overenie sa na tomto serveri nedá prečítať. Požiadajte správcu, aby vám ho vypol.",
+    "unauthorized": "Vaša relácia skončila. Prihláste sa znova.",
+    "unknown": "Niečo sa pokazilo. Skúste to znova.",
+    "unsupported_rrule": "Toto opakovanie nie je podporované.",
+    "validation_error": "Niektoré hodnoty nie sú platné.",
+    "wrong_password": "Aktuálne heslo nie je správne.",
+    "wrong_email": "E-mailová adresa nepatrí k tomuto účtu.",
+    "captcha_failed": "Dokončite overenie captchou.",
+    "captcha_unavailable": "Službu captcha sa nepodarilo kontaktovať. Skúste to znova.",
+    "captcha_secret_invalid": "Poskytovateľ captchy tento tajný kľúč neprijíma.",
+    "captcha_site_key_required": "Zadajte kľúč webu.",
+    "captcha_secret_key_required": "Zadajte tajný kľúč."
+  },
+  "shell": {
+    "openMenu": "Otvoriť ponuku",
+    "toggleSidebar": "Zobraziť alebo skryť bočný panel",
+    "today": "Dnes",
+    "previous": "Predchádzajúce",
+    "next": "Ďalšie",
+    "search": "Hľadať",
+    "newEvent": "Nová udalosť",
+    "calendars": "Kalendáre",
+    "tags": "Štítky",
+    "previousMonth": "Predchádzajúci mesiac",
+    "nextMonth": "Ďalší mesiac",
+    "drawerDescription": "Zobrazenia, kalendáre a štítky."
+  },
+  "settings": {
+    "title": "Nastavenia",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Časové pásmo",
+      "timezoneHint": "Kalendár sa zobrazuje v tomto pásme a nové udalosti ho používajú.",
+      "language": "Jazyk",
+      "languageSystem": "Podľa zariadenia",
+      "weekStart": "Prvý deň týždňa",
+      "monday": "Pondelok",
+      "sunday": "Nedeľa",
+      "timeFormat": "Formát času",
+      "hours24": "24-hodinový",
+      "hours12": "12-hodinový",
+      "defaultView": "Predvolené zobrazenie",
+      "defaultViewHint": "Automaticky sa na veľkej obrazovke zobrazí týždeň a na telefóne agenda.",
+      "auto": "Automaticky",
+      "eventTags": "Štítky pri udalostiach",
+      "eventTagsHint": "V zobrazení týždňa, dňa a agendy. V podrobnostiach udalosti sú štítky uvedené vždy.",
+      "eventTags_hidden": "Vypnuté",
+      "eventTags_markers": "Štvorčeky",
+      "eventTags_names": "Názvy",
+      "emailReminders": "Posielať pripomienky aj e-mailom",
+      "emailRemindersHint": "Na adresu {email}, popri upozorneniach."
+    },
+    "workingHours": {
+      "title": "Pracovný čas",
+      "show": "Zobrazovať pracovný čas v kalendári",
+      "showHint": "Čas mimo neho je v zobrazení týždňa a dňa vytieňovaný.",
+      "off": "Nepracujem",
+      "from": "{day}, od",
+      "to": "{day}, do",
+      "remove": "Odobrať tento úsek ({day})",
+      "add": "Pridať úsek",
+      "invalid": "Každý úsek musí končiť až po svojom začiatku a úseky jedného dňa sa nesmú prekrývať.",
+      "save": "Uložiť pracovný čas"
+    },
+    "security": {
+      "title": "Zabezpečenie"
+    },
+    "password": {
+      "title": "Heslo",
+      "current": "Aktuálne heslo",
+      "new": "Nové heslo",
+      "submit": "Zmeniť heslo",
+      "changed": "Heslo bolo zmenené. Vaše ostatné relácie boli odhlásené."
+    },
+    "sessions": {
+      "title": "Relácie",
+      "current": "Toto zariadenie",
+      "lastUsed": "Naposledy použité {time}",
+      "signOut": "Odhlásiť",
+      "signOutOthers": "Odhlásiť všade inde",
+      "unknown": "Neznáme zariadenie",
+      "sso": "jednotné prihlásenie"
+    },
+    "device": {
+      "title": "Toto zariadenie",
+      "intro": "Tieto nastavenia platia iba pre tento prehliadač.",
+      "install": "Nainštalovať aplikáciu",
+      "installed": "Aplikácia je v tomto zariadení nainštalovaná.",
+      "iosIntro": "Na iPhone a iPade aplikáciu nainštalujete tak, že ju pridáte na plochu. Iba tam fungujú upozornenia.",
+      "iosShare": "V Safari klepnite na tlačidlo Zdieľať.",
+      "iosAdd": "Vyberte Pridať na plochu.",
+      "installButton": "Nainštalovať",
+      "browserMenu": "Prehliadač dokáže aplikáciu nainštalovať zo svojej ponuky, napríklad voľbou Nainštalovať aplikáciu alebo Pridať na plochu.",
+      "notifications": "Upozornenia",
+      "notificationsIntro": "Pripomienky sa zobrazujú ako upozornenia na každom zariadení, kde ich zapnete.",
+      "iosPush": "Na iPhone a iPade fungujú upozornenia, až keď je aplikácia na ploche. Pridajte ju podľa návodu nižšie, otvorte ju odtiaľ a upozornenia zapnite.",
+      "noPush": "Tento prehliadač upozornenia nepodporuje.",
+      "pushDenied": "Upozornenia sú pre túto stránku zablokované. Povoľte ich v nastaveniach stránky v prehliadači a potom sa vráťte.",
+      "pushOn": "Pripomienky chodia do tohto zariadenia.",
+      "pushTurnOn": "Zapnúť upozornenia",
+      "pushTurnOff": "Vypnúť upozornenia"
+    },
+    "totp": {
+      "title": "Dvojstupňové overenie",
+      "intro": "Po zadaní hesla vyžaduje ešte kód z overovacej aplikácie.",
+      "setUp": "Nastaviť",
+      "scan": "Naskenujte tento kód overovacou aplikáciou.",
+      "qr": "QR kód pre overovaciu aplikáciu",
+      "manual": "Alebo zadajte tento kľúč ručne:",
+      "enterCode": "Zadajte šesťmiestny kód, ktorý aplikácia zobrazí",
+      "confirm": "Zapnúť",
+      "saveCodes": "Uložte si tieto záložné kódy na bezpečné miesto. Ak stratíte telefón, každý z nich vás raz prihlási. Zobrazujú sa iba teraz.",
+      "on": "Zapnuté",
+      "codesLeft": "Zostáva {count} záložný kód | Zostávajú {count} záložné kódy | Zostáva {count} záložných kódov",
+      "codeOrRecovery": "Kód z aplikácie alebo záložný kód",
+      "renew": "Nové záložné kódy",
+      "turnOff": "Vypnúť"
+    },
+    "sso": {
+      "title": "Jednotné prihlásenie ({provider})",
+      "isLinked": "Váš účet je prepojený so službou {provider}. Môžete sa cez ňu prihlásiť.",
+      "notLinked": "Prepojte svoj účet {provider}, aby ste sa cez neho mohli prihlasovať.",
+      "unlink": "Odpojiť",
+      "onlyWay": "Toto je váš jediný spôsob prihlásenia, preto ho nie je možné odpojiť.",
+      "linked": "Prepojené. Teraz sa môžete prihlásiť cez jednotné prihlásenie."
+    },
+    "tokens": {
+      "title": "Tokeny API",
+      "intro": "Tokeny umožňujú skriptom čítať alebo meniť vaše kalendáre cez REST API. Nemajú prístup k vášmu účtu, nastaveniam zabezpečenia ani k správe.",
+      "docs": "Prečítajte si dokumentáciu API.",
+      "name": "Názov",
+      "scope": "Prístup",
+      "read": "Čítanie",
+      "write": "Čítanie a zápis",
+      "expiry": "Platnosť vyprší",
+      "days": "O {count} deň | O {count} dni | O {count} dní",
+      "never": "Nikdy",
+      "create": "Vytvoriť token",
+      "once": "Skopírujte si token hneď. Znova sa už nezobrazí.",
+      "expires": "vyprší {date}",
+      "used": "použitý {date}",
+      "unused": "nikdy nepoužitý",
+      "revoke": "Odvolať",
+      "revokeTitle": "Odvolať token „{name}“?",
+      "revokeMessage": "Skripty, ktoré tento token používajú, okamžite prestanú fungovať."
+    },
+    "deleteAccount": {
+      "title": "Odstrániť účet",
+      "intro": "Odstráni váš účet so všetkými kalendármi, udalosťami, štítkami a pripomienkami. Adresy kalendárov, ktoré ste dali iným aplikáciám, prestanú fungovať. Túto akciu nie je možné vrátiť späť.",
+      "email": "Vaša e-mailová adresa",
+      "submit": "Odstrániť účet",
+      "confirmTitle": "Odstrániť váš účet?",
+      "confirmMessage": "Všetky vaše kalendáre, udalosti, štítky a pripomienky budú navždy odstránené.",
+      "lastAdmin": "Ste jediný správca. Najprv urobte správcom niekoho ďalšieho."
+    }
+  },
+  "admin": {
+    "title": "Správa",
+    "invite": {
+      "title": "Pozvať ľudí",
+      "description": "Vytvorte odkaz a odovzdajte ho ďalej, alebo zadajte e-mailovú adresu a odkaz sa pošle aj na ňu. Dá sa použiť raz a o 7 dní vyprší.",
+      "email": "E-mailová adresa (nepovinné)",
+      "create": "Vytvoriť odkaz s pozvánkou",
+      "copy": "Kopírovať odkaz",
+      "once": "Dá sa použiť raz. Vyprší {when}.",
+      "anyone": "Ktokoľvek s odkazom",
+      "expires": "vyprší {when}",
+      "revoke": "Odvolať pozvánku",
+      "emailed": "Odkaz bol odoslaný aj e-mailom."
+    },
+    "users": {
+      "title": "Používatelia",
+      "admin": "Správca",
+      "inactive": "Neaktívny",
+      "lastSeen": "Posledná aktivita: {when}",
+      "actions": "Akcie pre používateľa {name}",
+      "resetLink": "Vytvoriť odkaz na obnovenie hesla",
+      "resetLinkFor": "Odkaz na obnovenie hesla používateľa {name}. Odovzdajte ho ďalej; dá sa použiť raz.",
+      "resetOnce": "Vyprší {when}.",
+      "makeAdmin": "Nastaviť ako správcu",
+      "revokeAdmin": "Odobrať práva správcu",
+      "deactivate": "Deaktivovať",
+      "reactivate": "Znova aktivovať",
+      "delete": "Odstrániť účet",
+      "deleteTitle": "Odstrániť používateľa {name}?",
+      "deleteMessage": "Účet, kalendáre a udalosti tohto používateľa budú navždy odstránené.",
+      "resetTotp": "Vypnúť dvojstupňové overenie",
+      "resetTotpTitle": "Vypnúť dvojstupňové overenie používateľovi {name}?",
+      "resetTotpMessage": "Použite, keď používateľ stratil telefón aj záložné kódy. Overenie si potom môže nastaviť znova.",
+      "twoStep": "2FA"
+    },
+    "registration": {
+      "title": "Registrácia",
+      "label": "Povoliť komukoľvek vytvoriť si účet",
+      "hint": "Keď je vypnutá, dá sa pripojiť iba cez odkaz s pozvánkou."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Pri prihlásení alebo vytvorení účtu overiť, že nejde o robota. Jednotného prihlásenia sa to netýka.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Vypnutá",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (beží na tomto serveri)"
+      },
+      "hints": {
+        "none": "Ktokoľvek sa môže pokúsiť prihlásiť alebo zaregistrovať bez kontroly.",
+        "recaptcha": "Použite kľúč pre začiarkavacie políčko v2 „Nie som robot“. Google vidí adresu a prehliadač každého, kto otvorí formulár.",
+        "turnstile": "Cloudflare vidí adresu a prehliadač každého, kto otvorí formulár.",
+        "hcaptcha": "hCaptcha vidí adresu a prehliadač každého, kto otvorí formulár.",
+        "altcha": "Krátky výpočet v prehliadači, ktorý overí tento server. Nepotrebuje žiadne kľúče a nič neprezradí tretím stranám."
+      },
+      "placement": "Kedy overovať",
+      "placements": {
+        "login": "Pri prihlásení",
+        "registration": "Pri registrácii",
+        "both": "V oboch prípadoch"
+      },
+      "siteKey": "Kľúč webu",
+      "secretKey": "Tajný kľúč",
+      "secretKeyKept": "Tajný kľúč je uložený. Ak ho chcete zachovať, nechajte pole prázdne.",
+      "test": "Vyriešte captchu a overte, že kľúče fungujú"
+    },
+    "limits": {
+      "title": "Limity",
+      "range": "Zadajte celé číslo od {min} do {max}.",
+      "session_days": {
+        "label": "Odhlásiť po nečinnosti (počet dní)",
+        "hint": "Ako dlho zostanú ľudia prihlásení bez toho, aby aplikáciu otvorili. Každá návšteva túto dobu obnoví."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Poštový server pre pripomienky, odkazy s pozvánkou a obnovenie hesla. Bez neho aplikácia neposiela žiadne e-maily.",
+      "host": "Poštový server",
+      "hostHint": "Keď ho aj adresu odosielateľa necháte prázdne, e-mail sa vypne.",
+      "security": "Zabezpečenie",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Žiadne"
+      },
+      "port": "Port",
+      "portHint": "Keď pole necháte prázdne, použije sa obvyklý port pre zvolené zabezpečenie.",
+      "username": "Používateľské meno",
+      "password": "Heslo",
+      "passwordKept": "Heslo je uložené. Ak ho chcete zachovať, nechajte pole prázdne.",
+      "from": "Adresa odosielateľa"
+    },
+    "status": {
+      "title": "Inštancia",
+      "version": "Verzia",
+      "users": "Účty",
+      "email": "E-mail",
+      "oidc": "Jednotné prihlásenie",
+      "passwordLogin": "Prihlásenie heslom",
+      "yes": "Nastavené",
+      "no": "Nenastavené",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "push": "Push upozornenia",
+      "testMail": "Odoslať testovací e-mail",
+      "testMailSent": "Testovací e-mail je na ceste na adresu {email}."
+    }
+  },
+  "theme": {
+    "label": "Motív",
+    "system": "Podľa systému",
+    "light": "Svetlý",
+    "dark": "Tmavý"
+  },
+  "views": {
+    "label": "Zobrazenie",
+    "month": "Mesiac",
+    "week": "Týždeň",
+    "day": "Deň",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Červená",
+    "orange": "Oranžová",
+    "amber": "Jantárová",
+    "lime": "Limetková",
+    "green": "Zelená",
+    "teal": "Modrozelená",
+    "cyan": "Azúrová",
+    "blue": "Modrá",
+    "indigo": "Indigová",
+    "violet": "Fialová",
+    "pink": "Ružová",
+    "brown": "Hnedá",
+    "graphite": "Grafitová",
+    "none": "Farba kalendára"
+  },
+  "event": {
+    "noTitle": "(Bez názvu)",
+    "newTitle": "Nová udalosť",
+    "editTitle": "Upraviť udalosť",
+    "unsavedTitle": "Uložiť zmeny?",
+    "unsavedMessage": "Túto udalosť ste zmenili. Zmeny uložte, alebo ich zahoďte a editor zatvorte.",
+    "discard": "Zahodiť",
+    "title": "Názov",
+    "titlePlaceholder": "Pridať názov",
+    "calendar": "Kalendár",
+    "allDay": "Celý deň",
+    "starts": "Začiatok",
+    "ends": "Koniec",
+    "lastDay": "Posledný deň",
+    "startTime": "Čas začiatku",
+    "endTime": "Čas konca",
+    "endBeforeStart": "Koniec je pred začiatkom.",
+    "location": "Miesto",
+    "description": "Popis",
+    "tags": "Štítky",
+    "moreOptions": "Ďalšie možnosti",
+    "timezone": "Časové pásmo",
+    "timezoneHint": "Časy vyššie sú v tomto pásme. Nové udalosti používajú pásmo z vášho profilu.",
+    "color": "Farba",
+    "delete": "Odstrániť",
+    "edit": "Upraviť",
+    "readOnly": "Iba na čítanie",
+    "deleted": "Udalosť bola odstránená",
+    "moved": "Udalosť bola presunutá",
+    "moveFailed": "Udalosť sa nepodarilo presunúť. {reason}"
+  },
+  "calendars": {
+    "new": "Nový kalendár",
+    "newTitle": "Nový kalendár",
+    "editTitle": "Upraviť kalendár",
+    "name": "Názov",
+    "color": "Farba",
+    "actions": "Akcie pre kalendár {name}",
+    "delete": "Odstrániť kalendár",
+    "deleteTitle": "Odstrániť kalendár {name}?",
+    "deleteMessage": "Kalendár a všetky jeho udalosti budú navždy odstránené.",
+    "description": "Vyberte názov a farbu kalendára.",
+    "add": "Pridať kalendár",
+    "settings": "Nastavenia",
+    "settingsTitle": "Nastavenia kalendára",
+    "defaultReminder": "Predvolená pripomienka",
+    "defaultReminderHint": "Nové udalosti v tomto kalendári dostanú túto pripomienku."
+  },
+  "tags": {
+    "empty": "Tu sa zobrazia štítky, ktoré pridáte k udalostiam.",
+    "actions": "Akcie pre štítok {name}",
+    "edit": "Upraviť",
+    "editTitle": "Upraviť štítok",
+    "name": "Názov",
+    "color": "Farba",
+    "delete": "Odstrániť štítok",
+    "deleteTitle": "Odstrániť štítok {name}?",
+    "deleteMessage": "Štítok sa odoberie zo všetkých udalostí. Udalosti zostanú.",
+    "clearFilter": "Zobraziť všetky udalosti",
+    "remove": "Odobrať {name}",
+    "placeholder": "Pridať štítky",
+    "createHint": "Stlačením Enter vytvoríte „{name}“",
+    "description": "Vyberte názov a farbu štítka."
+  },
+  "agenda": {
+    "empty": "Nič naplánované.",
+    "nothing": "Žiadne udalosti.",
+    "more": "+{count} ďalšia | +{count} ďalšie | +{count} ďalších",
+    "moreHint": "Zobraziť {count} ďalšiu udalosť | Zobraziť {count} ďalšie udalosti | Zobraziť {count} ďalších udalostí"
+  },
+  "zone": {
+    "differs": "Toto zariadenie je v pásme {device}, váš kalendár zobrazuje {profile}.",
+    "switch": "Použiť {device}"
+  },
+  "repeat": {
+    "label": "Opakovanie",
+    "preset": {
+      "none": "Neopakuje sa",
+      "daily": "Každý deň",
+      "weekdays": "Každý pracovný deň (pondelok až piatok)",
+      "weekly": "Každý týždeň ({day})",
+      "monthlyDay": "Každý mesiac {date}. dňa",
+      "monthlyWeekday": "Každý mesiac ({nth})",
+      "yearly": "Každý rok {month}",
+      "custom": "Vlastné…"
+    },
+    "summary": {
+      "every": {
+        "day": "Každý deň | Každé {n} dni | Každých {n} dní",
+        "week": "Každý týždeň | Každé {n} týždne | Každých {n} týždňov",
+        "month": "Každý mesiac | Každé {n} mesiace | Každých {n} mesiacov",
+        "year": "Každý rok | Každé {n} roky | Každých {n} rokov"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "{days}. deň v mesiaci",
+      "ordinal": {
+        "first": "1. {day}",
+        "second": "2. {day}",
+        "third": "3. {day}",
+        "fourth": "4. {day}",
+        "last": "{day} v poslednom týždni"
+      },
+      "count": "raz | {n}-krát | {n}-krát",
+      "until": "do {date}",
+      "more": "navyše {parts}",
+      "raw": "Vlastné pravidlo: {rule}"
+    },
+    "custom": {
+      "every": "Interval",
+      "unit": {
+        "DAILY": "deň | dni | dní",
+        "WEEKLY": "týždeň | týždne | týždňov",
+        "MONTHLY": "mesiac | mesiace | mesiacov",
+        "YEARLY": "rok | roky | rokov"
+      },
+      "on": "V dňoch",
+      "ends": "Koniec",
+      "never": "Nikdy",
+      "onDate": "Dňa",
+      "after": "Po",
+      "times": "opakovaní | opakovaniach | opakovaniach"
+    },
+    "unsupported": "Toto pravidlo pochádza z iného kalendára a zostane zachované, kým nevyberiete iné.",
+    "keep": "Zachovať: {summary}"
+  },
+  "scope": {
+    "editTitle": "Zmena opakovanej udalosti",
+    "deleteTitle": "Odstránenie opakovanej udalosti",
+    "moveTitle": "Presun opakovanej udalosti",
+    "this": "Táto udalosť",
+    "following": "Táto a nasledujúce udalosti",
+    "all": "Všetky udalosti"
+  },
+  "search": {
+    "placeholder": "Hľadať udalosti",
+    "none": "Nenašli sa žiadne udalosti."
+  },
+  "subscription": {
+    "title": "Odber",
+    "newTitle": "Prihlásiť sa na odber kalendára",
+    "newDescription": "Pridajte kalendár z adresy, napríklad kalendár štátnych sviatkov. Zostane iba na čítanie a obnovuje sa sám.",
+    "url": "Adresa kalendára",
+    "name": "Názov",
+    "nameHint": "Keď pole necháte prázdne, použije sa názov hostiteľa z adresy.",
+    "subscribe": "Odoberať",
+    "added": "Odber bol pridaný.",
+    "addedWithError": "Odber bol pridaný, ale prvé obnovenie zlyhalo: {error}",
+    "failed": "Posledné obnovenie zlyhalo: {error}",
+    "lastRefresh": "Naposledy obnovené {when}",
+    "never": "Zatiaľ neobnovené",
+    "refresh": "Obnoviť teraz",
+    "interval": "Obnovovanie",
+    "minutes": "Každú minútu | Každé {n} minúty | Každých {n} minút",
+    "hours": "Každú hodinu | Každé {n} hodiny | Každých {n} hodín",
+    "readOnly": "Udalosti v odoberanom kalendári sú iba na čítanie. Zmeny prichádzajú zo zdroja.",
+    "hasError": "Posledné obnovenie zlyhalo"
+  },
+  "transfer": {
+    "title": "Import a export",
+    "description": "Načítajte udalosti zo súboru .ics, alebo si tento kalendár stiahnite ako taký súbor.",
+    "export": "Exportovať .ics",
+    "import": "Importovať .ics",
+    "result": "Vytvorené: {created}, aktualizované: {updated}, preskočené: {skipped}."
+  },
+  "feed": {
+    "title": "Tajná adresa",
+    "description": "Pridajte tento kalendár do inej kalendárovej aplikácie, napríklad do Kalendára Google alebo do telefónu. Bude tam iba na čítanie.",
+    "on": "Vytvoriť tajnú adresu",
+    "copy": "Kopírovať adresu",
+    "secret": "Ktokoľvek s touto adresou uvidí udalosti. Nikomu ju nedávajte.",
+    "replace": "Nová adresa",
+    "replaceTitle": "Nahradiť tajnú adresu?",
+    "replaceMessage": "Súčasná adresa prestane fungovať. Aplikácie, ktoré ju používajú, budú potrebovať novú.",
+    "off": "Vypnúť"
+  },
+  "offline": {
+    "banner": "Ste offline. Môžete si prezerať, čo sa načítalo predtým; zmeny nebudú možné, kým nebudete znova online."
+  },
+  "pwa": {
+    "updateReady": "Je k dispozícii nová verzia.",
+    "reload": "Načítať znova"
+  },
+  "reminders": {
+    "label": "Pripomienky",
+    "add": "Pridať pripomienku",
+    "custom": "Vlastná…",
+    "remove": "Odobrať pripomienku",
+    "atStart": "Na začiatku",
+    "before": {
+      "minutes": "{n} minútu vopred | {n} minúty vopred | {n} minút vopred",
+      "hours": "{n} hodinu vopred | {n} hodiny vopred | {n} hodín vopred",
+      "days": "{n} deň vopred | {n} dni vopred | {n} dní vopred"
+    },
+    "sameDay": "V deň udalosti o {time}",
+    "dayBefore": "Deň vopred o {time}",
+    "none": "Bez pripomienok",
+    "unit": {
+      "minutes": "minút",
+      "hours": "hodín",
+      "days": "dní"
+    },
+    "beforeWord": "vopred",
+    "onTheDay": "V deň udalosti",
+    "theDayBefore": "Deň vopred",
+    "at": "o"
+  },
+  "oidc": {
+    "signIn": "Prihlásiť sa cez {provider}",
+    "link": "Prepojiť účet {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchu sa nepodarilo načítať.",
+    "retry": "Skúsiť znova"
+  }
+}

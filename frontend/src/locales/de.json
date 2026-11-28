@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "undo": "Rückgängig",
+    "save": "Speichern",
+    "saved": "Änderungen gespeichert",
+    "add": "Hinzufügen",
+    "done": "Fertig",
+    "loading": "Wird geladen…",
+    "noTimezone": "Keine passende Zeitzone."
+  },
+  "home": {
+    "version": "Version {version}"
+  },
+  "notFound": "Diese Seite existiert nicht.",
+  "account": {
+    "displayName": "Anzeigename",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 10 Zeichen.",
+    "menu": "Konto",
+    "signOut": "Abmelden"
+  },
+  "login": {
+    "title": "Anmelden",
+    "submit": "Anmelden",
+    "invalid": "E-Mail-Adresse oder Passwort ist falsch.",
+    "forgot": "Passwort vergessen? Bitte deinen Administrator um einen Link zum Zurücksetzen.",
+    "noAccount": "Noch kein Konto?",
+    "forgotLink": "Passwort vergessen?",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetIntro": "Gib deine E-Mail-Adresse ein. Gehört sie zu einem Konto, ist ein Link zum Festlegen eines neuen Passworts unterwegs.",
+    "resetSubmit": "Link senden",
+    "resetSent": "Wenn es zu dieser Adresse ein Konto gibt, ist der Link unterwegs. Er ist 24 Stunden gültig.",
+    "codeTitle": "Bestätigung in zwei Schritten",
+    "codeHint": "Gib den 6-stelligen Code aus deiner Authenticator-App oder einen deiner Wiederherstellungscodes ein.",
+    "code": "Code",
+    "verify": "Bestätigen",
+    "invalidCode": "Der Code ist falsch."
+  },
+  "setup": {
+    "title": "{name} einrichten",
+    "description": "Erstelle das Administratorkonto. Danach kannst du weitere Personen einladen.",
+    "submit": "Konto erstellen",
+    "ssoDescription": "Melde dich per Single Sign-On an. Das erste Konto wird zum Administrator."
+  },
+  "invite": {
+    "title": "Du wurdest eingeladen",
+    "description": "Erstelle dein Konto, um loszulegen.",
+    "submit": "Konto erstellen"
+  },
+  "reset": {
+    "title": "Neues Passwort festlegen",
+    "description": "Für {email}. Auf deinen anderen Geräten wirst du abgemeldet.",
+    "newPassword": "Neues Passwort",
+    "submit": "Passwort festlegen"
+  },
+  "register": {
+    "title": "Konto erstellen",
+    "submit": "Konto erstellen",
+    "haveAccount": "Du hast schon ein Konto?"
+  },
+  "errors": {
+    "account_disabled": "Dieses Konto wurde deaktiviert.",
+    "calendar_for_series": "Verschiebe die ganze Serie in einen anderen Kalender.",
+    "cross_origin": "Die Anfrage wurde abgelehnt: Die App ist unter einer anderen Adresse geöffnet als der, für die sie eingerichtet ist. Öffne sie unter ihrer konfigurierten Adresse.",
+    "display_name_required": "Gib einen Anzeigenamen ein.",
+    "email_disabled": "E-Mail ist auf diesem Server nicht eingerichtet.",
+    "smtp_incomplete": "Fülle den Mailserver und die Absenderadresse aus – oder keins von beiden.",
+    "smtp_host_invalid": "Gib den Namen des Mailservers ohne Leerzeichen ein.",
+    "email_failed": "Die E-Mail konnte nicht gesendet werden. Prüfe die SMTP-Einstellungen.",
+    "email_taken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "file_too_large": "Die Datei ist größer als 10 MB.",
+    "insufficient_scope": "Dieses Token darf nur lesen.",
+    "invalid_code": "Der Code ist falsch.",
+    "invalid_date": "Gib ein gültiges Datum ein.",
+    "invalid_datetime": "Gib ein gültiges Datum und eine gültige Uhrzeit ein.",
+    "invalid_email": "Gib eine gültige E-Mail-Adresse ein.",
+    "invalid_endpoint": "Die Push-Adresse dieses Browsers ist nicht zulässig.",
+    "invalid_ics": "Das ist keine iCalendar-Datei (.ics).",
+    "invalid_link": "Dieser Link ist ungültig, abgelaufen oder wurde bereits verwendet.",
+    "invalid_occurrence": "Dieser Termin der Serie existiert nicht.",
+    "invalid_order": "Die Reihenfolge konnte nicht gespeichert werden.",
+    "invalid_range": "Dieser Zeitraum ist ungültig.",
+    "invalid_reminder": "Eine Erinnerung darf höchstens vier Wochen vorher sein.",
+    "invalid_rrule": "Diese Wiederholung ist ungültig.",
+    "invalid_span": "Das Ende muss nach dem Beginn liegen.",
+    "invalid_timezone": "Wähle eine Zeitzone aus der Liste.",
+    "invalid_url": "Gib eine http-, https- oder webcal-Adresse ein.",
+    "last_admin": "Die Instanz braucht mindestens einen aktiven Administrator.",
+    "last_calendar": "Behalte mindestens einen eigenen Kalender.",
+    "last_login_method": "Das ist deine einzige Anmeldemethode.",
+    "login_expired": "Die Anmeldung hat zu lange gedauert. Fang noch einmal an.",
+    "name_required": "Gib einen Namen ein.",
+    "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
+    "no_password": "Konten mit Single Sign-On erhalten die Bestätigung in zwei Schritten von dort.",
+    "not_admin": "Nur Administratoren können das tun.",
+    "not_found": "Das existiert nicht mehr.",
+    "not_subscription": "Dieser Kalender ist kein Abonnement.",
+    "oidc_failed": "Single Sign-On hat nicht funktioniert. Versuch es noch einmal.",
+    "oidc_no_account": "Für dich gibt es noch kein Konto. Bitte einen Administrator, eines zu erstellen.",
+    "oidc_taken": "Dieses Single-Sign-On-Konto ist bereits mit einem anderen Konto verknüpft.",
+    "password_login_disabled": "Melde dich per Single Sign-On an.",
+    "password_too_short": "Verwende mindestens 10 Zeichen.",
+    "range_too_long": "Dieser Zeitraum ist zu lang.",
+    "read_only_calendar": "Termine in einem abonnierten Kalender können nicht geändert werden.",
+    "registration_closed": "Die Registrierung ist geschlossen. Bitte einen Administrator um eine Einladung.",
+    "rule_for_series": "Ändere die Wiederholung für die ganze Serie.",
+    "scope_required": "Wähle, welche Termine geändert werden sollen.",
+    "self_change": "Das ist bei deinem eigenen Konto nicht möglich.",
+    "setup_done": "Diese Instanz ist bereits eingerichtet.",
+    "setup_required": "Richte zuerst die Instanz ein.",
+    "tag_exists": "Ein Tag mit diesem Namen gibt es bereits.",
+    "times_required": "Lege einen Beginn und ein Ende fest.",
+    "token_not_allowed": "API-Tokens können hierfür nicht verwendet werden.",
+    "too_many_requests": "Zu viele Versuche. Versuch es in {seconds} s noch einmal.",
+    "totp_disabled": "Die Bestätigung in zwei Schritten ist deaktiviert.",
+    "totp_enabled": "Die Bestätigung in zwei Schritten ist bereits aktiviert.",
+    "totp_not_started": "Beginne zuerst mit der Einrichtung der Bestätigung in zwei Schritten.",
+    "totp_unreadable": "Die Bestätigung in zwei Schritten kann auf diesem Server nicht gelesen werden. Bitte deinen Administrator, sie für dich zu deaktivieren.",
+    "unauthorized": "Deine Sitzung ist abgelaufen. Melde dich wieder an.",
+    "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
+    "unsupported_rrule": "Diese Wiederholung wird nicht unterstützt.",
+    "validation_error": "Einige Werte sind ungültig.",
+    "wrong_password": "Das aktuelle Passwort ist falsch.",
+    "wrong_email": "Die E-Mail-Adresse passt nicht zu diesem Konto.",
+    "captcha_failed": "Schließe die Captcha-Prüfung ab.",
+    "captcha_unavailable": "Der Captcha-Dienst ist nicht erreichbar. Versuch es noch einmal.",
+    "captcha_secret_invalid": "Der Captcha-Anbieter akzeptiert diesen geheimen Schlüssel nicht.",
+    "captcha_site_key_required": "Gib den Websiteschlüssel ein.",
+    "captcha_secret_key_required": "Gib den geheimen Schlüssel ein."
+  },
+  "shell": {
+    "openMenu": "Menü öffnen",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden",
+    "today": "Heute",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "search": "Suchen",
+    "newEvent": "Neuer Termin",
+    "calendars": "Kalender",
+    "tags": "Tags",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "drawerDescription": "Ansichten, Kalender und Tags."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Zeitzone",
+      "timezoneHint": "Dein Kalender wird in dieser Zeitzone angezeigt, und neue Termine verwenden sie.",
+      "language": "Sprache",
+      "languageSystem": "Wie auf dem Gerät",
+      "weekStart": "Woche beginnt am",
+      "monday": "Montag",
+      "sunday": "Sonntag",
+      "timeFormat": "Zeitformat",
+      "hours24": "24 Stunden",
+      "hours12": "12 Stunden",
+      "defaultView": "Standardansicht",
+      "defaultViewHint": "Automatisch heißt: Woche auf einem großen Bildschirm, Agenda auf dem Smartphone.",
+      "auto": "Automatisch",
+      "eventTags": "Tags an Terminen",
+      "eventTagsHint": "In der Wochen-, Tages- und Agendaansicht. In den Termindetails stehen die Tags immer.",
+      "eventTags_hidden": "Aus",
+      "eventTags_markers": "Quadrate",
+      "eventTags_names": "Namen",
+      "emailReminders": "Erinnerungen auch per E-Mail senden",
+      "emailRemindersHint": "An {email}, zusätzlich zu den Benachrichtigungen."
+    },
+    "workingHours": {
+      "title": "Arbeitszeiten",
+      "show": "Arbeitszeiten im Kalender anzeigen",
+      "showHint": "Die Zeit außerhalb wird in der Wochen- und Tagesansicht schattiert.",
+      "off": "Arbeitsfrei",
+      "from": "{day}, von",
+      "to": "{day}, bis",
+      "remove": "Diese Zeit am {day} entfernen",
+      "add": "Zeit hinzufügen",
+      "invalid": "Jede Zeit muss nach ihrem Beginn enden, und die Zeiten eines Tages dürfen sich nicht überschneiden.",
+      "save": "Arbeitszeiten speichern"
+    },
+    "security": {
+      "title": "Sicherheit"
+    },
+    "password": {
+      "title": "Passwort",
+      "current": "Aktuelles Passwort",
+      "new": "Neues Passwort",
+      "submit": "Passwort ändern",
+      "changed": "Passwort geändert. Deine anderen Sitzungen wurden abgemeldet."
+    },
+    "sessions": {
+      "title": "Sitzungen",
+      "current": "Dieses Gerät",
+      "lastUsed": "Zuletzt verwendet: {time}",
+      "signOut": "Abmelden",
+      "signOutOthers": "Überall sonst abmelden",
+      "unknown": "Unbekanntes Gerät",
+      "sso": "Single Sign-On"
+    },
+    "device": {
+      "title": "Dieses Gerät",
+      "intro": "Diese Einstellungen gelten nur für diesen Browser.",
+      "install": "App installieren",
+      "installed": "Die App ist auf diesem Gerät installiert.",
+      "iosIntro": "Auf iPhone und iPad installierst du die App, indem du sie zum Home-Bildschirm hinzufügst. Nur dort funktionieren Benachrichtigungen.",
+      "iosShare": "Tippe in Safari auf „Teilen“.",
+      "iosAdd": "Wähle „Zum Home-Bildschirm“.",
+      "installButton": "Installieren",
+      "browserMenu": "Dein Browser kann die App über sein Menü installieren, zum Beispiel mit „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+      "notifications": "Benachrichtigungen",
+      "notificationsIntro": "Erinnerungen erscheinen als Benachrichtigungen auf jedem Gerät, auf dem du sie aktivierst.",
+      "iosPush": "Auf iPhone und iPad funktionieren Benachrichtigungen erst, wenn die App auf dem Home-Bildschirm liegt. Füge sie wie unten beschrieben hinzu, öffne sie von dort und aktiviere die Benachrichtigungen.",
+      "noPush": "Dieser Browser unterstützt keine Benachrichtigungen.",
+      "pushDenied": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Website-Einstellungen des Browsers und komm dann zurück.",
+      "pushOn": "Erinnerungen kommen auf diesem Gerät an.",
+      "pushTurnOn": "Benachrichtigungen aktivieren",
+      "pushTurnOff": "Benachrichtigungen deaktivieren"
+    },
+    "totp": {
+      "title": "Bestätigung in zwei Schritten",
+      "intro": "Fragt nach dem Passwort einen Code aus einer Authenticator-App ab.",
+      "setUp": "Einrichten",
+      "scan": "Scanne diesen Code mit deiner Authenticator-App.",
+      "qr": "QR-Code für die Authenticator-App",
+      "manual": "Oder gib diesen Schlüssel manuell ein:",
+      "enterCode": "Gib den angezeigten 6-stelligen Code ein",
+      "confirm": "Aktivieren",
+      "saveCodes": "Bewahre diese Wiederherstellungscodes an einem sicheren Ort auf. Mit jedem kannst du dich einmal anmelden, falls du dein Smartphone verlierst. Sie werden nur jetzt angezeigt.",
+      "on": "An",
+      "codesLeft": "{count} Wiederherstellungscode übrig | {count} Wiederherstellungscodes übrig",
+      "codeOrRecovery": "Code aus der App oder Wiederherstellungscode",
+      "renew": "Neue Wiederherstellungscodes",
+      "turnOff": "Deaktivieren"
+    },
+    "sso": {
+      "title": "Single Sign-On ({provider})",
+      "isLinked": "Dein Konto ist mit {provider} verknüpft. Du kannst dich darüber anmelden.",
+      "notLinked": "Verknüpfe dein {provider}-Konto, um dich darüber anzumelden.",
+      "unlink": "Verknüpfung aufheben",
+      "onlyWay": "Das ist deine einzige Anmeldemethode, daher kann die Verknüpfung nicht aufgehoben werden.",
+      "linked": "Verknüpft. Du kannst dich jetzt per Single Sign-On anmelden."
+    },
+    "tokens": {
+      "title": "API-Tokens",
+      "intro": "Mit Tokens können Skripte deine Kalender über die REST-API lesen oder ändern. Auf dein Konto, deine Sicherheitseinstellungen und die Verwaltung haben sie keinen Zugriff.",
+      "docs": "API-Dokumentation lesen.",
+      "name": "Name",
+      "scope": "Zugriff",
+      "read": "Lesen",
+      "write": "Lesen und schreiben",
+      "expiry": "Läuft ab",
+      "days": "In {count} Tag | In {count} Tagen",
+      "never": "Nie",
+      "create": "Token erstellen",
+      "once": "Kopiere das Token jetzt. Es wird nicht noch einmal angezeigt.",
+      "expires": "läuft am {date} ab",
+      "used": "zuletzt verwendet am {date}",
+      "unused": "nie verwendet",
+      "revoke": "Widerrufen",
+      "revokeTitle": "„{name}“ widerrufen?",
+      "revokeMessage": "Skripte, die dieses Token verwenden, funktionieren sofort nicht mehr."
+    },
+    "deleteAccount": {
+      "title": "Konto löschen",
+      "intro": "Löscht dein Konto mit allen Kalendern, Terminen, Tags und Erinnerungen. Feed-Adressen, die du an andere Apps weitergegeben hast, funktionieren nicht mehr. Das lässt sich nicht rückgängig machen.",
+      "email": "Deine E-Mail-Adresse",
+      "submit": "Konto löschen",
+      "confirmTitle": "Dein Konto löschen?",
+      "confirmMessage": "Alle deine Kalender, Termine, Tags und Erinnerungen werden endgültig gelöscht.",
+      "lastAdmin": "Du bist der einzige Administrator. Mach zuerst jemand anderen zum Administrator."
+    }
+  },
+  "admin": {
+    "title": "Verwaltung",
+    "invite": {
+      "title": "Personen einladen",
+      "description": "Erstelle einen Link und gib ihn weiter, oder gib eine E-Mail-Adresse ein, um ihn auch dorthin zu senden. Er funktioniert einmal und läuft nach 7 Tagen ab.",
+      "email": "E-Mail-Adresse (optional)",
+      "create": "Einladungslink erstellen",
+      "copy": "Link kopieren",
+      "once": "Einmal gültig. Läuft {when} ab.",
+      "anyone": "Alle mit dem Link",
+      "expires": "läuft {when} ab",
+      "revoke": "Einladung widerrufen",
+      "emailed": "Der Link wurde auch per E-Mail gesendet."
+    },
+    "users": {
+      "title": "Nutzer",
+      "admin": "Admin",
+      "inactive": "Deaktiviert",
+      "lastSeen": "Zuletzt gesehen {when}",
+      "actions": "Aktionen für {name}",
+      "resetLink": "Link für neues Passwort erstellen",
+      "resetLinkFor": "Link für ein neues Passwort von {name}. Gib ihn weiter; er funktioniert einmal.",
+      "resetOnce": "Läuft {when} ab.",
+      "makeAdmin": "Zum Admin machen",
+      "revokeAdmin": "Adminrechte entziehen",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "delete": "Konto löschen",
+      "deleteTitle": "{name} löschen?",
+      "deleteMessage": "Das Konto, die Kalender und die Termine dieser Person werden endgültig gelöscht.",
+      "resetTotp": "Bestätigung in zwei Schritten deaktivieren",
+      "resetTotpTitle": "Bestätigung in zwei Schritten für {name} deaktivieren?",
+      "resetTotpMessage": "Nutze das, wenn die Person ihr Smartphone und ihre Wiederherstellungscodes verloren hat. Sie kann die Bestätigung danach neu einrichten.",
+      "twoStep": "Zwei Schritte"
+    },
+    "registration": {
+      "title": "Registrierung",
+      "label": "Allen erlauben, ein Konto zu erstellen",
+      "hint": "Wenn deaktiviert, ist ein Beitritt nur über einen Einladungslink möglich."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Wer sich anmeldet oder ein Konto erstellt, muss beweisen, kein Bot zu sein. Single Sign-On ist davon nicht betroffen.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Aus",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (läuft auf diesem Server)"
+      },
+      "hints": {
+        "none": "Jeder kann ohne Prüfung versuchen, sich anzumelden oder zu registrieren.",
+        "recaptcha": "Verwende einen Schlüssel für das v2-Kontrollkästchen „Ich bin kein Roboter“. Google sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "turnstile": "Cloudflare sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "hcaptcha": "hCaptcha sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "altcha": "Eine kurze Berechnung im Browser, die dieser Server prüft. Braucht keine Schlüssel und gibt nichts an Dritte weiter."
+      },
+      "placement": "Abfragen für",
+      "placements": {
+        "login": "Anmeldung",
+        "registration": "Registrierung",
+        "both": "Beides"
+      },
+      "siteKey": "Websiteschlüssel",
+      "secretKey": "Geheimer Schlüssel",
+      "secretKeyKept": "Ein geheimer Schlüssel ist gespeichert. Lass das Feld leer, um ihn zu behalten.",
+      "test": "Löse das Captcha, um zu prüfen, ob die Schlüssel funktionieren"
+    },
+    "limits": {
+      "title": "Limits",
+      "range": "Gib eine ganze Zahl von {min} bis {max} ein.",
+      "session_days": {
+        "label": "Bei Inaktivität abmelden nach (Tagen)",
+        "hint": "So lange bleiben Personen angemeldet, ohne die App zu öffnen. Jeder Besuch setzt die Frist zurück."
+      }
+    },
+    "smtp": {
+      "title": "E-Mail",
+      "intro": "Der Mailserver für Erinnerungen, Einladungslinks und das Zurücksetzen von Passwörtern. Ohne ihn versendet die App keine E-Mails.",
+      "host": "Mailserver",
+      "hostHint": "Lass dieses Feld und die Absenderadresse leer, um E-Mail zu deaktivieren.",
+      "security": "Sicherheit",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Keine"
+      },
+      "port": "Port",
+      "portHint": "Leer bedeutet den üblichen Port für die gewählte Sicherheit.",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "passwordKept": "Ein Passwort ist gespeichert. Lass das Feld leer, um es zu behalten.",
+      "from": "Absenderadresse"
+    },
+    "status": {
+      "title": "Instanz",
+      "version": "Version",
+      "users": "Konten",
+      "email": "E-Mail",
+      "oidc": "Single Sign-On",
+      "passwordLogin": "Anmeldung mit Passwort",
+      "yes": "Eingerichtet",
+      "no": "Nicht eingerichtet",
+      "on": "An",
+      "off": "Aus",
+      "push": "Push-Benachrichtigungen",
+      "testMail": "Test-E-Mail senden",
+      "testMailSent": "Eine Test-E-Mail an {email} ist unterwegs."
+    }
+  },
+  "theme": {
+    "label": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "views": {
+    "label": "Ansicht",
+    "month": "Monat",
+    "week": "Woche",
+    "day": "Tag",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Rot",
+    "orange": "Orange",
+    "amber": "Bernstein",
+    "lime": "Limette",
+    "green": "Grün",
+    "teal": "Blaugrün",
+    "cyan": "Cyan",
+    "blue": "Blau",
+    "indigo": "Indigo",
+    "violet": "Violett",
+    "pink": "Rosa",
+    "brown": "Braun",
+    "graphite": "Graphit",
+    "none": "Kalenderfarbe"
+  },
+  "event": {
+    "noTitle": "(Ohne Titel)",
+    "newTitle": "Neuer Termin",
+    "editTitle": "Termin bearbeiten",
+    "unsavedTitle": "Änderungen speichern?",
+    "unsavedMessage": "Du hast diesen Termin geändert. Speichere die Änderungen oder verwirf sie und schließe den Editor.",
+    "discard": "Verwerfen",
+    "title": "Titel",
+    "titlePlaceholder": "Titel hinzufügen",
+    "calendar": "Kalender",
+    "allDay": "Ganztägig",
+    "starts": "Beginn",
+    "ends": "Ende",
+    "lastDay": "Letzter Tag",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
+    "endBeforeStart": "Das Ende liegt vor dem Beginn.",
+    "location": "Ort",
+    "description": "Beschreibung",
+    "tags": "Tags",
+    "moreOptions": "Weitere Optionen",
+    "timezone": "Zeitzone",
+    "timezoneHint": "Die Zeiten oben gelten in dieser Zeitzone. Neue Termine verwenden die Zeitzone aus deinem Profil.",
+    "color": "Farbe",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "readOnly": "Schreibgeschützt",
+    "deleted": "Termin gelöscht",
+    "moved": "Termin verschoben",
+    "moveFailed": "Der Termin konnte nicht verschoben werden. {reason}"
+  },
+  "calendars": {
+    "new": "Neuer Kalender",
+    "newTitle": "Neuer Kalender",
+    "editTitle": "Kalender bearbeiten",
+    "name": "Name",
+    "color": "Farbe",
+    "actions": "Aktionen für {name}",
+    "delete": "Kalender löschen",
+    "deleteTitle": "{name} löschen?",
+    "deleteMessage": "Der Kalender und alle seine Termine werden endgültig gelöscht.",
+    "description": "Wähle einen Namen und eine Farbe für den Kalender.",
+    "add": "Kalender hinzufügen",
+    "settings": "Einstellungen",
+    "settingsTitle": "Kalendereinstellungen",
+    "defaultReminder": "Standarderinnerung",
+    "defaultReminderHint": "Neue Termine in diesem Kalender bekommen zunächst diese Erinnerung."
+  },
+  "tags": {
+    "empty": "Tags, die du Terminen hinzufügst, erscheinen hier.",
+    "actions": "Aktionen für {name}",
+    "edit": "Bearbeiten",
+    "editTitle": "Tag bearbeiten",
+    "name": "Name",
+    "color": "Farbe",
+    "delete": "Tag löschen",
+    "deleteTitle": "Den Tag {name} löschen?",
+    "deleteMessage": "Er wird von seinen Terminen entfernt. Die Termine bleiben erhalten.",
+    "clearFilter": "Alle Termine anzeigen",
+    "remove": "{name} entfernen",
+    "placeholder": "Tags hinzufügen",
+    "createHint": "Drücke die Eingabetaste, um „{name}“ zu erstellen",
+    "description": "Wähle einen Namen und eine Farbe für den Tag."
+  },
+  "agenda": {
+    "empty": "Keine anstehenden Termine.",
+    "nothing": "Keine Termine.",
+    "more": "+{count} weitere | +{count} weitere",
+    "moreHint": "{count} weiteren Termin anzeigen | {count} weitere Termine anzeigen"
+  },
+  "zone": {
+    "differs": "Dieses Gerät ist in {device}; dein Kalender zeigt {profile}.",
+    "switch": "{device} verwenden"
+  },
+  "repeat": {
+    "label": "Wiederholen",
+    "preset": {
+      "none": "Keine Wiederholung",
+      "daily": "Jeden Tag",
+      "weekdays": "Jeden Werktag (Montag bis Freitag)",
+      "weekly": "Jede Woche am {day}",
+      "monthlyDay": "Jeden Monat am {date}.",
+      "monthlyWeekday": "Jeden Monat am {nth}",
+      "yearly": "Jedes Jahr am {month}",
+      "custom": "Benutzerdefiniert…"
+    },
+    "summary": {
+      "every": {
+        "day": "Jeden Tag | Alle {n} Tage",
+        "week": "Jede Woche | Alle {n} Wochen",
+        "month": "Jeden Monat | Alle {n} Monate",
+        "year": "Jedes Jahr | Alle {n} Jahre"
+      },
+      "onDays": "am {days}",
+      "onMonthDay": "am Tag {days}",
+      "ordinal": {
+        "first": "ersten {day}",
+        "second": "zweiten {day}",
+        "third": "dritten {day}",
+        "fourth": "vierten {day}",
+        "last": "letzten {day}"
+      },
+      "count": "einmal | {n}-mal",
+      "until": "bis {date}",
+      "more": "mit {parts}",
+      "raw": "Benutzerdefinierte Regel: {rule}"
+    },
+    "custom": {
+      "every": "Alle",
+      "unit": {
+        "DAILY": "Tag | Tage",
+        "WEEKLY": "Woche | Wochen",
+        "MONTHLY": "Monat | Monate",
+        "YEARLY": "Jahr | Jahre"
+      },
+      "on": "Am",
+      "ends": "Endet",
+      "never": "Nie",
+      "onDate": "Am",
+      "after": "Nach",
+      "times": "Termin | Terminen"
+    },
+    "unsupported": "Diese Regel stammt aus einem anderen Kalender und bleibt unverändert, solange du keine andere wählst.",
+    "keep": "Beibehalten: {summary}"
+  },
+  "scope": {
+    "editTitle": "Wiederkehrenden Termin ändern",
+    "deleteTitle": "Wiederkehrenden Termin löschen",
+    "moveTitle": "Wiederkehrenden Termin verschieben",
+    "this": "Dieser Termin",
+    "following": "Dieser und alle folgenden Termine",
+    "all": "Alle Termine"
+  },
+  "search": {
+    "placeholder": "Termine suchen",
+    "none": "Keine Termine gefunden."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "newTitle": "Kalender abonnieren",
+    "newDescription": "Füge einen Kalender über eine Adresse hinzu, zum Beispiel einen Feiertagskalender. Er bleibt schreibgeschützt und aktualisiert sich von selbst.",
+    "url": "Kalenderadresse",
+    "name": "Name",
+    "nameHint": "Bleibt das Feld leer, wird der Hostname der Adresse verwendet.",
+    "subscribe": "Abonnieren",
+    "added": "Abonniert.",
+    "addedWithError": "Abonniert, aber die erste Aktualisierung ist fehlgeschlagen: {error}",
+    "failed": "Die letzte Aktualisierung ist fehlgeschlagen: {error}",
+    "lastRefresh": "Zuletzt aktualisiert {when}",
+    "never": "Noch nicht aktualisiert",
+    "refresh": "Jetzt aktualisieren",
+    "interval": "Aktualisieren",
+    "minutes": "Jede Minute | Alle {n} Minuten",
+    "hours": "Jede Stunde | Alle {n} Stunden",
+    "readOnly": "Termine in einem abonnierten Kalender sind schreibgeschützt. Änderungen kommen aus der Quelle.",
+    "hasError": "Die letzte Aktualisierung ist fehlgeschlagen"
+  },
+  "transfer": {
+    "title": "Import und Export",
+    "description": "Importiere Termine aus einer .ics-Datei oder lade diesen Kalender als .ics-Datei herunter.",
+    "export": ".ics exportieren",
+    "import": ".ics importieren",
+    "result": "{created} erstellt, {updated} aktualisiert, {skipped} übersprungen."
+  },
+  "feed": {
+    "title": "Geheime Adresse",
+    "description": "Füge diesen Kalender in einer anderen Kalender-App hinzu, etwa in Google Kalender oder auf einem Smartphone. Dort ist er schreibgeschützt.",
+    "on": "Geheime Adresse erstellen",
+    "copy": "Adresse kopieren",
+    "secret": "Jeder mit dieser Adresse kann die Termine sehen. Halte sie geheim.",
+    "replace": "Neue Adresse",
+    "replaceTitle": "Geheime Adresse ersetzen?",
+    "replaceMessage": "Die aktuelle Adresse funktioniert dann nicht mehr. Apps, die sie verwenden, brauchen die neue.",
+    "off": "Deaktivieren"
+  },
+  "offline": {
+    "banner": "Du bist offline. Du kannst lesen, was zuvor geladen wurde; Änderungen sind erst wieder möglich, wenn du online bist."
+  },
+  "pwa": {
+    "updateReady": "Eine neue Version ist verfügbar.",
+    "reload": "Neu laden"
+  },
+  "reminders": {
+    "label": "Erinnerungen",
+    "add": "Erinnerung hinzufügen",
+    "custom": "Benutzerdefiniert…",
+    "remove": "Erinnerung entfernen",
+    "atStart": "Zu Beginn",
+    "before": {
+      "minutes": "{n} Minute vorher | {n} Minuten vorher",
+      "hours": "{n} Stunde vorher | {n} Stunden vorher",
+      "days": "{n} Tag vorher | {n} Tage vorher"
+    },
+    "sameDay": "Am selben Tag um {time}",
+    "dayBefore": "Am Vortag um {time}",
+    "none": "Keine Erinnerungen",
+    "unit": {
+      "minutes": "Minuten",
+      "hours": "Stunden",
+      "days": "Tage"
+    },
+    "beforeWord": "vorher",
+    "onTheDay": "Am selben Tag",
+    "theDayBefore": "Am Vortag",
+    "at": "um"
+  },
+  "oidc": {
+    "signIn": "Mit {provider} anmelden",
+    "link": "{provider} verknüpfen"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Das Captcha konnte nicht geladen werden.",
+    "retry": "Noch einmal versuchen"
+  }
+}

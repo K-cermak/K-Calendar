@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Înapoi",
+    "cancel": "Anulați",
+    "close": "Închideți",
+    "undo": "Anulați",
+    "save": "Salvați",
+    "saved": "Modificările au fost salvate",
+    "add": "Adăugați",
+    "done": "Gata",
+    "loading": "Se încarcă…",
+    "noTimezone": "Niciun fus orar nu corespunde."
+  },
+  "home": {
+    "version": "Versiunea {version}"
+  },
+  "notFound": "Această pagină nu există.",
+  "account": {
+    "displayName": "Nume afișat",
+    "email": "E-mail",
+    "password": "Parolă",
+    "passwordHint": "Cel puțin 10 caractere.",
+    "menu": "Cont",
+    "signOut": "Deconectați-vă"
+  },
+  "login": {
+    "title": "Conectați-vă",
+    "submit": "Conectați-vă",
+    "invalid": "Adresa de e-mail sau parola nu este corectă.",
+    "forgot": "Ați uitat parola? Cereți administratorului un link de resetare.",
+    "noAccount": "Nu aveți încă un cont?",
+    "forgotLink": "Ați uitat parola?",
+    "resetTitle": "Resetați parola",
+    "resetIntro": "Introduceți adresa de e-mail. Dacă aparține unui cont, vi se va trimite un link pentru a seta o parolă nouă.",
+    "resetSubmit": "Trimiteți linkul",
+    "resetSent": "Dacă adresa are un cont, linkul a fost trimis. Este valabil 24 de ore.",
+    "codeTitle": "Verificare în doi pași",
+    "codeHint": "Introduceți codul de 6 cifre din aplicația de autentificare sau unul dintre codurile de recuperare.",
+    "code": "Cod",
+    "verify": "Verificați",
+    "invalidCode": "Codul nu este corect."
+  },
+  "setup": {
+    "title": "Configurați {name}",
+    "description": "Creați contul de administrator. Ulterior puteți invita și alte persoane.",
+    "submit": "Creați contul",
+    "ssoDescription": "Conectați-vă prin autentificare unică. Primul cont devine administrator."
+  },
+  "invite": {
+    "title": "Aveți o invitație",
+    "description": "Creați-vă contul pentru a începe.",
+    "submit": "Creați contul"
+  },
+  "reset": {
+    "title": "Setați o parolă nouă",
+    "description": "Pentru {email}. Celelalte dispozitive vor fi deconectate.",
+    "newPassword": "Parola nouă",
+    "submit": "Setați parola"
+  },
+  "register": {
+    "title": "Creați un cont",
+    "submit": "Creați contul",
+    "haveAccount": "Aveți deja un cont?"
+  },
+  "errors": {
+    "account_disabled": "Acest cont a fost dezactivat.",
+    "calendar_for_series": "Mutați întreaga serie în alt calendar.",
+    "cross_origin": "Solicitarea a fost refuzată: aplicația este deschisă la o altă adresă decât cea pentru care este configurată. Deschideți-o la adresa configurată.",
+    "display_name_required": "Introduceți un nume afișat.",
+    "email_disabled": "E-mailul nu este configurat pe acest server.",
+    "smtp_incomplete": "Completați atât serverul de e-mail, cât și adresa expeditorului, sau niciuna.",
+    "smtp_host_invalid": "Introduceți numele serverului de e-mail fără spații.",
+    "email_failed": "E-mailul nu a putut fi trimis. Verificați setările SMTP.",
+    "email_taken": "Există deja un cont cu această adresă de e-mail.",
+    "file_too_large": "Fișierul depășește 10 MB.",
+    "insufficient_scope": "Acest token permite doar citirea.",
+    "invalid_code": "Codul nu este corect.",
+    "invalid_date": "Introduceți o dată validă.",
+    "invalid_datetime": "Introduceți o dată și o oră valide.",
+    "invalid_email": "Introduceți o adresă de e-mail validă.",
+    "invalid_endpoint": "Adresa push a acestui browser nu este permisă.",
+    "invalid_ics": "Acesta nu este un fișier iCalendar (.ics).",
+    "invalid_link": "Acest link nu este valid, a expirat sau a fost deja folosit.",
+    "invalid_occurrence": "Această apariție nu există.",
+    "invalid_order": "Ordinea nu a putut fi salvată.",
+    "invalid_range": "Intervalul nu este valid.",
+    "invalid_reminder": "Un memento poate fi cu cel mult patru săptămâni înainte.",
+    "invalid_rrule": "Această repetare nu este validă.",
+    "invalid_span": "Sfârșitul trebuie să fie după început.",
+    "invalid_timezone": "Alegeți un fus orar din listă.",
+    "invalid_url": "Introduceți o adresă http, https sau webcal.",
+    "last_admin": "Instanța trebuie să aibă cel puțin un administrator activ.",
+    "last_calendar": "Păstrați cel puțin un calendar propriu.",
+    "last_login_method": "Aceasta este singura modalitate prin care vă puteți conecta.",
+    "login_expired": "Conectarea a durat prea mult. Începeți din nou.",
+    "name_required": "Introduceți un nume.",
+    "network": "Serverul nu a putut fi contactat. Verificați conexiunea.",
+    "no_password": "Conturile care folosesc autentificarea unică primesc verificarea în doi pași de la aceasta.",
+    "not_admin": "Doar administratorii pot face acest lucru.",
+    "not_found": "Acest element nu mai există.",
+    "not_subscription": "Acest calendar nu este un abonament.",
+    "oidc_failed": "Autentificarea unică nu a funcționat. Încercați din nou.",
+    "oidc_no_account": "Încă nu aveți un cont. Cereți unui administrator să vă creeze unul.",
+    "oidc_taken": "Acest cont de autentificare unică este deja asociat cu alt cont.",
+    "password_login_disabled": "Conectați-vă prin autentificare unică.",
+    "password_too_short": "Folosiți cel puțin 10 caractere.",
+    "range_too_long": "Intervalul este prea lung.",
+    "read_only_calendar": "Evenimentele dintr-un calendar la care v-ați abonat nu pot fi modificate.",
+    "registration_closed": "Înregistrarea este închisă. Cereți o invitație unui administrator.",
+    "rule_for_series": "Modificați repetarea pentru întreaga serie.",
+    "scope_required": "Alegeți evenimentele pe care le modificați.",
+    "self_change": "Nu puteți face acest lucru pentru propriul cont.",
+    "setup_done": "Această instanță este deja configurată.",
+    "setup_required": "Configurați mai întâi instanța.",
+    "tag_exists": "Există deja o etichetă cu acest nume.",
+    "times_required": "Setați un început și un sfârșit.",
+    "token_not_allowed": "Tokenurile API nu pot fi folosite pentru acest lucru.",
+    "too_many_requests": "Prea multe încercări. Încercați din nou peste {seconds} s.",
+    "totp_disabled": "Verificarea în doi pași este dezactivată.",
+    "totp_enabled": "Verificarea în doi pași este deja activată.",
+    "totp_not_started": "Începeți mai întâi configurarea verificării în doi pași.",
+    "totp_unreadable": "Verificarea în doi pași nu poate fi citită pe acest server. Cereți administratorului să v-o dezactiveze.",
+    "unauthorized": "Sesiunea a expirat. Conectați-vă din nou.",
+    "unknown": "A apărut o eroare. Încercați din nou.",
+    "unsupported_rrule": "Această repetare nu este acceptată.",
+    "validation_error": "Unele valori nu sunt valide.",
+    "wrong_password": "Parola actuală nu este corectă.",
+    "wrong_email": "Adresa de e-mail nu corespunde acestui cont.",
+    "captcha_failed": "Completați verificarea captcha.",
+    "captcha_unavailable": "Serviciul captcha nu a putut fi contactat. Încercați din nou.",
+    "captcha_secret_invalid": "Furnizorul captcha nu acceptă această cheie secretă.",
+    "captcha_site_key_required": "Introduceți cheia site-ului.",
+    "captcha_secret_key_required": "Introduceți cheia secretă."
+  },
+  "shell": {
+    "openMenu": "Deschideți meniul",
+    "toggleSidebar": "Afișați sau ascundeți bara laterală",
+    "today": "Astăzi",
+    "previous": "Anterior",
+    "next": "Următor",
+    "search": "Căutați",
+    "newEvent": "Eveniment nou",
+    "calendars": "Calendare",
+    "tags": "Etichete",
+    "previousMonth": "Luna anterioară",
+    "nextMonth": "Luna următoare",
+    "drawerDescription": "Vizualizări, calendare și etichete."
+  },
+  "settings": {
+    "title": "Setări",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Fus orar",
+      "timezoneHint": "Calendarul este afișat în acest fus orar, iar evenimentele noi îl folosesc.",
+      "language": "Limbă",
+      "languageSystem": "La fel ca dispozitivul",
+      "weekStart": "Prima zi a săptămânii",
+      "monday": "Luni",
+      "sunday": "Duminică",
+      "timeFormat": "Formatul orei",
+      "hours24": "24 de ore",
+      "hours12": "12 ore",
+      "defaultView": "Vizualizare implicită",
+      "defaultViewHint": "Automat înseamnă săptămâna pe un ecran mare și agenda pe telefon.",
+      "auto": "Automat",
+      "eventTags": "Etichete pe evenimente",
+      "eventTagsHint": "În vizualizările săptămână, zi și agendă. Detaliile evenimentului afișează întotdeauna etichetele.",
+      "eventTags_hidden": "Dezactivat",
+      "eventTags_markers": "Pătrate",
+      "eventTags_names": "Nume",
+      "emailReminders": "Trimiteți mementourile și prin e-mail",
+      "emailRemindersHint": "La {email}, pe lângă notificări."
+    },
+    "workingHours": {
+      "title": "Program de lucru",
+      "show": "Afișați programul de lucru în calendar",
+      "showHint": "Timpul din afara programului este umbrit în vizualizările săptămână și zi.",
+      "off": "Liber",
+      "from": "{day}, de la",
+      "to": "{day}, până la",
+      "remove": "Eliminați acest interval de {day}",
+      "add": "Adăugați un interval",
+      "invalid": "Fiecare interval trebuie să se termine după ce începe, iar intervalele aceleiași zile nu se pot suprapune.",
+      "save": "Salvați programul de lucru"
+    },
+    "security": {
+      "title": "Securitate"
+    },
+    "password": {
+      "title": "Parolă",
+      "current": "Parola actuală",
+      "new": "Parola nouă",
+      "submit": "Schimbați parola",
+      "changed": "Parola a fost schimbată. Celelalte sesiuni au fost deconectate."
+    },
+    "sessions": {
+      "title": "Sesiuni",
+      "current": "Acest dispozitiv",
+      "lastUsed": "Ultima utilizare: {time}",
+      "signOut": "Deconectați-vă",
+      "signOutOthers": "Deconectați-vă de pe celelalte dispozitive",
+      "unknown": "Dispozitiv necunoscut",
+      "sso": "autentificare unică"
+    },
+    "device": {
+      "title": "Acest dispozitiv",
+      "intro": "Aceste setări se aplică doar acestui browser.",
+      "install": "Instalați aplicația",
+      "installed": "Aplicația este instalată pe acest dispozitiv.",
+      "iosIntro": "Pe iPhone și iPad, adăugați aplicația pe ecranul principal pentru a o instala. Notificările funcționează doar acolo.",
+      "iosShare": "Atingeți butonul Partajează din Safari.",
+      "iosAdd": "Alegeți Adaugă pe ecranul principal.",
+      "installButton": "Instalați",
+      "browserMenu": "Browserul poate instala aplicația din meniul său, de exemplu prin Instalează aplicația sau Adaugă pe ecranul principal.",
+      "notifications": "Notificări",
+      "notificationsIntro": "Mementourile apar ca notificări pe fiecare dispozitiv pe care le activați.",
+      "iosPush": "Pe iPhone și iPad, notificările funcționează doar după ce aplicația este pe ecranul principal. Adăugați-o cum este arătat mai jos, deschideți-o de acolo și activați notificările.",
+      "noPush": "Acest browser nu acceptă notificări.",
+      "pushDenied": "Notificările sunt blocate pentru acest site. Permiteți-le din setările site-ului din browser, apoi reveniți.",
+      "pushOn": "Mementourile ajung pe acest dispozitiv.",
+      "pushTurnOn": "Activați notificările",
+      "pushTurnOff": "Dezactivați notificările"
+    },
+    "totp": {
+      "title": "Verificare în doi pași",
+      "intro": "După parolă, solicită un cod dintr-o aplicație de autentificare.",
+      "setUp": "Configurați",
+      "scan": "Scanați acest cod cu aplicația de autentificare.",
+      "qr": "Cod QR pentru aplicația de autentificare",
+      "manual": "Sau introduceți manual această cheie:",
+      "enterCode": "Introduceți codul de 6 cifre afișat de aplicație",
+      "confirm": "Activați",
+      "saveCodes": "Salvați aceste coduri de recuperare într-un loc sigur. Dacă pierdeți telefonul, vă puteți conecta o dată cu fiecare dintre ele. Sunt afișate doar acum.",
+      "on": "Activat",
+      "codesLeft": "A rămas {count} cod de recuperare | Au rămas {count} coduri de recuperare | Au rămas {count} de coduri de recuperare",
+      "codeOrRecovery": "Cod din aplicație sau cod de recuperare",
+      "renew": "Coduri de recuperare noi",
+      "turnOff": "Dezactivați"
+    },
+    "sso": {
+      "title": "Autentificare unică ({provider})",
+      "isLinked": "Contul dvs. este asociat cu {provider}. Vă puteți conecta prin acesta.",
+      "notLinked": "Asociați contul {provider} pentru a vă conecta prin acesta.",
+      "unlink": "Anulați asocierea",
+      "onlyWay": "Aceasta este singura modalitate prin care vă puteți conecta, deci asocierea nu poate fi anulată.",
+      "linked": "Contul a fost asociat. Acum vă puteți conecta prin autentificare unică."
+    },
+    "tokens": {
+      "title": "Tokenuri API",
+      "intro": "Tokenurile permit scripturilor să citească sau să modifice calendarele prin API-ul REST. Nu au acces la cont, la setările de securitate sau la administrare.",
+      "docs": "Citiți documentația API.",
+      "name": "Nume",
+      "scope": "Acces",
+      "read": "Citire",
+      "write": "Citire și scriere",
+      "expiry": "Expiră",
+      "days": "Peste {count} zi | Peste {count} zile | Peste {count} de zile",
+      "never": "Niciodată",
+      "create": "Creați un token",
+      "once": "Copiați tokenul acum. Nu va mai fi afișat.",
+      "expires": "expiră pe {date}",
+      "used": "folosit pe {date}",
+      "unused": "nefolosit niciodată",
+      "revoke": "Revocați",
+      "revokeTitle": "Revocați „{name}”?",
+      "revokeMessage": "Scripturile care folosesc acest token vor înceta imediat să funcționeze."
+    },
+    "deleteAccount": {
+      "title": "Ștergeți contul",
+      "intro": "Vă șterge contul cu toate calendarele, evenimentele, etichetele și mementourile. Adresele de feed pe care le-ați dat altor aplicații nu vor mai funcționa. Acțiunea nu poate fi anulată.",
+      "email": "Adresa dvs. de e-mail",
+      "submit": "Ștergeți contul",
+      "confirmTitle": "Vă ștergeți contul?",
+      "confirmMessage": "Toate calendarele, evenimentele, etichetele și mementourile vor fi șterse definitiv.",
+      "lastAdmin": "Sunteți singurul administrator. Mai întâi faceți pe altcineva administrator."
+    }
+  },
+  "admin": {
+    "title": "Administrare",
+    "invite": {
+      "title": "Invitați persoane",
+      "description": "Creați un link și transmiteți-l sau introduceți o adresă de e-mail pentru a-l trimite și acolo. Funcționează o singură dată și expiră după 7 zile.",
+      "email": "Adresă de e-mail (opțional)",
+      "create": "Creați un link de invitație",
+      "copy": "Copiați linkul",
+      "once": "Funcționează o singură dată. Expiră {when}.",
+      "anyone": "Oricine are linkul",
+      "expires": "expiră {when}",
+      "revoke": "Revocați invitația",
+      "emailed": "Linkul a fost trimis și prin e-mail."
+    },
+    "users": {
+      "title": "Utilizatori",
+      "admin": "Admin",
+      "inactive": "Dezactivat",
+      "lastSeen": "Ultima activitate: {when}",
+      "actions": "Acțiuni pentru {name}",
+      "resetLink": "Creați un link de resetare a parolei",
+      "resetLinkFor": "Link de resetare a parolei pentru {name}. Transmiteți-l; funcționează o singură dată.",
+      "resetOnce": "Expiră {when}.",
+      "makeAdmin": "Faceți administrator",
+      "revokeAdmin": "Eliminați drepturile de administrator",
+      "deactivate": "Dezactivați",
+      "reactivate": "Reactivați",
+      "delete": "Ștergeți contul",
+      "deleteTitle": "Ștergeți utilizatorul {name}?",
+      "deleteMessage": "Contul, calendarele și evenimentele acestuia vor fi șterse definitiv.",
+      "resetTotp": "Dezactivați verificarea în doi pași",
+      "resetTotpTitle": "Dezactivați verificarea în doi pași pentru {name}?",
+      "resetTotpMessage": "Folosiți această opțiune când persoana și-a pierdut telefonul și codurile de recuperare. O poate configura din nou.",
+      "twoStep": "Doi pași"
+    },
+    "registration": {
+      "title": "Înregistrare",
+      "label": "Permiteți oricui să creeze un cont",
+      "hint": "Când opțiunea este dezactivată, utilizatorii se pot alătura doar printr-un link de invitație."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Cereți persoanelor care se conectează sau își creează un cont să dovedească faptul că nu sunt roboți. Autentificarea unică nu este afectată.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Dezactivat",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (rulează pe acest server)"
+      },
+      "hints": {
+        "none": "Oricine poate încerca să se conecteze sau să se înregistreze fără verificare.",
+        "recaptcha": "Folosiți o cheie pentru caseta v2 „Nu sunt robot”. Google vede adresa și browserul tuturor celor care deschid formularul.",
+        "turnstile": "Cloudflare vede adresa și browserul tuturor celor care deschid formularul.",
+        "hcaptcha": "hCaptcha vede adresa și browserul tuturor celor care deschid formularul.",
+        "altcha": "Un calcul scurt în browser, verificat de acest server. Nu necesită chei și nu transmite nimic către terți."
+      },
+      "placement": "Solicitați la",
+      "placements": {
+        "login": "Conectare",
+        "registration": "Înregistrare",
+        "both": "Ambele"
+      },
+      "siteKey": "Cheia site-ului",
+      "secretKey": "Cheia secretă",
+      "secretKeyKept": "Există o cheie secretă salvată. Lăsați câmpul gol pentru a o păstra.",
+      "test": "Rezolvați captcha pentru a confirma că cheile funcționează"
+    },
+    "limits": {
+      "title": "Limite",
+      "range": "Introduceți un număr întreg între {min} și {max}.",
+      "session_days": {
+        "label": "Deconectați utilizatorii după inactivitate (zile)",
+        "hint": "Cât timp rămân utilizatorii conectați fără să deschidă aplicația. Fiecare vizită resetează intervalul."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Serverul de e-mail pentru mementouri, linkuri de invitație și resetări de parolă. Fără el, aplicația nu trimite e-mailuri.",
+      "host": "Server de e-mail",
+      "hostHint": "Lăsați-l gol, împreună cu adresa expeditorului, pentru a dezactiva e-mailul.",
+      "security": "Securitate",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Niciuna"
+      },
+      "port": "Port",
+      "portHint": "Dacă este gol, se folosește portul obișnuit pentru securitatea aleasă.",
+      "username": "Nume de utilizator",
+      "password": "Parolă",
+      "passwordKept": "O parolă este salvată. Lăsați câmpul gol pentru a o păstra.",
+      "from": "Adresa expeditorului"
+    },
+    "status": {
+      "title": "Instanță",
+      "version": "Versiune",
+      "users": "Conturi",
+      "email": "E-mail",
+      "oidc": "Autentificare unică",
+      "passwordLogin": "Conectare cu parolă",
+      "yes": "Configurat",
+      "no": "Neconfigurat",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "push": "Notificări push",
+      "testMail": "Trimiteți un e-mail de test",
+      "testMailSent": "Un e-mail de test a fost trimis la {email}."
+    }
+  },
+  "theme": {
+    "label": "Temă",
+    "system": "Sistem",
+    "light": "Luminoasă",
+    "dark": "Întunecată"
+  },
+  "views": {
+    "label": "Vizualizare",
+    "month": "Lună",
+    "week": "Săptămână",
+    "day": "Zi",
+    "agenda": "Agendă"
+  },
+  "palette": {
+    "red": "Roșu",
+    "orange": "Portocaliu",
+    "amber": "Chihlimbar",
+    "lime": "Lime",
+    "green": "Verde",
+    "teal": "Verde-albăstrui",
+    "cyan": "Cyan",
+    "blue": "Albastru",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Roz",
+    "brown": "Maro",
+    "graphite": "Grafit",
+    "none": "Culoarea calendarului"
+  },
+  "event": {
+    "noTitle": "(Fără titlu)",
+    "newTitle": "Eveniment nou",
+    "editTitle": "Editați evenimentul",
+    "unsavedTitle": "Salvați modificările?",
+    "unsavedMessage": "Ați modificat acest eveniment. Salvați modificările sau renunțați la ele și închideți editorul.",
+    "discard": "Renunțați",
+    "title": "Titlu",
+    "titlePlaceholder": "Adăugați un titlu",
+    "calendar": "Calendar",
+    "allDay": "Toată ziua",
+    "starts": "Începe",
+    "ends": "Se termină",
+    "lastDay": "Ultima zi",
+    "startTime": "Ora de început",
+    "endTime": "Ora de sfârșit",
+    "endBeforeStart": "Sfârșitul este înainte de început.",
+    "location": "Locație",
+    "description": "Descriere",
+    "tags": "Etichete",
+    "moreOptions": "Mai multe opțiuni",
+    "timezone": "Fus orar",
+    "timezoneHint": "Orele de mai sus sunt în acest fus orar. Evenimentele noi folosesc fusul orar din profil.",
+    "color": "Culoare",
+    "delete": "Ștergeți",
+    "edit": "Editați",
+    "readOnly": "Doar citire",
+    "deleted": "Evenimentul a fost șters",
+    "moved": "Evenimentul a fost mutat",
+    "moveFailed": "Evenimentul nu a putut fi mutat. {reason}"
+  },
+  "calendars": {
+    "new": "Calendar nou",
+    "newTitle": "Calendar nou",
+    "editTitle": "Editați calendarul",
+    "name": "Nume",
+    "color": "Culoare",
+    "actions": "Acțiuni pentru {name}",
+    "delete": "Ștergeți calendarul",
+    "deleteTitle": "Ștergeți {name}?",
+    "deleteMessage": "Calendarul și toate evenimentele sale vor fi șterse definitiv.",
+    "description": "Alegeți un nume și o culoare pentru calendar.",
+    "add": "Adăugați un calendar",
+    "settings": "Setări",
+    "settingsTitle": "Setările calendarului",
+    "defaultReminder": "Memento implicit",
+    "defaultReminderHint": "Evenimentele noi din acest calendar primesc inițial acest memento."
+  },
+  "tags": {
+    "empty": "Etichetele pe care le adăugați evenimentelor apar aici.",
+    "actions": "Acțiuni pentru {name}",
+    "edit": "Editați",
+    "editTitle": "Editați eticheta",
+    "name": "Nume",
+    "color": "Culoare",
+    "delete": "Ștergeți eticheta",
+    "deleteTitle": "Ștergeți eticheta {name}?",
+    "deleteMessage": "Va fi eliminată de pe evenimentele sale. Evenimentele rămân.",
+    "clearFilter": "Afișați toate evenimentele",
+    "remove": "Eliminați {name}",
+    "placeholder": "Adăugați etichete",
+    "createHint": "Apăsați Enter pentru a crea „{name}”",
+    "description": "Alegeți un nume și o culoare pentru etichetă."
+  },
+  "agenda": {
+    "empty": "Nimic programat.",
+    "nothing": "Niciun eveniment.",
+    "more": "Încă {count} | Încă {count} | Încă {count}",
+    "moreHint": "Afișați încă {count} eveniment | Afișați încă {count} evenimente | Afișați încă {count} de evenimente"
+  },
+  "zone": {
+    "differs": "Acest dispozitiv este în {device}; calendarul afișează {profile}.",
+    "switch": "Folosiți {device}"
+  },
+  "repeat": {
+    "label": "Repetare",
+    "preset": {
+      "none": "Nu se repetă",
+      "daily": "Zilnic",
+      "weekdays": "În fiecare zi lucrătoare (de luni până vineri)",
+      "weekly": "Săptămânal, în fiecare {day}",
+      "monthlyDay": "Lunar, în ziua {date}",
+      "monthlyWeekday": "Lunar, în {nth}",
+      "yearly": "Anual, pe {month}",
+      "custom": "Personalizat…"
+    },
+    "summary": {
+      "every": {
+        "day": "Zilnic | La fiecare {n} zile | La fiecare {n} de zile",
+        "week": "Săptămânal | La fiecare {n} săptămâni | La fiecare {n} de săptămâni",
+        "month": "Lunar | La fiecare {n} luni | La fiecare {n} de luni",
+        "year": "Anual | La fiecare {n} ani | La fiecare {n} de ani"
+      },
+      "onDays": "({days})",
+      "onMonthDay": "în ziua {days}",
+      "ordinal": {
+        "first": "prima {day}",
+        "second": "a doua {day}",
+        "third": "a treia {day}",
+        "fourth": "a patra {day}",
+        "last": "ultima {day}"
+      },
+      "count": "o dată | de {n} ori | de {n} de ori",
+      "until": "până la {date}",
+      "more": "cu {parts}",
+      "raw": "Regulă personalizată: {rule}"
+    },
+    "custom": {
+      "every": "La fiecare",
+      "unit": {
+        "DAILY": "zi | zile | de zile",
+        "WEEKLY": "săptămână | săptămâni | de săptămâni",
+        "MONTHLY": "lună | luni | de luni",
+        "YEARLY": "an | ani | de ani"
+      },
+      "on": "În zilele",
+      "ends": "Se termină",
+      "never": "Niciodată",
+      "onDate": "Pe",
+      "after": "După",
+      "times": "repetare | repetări | de repetări"
+    },
+    "unsupported": "Această regulă provine din alt calendar și este păstrată așa cum este, dacă nu alegeți alta.",
+    "keep": "Păstrați: {summary}"
+  },
+  "scope": {
+    "editTitle": "Modificați un eveniment recurent",
+    "deleteTitle": "Ștergeți un eveniment recurent",
+    "moveTitle": "Mutați un eveniment recurent",
+    "this": "Acest eveniment",
+    "following": "Acesta și evenimentele următoare",
+    "all": "Toate evenimentele"
+  },
+  "search": {
+    "placeholder": "Căutați evenimente",
+    "none": "Nu s-a găsit niciun eveniment."
+  },
+  "subscription": {
+    "title": "Abonament",
+    "newTitle": "Abonați-vă la un calendar",
+    "newDescription": "Adăugați un calendar de la o adresă, de exemplu un calendar cu sărbători legale. Rămâne doar în citire și se actualizează singur.",
+    "url": "Adresa calendarului",
+    "name": "Nume",
+    "nameHint": "Dacă îl lăsați gol, se folosește numele gazdei din adresă.",
+    "subscribe": "Abonați-vă",
+    "added": "V-ați abonat.",
+    "addedWithError": "V-ați abonat, dar prima actualizare a eșuat: {error}",
+    "failed": "Ultima actualizare a eșuat: {error}",
+    "lastRefresh": "Ultima actualizare: {when}",
+    "never": "Neactualizat încă",
+    "refresh": "Actualizați acum",
+    "interval": "Actualizare",
+    "minutes": "În fiecare minut | La fiecare {n} minute | La fiecare {n} de minute",
+    "hours": "În fiecare oră | La fiecare {n} ore | La fiecare {n} de ore",
+    "readOnly": "Evenimentele dintr-un calendar la care v-ați abonat sunt doar în citire. Modificările vin de la sursă.",
+    "hasError": "Ultima actualizare a eșuat"
+  },
+  "transfer": {
+    "title": "Import și export",
+    "description": "Importați evenimente dintr-un fișier .ics sau descărcați acest calendar ca fișier .ics.",
+    "export": "Exportați .ics",
+    "import": "Importați .ics",
+    "result": "Create: {created}, actualizate: {updated}, omise: {skipped}."
+  },
+  "feed": {
+    "title": "Adresă secretă",
+    "description": "Adăugați acest calendar într-o altă aplicație de calendar, cum ar fi Google Calendar sau un telefon. Acolo va fi doar în citire.",
+    "on": "Creați o adresă secretă",
+    "copy": "Copiați adresa",
+    "secret": "Oricine are această adresă poate vedea evenimentele. Păstrați-o privată.",
+    "replace": "Adresă nouă",
+    "replaceTitle": "Înlocuiți adresa secretă?",
+    "replaceMessage": "Adresa actuală nu va mai funcționa. Aplicațiile care o folosesc au nevoie de cea nouă.",
+    "off": "Dezactivați"
+  },
+  "offline": {
+    "banner": "Sunteți offline. Puteți citi ce s-a încărcat anterior; modificările nu sunt posibile până când reveniți online."
+  },
+  "pwa": {
+    "updateReady": "Este disponibilă o versiune nouă.",
+    "reload": "Reîncărcați"
+  },
+  "reminders": {
+    "label": "Mementouri",
+    "add": "Adăugați un memento",
+    "custom": "Personalizat…",
+    "remove": "Eliminați mementoul",
+    "atStart": "La început",
+    "before": {
+      "minutes": "Cu {n} minut înainte | Cu {n} minute înainte | Cu {n} de minute înainte",
+      "hours": "Cu {n} oră înainte | Cu {n} ore înainte | Cu {n} de ore înainte",
+      "days": "Cu {n} zi înainte | Cu {n} zile înainte | Cu {n} de zile înainte"
+    },
+    "sameDay": "În aceeași zi, la {time}",
+    "dayBefore": "Cu o zi înainte, la {time}",
+    "none": "Fără mementouri",
+    "unit": {
+      "minutes": "minute",
+      "hours": "ore",
+      "days": "zile"
+    },
+    "beforeWord": "înainte",
+    "onTheDay": "În aceeași zi",
+    "theDayBefore": "Cu o zi înainte",
+    "at": "la ora"
+  },
+  "oidc": {
+    "signIn": "Conectați-vă cu {provider}",
+    "link": "Asociați {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha nu a putut fi încărcat.",
+    "retry": "Încercați din nou"
+  }
+}

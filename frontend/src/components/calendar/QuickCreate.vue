@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui'
@@ -17,6 +18,7 @@ const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ more: [draft: Draft] }>()
 
 const me = useMe()
+const { locale } = useI18n()
 const calendars = useQuery(calendarsQuery)
 const writable = computed(() => (calendars.data.value ?? []).filter((c) => !c.read_only))
 const { pending, error, run } = useSubmit()
@@ -50,7 +52,7 @@ const when = computed(() => {
         end: `${draft.endDate}T${draft.endTime}:00`,
         all_day: false,
       }
-  return describeSpan(span, me.value.locale, me.value.time_format)
+  return describeSpan(span, locale.value, me.value.time_format)
 })
 
 function current(): Draft | null {

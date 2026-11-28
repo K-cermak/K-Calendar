@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "undo": "撤销",
+    "save": "保存",
+    "saved": "更改已保存",
+    "add": "添加",
+    "done": "完成",
+    "loading": "正在加载…",
+    "noTimezone": "没有匹配的时区。"
+  },
+  "home": {
+    "version": "版本 {version}"
+  },
+  "notFound": "此页面不存在。",
+  "account": {
+    "displayName": "显示名称",
+    "email": "电子邮件",
+    "password": "密码",
+    "passwordHint": "至少 10 个字符。",
+    "menu": "账号",
+    "signOut": "退出登录"
+  },
+  "login": {
+    "title": "登录",
+    "submit": "登录",
+    "invalid": "电子邮件地址或密码不正确。",
+    "forgot": "忘记密码？请向管理员索取重置链接。",
+    "noAccount": "还没有账号？",
+    "forgotLink": "忘记密码？",
+    "resetTitle": "重置密码",
+    "resetIntro": "请输入你的电子邮件地址。如果该地址对应某个账号，设置新密码的链接将发送到该地址。",
+    "resetSubmit": "发送链接",
+    "resetSent": "如果该地址对应某个账号，链接已在发送途中。链接 24 小时内有效。",
+    "codeTitle": "两步验证",
+    "codeHint": "请输入身份验证器应用中的 6 位验证码，或任意一个恢复码。",
+    "code": "验证码",
+    "verify": "验证",
+    "invalidCode": "验证码不正确。"
+  },
+  "setup": {
+    "title": "设置 {name}",
+    "description": "创建管理员账号。之后你可以邀请其他人。",
+    "submit": "创建账号",
+    "ssoDescription": "使用单点登录进行登录。第一个账号将成为管理员。"
+  },
+  "invite": {
+    "title": "你已受邀",
+    "description": "创建账号即可开始使用。",
+    "submit": "创建账号"
+  },
+  "reset": {
+    "title": "设置新密码",
+    "description": "账号：{email}。你在其他设备上将被退出登录。",
+    "newPassword": "新密码",
+    "submit": "设置密码"
+  },
+  "register": {
+    "title": "创建账号",
+    "submit": "创建账号",
+    "haveAccount": "已有账号？"
+  },
+  "errors": {
+    "account_disabled": "此账号已被停用。",
+    "calendar_for_series": "请将整个系列移到其他日历。",
+    "cross_origin": "请求被拒绝：当前打开应用的地址与配置的地址不同。请通过配置的地址打开应用。",
+    "display_name_required": "请输入显示名称。",
+    "email_disabled": "此服务器未设置电子邮件。",
+    "smtp_incomplete": "请同时填写邮件服务器和发件人地址，或者都不填。",
+    "smtp_host_invalid": "请输入不含空格的邮件服务器名称。",
+    "email_failed": "无法发送电子邮件。请检查 SMTP 设置。",
+    "email_taken": "使用此电子邮件地址的账号已存在。",
+    "file_too_large": "文件大于 10 MB。",
+    "insufficient_scope": "此令牌只能读取。",
+    "invalid_code": "验证码不正确。",
+    "invalid_date": "请输入有效的日期。",
+    "invalid_datetime": "请输入有效的日期和时间。",
+    "invalid_email": "请输入有效的电子邮件地址。",
+    "invalid_endpoint": "不允许使用此浏览器的推送地址。",
+    "invalid_ics": "这不是 iCalendar（.ics）文件。",
+    "invalid_link": "此链接无效、已过期或已被使用。",
+    "invalid_occurrence": "此活动不存在。",
+    "invalid_order": "无法保存排序。",
+    "invalid_range": "该时间范围无效。",
+    "invalid_reminder": "提醒最多只能提前四周。",
+    "invalid_rrule": "此重复规则无效。",
+    "invalid_span": "结束时间必须晚于开始时间。",
+    "invalid_timezone": "请从列表中选择时区。",
+    "invalid_url": "请输入 http、https 或 webcal 地址。",
+    "last_admin": "实例必须至少保留一位活跃的管理员。",
+    "last_calendar": "请至少保留一个你自己的日历。",
+    "last_login_method": "这是你唯一的登录方式。",
+    "login_expired": "登录耗时过长，请重新开始。",
+    "name_required": "请输入名称。",
+    "network": "无法连接服务器，请检查网络连接。",
+    "no_password": "使用单点登录的账号由单点登录提供两步验证。",
+    "not_admin": "只有管理员可以执行此操作。",
+    "not_found": "此内容已不存在。",
+    "not_subscription": "此日历不是订阅日历。",
+    "oidc_failed": "单点登录失败，请重试。",
+    "oidc_no_account": "你还没有账号。请让管理员为你创建一个。",
+    "oidc_taken": "该单点登录账号已关联到其他账号。",
+    "password_login_disabled": "请使用单点登录。",
+    "password_too_short": "请至少输入 10 个字符。",
+    "range_too_long": "该时间范围太长。",
+    "read_only_calendar": "无法更改订阅日历中的活动。",
+    "registration_closed": "注册已关闭。请向管理员索取邀请。",
+    "rule_for_series": "请为整个系列更改重复规则。",
+    "scope_required": "请选择要更改哪些活动。",
+    "self_change": "你不能对自己的账号执行此操作。",
+    "setup_done": "此实例已设置完毕。",
+    "setup_required": "请先设置实例。",
+    "tag_exists": "已存在同名标签。",
+    "times_required": "请设置开始时间和结束时间。",
+    "token_not_allowed": "API 令牌不能用于此操作。",
+    "too_many_requests": "尝试次数过多，请在 {seconds} 秒后重试。",
+    "totp_disabled": "两步验证未开启。",
+    "totp_enabled": "两步验证已开启。",
+    "totp_not_started": "请先开始设置两步验证。",
+    "totp_unreadable": "此服务器无法读取两步验证信息。请让管理员为你关闭两步验证。",
+    "unauthorized": "你的会话已结束，请重新登录。",
+    "unknown": "出了点问题，请重试。",
+    "unsupported_rrule": "不支持此重复规则。",
+    "validation_error": "部分值无效。",
+    "wrong_password": "当前密码不正确。",
+    "wrong_email": "电子邮件地址与此账号不符。",
+    "captcha_failed": "请完成人机验证。",
+    "captcha_unavailable": "无法连接人机验证服务，请重试。",
+    "captcha_secret_invalid": "人机验证服务提供方不接受此私密密钥。",
+    "captcha_site_key_required": "请输入站点密钥。",
+    "captcha_secret_key_required": "请输入私密密钥。"
+  },
+  "shell": {
+    "openMenu": "打开菜单",
+    "toggleSidebar": "显示或隐藏侧边栏",
+    "today": "今天",
+    "previous": "上一个",
+    "next": "下一个",
+    "search": "搜索",
+    "newEvent": "新建活动",
+    "calendars": "日历",
+    "tags": "标签",
+    "previousMonth": "上个月",
+    "nextMonth": "下个月",
+    "drawerDescription": "视图、日历和标签。"
+  },
+  "settings": {
+    "title": "设置",
+    "profile": {
+      "title": "个人资料",
+      "timezone": "时区",
+      "timezoneHint": "你的日历以此时区显示，新活动也使用此时区。",
+      "language": "语言",
+      "languageSystem": "与设备相同",
+      "weekStart": "每周开始于",
+      "monday": "星期一",
+      "sunday": "星期日",
+      "timeFormat": "时间格式",
+      "hours24": "24 小时制",
+      "hours12": "12 小时制",
+      "defaultView": "默认视图",
+      "defaultViewHint": "“自动”在大屏幕上显示周视图，在手机上显示日程视图。",
+      "auto": "自动",
+      "eventTags": "活动上的标签",
+      "eventTagsHint": "适用于周、日和日程视图。活动详情中始终会列出标签。",
+      "eventTags_hidden": "关闭",
+      "eventTags_markers": "方块",
+      "eventTags_names": "名称",
+      "emailReminders": "同时通过电子邮件发送提醒",
+      "emailRemindersHint": "除通知外，还会发送到 {email}。"
+    },
+    "workingHours": {
+      "title": "工作时间",
+      "show": "在日历中显示工作时间",
+      "showHint": "在周视图和日视图中，工作时间以外的时段会以阴影显示。",
+      "off": "不工作",
+      "from": "{day}，开始",
+      "to": "{day}，结束",
+      "remove": "删除{day}的此时段",
+      "add": "添加时段",
+      "invalid": "每个时段的结束时间都必须晚于开始时间，且同一天的时段不能重叠。",
+      "save": "保存工作时间"
+    },
+    "security": {
+      "title": "安全"
+    },
+    "password": {
+      "title": "密码",
+      "current": "当前密码",
+      "new": "新密码",
+      "submit": "更改密码",
+      "changed": "密码已更改。你的其他会话已退出登录。"
+    },
+    "sessions": {
+      "title": "会话",
+      "current": "此设备",
+      "lastUsed": "上次使用：{time}",
+      "signOut": "退出登录",
+      "signOutOthers": "在所有其他设备上退出登录",
+      "unknown": "未知设备",
+      "sso": "单点登录"
+    },
+    "device": {
+      "title": "此设备",
+      "intro": "这些设置仅适用于此浏览器。",
+      "install": "安装应用",
+      "installed": "此设备上已安装该应用。",
+      "iosIntro": "在 iPhone 和 iPad 上，将应用添加到主屏幕即可安装。只有从主屏幕打开时，通知才能正常使用。",
+      "iosShare": "在 Safari 中轻点“共享”按钮。",
+      "iosAdd": "选择“添加到主屏幕”。",
+      "installButton": "安装",
+      "browserMenu": "你的浏览器可以从菜单中安装此应用，例如“安装应用”或“添加到主屏幕”。",
+      "notifications": "通知",
+      "notificationsIntro": "在你开启了通知的每台设备上，提醒都会以通知的形式显示。",
+      "iosPush": "在 iPhone 和 iPad 上，只有将应用添加到主屏幕后通知才能使用。请按下方说明添加，然后从主屏幕打开应用并开启通知。",
+      "noPush": "此浏览器不支持通知。",
+      "pushDenied": "此网站的通知已被阻止。请在浏览器的网站设置中允许通知，然后再回来。",
+      "pushOn": "提醒会发送到此设备。",
+      "pushTurnOn": "开启通知",
+      "pushTurnOff": "关闭通知"
+    },
+    "totp": {
+      "title": "两步验证",
+      "intro": "输入密码后，还需输入身份验证器应用中的验证码。",
+      "setUp": "设置",
+      "scan": "请用身份验证器应用扫描此二维码。",
+      "qr": "用于身份验证器应用的二维码",
+      "manual": "或手动输入此密钥：",
+      "enterCode": "输入应用显示的 6 位验证码",
+      "confirm": "开启",
+      "saveCodes": "请将这些恢复码保存在安全的地方。如果手机丢失，每个恢复码可用于登录一次。它们仅在此时显示。",
+      "on": "已开启",
+      "codesLeft": "剩余 {count} 个恢复码",
+      "codeOrRecovery": "应用中的验证码或恢复码",
+      "renew": "生成新的恢复码",
+      "turnOff": "关闭"
+    },
+    "sso": {
+      "title": "单点登录（{provider}）",
+      "isLinked": "你的账号已关联 {provider}，可以用它登录。",
+      "notLinked": "关联你的 {provider} 账号即可用它登录。",
+      "unlink": "取消关联",
+      "onlyWay": "这是你唯一的登录方式，因此无法取消关联。",
+      "linked": "已关联。你现在可以使用单点登录了。"
+    },
+    "tokens": {
+      "title": "API 令牌",
+      "intro": "令牌可让脚本通过 REST API 读取或更改你的日历。令牌无法访问你的账号、安全设置或管理功能。",
+      "docs": "查看 API 文档。",
+      "name": "名称",
+      "scope": "权限",
+      "read": "只读",
+      "write": "读写",
+      "expiry": "有效期",
+      "days": "{count} 天后",
+      "never": "从不",
+      "create": "创建令牌",
+      "once": "请立即复制令牌，它不会再次显示。",
+      "expires": "到期：{date}",
+      "used": "上次使用：{date}",
+      "unused": "从未使用",
+      "revoke": "吊销",
+      "revokeTitle": "要吊销“{name}”吗？",
+      "revokeMessage": "使用此令牌的脚本将立即停止工作。"
+    },
+    "deleteAccount": {
+      "title": "删除账号",
+      "intro": "删除你的账号及所有日历、活动、标签和提醒。你提供给其他应用的订阅地址将失效。此操作无法撤销。",
+      "email": "你的电子邮件地址",
+      "submit": "删除账号",
+      "confirmTitle": "要删除你的账号吗？",
+      "confirmMessage": "你的所有日历、活动、标签和提醒都将被永久删除。",
+      "lastAdmin": "你是唯一的管理员。请先将其他人设为管理员。"
+    }
+  },
+  "admin": {
+    "title": "管理",
+    "invite": {
+      "title": "邀请他人",
+      "description": "创建链接并转交给对方，或输入电子邮件地址，同时将链接发送到该地址。链接仅可使用一次，7 天后失效。",
+      "email": "电子邮件地址（可选）",
+      "create": "创建邀请链接",
+      "copy": "复制链接",
+      "once": "仅可使用一次。{when}失效。",
+      "anyone": "任何拥有链接的人",
+      "expires": "{when}失效",
+      "revoke": "撤销邀请",
+      "emailed": "链接也已通过电子邮件发送。"
+    },
+    "users": {
+      "title": "用户",
+      "admin": "管理员",
+      "inactive": "已停用",
+      "lastSeen": "上次访问：{when}",
+      "actions": "{name} 的操作",
+      "resetLink": "创建密码重置链接",
+      "resetLinkFor": "{name} 的密码重置链接。请转交给对方；链接仅可使用一次。",
+      "resetOnce": "{when}失效。",
+      "makeAdmin": "设为管理员",
+      "revokeAdmin": "移除管理员权限",
+      "deactivate": "停用",
+      "reactivate": "重新启用",
+      "delete": "删除账号",
+      "deleteTitle": "要删除 {name} 吗？",
+      "deleteMessage": "该用户的账号、日历和活动将被永久删除。",
+      "resetTotp": "关闭两步验证",
+      "resetTotpTitle": "要关闭 {name} 的两步验证吗？",
+      "resetTotpMessage": "适用于对方丢失了手机和恢复码的情况。对方之后可以重新设置。",
+      "twoStep": "两步验证"
+    },
+    "registration": {
+      "title": "注册",
+      "label": "允许任何人创建账号",
+      "hint": "关闭后，只能通过邀请链接加入。"
+    },
+    "captcha": {
+      "title": "人机验证",
+      "description": "要求登录或创建账号的用户证明自己不是机器人。不影响单点登录。",
+      "provider": "人机验证",
+      "providers": {
+        "none": "关闭",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA（在此服务器上运行）"
+      },
+      "hints": {
+        "none": "任何人都可以不经验证尝试登录或注册。",
+        "recaptcha": "请使用 v2“进行人机身份验证”复选框类型的密钥。Google 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "turnstile": "Cloudflare 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "hcaptcha": "hCaptcha 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "altcha": "在浏览器中进行一次简短计算，由此服务器校验。无需密钥，也不会向第三方透露任何信息。"
+      },
+      "placement": "验证位置",
+      "placements": {
+        "login": "登录",
+        "registration": "注册",
+        "both": "两者"
+      },
+      "siteKey": "站点密钥",
+      "secretKey": "私密密钥",
+      "secretKeyKept": "已保存私密密钥。留空即可保留。",
+      "test": "完成人机验证以确认密钥有效"
+    },
+    "limits": {
+      "title": "限制",
+      "range": "请输入 {min} 到 {max} 之间的整数。",
+      "session_days": {
+        "label": "闲置多久后退出登录（天）",
+        "hint": "不打开应用时保持登录状态的时长。每次访问都会重新计时。"
+      }
+    },
+    "smtp": {
+      "title": "电子邮件",
+      "intro": "用于发送提醒、邀请链接和密码重置邮件的邮件服务器。未设置时，应用不会发送任何电子邮件。",
+      "host": "邮件服务器",
+      "hostHint": "将此项和发件人地址留空即可关闭电子邮件。",
+      "security": "安全",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "无"
+      },
+      "port": "端口",
+      "portHint": "留空则使用该安全方式的常用端口。",
+      "username": "用户名",
+      "password": "密码",
+      "passwordKept": "已保存密码。留空即可保留。",
+      "from": "发件人地址"
+    },
+    "status": {
+      "title": "实例",
+      "version": "版本",
+      "users": "账号数",
+      "email": "电子邮件",
+      "oidc": "单点登录",
+      "passwordLogin": "密码登录",
+      "yes": "已配置",
+      "no": "未配置",
+      "on": "开启",
+      "off": "关闭",
+      "push": "推送通知",
+      "testMail": "发送测试邮件",
+      "testMailSent": "测试邮件正在发送至 {email}。"
+    }
+  },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "views": {
+    "label": "视图",
+    "month": "月",
+    "week": "周",
+    "day": "日",
+    "agenda": "日程"
+  },
+  "palette": {
+    "red": "红色",
+    "orange": "橙色",
+    "amber": "琥珀色",
+    "lime": "青柠色",
+    "green": "绿色",
+    "teal": "蓝绿色",
+    "cyan": "青色",
+    "blue": "蓝色",
+    "indigo": "靛蓝色",
+    "violet": "紫罗兰色",
+    "pink": "粉色",
+    "brown": "棕色",
+    "graphite": "石墨色",
+    "none": "日历颜色"
+  },
+  "event": {
+    "noTitle": "（无标题）",
+    "newTitle": "新建活动",
+    "editTitle": "编辑活动",
+    "unsavedTitle": "要保存更改吗？",
+    "unsavedMessage": "你更改了此活动。请保存更改，或放弃更改并关闭编辑器。",
+    "discard": "放弃",
+    "title": "标题",
+    "titlePlaceholder": "添加标题",
+    "calendar": "日历",
+    "allDay": "全天",
+    "starts": "开始",
+    "ends": "结束",
+    "lastDay": "最后一天",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "endBeforeStart": "结束时间早于开始时间。",
+    "location": "地点",
+    "description": "说明",
+    "tags": "标签",
+    "moreOptions": "更多选项",
+    "timezone": "时区",
+    "timezoneHint": "上方的时间以此时区为准。新活动使用你个人资料中的时区。",
+    "color": "颜色",
+    "delete": "删除",
+    "edit": "编辑",
+    "readOnly": "只读",
+    "deleted": "活动已删除",
+    "moved": "活动已移动",
+    "moveFailed": "无法移动活动。{reason}"
+  },
+  "calendars": {
+    "new": "新建日历",
+    "newTitle": "新建日历",
+    "editTitle": "编辑日历",
+    "name": "名称",
+    "color": "颜色",
+    "actions": "{name} 的操作",
+    "delete": "删除日历",
+    "deleteTitle": "要删除 {name} 吗？",
+    "deleteMessage": "该日历及其所有活动将被永久删除。",
+    "description": "为日历选择名称和颜色。",
+    "add": "添加日历",
+    "settings": "设置",
+    "settingsTitle": "日历设置",
+    "defaultReminder": "默认提醒",
+    "defaultReminderHint": "此日历中的新活动会默认带有此提醒。"
+  },
+  "tags": {
+    "empty": "你添加到活动上的标签会显示在这里。",
+    "actions": "{name} 的操作",
+    "edit": "编辑",
+    "editTitle": "编辑标签",
+    "name": "名称",
+    "color": "颜色",
+    "delete": "删除标签",
+    "deleteTitle": "要删除标签 {name} 吗？",
+    "deleteMessage": "该标签会从相关活动中移除，活动本身会保留。",
+    "clearFilter": "显示所有活动",
+    "remove": "移除 {name}",
+    "placeholder": "添加标签",
+    "createHint": "按 Enter 键创建“{name}”",
+    "description": "为标签选择名称和颜色。"
+  },
+  "agenda": {
+    "empty": "近期没有活动。",
+    "nothing": "没有活动。",
+    "more": "还有 {count} 个",
+    "moreHint": "再显示 {count} 个活动"
+  },
+  "zone": {
+    "differs": "此设备位于 {device}，而你的日历显示的是 {profile}。",
+    "switch": "使用 {device}"
+  },
+  "repeat": {
+    "label": "重复",
+    "preset": {
+      "none": "不重复",
+      "daily": "每天",
+      "weekdays": "每个工作日（周一至周五）",
+      "weekly": "每周的{day}",
+      "monthlyDay": "每月的 {date} 日",
+      "monthlyWeekday": "每月的{nth}",
+      "yearly": "每年的{month}",
+      "custom": "自定义…"
+    },
+    "summary": {
+      "every": {
+        "day": "每 {n} 天",
+        "week": "每 {n} 周",
+        "month": "每 {n} 个月",
+        "year": "每 {n} 年"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "{days} 日",
+      "ordinal": {
+        "first": "第一个{day}",
+        "second": "第二个{day}",
+        "third": "第三个{day}",
+        "fourth": "第四个{day}",
+        "last": "最后一个{day}"
+      },
+      "count": "共 {n} 次",
+      "until": "直到 {date}",
+      "more": "附加条件：{parts}",
+      "raw": "自定义规则：{rule}"
+    },
+    "custom": {
+      "every": "每",
+      "unit": {
+        "DAILY": "天",
+        "WEEKLY": "周",
+        "MONTHLY": "个月",
+        "YEARLY": "年"
+      },
+      "on": "重复时间",
+      "ends": "结束",
+      "never": "永不",
+      "onDate": "日期",
+      "after": "发生",
+      "times": "次后"
+    },
+    "unsupported": "此规则来自其他日历，除非你选择其他规则，否则将保持不变。",
+    "keep": "保持不变：{summary}"
+  },
+  "scope": {
+    "editTitle": "更改重复活动",
+    "deleteTitle": "删除重复活动",
+    "moveTitle": "移动重复活动",
+    "this": "此活动",
+    "following": "此活动及后续活动",
+    "all": "所有活动"
+  },
+  "search": {
+    "placeholder": "搜索活动",
+    "none": "未找到活动。"
+  },
+  "subscription": {
+    "title": "订阅",
+    "newTitle": "订阅日历",
+    "newDescription": "通过地址添加日历，例如法定节假日日历。它保持只读，并会自动刷新。",
+    "url": "日历地址",
+    "name": "名称",
+    "nameHint": "留空则使用地址中的主机名。",
+    "subscribe": "订阅",
+    "added": "已订阅。",
+    "addedWithError": "已订阅，但首次刷新失败：{error}",
+    "failed": "上次刷新失败：{error}",
+    "lastRefresh": "上次刷新：{when}",
+    "never": "尚未刷新",
+    "refresh": "立即刷新",
+    "interval": "刷新频率",
+    "minutes": "每 {n} 分钟",
+    "hours": "每 {n} 小时",
+    "readOnly": "订阅日历中的活动为只读。更改来自数据源。",
+    "hasError": "上次刷新失败"
+  },
+  "transfer": {
+    "title": "导入和导出",
+    "description": "从 .ics 文件导入活动，或将此日历下载为 .ics 文件。",
+    "export": "导出 .ics",
+    "import": "导入 .ics",
+    "result": "已创建 {created} 个，已更新 {updated} 个，已跳过 {skipped} 个。"
+  },
+  "feed": {
+    "title": "私密地址",
+    "description": "将此日历添加到其他日历应用，例如 Google 日历或手机。在那里它是只读的。",
+    "on": "创建私密地址",
+    "copy": "复制地址",
+    "secret": "任何拥有此地址的人都能看到这些活动。请妥善保管。",
+    "replace": "新地址",
+    "replaceTitle": "要更换私密地址吗？",
+    "replaceMessage": "当前地址将失效。使用该地址的应用需要换成新地址。",
+    "off": "关闭"
+  },
+  "offline": {
+    "banner": "你处于离线状态。你可以查看之前已加载的内容，但在恢复联网前无法进行更改。"
+  },
+  "pwa": {
+    "updateReady": "有新版本可用。",
+    "reload": "重新加载"
+  },
+  "reminders": {
+    "label": "提醒",
+    "add": "添加提醒",
+    "custom": "自定义…",
+    "remove": "移除提醒",
+    "atStart": "活动开始时",
+    "before": {
+      "minutes": "提前 {n} 分钟",
+      "hours": "提前 {n} 小时",
+      "days": "提前 {n} 天"
+    },
+    "sameDay": "当天 {time}",
+    "dayBefore": "前一天 {time}",
+    "none": "无提醒",
+    "unit": {
+      "minutes": "分钟",
+      "hours": "小时",
+      "days": "天"
+    },
+    "beforeWord": "前",
+    "onTheDay": "当天",
+    "theDayBefore": "前一天",
+    "at": "时间"
+  },
+  "oidc": {
+    "signIn": "使用 {provider} 登录",
+    "link": "关联 {provider}"
+  },
+  "captcha": {
+    "title": "人机验证",
+    "failed": "无法加载人机验证。",
+    "retry": "重试"
+  }
+}

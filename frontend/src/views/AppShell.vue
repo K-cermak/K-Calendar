@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuery } from '@tanstack/vue-query'
@@ -29,6 +30,7 @@ import TopBar from '@/components/shell/TopBar.vue'
 const route = useRoute()
 const router = useRouter()
 const me = useMe()
+const { locale } = useI18n()
 const ui = useUiStore()
 const compact = useMediaQuery('(max-width: 767px)')
 const now = useClock(() => me.value?.timezone)
@@ -132,13 +134,7 @@ const visibleOccurrences = computed(() => (occurrences.data.value?.items ?? []).
 
 const title = computed(() =>
   nav.anchor.value && me.value
-    ? rangeTitle(
-        nav.view.value,
-        nav.anchor.value,
-        me.value.locale,
-        me.value.week_start,
-        compact.value,
-      )
+    ? rangeTitle(nav.view.value, nav.anchor.value, locale.value, me.value.week_start, compact.value)
     : '',
 )
 
@@ -187,7 +183,7 @@ useSwipe(main, (direction) => {
           :selected="nav.anchor.value"
           :today="nav.today.value"
           :week-start="me.week_start"
-          :locale="me.locale"
+          :locale="locale"
           :read-only="readOnly"
           show-mini-month
           @select="selectDay"
@@ -241,7 +237,7 @@ useSwipe(main, (direction) => {
           :selected="nav.anchor.value"
           :today="nav.today.value"
           :week-start="me.week_start"
-          :locale="me.locale"
+          :locale="locale"
           :read-only="readOnly"
           :show-mini-month="false"
           @select="selectDay"

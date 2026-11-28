@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Tilbage",
+    "cancel": "Annuller",
+    "close": "Luk",
+    "undo": "Fortryd",
+    "save": "Gem",
+    "saved": "Ændringerne er gemt",
+    "add": "Tilføj",
+    "done": "Færdig",
+    "loading": "Indlæser…",
+    "noTimezone": "Ingen tidszone passer."
+  },
+  "home": {
+    "version": "Version {version}"
+  },
+  "notFound": "Siden findes ikke.",
+  "account": {
+    "displayName": "Visningsnavn",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "passwordHint": "Mindst 10 tegn.",
+    "menu": "Konto",
+    "signOut": "Log ud"
+  },
+  "login": {
+    "title": "Log ind",
+    "submit": "Log ind",
+    "invalid": "E-mailadressen eller adgangskoden er forkert.",
+    "forgot": "Har du glemt din adgangskode? Bed din administrator om et link til nulstilling.",
+    "noAccount": "Har du ikke en konto?",
+    "forgotLink": "Har du glemt din adgangskode?",
+    "resetTitle": "Nulstil din adgangskode",
+    "resetIntro": "Indtast din e-mailadresse. Hvis den hører til en konto, er et link til at vælge en ny adgangskode på vej.",
+    "resetSubmit": "Send linket",
+    "resetSent": "Hvis adressen har en konto, er linket på vej. Det virker i 24 timer.",
+    "codeTitle": "Totrinsbekræftelse",
+    "codeHint": "Indtast den 6-cifrede kode fra din godkendelsesapp eller en af dine gendannelseskoder.",
+    "code": "Kode",
+    "verify": "Bekræft",
+    "invalidCode": "Koden er forkert."
+  },
+  "setup": {
+    "title": "Konfigurer {name}",
+    "description": "Opret administratorkontoen. Bagefter kan du invitere andre.",
+    "submit": "Opret konto",
+    "ssoDescription": "Log ind med single sign-on. Den første konto bliver administrator."
+  },
+  "invite": {
+    "title": "Du er inviteret",
+    "description": "Opret din konto for at komme i gang.",
+    "submit": "Opret konto"
+  },
+  "reset": {
+    "title": "Vælg en ny adgangskode",
+    "description": "For {email}. Du bliver logget ud på dine andre enheder.",
+    "newPassword": "Ny adgangskode",
+    "submit": "Gem adgangskode"
+  },
+  "register": {
+    "title": "Opret en konto",
+    "submit": "Opret konto",
+    "haveAccount": "Har du allerede en konto?"
+  },
+  "errors": {
+    "account_disabled": "Kontoen er deaktiveret.",
+    "calendar_for_series": "Flyt hele serien til en anden kalender.",
+    "cross_origin": "Anmodningen blev afvist: Appen er åbnet på en anden adresse end den, den er konfigureret til. Åbn den på den konfigurerede adresse.",
+    "display_name_required": "Indtast et visningsnavn.",
+    "email_disabled": "E-mail er ikke konfigureret på denne server.",
+    "smtp_incomplete": "Udfyld både mailserveren og afsenderadressen eller ingen af dem.",
+    "smtp_host_invalid": "Indtast mailserverens navn uden mellemrum.",
+    "email_failed": "E-mailen kunne ikke sendes. Tjek SMTP-indstillingerne.",
+    "email_taken": "Der findes allerede en konto med denne e-mailadresse.",
+    "file_too_large": "Filen er større end 10 MB.",
+    "insufficient_scope": "Denne token kan kun læse.",
+    "invalid_code": "Koden er forkert.",
+    "invalid_date": "Indtast en gyldig dato.",
+    "invalid_datetime": "Indtast en gyldig dato og et gyldigt klokkeslæt.",
+    "invalid_email": "Indtast en gyldig e-mailadresse.",
+    "invalid_endpoint": "Denne browsers push-adresse er ikke tilladt.",
+    "invalid_ics": "Dette er ikke en iCalendar-fil (.ics).",
+    "invalid_link": "Linket er ugyldigt, udløbet eller allerede brugt.",
+    "invalid_occurrence": "Denne forekomst findes ikke.",
+    "invalid_order": "Rækkefølgen kunne ikke gemmes.",
+    "invalid_range": "Det tidsrum er ikke gyldigt.",
+    "invalid_reminder": "En påmindelse kan højst være fire uger før.",
+    "invalid_rrule": "Denne gentagelse er ikke gyldig.",
+    "invalid_span": "Slutningen skal ligge efter starten.",
+    "invalid_timezone": "Vælg en tidszone på listen.",
+    "invalid_url": "Indtast en http-, https- eller webcal-adresse.",
+    "last_admin": "Instansen skal have mindst én aktiv administrator.",
+    "last_calendar": "Behold mindst én af dine egne kalendere.",
+    "last_login_method": "Dette er din eneste måde at logge ind på.",
+    "login_expired": "Login tog for lang tid. Start forfra.",
+    "name_required": "Indtast et navn.",
+    "network": "Serveren kunne ikke nås. Tjek din forbindelse.",
+    "no_password": "Konti, der bruger single sign-on, får totrinsbekræftelse derfra.",
+    "not_admin": "Kun administratorer kan gøre dette.",
+    "not_found": "Dette findes ikke længere.",
+    "not_subscription": "Denne kalender er ikke et abonnement.",
+    "oidc_failed": "Single sign-on mislykkedes. Prøv igen.",
+    "oidc_no_account": "Der er endnu ingen konto til dig. Bed en administrator om at oprette en.",
+    "oidc_taken": "Den single sign-on-konto er allerede knyttet til en anden konto.",
+    "password_login_disabled": "Log ind med single sign-on.",
+    "password_too_short": "Brug mindst 10 tegn.",
+    "range_too_long": "Det tidsrum er for langt.",
+    "read_only_calendar": "Begivenheder i en abonneret kalender kan ikke ændres.",
+    "registration_closed": "Registreringen er lukket. Bed en administrator om en invitation.",
+    "rule_for_series": "Ændr gentagelsen for hele serien.",
+    "scope_required": "Vælg, hvilke begivenheder der skal ændres.",
+    "self_change": "Det kan du ikke gøre med din egen konto.",
+    "setup_done": "Denne instans er allerede konfigureret.",
+    "setup_required": "Konfigurer instansen først.",
+    "tag_exists": "Der findes allerede et tag med dette navn.",
+    "times_required": "Angiv en start og en slutning.",
+    "token_not_allowed": "API-tokens kan ikke bruges til dette.",
+    "too_many_requests": "For mange forsøg. Prøv igen om {seconds} sek.",
+    "totp_disabled": "Totrinsbekræftelse er slået fra.",
+    "totp_enabled": "Totrinsbekræftelse er allerede slået til.",
+    "totp_not_started": "Start først konfigurationen af totrinsbekræftelse.",
+    "totp_unreadable": "Totrinsbekræftelse kan ikke læses på denne server. Bed din administrator om at slå den fra for dig.",
+    "unauthorized": "Din session er udløbet. Log ind igen.",
+    "unknown": "Noget gik galt. Prøv igen.",
+    "unsupported_rrule": "Denne gentagelse understøttes ikke.",
+    "validation_error": "Nogle af værdierne er ikke gyldige.",
+    "wrong_password": "Den nuværende adgangskode er forkert.",
+    "wrong_email": "E-mailadressen passer ikke til denne konto.",
+    "captcha_failed": "Gennemfør captcha-kontrollen.",
+    "captcha_unavailable": "Captcha-tjenesten kunne ikke nås. Prøv igen.",
+    "captcha_secret_invalid": "Captcha-udbyderen godkender ikke denne hemmelige nøgle.",
+    "captcha_site_key_required": "Indtast webstedsnøglen.",
+    "captcha_secret_key_required": "Indtast den hemmelige nøgle."
+  },
+  "shell": {
+    "openMenu": "Åbn menu",
+    "toggleSidebar": "Vis eller skjul sidepanelet",
+    "today": "I dag",
+    "previous": "Forrige",
+    "next": "Næste",
+    "search": "Søg",
+    "newEvent": "Ny begivenhed",
+    "calendars": "Kalendere",
+    "tags": "Tags",
+    "previousMonth": "Forrige måned",
+    "nextMonth": "Næste måned",
+    "drawerDescription": "Visninger, kalendere og tags."
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Tidszone",
+      "timezoneHint": "Din kalender vises i denne tidszone, og nye begivenheder bruger den.",
+      "language": "Sprog",
+      "languageSystem": "Samme som enheden",
+      "weekStart": "Ugen starter",
+      "monday": "Mandag",
+      "sunday": "Søndag",
+      "timeFormat": "Tidsformat",
+      "hours24": "24 timer",
+      "hours12": "12 timer",
+      "defaultView": "Standardvisning",
+      "defaultViewHint": "Automatisk er uge på en stor skærm og agenda på en telefon.",
+      "auto": "Automatisk",
+      "eventTags": "Tags på begivenheder",
+      "eventTagsHint": "I uge-, dags- og agendavisningen. Begivenhedens detaljer viser altid tags.",
+      "eventTags_hidden": "Fra",
+      "eventTags_markers": "Firkanter",
+      "eventTags_names": "Navne",
+      "emailReminders": "Send også påmindelser via e-mail",
+      "emailRemindersHint": "Til {email} ud over notifikationerne."
+    },
+    "workingHours": {
+      "title": "Arbejdstid",
+      "show": "Vis arbejdstid i kalenderen",
+      "showHint": "Tiden uden for arbejdstiden skraveres i uge- og dagsvisningen.",
+      "off": "Fri",
+      "from": "{day}, fra",
+      "to": "{day}, til",
+      "remove": "Fjern dette tidsrum om {day}en",
+      "add": "Tilføj tidsrum",
+      "invalid": "Hvert tidsrum skal slutte efter sin start, og tidsrummene på én dag må ikke overlappe.",
+      "save": "Gem arbejdstid"
+    },
+    "security": {
+      "title": "Sikkerhed"
+    },
+    "password": {
+      "title": "Adgangskode",
+      "current": "Nuværende adgangskode",
+      "new": "Ny adgangskode",
+      "submit": "Skift adgangskode",
+      "changed": "Adgangskoden er ændret. Dine andre sessioner er logget ud."
+    },
+    "sessions": {
+      "title": "Sessioner",
+      "current": "Denne enhed",
+      "lastUsed": "Sidst brugt {time}",
+      "signOut": "Log ud",
+      "signOutOthers": "Log ud alle andre steder",
+      "unknown": "Ukendt enhed",
+      "sso": "single sign-on"
+    },
+    "device": {
+      "title": "Denne enhed",
+      "intro": "Disse indstillinger gælder kun for denne browser.",
+      "install": "Installer appen",
+      "installed": "Appen er installeret på denne enhed.",
+      "iosIntro": "På iPhone og iPad installerer du appen ved at føje den til hjemmeskærmen. Notifikationer virker kun der.",
+      "iosShare": "Tryk på knappen Del i Safari.",
+      "iosAdd": "Vælg »Føj til hjemmeskærm«.",
+      "installButton": "Installer",
+      "browserMenu": "Din browser kan installere appen fra sin menu, for eksempel med »Installer app« eller »Føj til startskærm«.",
+      "notifications": "Notifikationer",
+      "notificationsIntro": "Påmindelser vises som notifikationer på alle enheder, hvor du slår dem til.",
+      "iosPush": "På iPhone og iPad virker notifikationer først, når appen ligger på hjemmeskærmen. Tilføj den som vist nedenfor, åbn den derfra, og slå notifikationer til.",
+      "noPush": "Denne browser understøtter ikke notifikationer.",
+      "pushDenied": "Notifikationer er blokeret for dette websted. Tillad dem i browserens webstedsindstillinger, og kom så tilbage.",
+      "pushOn": "Påmindelser kommer frem på denne enhed.",
+      "pushTurnOn": "Slå notifikationer til",
+      "pushTurnOff": "Slå notifikationer fra"
+    },
+    "totp": {
+      "title": "Totrinsbekræftelse",
+      "intro": "Beder om en kode fra en godkendelsesapp efter din adgangskode.",
+      "setUp": "Konfigurer",
+      "scan": "Scan denne kode med din godkendelsesapp.",
+      "qr": "QR-kode til godkendelsesappen",
+      "manual": "Eller indtast denne nøgle manuelt:",
+      "enterCode": "Indtast den 6-cifrede kode, appen viser",
+      "confirm": "Slå til",
+      "saveCodes": "Gem disse gendannelseskoder et sikkert sted. Hver kode logger dig ind én gang, hvis du mister din telefon. De vises kun nu.",
+      "on": "Til",
+      "codesLeft": "{count} gendannelseskode tilbage | {count} gendannelseskoder tilbage",
+      "codeOrRecovery": "Kode fra appen eller en gendannelseskode",
+      "renew": "Nye gendannelseskoder",
+      "turnOff": "Slå fra"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Din konto er knyttet til {provider}. Du kan logge ind med den.",
+      "notLinked": "Tilknyt din {provider}-konto for at logge ind med den.",
+      "unlink": "Fjern tilknytning",
+      "onlyWay": "Dette er din eneste måde at logge ind på, så tilknytningen kan ikke fjernes.",
+      "linked": "Tilknyttet. Du kan nu logge ind med single sign-on."
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Med tokens kan scripts læse eller ændre dine kalendere via REST API'en. De har ikke adgang til din konto, dine sikkerhedsindstillinger eller administrationen.",
+      "docs": "Læs API-dokumentationen.",
+      "name": "Navn",
+      "scope": "Adgang",
+      "read": "Læse",
+      "write": "Læse og skrive",
+      "expiry": "Udløber",
+      "days": "Om {count} dag | Om {count} dage",
+      "never": "Aldrig",
+      "create": "Opret token",
+      "once": "Kopiér din token nu. Den vises ikke igen.",
+      "expires": "udløber {date}",
+      "used": "brugt {date}",
+      "unused": "aldrig brugt",
+      "revoke": "Tilbagekald",
+      "revokeTitle": "Vil du tilbagekalde »{name}«?",
+      "revokeMessage": "Scripts, der bruger denne token, holder straks op med at virke."
+    },
+    "deleteAccount": {
+      "title": "Slet konto",
+      "intro": "Sletter din konto med alle dine kalendere, begivenheder, tags og påmindelser. Feedadresser, du har givet til andre apps, holder op med at virke. Det kan ikke fortrydes.",
+      "email": "Din e-mailadresse",
+      "submit": "Slet konto",
+      "confirmTitle": "Vil du slette din konto?",
+      "confirmMessage": "Alle dine kalendere, begivenheder, tags og påmindelser slettes permanent.",
+      "lastAdmin": "Du er den eneste administrator. Gør først en anden til administrator."
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "invite": {
+      "title": "Inviter personer",
+      "description": "Opret et link, og giv det videre, eller indtast en e-mailadresse for også at sende det dertil. Det virker én gang og udløber efter 7 dage.",
+      "email": "E-mailadresse (valgfri)",
+      "create": "Opret invitationslink",
+      "copy": "Kopiér link",
+      "once": "Virker én gang. Udløber {when}.",
+      "anyone": "Alle med linket",
+      "expires": "udløber {when}",
+      "revoke": "Tilbagekald invitation",
+      "emailed": "Linket blev også sendt via e-mail."
+    },
+    "users": {
+      "title": "Brugere",
+      "admin": "Admin",
+      "inactive": "Deaktiveret",
+      "lastSeen": "Sidst set {when}",
+      "actions": "Handlinger for {name}",
+      "resetLink": "Opret link til ny adgangskode",
+      "resetLinkFor": "Link til ny adgangskode for {name}. Giv det videre; det virker én gang.",
+      "resetOnce": "Udløber {when}.",
+      "makeAdmin": "Gør til admin",
+      "revokeAdmin": "Fjern adminrettigheder",
+      "deactivate": "Deaktiver",
+      "reactivate": "Genaktiver",
+      "delete": "Slet konto",
+      "deleteTitle": "Vil du slette {name}?",
+      "deleteMessage": "Personens konto, kalendere og begivenheder slettes permanent.",
+      "resetTotp": "Slå totrinsbekræftelse fra",
+      "resetTotpTitle": "Slå totrinsbekræftelse fra for {name}?",
+      "resetTotpMessage": "Brug dette, når personen har mistet sin telefon og sine gendannelseskoder. Personen kan konfigurere det igen bagefter.",
+      "twoStep": "Totrins"
+    },
+    "registration": {
+      "title": "Registrering",
+      "label": "Tillad alle at oprette en konto",
+      "hint": "Når det er slået fra, kan man kun blive medlem via et invitationslink."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Bed personer, der logger ind eller opretter en konto, om at bevise, at de ikke er en bot. Single sign-on påvirkes ikke.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Fra",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (kører på denne server)"
+      },
+      "hints": {
+        "none": "Alle kan forsøge at logge ind eller registrere sig uden kontrol.",
+        "recaptcha": "Brug en nøgle til v2-afkrydsningsfeltet »Jeg er ikke en robot«. Google ser IP-adressen og browseren for alle, der åbner formularen.",
+        "turnstile": "Cloudflare ser IP-adressen og browseren for alle, der åbner formularen.",
+        "hcaptcha": "hCaptcha ser IP-adressen og browseren for alle, der åbner formularen.",
+        "altcha": "En kort beregning i browseren, som denne server kontrollerer. Kræver ingen nøgler og deler intet med tredjeparter."
+      },
+      "placement": "Spørg ved",
+      "placements": {
+        "login": "Login",
+        "registration": "Registrering",
+        "both": "Begge"
+      },
+      "siteKey": "Webstedsnøgle",
+      "secretKey": "Hemmelig nøgle",
+      "secretKeyKept": "Der er gemt en hemmelig nøgle. Lad feltet være tomt for at beholde den.",
+      "test": "Løs captchaen for at bekræfte, at nøglerne virker"
+    },
+    "limits": {
+      "title": "Grænser",
+      "range": "Indtast et helt tal fra {min} til {max}.",
+      "session_days": {
+        "label": "Log ud efter inaktivitet (dage)",
+        "hint": "Hvor længe man forbliver logget ind uden at åbne appen. Hvert besøg nulstiller tiden."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Mailserveren til påmindelser, invitationslinks og nulstilling af adgangskoder. Uden en mailserver sender appen ingen e-mails.",
+      "host": "Mailserver",
+      "hostHint": "Lad feltet og afsenderadressen være tomme for at slå e-mail fra.",
+      "security": "Sikkerhed",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt bruger den sædvanlige port for den valgte sikkerhed.",
+      "username": "Brugernavn",
+      "password": "Adgangskode",
+      "passwordKept": "Der er gemt en adgangskode. Lad feltet være tomt for at beholde den.",
+      "from": "Afsenderadresse"
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Version",
+      "users": "Konti",
+      "email": "E-mail",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Login med adgangskode",
+      "yes": "Konfigureret",
+      "no": "Ikke konfigureret",
+      "on": "Til",
+      "off": "Fra",
+      "push": "Push-notifikationer",
+      "testMail": "Send en test-e-mail",
+      "testMailSent": "En test-e-mail er på vej til {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "System",
+    "light": "Lyst",
+    "dark": "Mørkt"
+  },
+  "views": {
+    "label": "Visning",
+    "month": "Måned",
+    "week": "Uge",
+    "day": "Dag",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Rød",
+    "orange": "Orange",
+    "amber": "Rav",
+    "lime": "Lime",
+    "green": "Grøn",
+    "teal": "Blågrøn",
+    "cyan": "Cyan",
+    "blue": "Blå",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Pink",
+    "brown": "Brun",
+    "graphite": "Grafit",
+    "none": "Kalenderfarve"
+  },
+  "event": {
+    "noTitle": "(Ingen titel)",
+    "newTitle": "Ny begivenhed",
+    "editTitle": "Rediger begivenhed",
+    "unsavedTitle": "Vil du gemme dine ændringer?",
+    "unsavedMessage": "Du har ændret denne begivenhed. Gem ændringerne, eller kassér dem og luk editoren.",
+    "discard": "Kassér",
+    "title": "Titel",
+    "titlePlaceholder": "Tilføj en titel",
+    "calendar": "Kalender",
+    "allDay": "Hele dagen",
+    "starts": "Starter",
+    "ends": "Slutter",
+    "lastDay": "Sidste dag",
+    "startTime": "Starttidspunkt",
+    "endTime": "Sluttidspunkt",
+    "endBeforeStart": "Slutningen ligger før starten.",
+    "location": "Sted",
+    "description": "Beskrivelse",
+    "tags": "Tags",
+    "moreOptions": "Flere muligheder",
+    "timezone": "Tidszone",
+    "timezoneHint": "Tidspunkterne ovenfor er i denne tidszone. Nye begivenheder bruger tidszonen fra din profil.",
+    "color": "Farve",
+    "delete": "Slet",
+    "edit": "Rediger",
+    "readOnly": "Skrivebeskyttet",
+    "deleted": "Begivenheden er slettet",
+    "moved": "Begivenheden er flyttet",
+    "moveFailed": "Begivenheden kunne ikke flyttes. {reason}"
+  },
+  "calendars": {
+    "new": "Ny kalender",
+    "newTitle": "Ny kalender",
+    "editTitle": "Rediger kalender",
+    "name": "Navn",
+    "color": "Farve",
+    "actions": "Handlinger for {name}",
+    "delete": "Slet kalender",
+    "deleteTitle": "Vil du slette {name}?",
+    "deleteMessage": "Kalenderen og alle dens begivenheder slettes permanent.",
+    "description": "Vælg et navn og en farve til kalenderen.",
+    "add": "Tilføj en kalender",
+    "settings": "Indstillinger",
+    "settingsTitle": "Kalenderindstillinger",
+    "defaultReminder": "Standardpåmindelse",
+    "defaultReminderHint": "Nye begivenheder i denne kalender får denne påmindelse fra start."
+  },
+  "tags": {
+    "empty": "Tags, du føjer til begivenheder, vises her.",
+    "actions": "Handlinger for {name}",
+    "edit": "Rediger",
+    "editTitle": "Rediger tag",
+    "name": "Navn",
+    "color": "Farve",
+    "delete": "Slet tag",
+    "deleteTitle": "Vil du slette tagget {name}?",
+    "deleteMessage": "Det fjernes fra sine begivenheder. Begivenhederne bevares.",
+    "clearFilter": "Vis alle begivenheder",
+    "remove": "Fjern {name}",
+    "placeholder": "Tilføj tags",
+    "createHint": "Tryk på Enter for at oprette »{name}«",
+    "description": "Vælg et navn og en farve til tagget."
+  },
+  "agenda": {
+    "empty": "Intet på programmet.",
+    "nothing": "Ingen begivenheder.",
+    "more": "+{count} mere | +{count} mere",
+    "moreHint": "Vis {count} begivenhed mere | Vis {count} begivenheder mere"
+  },
+  "zone": {
+    "differs": "Denne enhed er i {device}; din kalender viser {profile}.",
+    "switch": "Brug {device}"
+  },
+  "repeat": {
+    "label": "Gentag",
+    "preset": {
+      "none": "Gentages ikke",
+      "daily": "Hver dag",
+      "weekdays": "Alle hverdage (mandag til fredag)",
+      "weekly": "Hver uge om {day}en",
+      "monthlyDay": "Hver måned den {date}.",
+      "monthlyWeekday": "Hver måned {nth}",
+      "yearly": "Hvert år den {month}",
+      "custom": "Tilpasset…"
+    },
+    "summary": {
+      "every": {
+        "day": "Hver dag | Hver {n}. dag",
+        "week": "Hver uge | Hver {n}. uge",
+        "month": "Hver måned | Hver {n}. måned",
+        "year": "Hvert år | Hvert {n}. år"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "på dag {days}",
+      "ordinal": {
+        "first": "den første {day}",
+        "second": "den anden {day}",
+        "third": "den tredje {day}",
+        "fourth": "den fjerde {day}",
+        "last": "den sidste {day}"
+      },
+      "count": "én gang | {n} gange",
+      "until": "indtil {date}",
+      "more": "med {parts}",
+      "raw": "Tilpasset regel: {rule}"
+    },
+    "custom": {
+      "every": "Hver",
+      "unit": {
+        "DAILY": "dag | dage",
+        "WEEKLY": "uge | uger",
+        "MONTHLY": "måned | måneder",
+        "YEARLY": "år | år"
+      },
+      "on": "På",
+      "ends": "Slutter",
+      "never": "Aldrig",
+      "onDate": "Den",
+      "after": "Efter",
+      "times": "forekomst | forekomster"
+    },
+    "unsupported": "Denne regel kommer fra en anden kalender og bevares, som den er, medmindre du vælger en anden.",
+    "keep": "Behold: {summary}"
+  },
+  "scope": {
+    "editTitle": "Rediger en gentagen begivenhed",
+    "deleteTitle": "Slet en gentagen begivenhed",
+    "moveTitle": "Flyt en gentagen begivenhed",
+    "this": "Denne begivenhed",
+    "following": "Denne og efterfølgende begivenheder",
+    "all": "Alle begivenheder"
+  },
+  "search": {
+    "placeholder": "Søg i begivenheder",
+    "none": "Ingen begivenheder fundet."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "newTitle": "Abonner på en kalender",
+    "newDescription": "Tilføj en kalender fra en adresse, for eksempel en kalender med helligdage. Den er skrivebeskyttet og opdaterer sig selv.",
+    "url": "Kalenderadresse",
+    "name": "Navn",
+    "nameHint": "Hvis feltet er tomt, bruges adressens værtsnavn.",
+    "subscribe": "Abonner",
+    "added": "Abonneret.",
+    "addedWithError": "Abonneret, men den første opdatering mislykkedes: {error}",
+    "failed": "Den seneste opdatering mislykkedes: {error}",
+    "lastRefresh": "Sidst opdateret {when}",
+    "never": "Endnu ikke opdateret",
+    "refresh": "Opdater nu",
+    "interval": "Opdatering",
+    "minutes": "Hvert minut | Hvert {n}. minut",
+    "hours": "Hver time | Hver {n}. time",
+    "readOnly": "Begivenheder i en abonneret kalender er skrivebeskyttede. Ændringer kommer fra kilden.",
+    "hasError": "Den seneste opdatering mislykkedes"
+  },
+  "transfer": {
+    "title": "Import og eksport",
+    "description": "Hent begivenheder ind fra en .ics-fil, eller download denne kalender som en .ics-fil.",
+    "export": "Eksportér .ics",
+    "import": "Importér .ics",
+    "result": "Oprettet: {created}, opdateret: {updated}, sprunget over: {skipped}."
+  },
+  "feed": {
+    "title": "Hemmelig adresse",
+    "description": "Føj denne kalender til en anden kalenderapp, for eksempel Google Kalender eller en telefon. Der er den skrivebeskyttet.",
+    "on": "Opret en hemmelig adresse",
+    "copy": "Kopiér adresse",
+    "secret": "Alle med denne adresse kan se begivenhederne. Hold den privat.",
+    "replace": "Ny adresse",
+    "replaceTitle": "Vil du erstatte den hemmelige adresse?",
+    "replaceMessage": "Den nuværende adresse holder op med at virke. Apps, der bruger den, skal have den nye.",
+    "off": "Slå fra"
+  },
+  "offline": {
+    "banner": "Du er offline. Du kan læse det, der blev indlæst før; ændringer er ikke mulige, før du er online igen."
+  },
+  "pwa": {
+    "updateReady": "Der er en ny version.",
+    "reload": "Genindlæs"
+  },
+  "reminders": {
+    "label": "Påmindelser",
+    "add": "Tilføj påmindelse",
+    "custom": "Tilpasset…",
+    "remove": "Fjern påmindelse",
+    "atStart": "Ved start",
+    "before": {
+      "minutes": "{n} minut før | {n} minutter før",
+      "hours": "{n} time før | {n} timer før",
+      "days": "{n} dag før | {n} dage før"
+    },
+    "sameDay": "Samme dag kl. {time}",
+    "dayBefore": "Dagen før kl. {time}",
+    "none": "Ingen påmindelser",
+    "unit": {
+      "minutes": "minutter",
+      "hours": "timer",
+      "days": "dage"
+    },
+    "beforeWord": "før",
+    "onTheDay": "Samme dag",
+    "theDayBefore": "Dagen før",
+    "at": "kl."
+  },
+  "oidc": {
+    "signIn": "Log ind med {provider}",
+    "link": "Tilknyt {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchaen kunne ikke indlæses.",
+    "retry": "Prøv igen"
+  }
+}

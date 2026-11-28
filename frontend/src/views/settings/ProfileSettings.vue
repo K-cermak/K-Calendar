@@ -5,7 +5,8 @@ import type { ProfileUpdate } from '@/api/client'
 import { useUpdateProfile } from '@/api/profile'
 import { useConfig, useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
-import { LOCALES } from '@/i18n'
+import { applyLocale } from '@/i18n'
+import { localeLabel, locales } from '@/locales'
 import { VIEWS } from '@/router'
 import { useToastStore } from '@/stores/toast'
 import ThemeSwitch from '@/components/ThemeSwitch.vue'
@@ -49,13 +50,20 @@ const eventTagStyles = computed(() =>
     label: t(`settings.profile.eventTags_${value}`),
   })),
 )
+const languages = [...locales]
+  .sort((a, b) => a.english.localeCompare(b.english, 'en'))
+  .map((locale) => ({ value: locale.code, label: localeLabel(locale) }))
+
 const defaultViews = computed(() => [
   { value: 'auto' as const, label: t('settings.profile.auto') },
   ...VIEWS.map((value) => ({ value, label: t(`views.${value}`) })),
 ])
 
 async function update(patch: ProfileUpdate): Promise<void> {
-  if (await run(() => mutation.mutateAsync(patch))) toast.show(t('common.saved'))
+  if (!(await run(() => mutation.mutateAsync(patch)))) return
+  // Otherwise the confirmation comes in the old language while the new one is still loading.
+  if (patch.locale) await applyLocale(patch.locale)
+  toast.show(t('common.saved'))
 }
 
 async function saveName(): Promise<void> {
@@ -103,7 +111,10 @@ function selected(event: Event): string {
         :value="me.locale"
         @change="update({ locale: selected($event) })"
       >
-        <option v-for="(label, code) in LOCALES" :key="code" :value="code">{{ label }}</option>
+        <option value="system">{{ $t('settings.profile.languageSystem') }}</option>
+        <option v-for="{ value, label } in languages" :key="value" :value="value">
+          {{ label }}
+        </option>
       </select>
     </UiField>
     <div class="flex flex-col gap-2">

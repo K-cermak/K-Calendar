@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "undo": "Desfazer",
+    "save": "Salvar",
+    "saved": "Alterações salvas",
+    "add": "Adicionar",
+    "done": "Concluído",
+    "loading": "Carregando…",
+    "noTimezone": "Nenhum fuso horário corresponde."
+  },
+  "home": {
+    "version": "Versão {version}"
+  },
+  "notFound": "Esta página não existe.",
+  "account": {
+    "displayName": "Nome de exibição",
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 10 caracteres.",
+    "menu": "Conta",
+    "signOut": "Sair"
+  },
+  "login": {
+    "title": "Fazer login",
+    "submit": "Entrar",
+    "invalid": "O e-mail ou a senha estão incorretos.",
+    "forgot": "Esqueceu sua senha? Peça um link de redefinição ao administrador.",
+    "noAccount": "Ainda não tem uma conta?",
+    "forgotLink": "Esqueceu sua senha?",
+    "resetTitle": "Redefinir sua senha",
+    "resetIntro": "Digite seu endereço de e-mail. Se ele pertencer a uma conta, enviaremos um link para definir uma nova senha.",
+    "resetSubmit": "Enviar o link",
+    "resetSent": "Se o endereço tiver uma conta, o link já está a caminho. Ele vale por 24 horas.",
+    "codeTitle": "Verificação em duas etapas",
+    "codeHint": "Digite o código de 6 dígitos do seu app autenticador ou um dos seus códigos de recuperação.",
+    "code": "Código",
+    "verify": "Verificar",
+    "invalidCode": "O código está incorreto."
+  },
+  "setup": {
+    "title": "Configurar o {name}",
+    "description": "Crie a conta de administrador. Depois, você pode convidar outras pessoas.",
+    "submit": "Criar conta",
+    "ssoDescription": "Use o login único para entrar. A primeira conta se torna a de administrador."
+  },
+  "invite": {
+    "title": "Você recebeu um convite",
+    "description": "Crie sua conta para começar.",
+    "submit": "Criar conta"
+  },
+  "reset": {
+    "title": "Definir uma nova senha",
+    "description": "Para {email}. Você será desconectado dos seus outros dispositivos.",
+    "newPassword": "Nova senha",
+    "submit": "Definir senha"
+  },
+  "register": {
+    "title": "Criar uma conta",
+    "submit": "Criar conta",
+    "haveAccount": "Já tem uma conta?"
+  },
+  "errors": {
+    "account_disabled": "Esta conta foi desativada.",
+    "calendar_for_series": "Mova a série inteira para outra agenda.",
+    "cross_origin": "A solicitação foi recusada: o app está aberto em um endereço diferente daquele para o qual foi configurado. Abra-o no endereço configurado.",
+    "display_name_required": "Digite um nome de exibição.",
+    "email_disabled": "O e-mail não está configurado neste servidor.",
+    "smtp_incomplete": "Preencha tanto o servidor de e-mail quanto o endereço do remetente, ou nenhum dos dois.",
+    "smtp_host_invalid": "Digite o nome do servidor de e-mail sem espaços.",
+    "email_failed": "Não foi possível enviar o e-mail. Verifique as configurações de SMTP.",
+    "email_taken": "Já existe uma conta com este endereço de e-mail.",
+    "file_too_large": "O arquivo tem mais de 10 MB.",
+    "insufficient_scope": "Este token só permite leitura.",
+    "invalid_code": "O código está incorreto.",
+    "invalid_date": "Digite uma data válida.",
+    "invalid_datetime": "Digite uma data e um horário válidos.",
+    "invalid_email": "Digite um endereço de e-mail válido.",
+    "invalid_endpoint": "O endereço de notificações deste navegador não é permitido.",
+    "invalid_ics": "Este não é um arquivo iCalendar (.ics).",
+    "invalid_link": "Este link é inválido, expirou ou já foi usado.",
+    "invalid_occurrence": "Esta ocorrência não existe.",
+    "invalid_order": "Não foi possível salvar a ordem.",
+    "invalid_range": "Esse intervalo não é válido.",
+    "invalid_reminder": "Um lembrete pode ser no máximo quatro semanas antes.",
+    "invalid_rrule": "Esta repetição não é válida.",
+    "invalid_span": "O fim precisa ser depois do início.",
+    "invalid_timezone": "Escolha um fuso horário da lista.",
+    "invalid_url": "Digite um endereço http, https ou webcal.",
+    "last_admin": "A instância precisa manter pelo menos um administrador ativo.",
+    "last_calendar": "Mantenha pelo menos uma agenda sua.",
+    "last_login_method": "Esta é sua única forma de fazer login.",
+    "login_expired": "O login demorou demais. Comece de novo.",
+    "name_required": "Digite um nome.",
+    "network": "Não foi possível acessar o servidor. Verifique sua conexão.",
+    "no_password": "Contas que usam login único recebem a verificação em duas etapas dele.",
+    "not_admin": "Somente administradores podem fazer isso.",
+    "not_found": "Isto não existe mais.",
+    "not_subscription": "Esta agenda não é uma assinatura.",
+    "oidc_failed": "O login único não funcionou. Tente novamente.",
+    "oidc_no_account": "Ainda não há uma conta para você. Peça a um administrador para criar uma.",
+    "oidc_taken": "Essa conta de login único já está vinculada a outra conta.",
+    "password_login_disabled": "Use o login único para entrar.",
+    "password_too_short": "Use pelo menos 10 caracteres.",
+    "range_too_long": "Esse intervalo é longo demais.",
+    "read_only_calendar": "Os eventos de uma agenda assinada não podem ser alterados.",
+    "registration_closed": "O cadastro está fechado. Peça um convite a um administrador.",
+    "rule_for_series": "Altere a repetição da série inteira.",
+    "scope_required": "Escolha quais eventos alterar.",
+    "self_change": "Você não pode fazer isso com sua própria conta.",
+    "setup_done": "Esta instância já está configurada.",
+    "setup_required": "Configure a instância primeiro.",
+    "tag_exists": "Já existe uma tag com este nome.",
+    "times_required": "Defina um início e um fim.",
+    "token_not_allowed": "Tokens de API não podem ser usados para isso.",
+    "too_many_requests": "Muitas tentativas. Tente novamente em {seconds} s.",
+    "totp_disabled": "A verificação em duas etapas está desativada.",
+    "totp_enabled": "A verificação em duas etapas já está ativada.",
+    "totp_not_started": "Comece primeiro a configurar a verificação em duas etapas.",
+    "totp_unreadable": "A verificação em duas etapas não pode ser lida neste servidor. Peça ao administrador que a desative para você.",
+    "unauthorized": "Sua sessão expirou. Faça login novamente.",
+    "unknown": "Algo deu errado. Tente novamente.",
+    "unsupported_rrule": "Esta repetição não é compatível.",
+    "validation_error": "Alguns valores não são válidos.",
+    "wrong_password": "A senha atual está incorreta.",
+    "wrong_email": "O endereço de e-mail não corresponde a esta conta.",
+    "captcha_failed": "Conclua a verificação do captcha.",
+    "captcha_unavailable": "Não foi possível acessar o serviço de captcha. Tente novamente.",
+    "captcha_secret_invalid": "O provedor do captcha não aceita esta chave secreta.",
+    "captcha_site_key_required": "Digite a chave do site.",
+    "captcha_secret_key_required": "Digite a chave secreta."
+  },
+  "shell": {
+    "openMenu": "Abrir menu",
+    "toggleSidebar": "Mostrar ou ocultar a barra lateral",
+    "today": "Hoje",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "search": "Pesquisar",
+    "newEvent": "Novo evento",
+    "calendars": "Agendas",
+    "tags": "Tags",
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "drawerDescription": "Visualizações, agendas e tags."
+  },
+  "settings": {
+    "title": "Configurações",
+    "profile": {
+      "title": "Perfil",
+      "timezone": "Fuso horário",
+      "timezoneHint": "Sua agenda é exibida neste fuso, e os novos eventos o utilizam.",
+      "language": "Idioma",
+      "languageSystem": "Igual ao do dispositivo",
+      "weekStart": "Início da semana",
+      "monday": "Segunda-feira",
+      "sunday": "Domingo",
+      "timeFormat": "Formato de hora",
+      "hours24": "24 horas",
+      "hours12": "12 horas",
+      "defaultView": "Visualização padrão",
+      "defaultViewHint": "No modo automático, a semana aparece em telas grandes e a programação no celular.",
+      "auto": "Automática",
+      "eventTags": "Tags nos eventos",
+      "eventTagsHint": "Nas visualizações de semana, dia e programação. Os detalhes do evento sempre mostram as tags.",
+      "eventTags_hidden": "Ocultas",
+      "eventTags_markers": "Quadrados",
+      "eventTags_names": "Nomes",
+      "emailReminders": "Enviar lembretes também por e-mail",
+      "emailRemindersHint": "Para {email}, além das notificações."
+    },
+    "workingHours": {
+      "title": "Horário de trabalho",
+      "show": "Mostrar o horário de trabalho na agenda",
+      "showHint": "O tempo fora dele fica sombreado nas visualizações de semana e dia.",
+      "off": "Sem expediente",
+      "from": "{day}, das",
+      "to": "{day}, até",
+      "remove": "Remover este horário ({day})",
+      "add": "Adicionar horário",
+      "invalid": "Cada horário precisa terminar depois de começar, e os horários de um mesmo dia não podem se sobrepor.",
+      "save": "Salvar horário de trabalho"
+    },
+    "security": {
+      "title": "Segurança"
+    },
+    "password": {
+      "title": "Senha",
+      "current": "Senha atual",
+      "new": "Nova senha",
+      "submit": "Alterar senha",
+      "changed": "Senha alterada. Suas outras sessões foram desconectadas."
+    },
+    "sessions": {
+      "title": "Sessões",
+      "current": "Este dispositivo",
+      "lastUsed": "Último uso: {time}",
+      "signOut": "Sair",
+      "signOutOthers": "Sair de todos os outros dispositivos",
+      "unknown": "Dispositivo desconhecido",
+      "sso": "login único"
+    },
+    "device": {
+      "title": "Este dispositivo",
+      "intro": "Estas configurações valem apenas para este navegador.",
+      "install": "Instalar o app",
+      "installed": "O app está instalado neste dispositivo.",
+      "iosIntro": "No iPhone e no iPad, adicione o app à Tela de Início para instalá-lo. As notificações só funcionam assim.",
+      "iosShare": "Toque no botão Compartilhar no Safari.",
+      "iosAdd": "Escolha Adicionar à Tela de Início.",
+      "installButton": "Instalar",
+      "browserMenu": "Seu navegador pode instalar o app pelo menu dele, por exemplo em Instalar app ou Adicionar à tela inicial.",
+      "notifications": "Notificações",
+      "notificationsIntro": "Os lembretes aparecem como notificações em todos os dispositivos onde você as ativar.",
+      "iosPush": "No iPhone e no iPad, as notificações só funcionam depois que o app está na Tela de Início. Adicione-o como mostrado abaixo, abra-o por lá e ative as notificações.",
+      "noPush": "Este navegador não é compatível com notificações.",
+      "pushDenied": "As notificações estão bloqueadas para este site. Permita-as nas configurações do site no navegador e depois volte aqui.",
+      "pushOn": "Os lembretes chegam neste dispositivo.",
+      "pushTurnOn": "Ativar notificações",
+      "pushTurnOff": "Desativar notificações"
+    },
+    "totp": {
+      "title": "Verificação em duas etapas",
+      "intro": "Pede um código de um app autenticador depois da sua senha.",
+      "setUp": "Configurar",
+      "scan": "Leia este código com seu app autenticador.",
+      "qr": "QR code para o app autenticador",
+      "manual": "Ou digite esta chave manualmente:",
+      "enterCode": "Digite o código de 6 dígitos exibido",
+      "confirm": "Ativar",
+      "saveCodes": "Guarde estes códigos de recuperação em um lugar seguro. Se você perder o celular, cada um permite fazer login uma vez. Eles só são mostrados agora.",
+      "on": "Ativada",
+      "codesLeft": "{count} código de recuperação restante | {count} códigos de recuperação restantes",
+      "codeOrRecovery": "Código do app ou código de recuperação",
+      "renew": "Novos códigos de recuperação",
+      "turnOff": "Desativar"
+    },
+    "sso": {
+      "title": "Login único ({provider})",
+      "isLinked": "Sua conta está vinculada a {provider}. Você pode fazer login com ela.",
+      "notLinked": "Vincule sua conta {provider} para fazer login com ela.",
+      "unlink": "Desvincular",
+      "onlyWay": "Esta é sua única forma de fazer login, por isso não pode ser desvinculada.",
+      "linked": "Vinculada. Agora você pode usar o login único."
+    },
+    "tokens": {
+      "title": "Tokens de API",
+      "intro": "Os tokens permitem que scripts leiam ou alterem suas agendas pela API REST. Eles não têm acesso à sua conta, às configurações de segurança nem à administração.",
+      "docs": "Leia a documentação da API.",
+      "name": "Nome",
+      "scope": "Acesso",
+      "read": "Leitura",
+      "write": "Leitura e gravação",
+      "expiry": "Expira",
+      "days": "Em {count} dia | Em {count} dias",
+      "never": "Nunca",
+      "create": "Criar token",
+      "once": "Copie o token agora. Ele não será mostrado de novo.",
+      "expires": "expira em {date}",
+      "used": "usado em {date}",
+      "unused": "nunca usado",
+      "revoke": "Revogar",
+      "revokeTitle": "Revogar “{name}”?",
+      "revokeMessage": "Os scripts que usam este token param de funcionar imediatamente."
+    },
+    "deleteAccount": {
+      "title": "Excluir conta",
+      "intro": "Exclui sua conta com todas as suas agendas, eventos, tags e lembretes. Os endereços de agenda que você deu a outros apps param de funcionar. Não é possível desfazer.",
+      "email": "Seu endereço de e-mail",
+      "submit": "Excluir conta",
+      "confirmTitle": "Excluir sua conta?",
+      "confirmMessage": "Todas as suas agendas, eventos, tags e lembretes serão excluídos permanentemente.",
+      "lastAdmin": "Você é o único administrador. Torne outra pessoa administrador primeiro."
+    }
+  },
+  "admin": {
+    "title": "Administração",
+    "invite": {
+      "title": "Convidar pessoas",
+      "description": "Crie um link e compartilhe, ou digite um endereço de e-mail para enviá-lo também para lá. Ele funciona uma vez e expira em 7 dias.",
+      "email": "Endereço de e-mail (opcional)",
+      "create": "Criar link de convite",
+      "copy": "Copiar link",
+      "once": "Funciona uma vez. Expira {when}.",
+      "anyone": "Qualquer pessoa com o link",
+      "expires": "expira {when}",
+      "revoke": "Revogar convite",
+      "emailed": "O link também foi enviado por e-mail."
+    },
+    "users": {
+      "title": "Usuários",
+      "admin": "Admin",
+      "inactive": "Desativado",
+      "lastSeen": "Última atividade: {when}",
+      "actions": "Ações para {name}",
+      "resetLink": "Criar link de redefinição de senha",
+      "resetLinkFor": "Link de redefinição de senha para {name}. Compartilhe: ele funciona uma vez.",
+      "resetOnce": "Expira {when}.",
+      "makeAdmin": "Tornar administrador",
+      "revokeAdmin": "Remover direitos de administrador",
+      "deactivate": "Desativar",
+      "reactivate": "Reativar",
+      "delete": "Excluir conta",
+      "deleteTitle": "Excluir {name}?",
+      "deleteMessage": "A conta, as agendas e os eventos dessa pessoa serão excluídos permanentemente.",
+      "resetTotp": "Desativar a verificação em duas etapas",
+      "resetTotpTitle": "Desativar a verificação em duas etapas de {name}?",
+      "resetTotpMessage": "Use quando a pessoa tiver perdido o celular e os códigos de recuperação. Ela poderá configurá-la de novo.",
+      "twoStep": "Duas etapas"
+    },
+    "registration": {
+      "title": "Cadastro",
+      "label": "Permitir que qualquer pessoa crie uma conta",
+      "hint": "Quando desativado, só é possível se cadastrar com um link de convite."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Peça a quem fizer login ou criar uma conta que prove que não é um robô. O login único não é afetado.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Desativado",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (roda neste servidor)"
+      },
+      "hints": {
+        "none": "Qualquer pessoa pode tentar fazer login ou se cadastrar sem verificação.",
+        "recaptcha": "Use uma chave da caixa de seleção “Não sou um robô” da v2. O Google vê o endereço e o navegador de todos que abrem o formulário.",
+        "turnstile": "A Cloudflare vê o endereço e o navegador de todos que abrem o formulário.",
+        "hcaptcha": "O hCaptcha vê o endereço e o navegador de todos que abrem o formulário.",
+        "altcha": "Um cálculo rápido no navegador, verificado por este servidor. Não precisa de chaves e não informa nenhum terceiro."
+      },
+      "placement": "Exigir em",
+      "placements": {
+        "login": "Login",
+        "registration": "Cadastro",
+        "both": "Ambos"
+      },
+      "siteKey": "Chave do site",
+      "secretKey": "Chave secreta",
+      "secretKeyKept": "Há uma chave secreta salva. Deixe em branco para mantê-la.",
+      "test": "Resolva o captcha para confirmar que as chaves funcionam"
+    },
+    "limits": {
+      "title": "Limites",
+      "range": "Digite um número inteiro de {min} a {max}.",
+      "session_days": {
+        "label": "Desconectar após inatividade (dias)",
+        "hint": "Por quanto tempo as pessoas continuam conectadas sem abrir o app. Cada acesso reinicia a contagem."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "O servidor de e-mail para lembretes, links de convite e redefinições de senha. Sem ele, o app não envia e-mails.",
+      "host": "Servidor de e-mail",
+      "hostHint": "Deixe este campo e o endereço do remetente vazios para desativar o e-mail.",
+      "security": "Segurança",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nenhuma"
+      },
+      "port": "Porta",
+      "portHint": "Se vazio, usa a porta padrão para o tipo de segurança.",
+      "username": "Nome de usuário",
+      "password": "Senha",
+      "passwordKept": "Há uma senha salva. Deixe este campo vazio para mantê-la.",
+      "from": "Endereço do remetente"
+    },
+    "status": {
+      "title": "Instância",
+      "version": "Versão",
+      "users": "Contas",
+      "email": "E-mail",
+      "oidc": "Login único",
+      "passwordLogin": "Login com senha",
+      "yes": "Configurado",
+      "no": "Não configurado",
+      "on": "Ativado",
+      "off": "Desativado",
+      "push": "Notificações push",
+      "testMail": "Enviar um e-mail de teste",
+      "testMailSent": "Um e-mail de teste está a caminho de {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "views": {
+    "label": "Visualização",
+    "month": "Mês",
+    "week": "Semana",
+    "day": "Dia",
+    "agenda": "Programação"
+  },
+  "palette": {
+    "red": "Vermelho",
+    "orange": "Laranja",
+    "amber": "Âmbar",
+    "lime": "Lima",
+    "green": "Verde",
+    "teal": "Verde-azulado",
+    "cyan": "Ciano",
+    "blue": "Azul",
+    "indigo": "Índigo",
+    "violet": "Violeta",
+    "pink": "Rosa",
+    "brown": "Marrom",
+    "graphite": "Grafite",
+    "none": "Cor da agenda"
+  },
+  "event": {
+    "noTitle": "(Sem título)",
+    "newTitle": "Novo evento",
+    "editTitle": "Editar evento",
+    "unsavedTitle": "Salvar as alterações?",
+    "unsavedMessage": "Você alterou este evento. Salve as alterações ou descarte-as e feche o editor.",
+    "discard": "Descartar",
+    "title": "Título",
+    "titlePlaceholder": "Adicionar título",
+    "calendar": "Agenda",
+    "allDay": "Dia inteiro",
+    "starts": "Início",
+    "ends": "Fim",
+    "lastDay": "Último dia",
+    "startTime": "Horário de início",
+    "endTime": "Horário de término",
+    "endBeforeStart": "O fim é anterior ao início.",
+    "location": "Local",
+    "description": "Descrição",
+    "tags": "Tags",
+    "moreOptions": "Mais opções",
+    "timezone": "Fuso horário",
+    "timezoneHint": "Os horários acima estão neste fuso. Os novos eventos usam o fuso do seu perfil.",
+    "color": "Cor",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "readOnly": "Somente leitura",
+    "deleted": "Evento excluído",
+    "moved": "Evento movido",
+    "moveFailed": "Não foi possível mover o evento. {reason}"
+  },
+  "calendars": {
+    "new": "Nova agenda",
+    "newTitle": "Nova agenda",
+    "editTitle": "Editar agenda",
+    "name": "Nome",
+    "color": "Cor",
+    "actions": "Ações para {name}",
+    "delete": "Excluir agenda",
+    "deleteTitle": "Excluir {name}?",
+    "deleteMessage": "A agenda e todos os seus eventos serão excluídos permanentemente.",
+    "description": "Escolha um nome e uma cor para a agenda.",
+    "add": "Adicionar uma agenda",
+    "settings": "Configurações",
+    "settingsTitle": "Configurações da agenda",
+    "defaultReminder": "Lembrete padrão",
+    "defaultReminderHint": "Os novos eventos desta agenda começam com este lembrete."
+  },
+  "tags": {
+    "empty": "As tags que você adicionar aos eventos aparecem aqui.",
+    "actions": "Ações para {name}",
+    "edit": "Editar",
+    "editTitle": "Editar tag",
+    "name": "Nome",
+    "color": "Cor",
+    "delete": "Excluir tag",
+    "deleteTitle": "Excluir a tag {name}?",
+    "deleteMessage": "Ela será removida dos eventos. Os eventos continuam.",
+    "clearFilter": "Mostrar todos os eventos",
+    "remove": "Remover {name}",
+    "placeholder": "Adicionar tags",
+    "createHint": "Pressione Enter para criar “{name}”",
+    "description": "Escolha um nome e uma cor para a tag."
+  },
+  "agenda": {
+    "empty": "Nada programado.",
+    "nothing": "Nenhum evento.",
+    "more": "+{count} mais | +{count} mais",
+    "moreHint": "Mostrar mais {count} evento | Mostrar mais {count} eventos"
+  },
+  "zone": {
+    "differs": "Este dispositivo está em {device}; sua agenda mostra {profile}.",
+    "switch": "Usar {device}"
+  },
+  "repeat": {
+    "label": "Repetição",
+    "preset": {
+      "none": "Não se repete",
+      "daily": "Todos os dias",
+      "weekdays": "Todos os dias úteis (de segunda a sexta-feira)",
+      "weekly": "Semanal: cada {day}",
+      "monthlyDay": "Mensal no dia {date}",
+      "monthlyWeekday": "Mensal: {nth}",
+      "yearly": "Anual em {month}",
+      "custom": "Personalizar…"
+    },
+    "summary": {
+      "every": {
+        "day": "Todos os dias | A cada {n} dias",
+        "week": "Toda semana | A cada {n} semanas",
+        "month": "Todo mês | A cada {n} meses",
+        "year": "Todo ano | A cada {n} anos"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "no dia {days}",
+      "ordinal": {
+        "first": "{day} da primeira semana",
+        "second": "{day} da segunda semana",
+        "third": "{day} da terceira semana",
+        "fourth": "{day} da quarta semana",
+        "last": "{day} da última semana"
+      },
+      "count": "uma vez | {n} vezes",
+      "until": "até {date}",
+      "more": "com {parts}",
+      "raw": "Regra personalizada: {rule}"
+    },
+    "custom": {
+      "every": "Repetir a cada",
+      "unit": {
+        "DAILY": "dia | dias",
+        "WEEKLY": "semana | semanas",
+        "MONTHLY": "mês | meses",
+        "YEARLY": "ano | anos"
+      },
+      "on": "Dias",
+      "ends": "Termina",
+      "never": "Nunca",
+      "onDate": "Em",
+      "after": "Após",
+      "times": "ocorrência | ocorrências"
+    },
+    "unsupported": "Esta regra vem de outra agenda e é mantida como está, a menos que você escolha outra.",
+    "keep": "Manter: {summary}"
+  },
+  "scope": {
+    "editTitle": "Alterar um evento recorrente",
+    "deleteTitle": "Excluir um evento recorrente",
+    "moveTitle": "Mover um evento recorrente",
+    "this": "Este evento",
+    "following": "Este e os eventos seguintes",
+    "all": "Todos os eventos"
+  },
+  "search": {
+    "placeholder": "Pesquisar eventos",
+    "none": "Nenhum evento encontrado."
+  },
+  "subscription": {
+    "title": "Assinatura",
+    "newTitle": "Assinar uma agenda",
+    "newDescription": "Adicione uma agenda a partir de um endereço, como uma agenda de feriados. Ela fica somente leitura e se atualiza sozinha.",
+    "url": "Endereço da agenda",
+    "name": "Nome",
+    "nameHint": "Se ficar vazio, será usado o nome do host do endereço.",
+    "subscribe": "Assinar",
+    "added": "Assinatura adicionada.",
+    "addedWithError": "Assinatura adicionada, mas a primeira atualização falhou: {error}",
+    "failed": "A última atualização falhou: {error}",
+    "lastRefresh": "Última atualização: {when}",
+    "never": "Ainda não atualizada",
+    "refresh": "Atualizar agora",
+    "interval": "Atualização",
+    "minutes": "A cada minuto | A cada {n} minutos",
+    "hours": "A cada hora | A cada {n} horas",
+    "readOnly": "Os eventos de uma agenda assinada são somente leitura. As alterações vêm da origem.",
+    "hasError": "A última atualização falhou"
+  },
+  "transfer": {
+    "title": "Importar e exportar",
+    "description": "Traga eventos de um arquivo .ics ou baixe esta agenda nesse formato.",
+    "export": "Exportar .ics",
+    "import": "Importar .ics",
+    "result": "Criados: {created}; atualizados: {updated}; ignorados: {skipped}."
+  },
+  "feed": {
+    "title": "Endereço secreto",
+    "description": "Adicione esta agenda a outro app de agenda, como o Google Agenda ou o do celular. Lá ela fica somente leitura.",
+    "on": "Criar um endereço secreto",
+    "copy": "Copiar endereço",
+    "secret": "Qualquer pessoa com este endereço pode ver os eventos. Mantenha-o em sigilo.",
+    "replace": "Novo endereço",
+    "replaceTitle": "Substituir o endereço secreto?",
+    "replaceMessage": "O endereço atual vai parar de funcionar. Os apps que o usam vão precisar do novo.",
+    "off": "Desativar"
+  },
+  "offline": {
+    "banner": "Você está off-line. Dá para ver o que já foi carregado; não é possível fazer alterações até você voltar a ficar on-line."
+  },
+  "pwa": {
+    "updateReady": "Uma nova versão está disponível.",
+    "reload": "Recarregar"
+  },
+  "reminders": {
+    "label": "Lembretes",
+    "add": "Adicionar lembrete",
+    "custom": "Personalizar…",
+    "remove": "Remover lembrete",
+    "atStart": "No início",
+    "before": {
+      "minutes": "{n} minuto antes | {n} minutos antes",
+      "hours": "{n} hora antes | {n} horas antes",
+      "days": "{n} dia antes | {n} dias antes"
+    },
+    "sameDay": "No dia, às {time}",
+    "dayBefore": "No dia anterior, às {time}",
+    "none": "Nenhum lembrete",
+    "unit": {
+      "minutes": "minutos",
+      "hours": "horas",
+      "days": "dias"
+    },
+    "beforeWord": "antes",
+    "onTheDay": "No dia",
+    "theDayBefore": "No dia anterior",
+    "at": "às"
+  },
+  "oidc": {
+    "signIn": "Fazer login com {provider}",
+    "link": "Vincular {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Não foi possível carregar o captcha.",
+    "retry": "Tentar novamente"
+  }
+}

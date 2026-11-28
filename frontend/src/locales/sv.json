@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Tillbaka",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "undo": "Ångra",
+    "save": "Spara",
+    "saved": "Ändringarna har sparats",
+    "add": "Lägg till",
+    "done": "Klar",
+    "loading": "Läser in…",
+    "noTimezone": "Ingen tidszon matchar."
+  },
+  "home": {
+    "version": "Version {version}"
+  },
+  "notFound": "Sidan finns inte.",
+  "account": {
+    "displayName": "Visningsnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "passwordHint": "Minst 10 tecken.",
+    "menu": "Konto",
+    "signOut": "Logga ut"
+  },
+  "login": {
+    "title": "Logga in",
+    "submit": "Logga in",
+    "invalid": "E-postadressen eller lösenordet är fel.",
+    "forgot": "Glömt lösenordet? Be administratören om en återställningslänk.",
+    "noAccount": "Inget konto än?",
+    "forgotLink": "Glömt lösenordet?",
+    "resetTitle": "Återställ lösenordet",
+    "resetIntro": "Ange din e-postadress. Om den hör till ett konto skickas en länk där du kan välja ett nytt lösenord.",
+    "resetSubmit": "Skicka länken",
+    "resetSent": "Om adressen har ett konto är länken på väg. Den fungerar i 24 timmar.",
+    "codeTitle": "Tvåstegsverifiering",
+    "codeHint": "Ange den 6-siffriga koden från din autentiseringsapp eller en av dina återställningskoder.",
+    "code": "Kod",
+    "verify": "Verifiera",
+    "invalidCode": "Koden är fel."
+  },
+  "setup": {
+    "title": "Konfigurera {name}",
+    "description": "Skapa administratörskontot. Du kan bjuda in andra efteråt.",
+    "submit": "Skapa konto",
+    "ssoDescription": "Logga in med enkel inloggning. Det första kontot blir administratör."
+  },
+  "invite": {
+    "title": "Du har blivit inbjuden",
+    "description": "Skapa ditt konto för att komma igång.",
+    "submit": "Skapa konto"
+  },
+  "reset": {
+    "title": "Välj ett nytt lösenord",
+    "description": "För {email}. Du loggas ut på dina andra enheter.",
+    "newPassword": "Nytt lösenord",
+    "submit": "Spara lösenord"
+  },
+  "register": {
+    "title": "Skapa ett konto",
+    "submit": "Skapa konto",
+    "haveAccount": "Har du redan ett konto?"
+  },
+  "errors": {
+    "account_disabled": "Kontot har inaktiverats.",
+    "calendar_for_series": "Flytta hela serien till en annan kalender.",
+    "cross_origin": "Begäran nekades: appen är öppen på en annan adress än den den är konfigurerad för. Öppna den på den konfigurerade adressen.",
+    "display_name_required": "Ange ett visningsnamn.",
+    "email_disabled": "E-post är inte konfigurerad på den här servern.",
+    "smtp_incomplete": "Fyll i både e-postservern och avsändaradressen, eller ingen av dem.",
+    "smtp_host_invalid": "Ange e-postserverns namn utan mellanslag.",
+    "email_failed": "Det gick inte att skicka e-postmeddelandet. Kontrollera SMTP-inställningarna.",
+    "email_taken": "Det finns redan ett konto med den här e-postadressen.",
+    "file_too_large": "Filen är större än 10 MB.",
+    "insufficient_scope": "Den här token kan bara läsa.",
+    "invalid_code": "Koden är fel.",
+    "invalid_date": "Ange ett giltigt datum.",
+    "invalid_datetime": "Ange ett giltigt datum och en giltig tid.",
+    "invalid_email": "Ange en giltig e-postadress.",
+    "invalid_endpoint": "Den här webbläsarens push-adress är inte tillåten.",
+    "invalid_ics": "Det här är inte en iCalendar-fil (.ics).",
+    "invalid_link": "Länken är ogiltig, har gått ut eller har redan använts.",
+    "invalid_occurrence": "Den här förekomsten finns inte.",
+    "invalid_order": "Det gick inte att spara ordningen.",
+    "invalid_range": "Intervallet är ogiltigt.",
+    "invalid_reminder": "En påminnelse kan vara högst fyra veckor före.",
+    "invalid_rrule": "Upprepningen är ogiltig.",
+    "invalid_span": "Slutet måste vara efter starten.",
+    "invalid_timezone": "Välj en tidszon i listan.",
+    "invalid_url": "Ange en http-, https- eller webcal-adress.",
+    "last_admin": "Instansen måste ha minst en aktiv administratör.",
+    "last_calendar": "Behåll minst en egen kalender.",
+    "last_login_method": "Det här är ditt enda sätt att logga in.",
+    "login_expired": "Inloggningen tog för lång tid. Börja om.",
+    "name_required": "Ange ett namn.",
+    "network": "Det gick inte att nå servern. Kontrollera anslutningen.",
+    "no_password": "Konton som använder enkel inloggning får tvåstegsverifiering därifrån.",
+    "not_admin": "Bara administratörer kan göra detta.",
+    "not_found": "Det här finns inte längre.",
+    "not_subscription": "Den här kalendern är ingen prenumeration.",
+    "oidc_failed": "Enkel inloggning misslyckades. Försök igen.",
+    "oidc_no_account": "Det finns inget konto för dig än. Be en administratör att skapa ett.",
+    "oidc_taken": "Det kontot för enkel inloggning är redan kopplat till ett annat konto.",
+    "password_login_disabled": "Logga in med enkel inloggning.",
+    "password_too_short": "Använd minst 10 tecken.",
+    "range_too_long": "Intervallet är för långt.",
+    "read_only_calendar": "Händelser i en prenumererad kalender kan inte ändras.",
+    "registration_closed": "Registreringen är stängd. Be en administratör om en inbjudan.",
+    "rule_for_series": "Ändra upprepningen för hela serien.",
+    "scope_required": "Välj vilka händelser som ska ändras.",
+    "self_change": "Du kan inte göra detta med ditt eget konto.",
+    "setup_done": "Instansen är redan konfigurerad.",
+    "setup_required": "Konfigurera instansen först.",
+    "tag_exists": "Det finns redan en tagg med det här namnet.",
+    "times_required": "Ange en start och ett slut.",
+    "token_not_allowed": "API-tokens kan inte användas för detta.",
+    "too_many_requests": "För många försök. Försök igen om {seconds} s.",
+    "totp_disabled": "Tvåstegsverifiering är av.",
+    "totp_enabled": "Tvåstegsverifiering är redan på.",
+    "totp_not_started": "Börja med att konfigurera tvåstegsverifiering.",
+    "totp_unreadable": "Tvåstegsverifieringen kan inte läsas på den här servern. Be administratören att stänga av den åt dig.",
+    "unauthorized": "Din session har upphört. Logga in igen.",
+    "unknown": "Något gick fel. Försök igen.",
+    "unsupported_rrule": "Upprepningen stöds inte.",
+    "validation_error": "Några av värdena är ogiltiga.",
+    "wrong_password": "Det nuvarande lösenordet är fel.",
+    "wrong_email": "E-postadressen matchar inte det här kontot.",
+    "captcha_failed": "Slutför captcha-kontrollen.",
+    "captcha_unavailable": "Det gick inte att nå captcha-tjänsten. Försök igen.",
+    "captcha_secret_invalid": "Captcha-leverantören godtar inte den här hemliga nyckeln.",
+    "captcha_site_key_required": "Ange webbplatsnyckeln.",
+    "captcha_secret_key_required": "Ange den hemliga nyckeln."
+  },
+  "shell": {
+    "openMenu": "Öppna menyn",
+    "toggleSidebar": "Visa eller dölj sidofältet",
+    "today": "Idag",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "search": "Sök",
+    "newEvent": "Ny händelse",
+    "calendars": "Kalendrar",
+    "tags": "Taggar",
+    "previousMonth": "Föregående månad",
+    "nextMonth": "Nästa månad",
+    "drawerDescription": "Vyer, kalendrar och taggar."
+  },
+  "settings": {
+    "title": "Inställningar",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Tidszon",
+      "timezoneHint": "Kalendern visas i den här tidszonen, och nya händelser använder den.",
+      "language": "Språk",
+      "languageSystem": "Samma som enheten",
+      "weekStart": "Veckan börjar på",
+      "monday": "Måndag",
+      "sunday": "Söndag",
+      "timeFormat": "Tidsformat",
+      "hours24": "24-timmars",
+      "hours12": "12-timmars",
+      "defaultView": "Standardvy",
+      "defaultViewHint": "Automatiskt betyder vecka på en stor skärm och agenda på en telefon.",
+      "auto": "Automatiskt",
+      "eventTags": "Taggar på händelser",
+      "eventTagsHint": "I vecko-, dag- och agendavyn. Händelsens detaljer visar alltid taggarna.",
+      "eventTags_hidden": "Av",
+      "eventTags_markers": "Rutor",
+      "eventTags_names": "Namn",
+      "emailReminders": "Skicka även påminnelser via e-post",
+      "emailRemindersHint": "Till {email}, utöver aviseringarna."
+    },
+    "workingHours": {
+      "title": "Arbetstid",
+      "show": "Visa arbetstid i kalendern",
+      "showHint": "Tiden utanför skuggas i vecko- och dagvyn.",
+      "off": "Ledig",
+      "from": "{day}, från",
+      "to": "{day}, till",
+      "remove": "Ta bort den här tiden på {day}",
+      "add": "Lägg till tid",
+      "invalid": "Varje tid måste sluta efter att den börjar, och tiderna under en dag får inte överlappa.",
+      "save": "Spara arbetstid"
+    },
+    "security": {
+      "title": "Säkerhet"
+    },
+    "password": {
+      "title": "Lösenord",
+      "current": "Nuvarande lösenord",
+      "new": "Nytt lösenord",
+      "submit": "Byt lösenord",
+      "changed": "Lösenordet har bytts. Dina andra sessioner har loggats ut."
+    },
+    "sessions": {
+      "title": "Sessioner",
+      "current": "Den här enheten",
+      "lastUsed": "Senast använd {time}",
+      "signOut": "Logga ut",
+      "signOutOthers": "Logga ut på alla andra enheter",
+      "unknown": "Okänd enhet",
+      "sso": "enkel inloggning"
+    },
+    "device": {
+      "title": "Den här enheten",
+      "intro": "De här inställningarna gäller bara i den här webbläsaren.",
+      "install": "Installera appen",
+      "installed": "Appen är installerad på den här enheten.",
+      "iosIntro": "På iPhone och iPad installerar du appen genom att lägga till den på hemskärmen. Aviseringar fungerar bara där.",
+      "iosShare": "Tryck på Dela-knappen i Safari.",
+      "iosAdd": "Välj ”Lägg till på hemskärmen”.",
+      "installButton": "Installera",
+      "browserMenu": "Din webbläsare kan installera appen från sin meny, till exempel med ”Installera app” eller ”Lägg till på startskärmen”.",
+      "notifications": "Aviseringar",
+      "notificationsIntro": "Påminnelser visas som aviseringar på alla enheter där du slår på dem.",
+      "iosPush": "På iPhone och iPad fungerar aviseringar först när appen finns på hemskärmen. Lägg till den enligt nedan, öppna den därifrån och slå på aviseringar.",
+      "noPush": "Den här webbläsaren har inte stöd för aviseringar.",
+      "pushDenied": "Aviseringar är blockerade för den här webbplatsen. Tillåt dem i webbläsarens webbplatsinställningar och kom sedan tillbaka.",
+      "pushOn": "Påminnelser kommer fram till den här enheten.",
+      "pushTurnOn": "Slå på aviseringar",
+      "pushTurnOff": "Stäng av aviseringar"
+    },
+    "totp": {
+      "title": "Tvåstegsverifiering",
+      "intro": "Ber om en kod från en autentiseringsapp efter lösenordet.",
+      "setUp": "Konfigurera",
+      "scan": "Skanna koden med din autentiseringsapp.",
+      "qr": "QR-kod för autentiseringsappen",
+      "manual": "Eller ange nyckeln manuellt:",
+      "enterCode": "Ange den 6-siffriga koden som visas",
+      "confirm": "Aktivera",
+      "saveCodes": "Spara återställningskoderna på ett säkert ställe. Varje kod loggar in dig en gång om du tappar bort telefonen. De visas bara nu.",
+      "on": "På",
+      "codesLeft": "{count} återställningskod kvar | {count} återställningskoder kvar",
+      "codeOrRecovery": "Kod från appen eller en återställningskod",
+      "renew": "Nya återställningskoder",
+      "turnOff": "Stäng av"
+    },
+    "sso": {
+      "title": "Enkel inloggning ({provider})",
+      "isLinked": "Ditt konto är kopplat till {provider}. Du kan logga in med det.",
+      "notLinked": "Koppla ditt {provider}-konto för att logga in med det.",
+      "unlink": "Koppla från",
+      "onlyWay": "Det här är ditt enda sätt att logga in, så det kan inte kopplas från.",
+      "linked": "Kopplat. Nu kan du logga in med enkel inloggning."
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Med tokens kan skript läsa eller ändra dina kalendrar via REST-API:t. De kommer inte åt ditt konto, säkerhetsinställningarna eller administrationen.",
+      "docs": "Läs API-dokumentationen.",
+      "name": "Namn",
+      "scope": "Åtkomst",
+      "read": "Läsa",
+      "write": "Läsa och skriva",
+      "expiry": "Upphör",
+      "days": "Om {count} dag | Om {count} dagar",
+      "never": "Aldrig",
+      "create": "Skapa token",
+      "once": "Kopiera token nu. Den visas inte igen.",
+      "expires": "upphör {date}",
+      "used": "använd {date}",
+      "unused": "aldrig använd",
+      "revoke": "Återkalla",
+      "revokeTitle": "Återkalla ”{name}”?",
+      "revokeMessage": "Skript som använder den här token slutar fungera direkt."
+    },
+    "deleteAccount": {
+      "title": "Radera konto",
+      "intro": "Raderar ditt konto med alla dina kalendrar, händelser, taggar och påminnelser. Flödesadresser som du har gett till andra appar slutar fungera. Det går inte att ångra.",
+      "email": "Din e-postadress",
+      "submit": "Radera konto",
+      "confirmTitle": "Radera ditt konto?",
+      "confirmMessage": "Alla dina kalendrar, händelser, taggar och påminnelser raderas permanent.",
+      "lastAdmin": "Du är den enda administratören. Gör någon annan till administratör först."
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "invite": {
+      "title": "Bjud in personer",
+      "description": "Skapa en länk och skicka den vidare, eller ange en e-postadress för att även skicka den dit. Den fungerar en gång och upphör efter 7 dagar.",
+      "email": "E-postadress (valfritt)",
+      "create": "Skapa inbjudningslänk",
+      "copy": "Kopiera länk",
+      "once": "Fungerar en gång. Upphör {when}.",
+      "anyone": "Alla med länken",
+      "expires": "upphör {when}",
+      "revoke": "Återkalla inbjudan",
+      "emailed": "Länken skickades även via e-post."
+    },
+    "users": {
+      "title": "Användare",
+      "admin": "Admin",
+      "inactive": "Inaktiverad",
+      "lastSeen": "Senast sedd {when}",
+      "actions": "Åtgärder för {name}",
+      "resetLink": "Skapa länk för lösenordsåterställning",
+      "resetLinkFor": "Länk för lösenordsåterställning för {name}. Skicka den vidare. Den fungerar en gång.",
+      "resetOnce": "Upphör {when}.",
+      "makeAdmin": "Gör till admin",
+      "revokeAdmin": "Ta bort adminbehörighet",
+      "deactivate": "Inaktivera",
+      "reactivate": "Återaktivera",
+      "delete": "Radera konto",
+      "deleteTitle": "Radera {name}?",
+      "deleteMessage": "Användarens konto, kalendrar och händelser raderas permanent.",
+      "resetTotp": "Stäng av tvåstegsverifiering",
+      "resetTotpTitle": "Stänga av tvåstegsverifiering för {name}?",
+      "resetTotpMessage": "Använd detta om användaren har tappat bort både telefonen och återställningskoderna. Användaren kan aktivera det igen.",
+      "twoStep": "Tvåsteg"
+    },
+    "registration": {
+      "title": "Registrering",
+      "label": "Tillåt alla att skapa ett konto",
+      "hint": "När detta är av kan man bara gå med via en inbjudningslänk."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Be den som loggar in eller skapar ett konto att bevisa att hen inte är en bot. Enkel inloggning påverkas inte.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Av",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (körs på den här servern)"
+      },
+      "hints": {
+        "none": "Vem som helst kan försöka logga in eller registrera sig utan kontroll.",
+        "recaptcha": "Använd en nyckel för v2-kryssrutan ”Jag är inte en robot”. Google ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "turnstile": "Cloudflare ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "hcaptcha": "hCaptcha ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "altcha": "En kort beräkning i webbläsaren som kontrolleras av den här servern. Kräver inga nycklar och delar inget med tredje part."
+      },
+      "placement": "Fråga vid",
+      "placements": {
+        "login": "Inloggning",
+        "registration": "Registrering",
+        "both": "Båda"
+      },
+      "siteKey": "Webbplatsnyckel",
+      "secretKey": "Hemlig nyckel",
+      "secretKeyKept": "En hemlig nyckel är sparad. Lämna fältet tomt för att behålla den.",
+      "test": "Lös captchan för att bekräfta att nycklarna fungerar"
+    },
+    "limits": {
+      "title": "Gränser",
+      "range": "Ange ett heltal från {min} till {max}.",
+      "session_days": {
+        "label": "Logga ut efter inaktivitet (dagar)",
+        "hint": "Hur länge man förblir inloggad utan att öppna appen. Varje besök nollställer tiden."
+      }
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "E-postservern för påminnelser, inbjudningslänkar och lösenordsåterställning. Utan en sådan skickar appen ingen e-post.",
+      "host": "E-postserver",
+      "hostHint": "Lämna fältet och avsändaradressen tomma för att stänga av e-post.",
+      "security": "Säkerhet",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt använder den vanliga porten för den valda säkerheten.",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "passwordKept": "Ett lösenord är sparat. Lämna fältet tomt för att behålla det.",
+      "from": "Avsändaradress"
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Version",
+      "users": "Konton",
+      "email": "E-post",
+      "oidc": "Enkel inloggning",
+      "passwordLogin": "Inloggning med lösenord",
+      "yes": "Konfigurerad",
+      "no": "Inte konfigurerad",
+      "on": "På",
+      "off": "Av",
+      "push": "Push-aviseringar",
+      "testMail": "Skicka ett testmejl",
+      "testMailSent": "Ett testmejl är på väg till {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "System",
+    "light": "Ljust",
+    "dark": "Mörkt"
+  },
+  "views": {
+    "label": "Vy",
+    "month": "Månad",
+    "week": "Vecka",
+    "day": "Dag",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Röd",
+    "orange": "Orange",
+    "amber": "Bärnsten",
+    "lime": "Lime",
+    "green": "Grön",
+    "teal": "Blågrön",
+    "cyan": "Cyan",
+    "blue": "Blå",
+    "indigo": "Indigo",
+    "violet": "Violett",
+    "pink": "Rosa",
+    "brown": "Brun",
+    "graphite": "Grafit",
+    "none": "Kalenderns färg"
+  },
+  "event": {
+    "noTitle": "(Ingen rubrik)",
+    "newTitle": "Ny händelse",
+    "editTitle": "Redigera händelse",
+    "unsavedTitle": "Spara ändringarna?",
+    "unsavedMessage": "Du har ändrat den här händelsen. Spara ändringarna, eller förkasta dem och stäng redigeraren.",
+    "discard": "Förkasta",
+    "title": "Rubrik",
+    "titlePlaceholder": "Lägg till en rubrik",
+    "calendar": "Kalender",
+    "allDay": "Heldag",
+    "starts": "Börjar",
+    "ends": "Slutar",
+    "lastDay": "Sista dag",
+    "startTime": "Starttid",
+    "endTime": "Sluttid",
+    "endBeforeStart": "Slutet är före starten.",
+    "location": "Plats",
+    "description": "Beskrivning",
+    "tags": "Taggar",
+    "moreOptions": "Fler alternativ",
+    "timezone": "Tidszon",
+    "timezoneHint": "Tiderna ovan är i den här tidszonen. Nya händelser använder tidszonen från din profil.",
+    "color": "Färg",
+    "delete": "Ta bort",
+    "edit": "Redigera",
+    "readOnly": "Skrivskyddad",
+    "deleted": "Händelsen har tagits bort",
+    "moved": "Händelsen har flyttats",
+    "moveFailed": "Det gick inte att flytta händelsen. {reason}"
+  },
+  "calendars": {
+    "new": "Ny kalender",
+    "newTitle": "Ny kalender",
+    "editTitle": "Redigera kalender",
+    "name": "Namn",
+    "color": "Färg",
+    "actions": "Åtgärder för {name}",
+    "delete": "Ta bort kalender",
+    "deleteTitle": "Ta bort {name}?",
+    "deleteMessage": "Kalendern och alla dess händelser raderas permanent.",
+    "description": "Välj ett namn och en färg för kalendern.",
+    "add": "Lägg till en kalender",
+    "settings": "Inställningar",
+    "settingsTitle": "Kalenderinställningar",
+    "defaultReminder": "Standardpåminnelse",
+    "defaultReminderHint": "Nya händelser i den här kalendern får den här påminnelsen från början."
+  },
+  "tags": {
+    "empty": "Taggar som du lägger till på händelser visas här.",
+    "actions": "Åtgärder för {name}",
+    "edit": "Redigera",
+    "editTitle": "Redigera tagg",
+    "name": "Namn",
+    "color": "Färg",
+    "delete": "Ta bort tagg",
+    "deleteTitle": "Ta bort taggen {name}?",
+    "deleteMessage": "Den tas bort från sina händelser. Händelserna finns kvar.",
+    "clearFilter": "Visa alla händelser",
+    "remove": "Ta bort {name}",
+    "placeholder": "Lägg till taggar",
+    "createHint": "Tryck på Retur för att skapa ”{name}”",
+    "description": "Välj ett namn och en färg för taggen."
+  },
+  "agenda": {
+    "empty": "Inget på gång.",
+    "nothing": "Inga händelser.",
+    "more": "+{count} till | +{count} till",
+    "moreHint": "Visa {count} händelse till | Visa {count} händelser till"
+  },
+  "zone": {
+    "differs": "Den här enheten är i {device}; din kalender visar {profile}.",
+    "switch": "Använd {device}"
+  },
+  "repeat": {
+    "label": "Upprepa",
+    "preset": {
+      "none": "Upprepas inte",
+      "daily": "Varje dag",
+      "weekdays": "Varje vardag (måndag till fredag)",
+      "weekly": "Varje vecka på {day}",
+      "monthlyDay": "Varje månad på dag {date}",
+      "monthlyWeekday": "Varje månad {nth}",
+      "yearly": "Varje år den {month}",
+      "custom": "Anpassad…"
+    },
+    "summary": {
+      "every": {
+        "day": "Varje dag | Var {n}:e dag",
+        "week": "Varje vecka | Var {n}:e vecka",
+        "month": "Varje månad | Var {n}:e månad",
+        "year": "Varje år | Vart {n}:e år"
+      },
+      "onDays": "på {days}",
+      "onMonthDay": "på dag {days}",
+      "ordinal": {
+        "first": "den första {day}en",
+        "second": "den andra {day}en",
+        "third": "den tredje {day}en",
+        "fourth": "den fjärde {day}en",
+        "last": "den sista {day}en"
+      },
+      "count": "en gång | {n} gånger",
+      "until": "till {date}",
+      "more": "med {parts}",
+      "raw": "Anpassad regel: {rule}"
+    },
+    "custom": {
+      "every": "Varje",
+      "unit": {
+        "DAILY": "dag | dagar",
+        "WEEKLY": "vecka | veckor",
+        "MONTHLY": "månad | månader",
+        "YEARLY": "år | år"
+      },
+      "on": "På",
+      "ends": "Slutar",
+      "never": "Aldrig",
+      "onDate": "Den",
+      "after": "Efter",
+      "times": "förekomst | förekomster"
+    },
+    "unsupported": "Den här regeln kommer från en annan kalender och behålls som den är om du inte väljer en annan.",
+    "keep": "Behåll: {summary}"
+  },
+  "scope": {
+    "editTitle": "Ändra en återkommande händelse",
+    "deleteTitle": "Ta bort en återkommande händelse",
+    "moveTitle": "Flytta en återkommande händelse",
+    "this": "Den här händelsen",
+    "following": "Den här och följande händelser",
+    "all": "Alla händelser"
+  },
+  "search": {
+    "placeholder": "Sök händelser",
+    "none": "Inga händelser hittades."
+  },
+  "subscription": {
+    "title": "Prenumeration",
+    "newTitle": "Prenumerera på en kalender",
+    "newDescription": "Lägg till en kalender från en adress, till exempel en kalender med helgdagar. Den är skrivskyddad och uppdateras av sig själv.",
+    "url": "Kalenderadress",
+    "name": "Namn",
+    "nameHint": "Om fältet lämnas tomt används adressens värdnamn.",
+    "subscribe": "Prenumerera",
+    "added": "Prenumeration tillagd.",
+    "addedWithError": "Prenumeration tillagd, men den första uppdateringen misslyckades: {error}",
+    "failed": "Den senaste uppdateringen misslyckades: {error}",
+    "lastRefresh": "Senast uppdaterad {when}",
+    "never": "Inte uppdaterad än",
+    "refresh": "Uppdatera nu",
+    "interval": "Uppdatering",
+    "minutes": "Varje minut | Var {n}:e minut",
+    "hours": "Varje timme | Var {n}:e timme",
+    "readOnly": "Händelser i en prenumererad kalender är skrivskyddade. Ändringar kommer från källan.",
+    "hasError": "Den senaste uppdateringen misslyckades"
+  },
+  "transfer": {
+    "title": "Import och export",
+    "description": "Hämta in händelser från en .ics-fil, eller ladda ner den här kalendern som en .ics-fil.",
+    "export": "Exportera .ics",
+    "import": "Importera .ics",
+    "result": "Skapade: {created}, uppdaterade: {updated}, hoppade över: {skipped}."
+  },
+  "feed": {
+    "title": "Hemlig adress",
+    "description": "Lägg till den här kalendern i en annan kalenderapp, till exempel Google Kalender eller en telefon. Där är den skrivskyddad.",
+    "on": "Skapa en hemlig adress",
+    "copy": "Kopiera adress",
+    "secret": "Alla som har adressen kan se händelserna. Håll den privat.",
+    "replace": "Ny adress",
+    "replaceTitle": "Ersätta den hemliga adressen?",
+    "replaceMessage": "Den nuvarande adressen slutar fungera. Appar som använder den behöver den nya.",
+    "off": "Stäng av"
+  },
+  "offline": {
+    "banner": "Du är offline. Du kan läsa det som lästes in tidigare; ändringar är inte möjliga förrän du är online igen."
+  },
+  "pwa": {
+    "updateReady": "En ny version finns tillgänglig.",
+    "reload": "Läs in igen"
+  },
+  "reminders": {
+    "label": "Påminnelser",
+    "add": "Lägg till påminnelse",
+    "custom": "Anpassad…",
+    "remove": "Ta bort påminnelse",
+    "atStart": "Vid start",
+    "before": {
+      "minutes": "{n} minut före | {n} minuter före",
+      "hours": "{n} timme före | {n} timmar före",
+      "days": "{n} dag före | {n} dagar före"
+    },
+    "sameDay": "Samma dag kl. {time}",
+    "dayBefore": "Dagen före kl. {time}",
+    "none": "Inga påminnelser",
+    "unit": {
+      "minutes": "minuter",
+      "hours": "timmar",
+      "days": "dagar"
+    },
+    "beforeWord": "före",
+    "onTheDay": "Samma dag",
+    "theDayBefore": "Dagen före",
+    "at": "kl."
+  },
+  "oidc": {
+    "signIn": "Logga in med {provider}",
+    "link": "Koppla {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Det gick inte att läsa in captchan.",
+    "retry": "Försök igen"
+  }
+}

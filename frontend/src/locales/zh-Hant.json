@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "返回",
+    "cancel": "取消",
+    "close": "關閉",
+    "undo": "復原",
+    "save": "儲存",
+    "saved": "變更已儲存",
+    "add": "新增",
+    "done": "完成",
+    "loading": "載入中…",
+    "noTimezone": "沒有相符的時區。"
+  },
+  "home": {
+    "version": "版本 {version}"
+  },
+  "notFound": "這個頁面不存在。",
+  "account": {
+    "displayName": "顯示名稱",
+    "email": "電子郵件",
+    "password": "密碼",
+    "passwordHint": "至少 10 個字元。",
+    "menu": "帳戶",
+    "signOut": "登出"
+  },
+  "login": {
+    "title": "登入",
+    "submit": "登入",
+    "invalid": "電子郵件地址或密碼不正確。",
+    "forgot": "忘記密碼了嗎？請向管理員索取重設連結。",
+    "noAccount": "還沒有帳戶嗎？",
+    "forgotLink": "忘記密碼了嗎？",
+    "resetTitle": "重設密碼",
+    "resetIntro": "請輸入你的電子郵件地址。如果這個地址屬於某個帳戶，設定新密碼的連結就會寄出。",
+    "resetSubmit": "傳送連結",
+    "resetSent": "如果這個地址有對應的帳戶，連結已經寄出。連結在 24 小時內有效。",
+    "codeTitle": "兩步驟驗證",
+    "codeHint": "請輸入驗證器應用程式中的 6 位數驗證碼，或任一組備用碼。",
+    "code": "驗證碼",
+    "verify": "驗證",
+    "invalidCode": "驗證碼不正確。"
+  },
+  "setup": {
+    "title": "設定 {name}",
+    "description": "建立管理員帳戶，之後就能邀請其他人。",
+    "submit": "建立帳戶",
+    "ssoDescription": "使用單一登入。第一個帳戶會成為管理員。"
+  },
+  "invite": {
+    "title": "你已受邀",
+    "description": "建立帳戶即可開始使用。",
+    "submit": "建立帳戶"
+  },
+  "reset": {
+    "title": "設定新密碼",
+    "description": "帳戶：{email}。你的其他裝置將會登出。",
+    "newPassword": "新密碼",
+    "submit": "設定密碼"
+  },
+  "register": {
+    "title": "建立帳戶",
+    "submit": "建立帳戶",
+    "haveAccount": "已經有帳戶了嗎？"
+  },
+  "errors": {
+    "account_disabled": "這個帳戶已停用。",
+    "calendar_for_series": "請將整個系列移至其他日曆。",
+    "cross_origin": "要求遭拒：你開啟應用程式的網址與設定的網址不同。請改用設定的網址開啟。",
+    "display_name_required": "請輸入顯示名稱。",
+    "email_disabled": "這部伺服器尚未設定電子郵件。",
+    "smtp_incomplete": "請同時填寫郵件伺服器和寄件者地址，或兩者都不填。",
+    "smtp_host_invalid": "請輸入不含空格的郵件伺服器名稱。",
+    "email_failed": "無法寄出電子郵件。請檢查 SMTP 設定。",
+    "email_taken": "已有帳戶使用這個電子郵件地址。",
+    "file_too_large": "檔案大於 10 MB。",
+    "insufficient_scope": "這個權杖只能讀取。",
+    "invalid_code": "驗證碼不正確。",
+    "invalid_date": "請輸入有效的日期。",
+    "invalid_datetime": "請輸入有效的日期和時間。",
+    "invalid_email": "請輸入有效的電子郵件地址。",
+    "invalid_endpoint": "不允許使用這個瀏覽器的推播位址。",
+    "invalid_ics": "這不是 iCalendar（.ics）檔案。",
+    "invalid_link": "這個連結無效、已過期或已被使用。",
+    "invalid_occurrence": "這個活動不存在。",
+    "invalid_order": "無法儲存排序。",
+    "invalid_range": "這個時間範圍無效。",
+    "invalid_reminder": "提醒最多只能提前四週。",
+    "invalid_rrule": "這個重複規則無效。",
+    "invalid_span": "結束時間必須晚於開始時間。",
+    "invalid_timezone": "請從清單中選擇時區。",
+    "invalid_url": "請輸入 http、https 或 webcal 網址。",
+    "last_admin": "這個執行個體必須至少保留一位啟用中的管理員。",
+    "last_calendar": "請至少保留一個你自己的日曆。",
+    "last_login_method": "這是你唯一的登入方式。",
+    "login_expired": "登入時間過長，請重新開始。",
+    "name_required": "請輸入名稱。",
+    "network": "無法連線至伺服器，請檢查網路連線。",
+    "no_password": "使用單一登入的帳戶由單一登入服務提供兩步驟驗證。",
+    "not_admin": "只有管理員可以執行這項操作。",
+    "not_found": "這個項目已不存在。",
+    "not_subscription": "這個日曆不是訂閱日曆。",
+    "oidc_failed": "單一登入失敗，請再試一次。",
+    "oidc_no_account": "你還沒有帳戶。請洽管理員為你建立。",
+    "oidc_taken": "這個單一登入帳戶已連結至其他帳戶。",
+    "password_login_disabled": "請使用單一登入。",
+    "password_too_short": "請至少使用 10 個字元。",
+    "range_too_long": "這個時間範圍太長。",
+    "read_only_calendar": "無法變更訂閱日曆中的活動。",
+    "registration_closed": "目前不開放註冊。請向管理員索取邀請。",
+    "rule_for_series": "請針對整個系列變更重複規則。",
+    "scope_required": "請選擇要變更哪些活動。",
+    "self_change": "你無法對自己的帳戶執行這項操作。",
+    "setup_done": "這個執行個體已完成設定。",
+    "setup_required": "請先設定這個執行個體。",
+    "tag_exists": "已有同名的標籤。",
+    "times_required": "請設定開始時間和結束時間。",
+    "token_not_allowed": "API 權杖無法用於這項操作。",
+    "too_many_requests": "嘗試次數過多，請在 {seconds} 秒後再試。",
+    "totp_disabled": "兩步驟驗證已關閉。",
+    "totp_enabled": "兩步驟驗證已開啟。",
+    "totp_not_started": "請先開始設定兩步驟驗證。",
+    "totp_unreadable": "這部伺服器無法讀取兩步驟驗證資訊。請洽管理員為你關閉兩步驟驗證。",
+    "unauthorized": "登入狀態已過期，請重新登入。",
+    "unknown": "發生錯誤，請再試一次。",
+    "unsupported_rrule": "不支援這個重複規則。",
+    "validation_error": "部分數值無效。",
+    "wrong_password": "目前的密碼不正確。",
+    "wrong_email": "電子郵件地址與這個帳戶不符。",
+    "captcha_failed": "請完成人機驗證。",
+    "captcha_unavailable": "無法連線至人機驗證服務，請再試一次。",
+    "captcha_secret_invalid": "人機驗證服務不接受這個密鑰。",
+    "captcha_site_key_required": "請輸入網站金鑰。",
+    "captcha_secret_key_required": "請輸入密鑰。"
+  },
+  "shell": {
+    "openMenu": "開啟選單",
+    "toggleSidebar": "顯示或隱藏側邊欄",
+    "today": "今天",
+    "previous": "上一個",
+    "next": "下一個",
+    "search": "搜尋",
+    "newEvent": "新增活動",
+    "calendars": "日曆",
+    "tags": "標籤",
+    "previousMonth": "上個月",
+    "nextMonth": "下個月",
+    "drawerDescription": "檢視、日曆和標籤。"
+  },
+  "settings": {
+    "title": "設定",
+    "profile": {
+      "title": "個人資料",
+      "timezone": "時區",
+      "timezoneHint": "你的日曆會以這個時區顯示，新活動也會使用這個時區。",
+      "language": "語言",
+      "languageSystem": "與裝置相同",
+      "weekStart": "每週起始日",
+      "monday": "星期一",
+      "sunday": "星期日",
+      "timeFormat": "時間格式",
+      "hours24": "24 小時制",
+      "hours12": "12 小時制",
+      "defaultView": "預設檢視",
+      "defaultViewHint": "「自動」會在大螢幕上顯示週檢視，在手機上顯示時間表。",
+      "auto": "自動",
+      "eventTags": "活動上的標籤",
+      "eventTagsHint": "適用於週、日和時間表檢視。活動詳細資料一律會列出標籤。",
+      "eventTags_hidden": "關閉",
+      "eventTags_markers": "方塊",
+      "eventTags_names": "名稱",
+      "emailReminders": "同時以電子郵件傳送提醒",
+      "emailRemindersHint": "除了通知之外，也會寄到 {email}。"
+    },
+    "workingHours": {
+      "title": "工作時間",
+      "show": "在日曆中顯示工作時間",
+      "showHint": "在週檢視和日檢視中，工作時間以外的時段會以陰影顯示。",
+      "off": "不工作",
+      "from": "{day}，開始",
+      "to": "{day}，結束",
+      "remove": "移除{day}的這個時段",
+      "add": "新增時段",
+      "invalid": "每個時段的結束時間都必須晚於開始時間，且同一天的時段不能重疊。",
+      "save": "儲存工作時間"
+    },
+    "security": {
+      "title": "安全性"
+    },
+    "password": {
+      "title": "密碼",
+      "current": "目前的密碼",
+      "new": "新密碼",
+      "submit": "變更密碼",
+      "changed": "密碼已變更。你的其他工作階段已登出。"
+    },
+    "sessions": {
+      "title": "工作階段",
+      "current": "這部裝置",
+      "lastUsed": "上次使用：{time}",
+      "signOut": "登出",
+      "signOutOthers": "登出所有其他裝置",
+      "unknown": "不明裝置",
+      "sso": "單一登入"
+    },
+    "device": {
+      "title": "這部裝置",
+      "intro": "這些設定只適用於這個瀏覽器。",
+      "install": "安裝應用程式",
+      "installed": "這部裝置已安裝應用程式。",
+      "iosIntro": "在 iPhone 和 iPad 上，請將應用程式加入主畫面來安裝。通知只有在從主畫面開啟時才能使用。",
+      "iosShare": "點一下 Safari 中的「分享」按鈕。",
+      "iosAdd": "選擇「加入主畫面」。",
+      "installButton": "安裝",
+      "browserMenu": "你的瀏覽器可以從選單安裝應用程式，例如「安裝應用程式」或「加入主畫面」。",
+      "notifications": "通知",
+      "notificationsIntro": "在你開啟通知的每部裝置上，提醒都會以通知的形式顯示。",
+      "iosPush": "在 iPhone 和 iPad 上，必須先將應用程式加入主畫面才能使用通知。請依下方說明加入，然後從主畫面開啟應用程式並開啟通知。",
+      "noPush": "這個瀏覽器不支援通知。",
+      "pushDenied": "這個網站的通知已遭封鎖。請在瀏覽器的網站設定中允許通知，然後再回來。",
+      "pushOn": "提醒會傳送到這部裝置。",
+      "pushTurnOn": "開啟通知",
+      "pushTurnOff": "關閉通知"
+    },
+    "totp": {
+      "title": "兩步驟驗證",
+      "intro": "輸入密碼後，還需要輸入驗證器應用程式中的驗證碼。",
+      "setUp": "設定",
+      "scan": "請用驗證器應用程式掃描這個 QR 圖碼。",
+      "qr": "驗證器應用程式的 QR 圖碼",
+      "manual": "或手動輸入這組金鑰：",
+      "enterCode": "輸入應用程式顯示的 6 位數驗證碼",
+      "confirm": "開啟",
+      "saveCodes": "請將這些備用碼存放在安全的地方。如果遺失手機，每組備用碼都能讓你登入一次。備用碼只會在這時顯示。",
+      "on": "已開啟",
+      "codesLeft": "剩下 {count} 組備用碼",
+      "codeOrRecovery": "應用程式中的驗證碼或備用碼",
+      "renew": "產生新的備用碼",
+      "turnOff": "關閉"
+    },
+    "sso": {
+      "title": "單一登入（{provider}）",
+      "isLinked": "你的帳戶已連結至 {provider}，可以用它登入。",
+      "notLinked": "連結你的 {provider} 帳戶，即可用它登入。",
+      "unlink": "取消連結",
+      "onlyWay": "這是你唯一的登入方式，因此無法取消連結。",
+      "linked": "已連結。你現在可以使用單一登入了。"
+    },
+    "tokens": {
+      "title": "API 權杖",
+      "intro": "權杖可讓指令碼透過 REST API 讀取或變更你的日曆，但無法存取你的帳戶、安全性設定或管理功能。",
+      "docs": "閱讀 API 說明文件。",
+      "name": "名稱",
+      "scope": "存取權限",
+      "read": "唯讀",
+      "write": "讀取和寫入",
+      "expiry": "到期時間",
+      "days": "{count} 天後",
+      "never": "永不",
+      "create": "建立權杖",
+      "once": "請立即複製權杖，之後不會再顯示。",
+      "expires": "{date} 到期",
+      "used": "上次使用：{date}",
+      "unused": "從未使用",
+      "revoke": "撤銷",
+      "revokeTitle": "要撤銷「{name}」嗎？",
+      "revokeMessage": "使用這個權杖的指令碼會立即停止運作。"
+    },
+    "deleteAccount": {
+      "title": "刪除帳戶",
+      "intro": "刪除你的帳戶以及所有日曆、活動、標籤和提醒。你提供給其他應用程式的訂閱網址將會失效。這項操作無法復原。",
+      "email": "你的電子郵件地址",
+      "submit": "刪除帳戶",
+      "confirmTitle": "要刪除你的帳戶嗎？",
+      "confirmMessage": "你的所有日曆、活動、標籤和提醒都將遭到永久刪除。",
+      "lastAdmin": "你是唯一的管理員。請先將其他人設為管理員。"
+    }
+  },
+  "admin": {
+    "title": "管理",
+    "invite": {
+      "title": "邀請使用者",
+      "description": "建立連結並轉交給對方，或輸入電子郵件地址，同時將連結寄到該地址。連結只能使用一次，7 天後失效。",
+      "email": "電子郵件地址（選填）",
+      "create": "建立邀請連結",
+      "copy": "複製連結",
+      "once": "只能使用一次。{when}失效。",
+      "anyone": "任何持有連結的人",
+      "expires": "{when}失效",
+      "revoke": "撤銷邀請",
+      "emailed": "連結也已透過電子郵件寄出。"
+    },
+    "users": {
+      "title": "使用者",
+      "admin": "管理員",
+      "inactive": "已停用",
+      "lastSeen": "上次上線：{when}",
+      "actions": "{name} 的操作",
+      "resetLink": "建立密碼重設連結",
+      "resetLinkFor": "{name} 的密碼重設連結。請轉交給對方；連結只能使用一次。",
+      "resetOnce": "{when}失效。",
+      "makeAdmin": "設為管理員",
+      "revokeAdmin": "移除管理員權限",
+      "deactivate": "停用",
+      "reactivate": "重新啟用",
+      "delete": "刪除帳戶",
+      "deleteTitle": "要刪除 {name} 嗎？",
+      "deleteMessage": "對方的帳戶、日曆和活動將遭到永久刪除。",
+      "resetTotp": "關閉兩步驟驗證",
+      "resetTotpTitle": "要為 {name} 關閉兩步驟驗證嗎？",
+      "resetTotpMessage": "適用於對方同時遺失手機和備用碼的情況。對方之後可以重新設定。",
+      "twoStep": "兩步驟驗證"
+    },
+    "registration": {
+      "title": "註冊",
+      "label": "允許任何人建立帳戶",
+      "hint": "關閉時，其他人只能透過邀請連結加入。"
+    },
+    "captcha": {
+      "title": "人機驗證",
+      "description": "要求登入或建立帳戶的人證明自己不是機器人。單一登入不受影響。",
+      "provider": "人機驗證",
+      "providers": {
+        "none": "關閉",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA（在這部伺服器上執行）"
+      },
+      "hints": {
+        "none": "任何人都能直接嘗試登入或註冊，不經任何檢查。",
+        "recaptcha": "請使用 v2「我不是機器人」核取方塊的金鑰。Google 會看到每位開啟表單者的 IP 位址和瀏覽器。",
+        "turnstile": "Cloudflare 會看到每位開啟表單者的 IP 位址和瀏覽器。",
+        "hcaptcha": "hCaptcha 會看到每位開啟表單者的 IP 位址和瀏覽器。",
+        "altcha": "在瀏覽器中進行簡短運算，再由這部伺服器檢查。不需要金鑰，也不會向任何第三方透露資訊。"
+      },
+      "placement": "套用於",
+      "placements": {
+        "login": "登入",
+        "registration": "註冊",
+        "both": "兩者"
+      },
+      "siteKey": "網站金鑰",
+      "secretKey": "密鑰",
+      "secretKeyKept": "已儲存密鑰。如要保留，請將此欄留空。",
+      "test": "完成人機驗證，確認金鑰可以正常使用"
+    },
+    "limits": {
+      "title": "限制",
+      "range": "請輸入 {min} 到 {max} 之間的整數。",
+      "session_days": {
+        "label": "閒置幾天後自動登出",
+        "hint": "使用者未開啟應用程式時可保持登入的時間。每次造訪都會重新計算。"
+      }
+    },
+    "smtp": {
+      "title": "電子郵件",
+      "intro": "用來寄送提醒、邀請連結和密碼重設郵件的郵件伺服器。未設定時，應用程式不會寄送任何電子郵件。",
+      "host": "郵件伺服器",
+      "hostHint": "將此欄和寄件者地址留空，即可關閉電子郵件。",
+      "security": "安全性",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "無"
+      },
+      "port": "連接埠",
+      "portHint": "留空則使用該安全性類型的慣用連接埠。",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "passwordKept": "已儲存密碼。如要保留，請將此欄留空。",
+      "from": "寄件者地址"
+    },
+    "status": {
+      "title": "執行個體",
+      "version": "版本",
+      "users": "帳戶數",
+      "email": "電子郵件",
+      "oidc": "單一登入",
+      "passwordLogin": "密碼登入",
+      "yes": "已設定",
+      "no": "未設定",
+      "on": "開啟",
+      "off": "關閉",
+      "push": "推播通知",
+      "testMail": "寄送測試郵件",
+      "testMailSent": "測試郵件正在寄往 {email}。"
+    }
+  },
+  "theme": {
+    "label": "主題",
+    "system": "跟隨系統",
+    "light": "淺色",
+    "dark": "深色"
+  },
+  "views": {
+    "label": "檢視",
+    "month": "月",
+    "week": "週",
+    "day": "日",
+    "agenda": "時間表"
+  },
+  "palette": {
+    "red": "紅色",
+    "orange": "橙色",
+    "amber": "琥珀色",
+    "lime": "萊姆綠",
+    "green": "綠色",
+    "teal": "藍綠色",
+    "cyan": "青色",
+    "blue": "藍色",
+    "indigo": "靛藍色",
+    "violet": "紫羅蘭色",
+    "pink": "粉紅色",
+    "brown": "棕色",
+    "graphite": "石墨色",
+    "none": "日曆顏色"
+  },
+  "event": {
+    "noTitle": "（無標題）",
+    "newTitle": "新增活動",
+    "editTitle": "編輯活動",
+    "unsavedTitle": "要儲存變更嗎？",
+    "unsavedMessage": "你變更了這個活動。請儲存變更，或捨棄變更並關閉編輯器。",
+    "discard": "捨棄",
+    "title": "標題",
+    "titlePlaceholder": "新增標題",
+    "calendar": "日曆",
+    "allDay": "全天",
+    "starts": "開始",
+    "ends": "結束",
+    "lastDay": "最後一天",
+    "startTime": "開始時間",
+    "endTime": "結束時間",
+    "endBeforeStart": "結束時間早於開始時間。",
+    "location": "地點",
+    "description": "說明",
+    "tags": "標籤",
+    "moreOptions": "更多選項",
+    "timezone": "時區",
+    "timezoneHint": "上方的時間以這個時區為準。新活動會使用你個人資料中的時區。",
+    "color": "顏色",
+    "delete": "刪除",
+    "edit": "編輯",
+    "readOnly": "唯讀",
+    "deleted": "活動已刪除",
+    "moved": "活動已移動",
+    "moveFailed": "無法移動活動。{reason}"
+  },
+  "calendars": {
+    "new": "新增日曆",
+    "newTitle": "新增日曆",
+    "editTitle": "編輯日曆",
+    "name": "名稱",
+    "color": "顏色",
+    "actions": "{name} 的操作",
+    "delete": "刪除日曆",
+    "deleteTitle": "要刪除 {name} 嗎？",
+    "deleteMessage": "這個日曆及其所有活動將遭到永久刪除。",
+    "description": "為日曆選擇名稱和顏色。",
+    "add": "新增日曆",
+    "settings": "設定",
+    "settingsTitle": "日曆設定",
+    "defaultReminder": "預設提醒",
+    "defaultReminderHint": "這個日曆中的新活動會預先套用這個提醒。"
+  },
+  "tags": {
+    "empty": "你為活動加上的標籤會顯示在這裡。",
+    "actions": "{name} 的操作",
+    "edit": "編輯",
+    "editTitle": "編輯標籤",
+    "name": "名稱",
+    "color": "顏色",
+    "delete": "刪除標籤",
+    "deleteTitle": "要刪除標籤「{name}」嗎？",
+    "deleteMessage": "這個標籤會從相關活動中移除，活動本身會保留。",
+    "clearFilter": "顯示所有活動",
+    "remove": "移除 {name}",
+    "placeholder": "新增標籤",
+    "createHint": "按下 Enter 鍵建立「{name}」",
+    "description": "為標籤選擇名稱和顏色。"
+  },
+  "agenda": {
+    "empty": "近期沒有活動。",
+    "nothing": "沒有活動。",
+    "more": "還有 {count} 個",
+    "moreHint": "再顯示 {count} 個活動"
+  },
+  "zone": {
+    "differs": "這部裝置位於 {device}，而你的日曆顯示的是 {profile}。",
+    "switch": "使用 {device}"
+  },
+  "repeat": {
+    "label": "重複",
+    "preset": {
+      "none": "不重複",
+      "daily": "每天",
+      "weekdays": "每個工作日（週一至週五）",
+      "weekly": "每週的{day}",
+      "monthlyDay": "每月的 {date} 日",
+      "monthlyWeekday": "每月的{nth}",
+      "yearly": "每年的{month}",
+      "custom": "自訂…"
+    },
+    "summary": {
+      "every": {
+        "day": "每 {n} 天",
+        "week": "每 {n} 週",
+        "month": "每 {n} 個月",
+        "year": "每 {n} 年"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "{days} 日",
+      "ordinal": {
+        "first": "第一個{day}",
+        "second": "第二個{day}",
+        "third": "第三個{day}",
+        "fourth": "第四個{day}",
+        "last": "最後一個{day}"
+      },
+      "count": "共 {n} 次",
+      "until": "直到 {date}",
+      "more": "附加條件：{parts}",
+      "raw": "自訂規則：{rule}"
+    },
+    "custom": {
+      "every": "每",
+      "unit": {
+        "DAILY": "天",
+        "WEEKLY": "週",
+        "MONTHLY": "個月",
+        "YEARLY": "年"
+      },
+      "on": "重複於",
+      "ends": "結束",
+      "never": "永不",
+      "onDate": "日期",
+      "after": "重複",
+      "times": "次後"
+    },
+    "unsupported": "這個規則來自其他日曆，除非你選擇其他規則，否則會維持原樣。",
+    "keep": "維持原樣：{summary}"
+  },
+  "scope": {
+    "editTitle": "變更重複活動",
+    "deleteTitle": "刪除重複活動",
+    "moveTitle": "移動重複活動",
+    "this": "這個活動",
+    "following": "這個活動和後續活動",
+    "all": "所有活動"
+  },
+  "search": {
+    "placeholder": "搜尋活動",
+    "none": "找不到活動。"
+  },
+  "subscription": {
+    "title": "訂閱",
+    "newTitle": "訂閱日曆",
+    "newDescription": "從網址新增日曆，例如國定假日日曆。它會維持唯讀，並自動重新整理。",
+    "url": "日曆網址",
+    "name": "名稱",
+    "nameHint": "留空則使用網址中的主機名稱。",
+    "subscribe": "訂閱",
+    "added": "已訂閱。",
+    "addedWithError": "已訂閱，但第一次重新整理失敗：{error}",
+    "failed": "上次重新整理失敗：{error}",
+    "lastRefresh": "上次重新整理：{when}",
+    "never": "尚未重新整理",
+    "refresh": "立即重新整理",
+    "interval": "重新整理頻率",
+    "minutes": "每 {n} 分鐘",
+    "hours": "每 {n} 小時",
+    "readOnly": "訂閱日曆中的活動為唯讀。變更來自來源日曆。",
+    "hasError": "上次重新整理失敗"
+  },
+  "transfer": {
+    "title": "匯入和匯出",
+    "description": "從 .ics 檔案匯入活動，或將這個日曆下載為 .ics 檔案。",
+    "export": "匯出 .ics",
+    "import": "匯入 .ics",
+    "result": "已建立 {created} 個、已更新 {updated} 個、已略過 {skipped} 個。"
+  },
+  "feed": {
+    "title": "私人網址",
+    "description": "將這個日曆加入其他日曆應用程式，例如 Google 日曆或手機。在那裡它是唯讀的。",
+    "on": "建立私人網址",
+    "copy": "複製網址",
+    "secret": "任何人只要有這個網址就能看到活動。請勿外流。",
+    "replace": "新網址",
+    "replaceTitle": "要更換私人網址嗎？",
+    "replaceMessage": "目前的網址將會失效。使用該網址的應用程式需要改用新網址。",
+    "off": "關閉"
+  },
+  "offline": {
+    "banner": "你目前處於離線狀態。你可以查看先前載入的內容，但恢復連線前無法進行變更。"
+  },
+  "pwa": {
+    "updateReady": "有新版本可用。",
+    "reload": "重新載入"
+  },
+  "reminders": {
+    "label": "提醒",
+    "add": "新增提醒",
+    "custom": "自訂…",
+    "remove": "移除提醒",
+    "atStart": "活動開始時",
+    "before": {
+      "minutes": "{n} 分鐘前",
+      "hours": "{n} 小時前",
+      "days": "{n} 天前"
+    },
+    "sameDay": "當天 {time}",
+    "dayBefore": "前一天 {time}",
+    "none": "無提醒",
+    "unit": {
+      "minutes": "分鐘",
+      "hours": "小時",
+      "days": "天"
+    },
+    "beforeWord": "前",
+    "onTheDay": "當天",
+    "theDayBefore": "前一天",
+    "at": "時間"
+  },
+  "oidc": {
+    "signIn": "使用 {provider} 登入",
+    "link": "連結 {provider}"
+  },
+  "captcha": {
+    "title": "人機驗證",
+    "failed": "無法載入人機驗證。",
+    "retry": "再試一次"
+  }
+}

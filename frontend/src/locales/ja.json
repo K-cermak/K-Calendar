@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "undo": "元に戻す",
+    "save": "保存",
+    "saved": "変更を保存しました",
+    "add": "追加",
+    "done": "完了",
+    "loading": "読み込んでいます…",
+    "noTimezone": "一致するタイムゾーンはありません。"
+  },
+  "home": {
+    "version": "バージョン {version}"
+  },
+  "notFound": "このページは存在しません。",
+  "account": {
+    "displayName": "表示名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "passwordHint": "10文字以上。",
+    "menu": "アカウント",
+    "signOut": "ログアウト"
+  },
+  "login": {
+    "title": "ログイン",
+    "submit": "ログイン",
+    "invalid": "メールアドレスまたはパスワードが正しくありません。",
+    "forgot": "パスワードを忘れた場合は、管理者にリセット用リンクを依頼してください。",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "forgotLink": "パスワードをお忘れですか？",
+    "resetTitle": "パスワードのリセット",
+    "resetIntro": "メールアドレスを入力してください。そのアドレスのアカウントがあれば、新しいパスワードを設定するためのリンクが送信されます。",
+    "resetSubmit": "リンクを送信",
+    "resetSent": "そのアドレスのアカウントがあれば、リンクが送信されます。リンクの有効期間は24時間です。",
+    "codeTitle": "2段階認証",
+    "codeHint": "認証アプリに表示される6桁のコード、またはリカバリーコードのいずれかを入力してください。",
+    "code": "コード",
+    "verify": "確認",
+    "invalidCode": "コードが正しくありません。"
+  },
+  "setup": {
+    "title": "{name} のセットアップ",
+    "description": "管理者アカウントを作成します。ほかのユーザーはあとから招待できます。",
+    "submit": "アカウントを作成",
+    "ssoDescription": "シングルサインオンでログインします。最初のアカウントが管理者になります。"
+  },
+  "invite": {
+    "title": "招待が届いています",
+    "description": "アカウントを作成して始めましょう。",
+    "submit": "アカウントを作成"
+  },
+  "reset": {
+    "title": "新しいパスワードを設定",
+    "description": "{email} のパスワードを設定します。ほかのデバイスではログアウトされます。",
+    "newPassword": "新しいパスワード",
+    "submit": "パスワードを設定"
+  },
+  "register": {
+    "title": "アカウントを作成",
+    "submit": "アカウントを作成",
+    "haveAccount": "すでにアカウントをお持ちですか？"
+  },
+  "errors": {
+    "account_disabled": "このアカウントは無効になっています。",
+    "calendar_for_series": "シリーズ全体を別のカレンダーに移動してください。",
+    "cross_origin": "リクエストが拒否されました。アプリが設定とは異なるアドレスで開かれています。設定されたアドレスで開いてください。",
+    "display_name_required": "表示名を入力してください。",
+    "email_disabled": "このサーバーではメールが設定されていません。",
+    "smtp_incomplete": "メールサーバーと送信元アドレスは、両方入力するか、両方空欄にしてください。",
+    "smtp_host_invalid": "メールサーバー名はスペースを含めずに入力してください。",
+    "email_failed": "メールを送信できませんでした。SMTP の設定を確認してください。",
+    "email_taken": "このメールアドレスのアカウントはすでに存在します。",
+    "file_too_large": "ファイルが 10 MB を超えています。",
+    "insufficient_scope": "このトークンは読み取り専用です。",
+    "invalid_code": "コードが正しくありません。",
+    "invalid_date": "有効な日付を入力してください。",
+    "invalid_datetime": "有効な日付と時刻を入力してください。",
+    "invalid_email": "有効なメールアドレスを入力してください。",
+    "invalid_endpoint": "このブラウザのプッシュ通知用アドレスは許可されていません。",
+    "invalid_ics": "iCalendar（.ics）ファイルではありません。",
+    "invalid_link": "このリンクは無効か、期限切れか、すでに使用されています。",
+    "invalid_occurrence": "この予定は存在しません。",
+    "invalid_order": "並び順を保存できませんでした。",
+    "invalid_range": "その期間は無効です。",
+    "invalid_reminder": "リマインダーは最大で4週間前までです。",
+    "invalid_rrule": "この繰り返し設定は無効です。",
+    "invalid_span": "終了は開始より後にしてください。",
+    "invalid_timezone": "リストからタイムゾーンを選択してください。",
+    "invalid_url": "http、https、webcal のいずれかのアドレスを入力してください。",
+    "last_admin": "インスタンスには有効な管理者が1人以上必要です。",
+    "last_calendar": "自分のカレンダーを少なくとも1つ残してください。",
+    "last_login_method": "これが唯一のログイン方法です。",
+    "login_expired": "ログインに時間がかかりすぎました。最初からやり直してください。",
+    "name_required": "名前を入力してください。",
+    "network": "サーバーに接続できませんでした。接続を確認してください。",
+    "no_password": "シングルサインオンを使用するアカウントでは、2段階認証はシングルサインオン側で行われます。",
+    "not_admin": "この操作は管理者のみが行えます。",
+    "not_found": "これはもう存在しません。",
+    "not_subscription": "このカレンダーは購読カレンダーではありません。",
+    "oidc_failed": "シングルサインオンに失敗しました。もう一度お試しください。",
+    "oidc_no_account": "まだアカウントがありません。管理者にアカウントの作成を依頼してください。",
+    "oidc_taken": "そのシングルサインオンのアカウントは、すでに別のアカウントにリンクされています。",
+    "password_login_disabled": "シングルサインオンでログインしてください。",
+    "password_too_short": "10文字以上で入力してください。",
+    "range_too_long": "その期間は長すぎます。",
+    "read_only_calendar": "購読カレンダーの予定は変更できません。",
+    "registration_closed": "登録は受け付けていません。管理者に招待を依頼してください。",
+    "rule_for_series": "繰り返し設定はシリーズ全体に対して変更してください。",
+    "scope_required": "変更する予定を選択してください。",
+    "self_change": "自分のアカウントに対してこの操作は行えません。",
+    "setup_done": "このインスタンスはすでにセットアップされています。",
+    "setup_required": "先にインスタンスをセットアップしてください。",
+    "tag_exists": "この名前のタグはすでに存在します。",
+    "times_required": "開始と終了を設定してください。",
+    "token_not_allowed": "この操作に API トークンは使用できません。",
+    "too_many_requests": "試行回数が多すぎます。{seconds}秒後にもう一度お試しください。",
+    "totp_disabled": "2段階認証はオフになっています。",
+    "totp_enabled": "2段階認証はすでにオンになっています。",
+    "totp_not_started": "先に2段階認証の設定を開始してください。",
+    "totp_unreadable": "このサーバーでは2段階認証の情報を読み取れません。管理者に2段階認証をオフにするよう依頼してください。",
+    "unauthorized": "セッションの有効期限が切れました。もう一度ログインしてください。",
+    "unknown": "問題が発生しました。もう一度お試しください。",
+    "unsupported_rrule": "この繰り返し設定には対応していません。",
+    "validation_error": "一部の値が無効です。",
+    "wrong_password": "現在のパスワードが正しくありません。",
+    "wrong_email": "メールアドレスがこのアカウントと一致しません。",
+    "captcha_failed": "CAPTCHA の確認を完了してください。",
+    "captcha_unavailable": "CAPTCHA サービスに接続できませんでした。もう一度お試しください。",
+    "captcha_secret_invalid": "CAPTCHA プロバイダがこのシークレットキーを受け付けません。",
+    "captcha_site_key_required": "サイトキーを入力してください。",
+    "captcha_secret_key_required": "シークレットキーを入力してください。"
+  },
+  "shell": {
+    "openMenu": "メニューを開く",
+    "toggleSidebar": "サイドバーの表示/非表示",
+    "today": "今日",
+    "previous": "前へ",
+    "next": "次へ",
+    "search": "検索",
+    "newEvent": "新しい予定",
+    "calendars": "カレンダー",
+    "tags": "タグ",
+    "previousMonth": "前の月",
+    "nextMonth": "次の月",
+    "drawerDescription": "表示、カレンダー、タグ。"
+  },
+  "settings": {
+    "title": "設定",
+    "profile": {
+      "title": "プロフィール",
+      "timezone": "タイムゾーン",
+      "timezoneHint": "カレンダーはこのタイムゾーンで表示され、新しい予定にもこのタイムゾーンが使われます。",
+      "language": "言語",
+      "languageSystem": "デバイスの設定に合わせる",
+      "weekStart": "週の始まり",
+      "monday": "月曜日",
+      "sunday": "日曜日",
+      "timeFormat": "時刻の形式",
+      "hours24": "24時間",
+      "hours12": "12時間",
+      "defaultView": "デフォルトの表示",
+      "defaultViewHint": "「自動」では、大きな画面では週表示、スマートフォンではスケジュール表示になります。",
+      "auto": "自動",
+      "eventTags": "予定のタグ",
+      "eventTagsHint": "週、日、スケジュールの各表示に適用されます。予定の詳細には常にタグが表示されます。",
+      "eventTags_hidden": "オフ",
+      "eventTags_markers": "四角",
+      "eventTags_names": "名前",
+      "emailReminders": "リマインダーをメールでも送信",
+      "emailRemindersHint": "通知に加えて、{email} 宛てに送信します。"
+    },
+    "workingHours": {
+      "title": "勤務時間",
+      "show": "カレンダーに勤務時間を表示",
+      "showHint": "週表示と日表示で、勤務時間外の時間帯が網掛けで表示されます。",
+      "off": "勤務なし",
+      "from": "{day}、開始",
+      "to": "{day}、終了",
+      "remove": "{day}のこの時間帯を削除",
+      "add": "時間帯を追加",
+      "invalid": "各時間帯は終了を開始より後にし、同じ日の時間帯が重ならないようにしてください。",
+      "save": "勤務時間を保存"
+    },
+    "security": {
+      "title": "セキュリティ"
+    },
+    "password": {
+      "title": "パスワード",
+      "current": "現在のパスワード",
+      "new": "新しいパスワード",
+      "submit": "パスワードを変更",
+      "changed": "パスワードを変更しました。ほかのセッションはログアウトされました。"
+    },
+    "sessions": {
+      "title": "セッション",
+      "current": "このデバイス",
+      "lastUsed": "最終使用：{time}",
+      "signOut": "ログアウト",
+      "signOutOthers": "ほかのすべてのデバイスからログアウト",
+      "unknown": "不明なデバイス",
+      "sso": "シングルサインオン"
+    },
+    "device": {
+      "title": "このデバイス",
+      "intro": "これらの設定はこのブラウザにのみ適用されます。",
+      "install": "アプリをインストール",
+      "installed": "このデバイスにはアプリがインストールされています。",
+      "iosIntro": "iPhone と iPad では、アプリをホーム画面に追加してインストールします。通知はホーム画面から開いた場合にのみ機能します。",
+      "iosShare": "Safari の共有ボタンをタップします。",
+      "iosAdd": "「ホーム画面に追加」を選びます。",
+      "installButton": "インストール",
+      "browserMenu": "ブラウザのメニューからアプリをインストールできます（「アプリをインストール」や「ホーム画面に追加」など）。",
+      "notifications": "通知",
+      "notificationsIntro": "リマインダーは、通知をオンにしたすべてのデバイスに通知として表示されます。",
+      "iosPush": "iPhone と iPad では、アプリをホーム画面に追加した場合にのみ通知が機能します。下の手順で追加し、ホーム画面から開いて通知をオンにしてください。",
+      "noPush": "このブラウザは通知に対応していません。",
+      "pushDenied": "このサイトの通知はブロックされています。ブラウザのサイト設定で通知を許可してから、もう一度開いてください。",
+      "pushOn": "このデバイスにリマインダーが届きます。",
+      "pushTurnOn": "通知をオンにする",
+      "pushTurnOff": "通知をオフにする"
+    },
+    "totp": {
+      "title": "2段階認証",
+      "intro": "パスワードの入力後に、認証アプリのコードの入力を求めます。",
+      "setUp": "設定する",
+      "scan": "認証アプリでこのコードをスキャンしてください。",
+      "qr": "認証アプリ用の QR コード",
+      "manual": "または、このキーを手動で入力してください：",
+      "enterCode": "アプリに表示される6桁のコードを入力",
+      "confirm": "オンにする",
+      "saveCodes": "これらのリカバリーコードを安全な場所に保管してください。スマートフォンをなくした場合、各コードで1回ずつログインできます。コードが表示されるのは今回だけです。",
+      "on": "オン",
+      "codesLeft": "残りのリカバリーコード：{count}個",
+      "codeOrRecovery": "アプリのコードまたはリカバリーコード",
+      "renew": "リカバリーコードを再発行",
+      "turnOff": "オフにする"
+    },
+    "sso": {
+      "title": "シングルサインオン（{provider}）",
+      "isLinked": "アカウントは {provider} とリンクされています。{provider} でログインできます。",
+      "notLinked": "{provider} のアカウントをリンクすると、そのアカウントでログインできます。",
+      "unlink": "リンクを解除",
+      "onlyWay": "これが唯一のログイン方法のため、リンクを解除できません。",
+      "linked": "リンクしました。シングルサインオンでログインできるようになりました。"
+    },
+    "tokens": {
+      "title": "API トークン",
+      "intro": "トークンを使うと、スクリプトから REST API 経由でカレンダーを読み取ったり変更したりできます。アカウント、セキュリティ設定、管理機能にはアクセスできません。",
+      "docs": "API ドキュメントを見る。",
+      "name": "名前",
+      "scope": "アクセス権",
+      "read": "読み取り",
+      "write": "読み取りと書き込み",
+      "expiry": "有効期限",
+      "days": "{count}日後",
+      "never": "なし",
+      "create": "トークンを作成",
+      "once": "今すぐトークンをコピーしてください。再表示はされません。",
+      "expires": "有効期限：{date}",
+      "used": "最終使用：{date}",
+      "unused": "未使用",
+      "revoke": "取り消す",
+      "revokeTitle": "「{name}」を取り消しますか？",
+      "revokeMessage": "このトークンを使用しているスクリプトは、すぐに動作しなくなります。"
+    },
+    "deleteAccount": {
+      "title": "アカウントを削除",
+      "intro": "アカウントと、すべてのカレンダー、予定、タグ、リマインダーを削除します。ほかのアプリに登録したフィードのアドレスは使えなくなります。この操作は元に戻せません。",
+      "email": "ご自身のメールアドレス",
+      "submit": "アカウントを削除",
+      "confirmTitle": "アカウントを削除しますか？",
+      "confirmMessage": "すべてのカレンダー、予定、タグ、リマインダーが完全に削除されます。",
+      "lastAdmin": "管理者はあなただけです。先にほかのユーザーを管理者にしてください。"
+    }
+  },
+  "admin": {
+    "title": "管理",
+    "invite": {
+      "title": "ユーザーを招待",
+      "description": "リンクを作成して相手に渡すか、メールアドレスを入力してそのアドレスにも送信します。リンクは1回だけ使え、7日後に期限切れになります。",
+      "email": "メールアドレス（任意）",
+      "create": "招待リンクを作成",
+      "copy": "リンクをコピー",
+      "once": "1回のみ有効です。有効期限：{when}。",
+      "anyone": "リンクを知っている全員",
+      "expires": "有効期限：{when}",
+      "revoke": "招待を取り消す",
+      "emailed": "リンクはメールでも送信されました。"
+    },
+    "users": {
+      "title": "ユーザー",
+      "admin": "管理者",
+      "inactive": "無効",
+      "lastSeen": "最終アクセス：{when}",
+      "actions": "{name} の操作",
+      "resetLink": "パスワードリセット用リンクを作成",
+      "resetLinkFor": "{name} のパスワードリセット用リンクです。相手に渡してください。リンクは1回だけ使えます。",
+      "resetOnce": "有効期限：{when}。",
+      "makeAdmin": "管理者にする",
+      "revokeAdmin": "管理者権限を削除",
+      "deactivate": "無効にする",
+      "reactivate": "再度有効にする",
+      "delete": "アカウントを削除",
+      "deleteTitle": "{name} を削除しますか？",
+      "deleteMessage": "このユーザーのアカウント、カレンダー、予定が完全に削除されます。",
+      "resetTotp": "2段階認証をオフにする",
+      "resetTotpTitle": "{name} の2段階認証をオフにしますか？",
+      "resetTotpMessage": "スマートフォンとリカバリーコードの両方をなくした場合に使用します。本人があとで再設定できます。",
+      "twoStep": "2段階認証"
+    },
+    "registration": {
+      "title": "登録",
+      "label": "誰でもアカウントを作成できるようにする",
+      "hint": "オフの場合、招待リンクからのみ参加できます。"
+    },
+    "captcha": {
+      "title": "CAPTCHA",
+      "description": "ログインやアカウント作成の際に、ボットでないことの確認を求めます。シングルサインオンには影響しません。",
+      "provider": "CAPTCHA",
+      "providers": {
+        "none": "オフ",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA（このサーバーで動作）"
+      },
+      "hints": {
+        "none": "誰でも確認なしでログインや登録を試せます。",
+        "recaptcha": "v2 の「私はロボットではありません」チェックボックス用のキーを使用してください。フォームを開いたすべての人の IP アドレスとブラウザ情報が Google に送信されます。",
+        "turnstile": "フォームを開いたすべての人の IP アドレスとブラウザ情報が Cloudflare に送信されます。",
+        "hcaptcha": "フォームを開いたすべての人の IP アドレスとブラウザ情報が hCaptcha に送信されます。",
+        "altcha": "ブラウザで短い計算を行い、このサーバーで検証します。キーは不要で、第三者に情報は送信されません。"
+      },
+      "placement": "表示する画面",
+      "placements": {
+        "login": "ログイン",
+        "registration": "登録",
+        "both": "両方"
+      },
+      "siteKey": "サイトキー",
+      "secretKey": "シークレットキー",
+      "secretKeyKept": "シークレットキーは保存済みです。変更しない場合は空欄のままにしてください。",
+      "test": "CAPTCHA を解いて、キーが機能することを確認してください"
+    },
+    "limits": {
+      "title": "制限",
+      "range": "{min}～{max}の整数を入力してください。",
+      "session_days": {
+        "label": "操作がない場合にログアウトするまでの日数",
+        "hint": "アプリを開かなくてもログイン状態が保たれる期間です。アクセスするたびにリセットされます。"
+      }
+    },
+    "smtp": {
+      "title": "メール",
+      "intro": "リマインダー、招待リンク、パスワードリセットの送信に使うメールサーバーです。設定しない場合、アプリはメールを送信しません。",
+      "host": "メールサーバー",
+      "hostHint": "メールを無効にするには、この欄と送信元アドレスを空欄にしてください。",
+      "security": "セキュリティ",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "なし"
+      },
+      "port": "ポート",
+      "portHint": "空欄の場合、セキュリティの種類に応じた標準のポートを使用します。",
+      "username": "ユーザー名",
+      "password": "パスワード",
+      "passwordKept": "パスワードは保存済みです。変更しない場合は空欄のままにしてください。",
+      "from": "送信元アドレス"
+    },
+    "status": {
+      "title": "インスタンス",
+      "version": "バージョン",
+      "users": "アカウント数",
+      "email": "メール",
+      "oidc": "シングルサインオン",
+      "passwordLogin": "パスワードでのログイン",
+      "yes": "設定済み",
+      "no": "未設定",
+      "on": "オン",
+      "off": "オフ",
+      "push": "プッシュ通知",
+      "testMail": "テストメールを送信",
+      "testMailSent": "{email} 宛てにテストメールを送信しました。"
+    }
+  },
+  "theme": {
+    "label": "テーマ",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "views": {
+    "label": "表示",
+    "month": "月",
+    "week": "週",
+    "day": "日",
+    "agenda": "スケジュール"
+  },
+  "palette": {
+    "red": "赤",
+    "orange": "オレンジ",
+    "amber": "アンバー",
+    "lime": "ライム",
+    "green": "緑",
+    "teal": "ティール",
+    "cyan": "シアン",
+    "blue": "青",
+    "indigo": "インディゴ",
+    "violet": "バイオレット",
+    "pink": "ピンク",
+    "brown": "茶",
+    "graphite": "グラファイト",
+    "none": "カレンダーの色"
+  },
+  "event": {
+    "noTitle": "（タイトルなし）",
+    "newTitle": "新しい予定",
+    "editTitle": "予定を編集",
+    "unsavedTitle": "変更を保存しますか？",
+    "unsavedMessage": "この予定は変更されています。変更を保存するか、破棄してエディタを閉じてください。",
+    "discard": "破棄",
+    "title": "タイトル",
+    "titlePlaceholder": "タイトルを追加",
+    "calendar": "カレンダー",
+    "allDay": "終日",
+    "starts": "開始",
+    "ends": "終了",
+    "lastDay": "最終日",
+    "startTime": "開始時刻",
+    "endTime": "終了時刻",
+    "endBeforeStart": "終了が開始より前になっています。",
+    "location": "場所",
+    "description": "説明",
+    "tags": "タグ",
+    "moreOptions": "その他のオプション",
+    "timezone": "タイムゾーン",
+    "timezoneHint": "上の時刻はこのタイムゾーンでの時刻です。新しい予定にはプロフィールのタイムゾーンが使われます。",
+    "color": "色",
+    "delete": "削除",
+    "edit": "編集",
+    "readOnly": "閲覧のみ",
+    "deleted": "予定を削除しました",
+    "moved": "予定を移動しました",
+    "moveFailed": "予定を移動できませんでした。{reason}"
+  },
+  "calendars": {
+    "new": "新しいカレンダー",
+    "newTitle": "新しいカレンダー",
+    "editTitle": "カレンダーを編集",
+    "name": "名前",
+    "color": "色",
+    "actions": "{name} の操作",
+    "delete": "カレンダーを削除",
+    "deleteTitle": "{name} を削除しますか？",
+    "deleteMessage": "カレンダーとそのすべての予定が完全に削除されます。",
+    "description": "カレンダーの名前と色を選択してください。",
+    "add": "カレンダーを追加",
+    "settings": "設定",
+    "settingsTitle": "カレンダーの設定",
+    "defaultReminder": "デフォルトのリマインダー",
+    "defaultReminderHint": "このカレンダーの新しい予定には、最初にこのリマインダーが設定されます。"
+  },
+  "tags": {
+    "empty": "予定に追加したタグがここに表示されます。",
+    "actions": "{name} の操作",
+    "edit": "編集",
+    "editTitle": "タグを編集",
+    "name": "名前",
+    "color": "色",
+    "delete": "タグを削除",
+    "deleteTitle": "タグ「{name}」を削除しますか？",
+    "deleteMessage": "タグは予定から外されますが、予定は残ります。",
+    "clearFilter": "すべての予定を表示",
+    "remove": "{name} を外す",
+    "placeholder": "タグを追加",
+    "createHint": "Enter キーを押すと「{name}」を作成します",
+    "description": "タグの名前と色を選択してください。"
+  },
+  "agenda": {
+    "empty": "今後の予定はありません。",
+    "nothing": "予定はありません。",
+    "more": "他 {count} 件",
+    "moreHint": "ほかの予定を {count} 件表示"
+  },
+  "zone": {
+    "differs": "このデバイスのタイムゾーンは {device} ですが、カレンダーは {profile} で表示されています。",
+    "switch": "{device} を使用"
+  },
+  "repeat": {
+    "label": "繰り返し",
+    "preset": {
+      "none": "繰り返さない",
+      "daily": "毎日",
+      "weekdays": "毎週平日（月～金）",
+      "weekly": "毎週{day}",
+      "monthlyDay": "毎月{date}日",
+      "monthlyWeekday": "毎月{nth}",
+      "yearly": "毎年{month}",
+      "custom": "カスタム…"
+    },
+    "summary": {
+      "every": {
+        "day": "{n}日ごと",
+        "week": "{n}週間ごと",
+        "month": "{n}か月ごと",
+        "year": "{n}年ごと"
+      },
+      "onDays": "{days}",
+      "onMonthDay": "{days}日",
+      "ordinal": {
+        "first": "第1{day}",
+        "second": "第2{day}",
+        "third": "第3{day}",
+        "fourth": "第4{day}",
+        "last": "最終{day}"
+      },
+      "count": "{n}回",
+      "until": "{date}まで",
+      "more": "追加条件：{parts}",
+      "raw": "カスタムルール：{rule}"
+    },
+    "custom": {
+      "every": "間隔",
+      "unit": {
+        "DAILY": "日ごと",
+        "WEEKLY": "週間ごと",
+        "MONTHLY": "か月ごと",
+        "YEARLY": "年ごと"
+      },
+      "on": "曜日",
+      "ends": "終了",
+      "never": "なし",
+      "onDate": "日付",
+      "after": "回数",
+      "times": "回"
+    },
+    "unsupported": "このルールは別のカレンダーで作成されたものです。別のルールを選ばない限り、そのまま保持されます。",
+    "keep": "そのまま：{summary}"
+  },
+  "scope": {
+    "editTitle": "繰り返しの予定を変更",
+    "deleteTitle": "繰り返しの予定を削除",
+    "moveTitle": "繰り返しの予定を移動",
+    "this": "この予定",
+    "following": "これ以降のすべての予定",
+    "all": "すべての予定"
+  },
+  "search": {
+    "placeholder": "予定を検索",
+    "none": "予定が見つかりませんでした。"
+  },
+  "subscription": {
+    "title": "購読",
+    "newTitle": "カレンダーを購読",
+    "newDescription": "祝日カレンダーなどのアドレスからカレンダーを追加します。閲覧のみで、自動的に更新されます。",
+    "url": "カレンダーのアドレス",
+    "name": "名前",
+    "nameHint": "空欄の場合、アドレスのホスト名が使われます。",
+    "subscribe": "購読",
+    "added": "購読しました。",
+    "addedWithError": "購読しましたが、最初の更新に失敗しました：{error}",
+    "failed": "前回の更新に失敗しました：{error}",
+    "lastRefresh": "最終更新：{when}",
+    "never": "まだ更新されていません",
+    "refresh": "今すぐ更新",
+    "interval": "更新間隔",
+    "minutes": "{n}分ごと",
+    "hours": "{n}時間ごと",
+    "readOnly": "購読カレンダーの予定は閲覧のみです。変更は配信元から反映されます。",
+    "hasError": "前回の更新に失敗しました"
+  },
+  "transfer": {
+    "title": "インポートとエクスポート",
+    "description": ".ics ファイルから予定を取り込むか、このカレンダーを .ics ファイルとしてダウンロードします。",
+    "export": ".ics をエクスポート",
+    "import": ".ics をインポート",
+    "result": "作成 {created} 件、更新 {updated} 件、スキップ {skipped} 件。"
+  },
+  "feed": {
+    "title": "非公開アドレス",
+    "description": "このカレンダーを Google カレンダーやスマートフォンなど、ほかのカレンダーアプリに追加できます。追加先では閲覧のみになります。",
+    "on": "非公開アドレスを作成",
+    "copy": "アドレスをコピー",
+    "secret": "このアドレスを知っている人は誰でも予定を見ることができます。他人に知られないようにしてください。",
+    "replace": "新しいアドレス",
+    "replaceTitle": "非公開アドレスを置き換えますか？",
+    "replaceMessage": "現在のアドレスは使えなくなります。そのアドレスを使っているアプリには新しいアドレスが必要です。",
+    "off": "オフにする"
+  },
+  "offline": {
+    "banner": "オフラインです。読み込み済みの内容は閲覧できますが、オンラインに戻るまで変更はできません。"
+  },
+  "pwa": {
+    "updateReady": "新しいバージョンがあります。",
+    "reload": "再読み込み"
+  },
+  "reminders": {
+    "label": "リマインダー",
+    "add": "リマインダーを追加",
+    "custom": "カスタム…",
+    "remove": "リマインダーを削除",
+    "atStart": "開始時",
+    "before": {
+      "minutes": "{n}分前",
+      "hours": "{n}時間前",
+      "days": "{n}日前"
+    },
+    "sameDay": "当日 {time}",
+    "dayBefore": "前日 {time}",
+    "none": "リマインダーなし",
+    "unit": {
+      "minutes": "分",
+      "hours": "時間",
+      "days": "日"
+    },
+    "beforeWord": "前",
+    "onTheDay": "当日",
+    "theDayBefore": "前日",
+    "at": "時刻"
+  },
+  "oidc": {
+    "signIn": "{provider} でログイン",
+    "link": "{provider} をリンク"
+  },
+  "captcha": {
+    "title": "CAPTCHA",
+    "failed": "CAPTCHA を読み込めませんでした。",
+    "retry": "再試行"
+  }
+}

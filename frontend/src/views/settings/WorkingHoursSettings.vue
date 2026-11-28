@@ -20,7 +20,7 @@ import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 
 /** Working hours per day, with breaks, shaded in the week and day views (SPEC 7). */
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const me = useMe()
 const toast = useToastStore()
 const mutation = useUpdateProfile()
@@ -42,7 +42,7 @@ const invalid = computed(() => WORKING_DAYS.filter((day) => dayIsInvalid(draft.v
 // Monday 2024-01-01 gives every weekday its own name in the user's language.
 function dayName(day: WorkingDay): string {
   const date = parseDate('2024-01-01').add({ days: WORKING_DAYS.indexOf(day) })
-  return formatDate(date, me.value?.locale ?? 'en', { weekday: 'long' })
+  return formatDate(date, locale.value, { weekday: 'long' })
 }
 
 function add(day: WorkingDay): void {

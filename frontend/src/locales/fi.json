@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Takaisin",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "undo": "Kumoa",
+    "save": "Tallenna",
+    "saved": "Muutokset tallennettu",
+    "add": "Lisää",
+    "done": "Valmis",
+    "loading": "Ladataan…",
+    "noTimezone": "Yksikään aikavyöhyke ei vastaa hakua."
+  },
+  "home": {
+    "version": "Versio {version}"
+  },
+  "notFound": "Sivua ei ole olemassa.",
+  "account": {
+    "displayName": "Näyttönimi",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "passwordHint": "Vähintään 10 merkkiä.",
+    "menu": "Tili",
+    "signOut": "Kirjaudu ulos"
+  },
+  "login": {
+    "title": "Kirjaudu sisään",
+    "submit": "Kirjaudu sisään",
+    "invalid": "Sähköpostiosoite tai salasana on väärä.",
+    "forgot": "Unohditko salasanan? Pyydä ylläpitäjältä palautuslinkki.",
+    "noAccount": "Eikö sinulla ole vielä tiliä?",
+    "forgotLink": "Unohditko salasanan?",
+    "resetTitle": "Palauta salasana",
+    "resetIntro": "Anna sähköpostiosoitteesi. Jos se kuuluu tilille, saat linkin uuden salasanan asettamista varten.",
+    "resetSubmit": "Lähetä linkki",
+    "resetSent": "Jos osoitteella on tili, linkki on matkalla. Se toimii 24 tuntia.",
+    "codeTitle": "Kaksivaiheinen vahvistus",
+    "codeHint": "Anna todennussovelluksen 6-numeroinen koodi tai jokin palautuskoodeistasi.",
+    "code": "Koodi",
+    "verify": "Vahvista",
+    "invalidCode": "Koodi on väärä."
+  },
+  "setup": {
+    "title": "Ota {name} käyttöön",
+    "description": "Luo ylläpitäjän tili. Voit kutsua muita myöhemmin.",
+    "submit": "Luo tili",
+    "ssoDescription": "Kirjaudu kertakirjautumisella. Ensimmäisestä tilistä tulee ylläpitäjä."
+  },
+  "invite": {
+    "title": "Sinut on kutsuttu",
+    "description": "Luo tili, niin pääset alkuun.",
+    "submit": "Luo tili"
+  },
+  "reset": {
+    "title": "Aseta uusi salasana",
+    "description": "Tilille {email}. Sinut kirjataan ulos muilla laitteillasi.",
+    "newPassword": "Uusi salasana",
+    "submit": "Aseta salasana"
+  },
+  "register": {
+    "title": "Luo tili",
+    "submit": "Luo tili",
+    "haveAccount": "Onko sinulla jo tili?"
+  },
+  "errors": {
+    "account_disabled": "Tämä tili on poistettu käytöstä.",
+    "calendar_for_series": "Siirrä koko sarja toiseen kalenteriin.",
+    "cross_origin": "Pyyntö hylättiin: sovellus on avattu eri osoitteessa kuin siinä, johon se on määritetty. Avaa se määritetyssä osoitteessa.",
+    "display_name_required": "Anna näyttönimi.",
+    "email_disabled": "Sähköpostia ei ole määritetty tällä palvelimella.",
+    "smtp_incomplete": "Täytä sekä sähköpostipalvelin että lähettäjän osoite tai jätä molemmat tyhjiksi.",
+    "smtp_host_invalid": "Anna sähköpostipalvelimen nimi ilman välilyöntejä.",
+    "email_failed": "Sähköpostia ei voitu lähettää. Tarkista SMTP-asetukset.",
+    "email_taken": "Tällä sähköpostiosoitteella on jo tili.",
+    "file_too_large": "Tiedosto on yli 10 Mt.",
+    "insufficient_scope": "Tällä tunnuksella on vain lukuoikeus.",
+    "invalid_code": "Koodi on väärä.",
+    "invalid_date": "Anna kelvollinen päivämäärä.",
+    "invalid_datetime": "Anna kelvollinen päivämäärä ja kellonaika.",
+    "invalid_email": "Anna kelvollinen sähköpostiosoite.",
+    "invalid_endpoint": "Tämän selaimen push-osoitetta ei sallita.",
+    "invalid_ics": "Tämä ei ole iCalendar-tiedosto (.ics).",
+    "invalid_link": "Linkki on virheellinen, vanhentunut tai jo käytetty.",
+    "invalid_occurrence": "Tätä toistokertaa ei ole olemassa.",
+    "invalid_order": "Järjestystä ei voitu tallentaa.",
+    "invalid_range": "Aikaväli ei kelpaa.",
+    "invalid_reminder": "Muistutus voi olla enintään neljä viikkoa etukäteen.",
+    "invalid_rrule": "Tämä toisto ei kelpaa.",
+    "invalid_span": "Lopun on oltava alun jälkeen.",
+    "invalid_timezone": "Valitse aikavyöhyke luettelosta.",
+    "invalid_url": "Anna http-, https- tai webcal-osoite.",
+    "last_admin": "Instanssissa on oltava vähintään yksi aktiivinen ylläpitäjä.",
+    "last_calendar": "Säilytä vähintään yksi oma kalenteri.",
+    "last_login_method": "Tämä on ainoa tapasi kirjautua sisään.",
+    "login_expired": "Kirjautuminen kesti liian kauan. Aloita alusta.",
+    "name_required": "Anna nimi.",
+    "network": "Palvelimeen ei saatu yhteyttä. Tarkista verkkoyhteys.",
+    "no_password": "Kertakirjautumista käyttävät tilit saavat kaksivaiheisen vahvistuksen sen kautta.",
+    "not_admin": "Vain ylläpitäjät voivat tehdä tämän.",
+    "not_found": "Tätä ei ole enää olemassa.",
+    "not_subscription": "Tämä kalenteri ei ole tilaus.",
+    "oidc_failed": "Kertakirjautuminen epäonnistui. Yritä uudelleen.",
+    "oidc_no_account": "Sinulle ei ole vielä tiliä. Pyydä ylläpitäjää luomaan se.",
+    "oidc_taken": "Tämä kertakirjautumistili on jo yhdistetty toiseen tiliin.",
+    "password_login_disabled": "Kirjaudu kertakirjautumisella.",
+    "password_too_short": "Käytä vähintään 10 merkkiä.",
+    "range_too_long": "Aikaväli on liian pitkä.",
+    "read_only_calendar": "Tilatun kalenterin tapahtumia ei voi muuttaa.",
+    "registration_closed": "Rekisteröityminen on suljettu. Pyydä ylläpitäjältä kutsu.",
+    "rule_for_series": "Muuta koko sarjan toistoa.",
+    "scope_required": "Valitse, mitä tapahtumia muutetaan.",
+    "self_change": "Et voi tehdä tätä omalle tilillesi.",
+    "setup_done": "Tämä instanssi on jo otettu käyttöön.",
+    "setup_required": "Ota instanssi ensin käyttöön.",
+    "tag_exists": "Samanniminen tunniste on jo olemassa.",
+    "times_required": "Aseta alku ja loppu.",
+    "token_not_allowed": "API-tunnuksia ei voi käyttää tähän.",
+    "too_many_requests": "Liian monta yritystä. Yritä uudelleen {seconds} s kuluttua.",
+    "totp_disabled": "Kaksivaiheinen vahvistus ei ole käytössä.",
+    "totp_enabled": "Kaksivaiheinen vahvistus on jo käytössä.",
+    "totp_not_started": "Aloita ensin kaksivaiheisen vahvistuksen määrittäminen.",
+    "totp_unreadable": "Kaksivaiheista vahvistusta ei voi lukea tällä palvelimella. Pyydä ylläpitäjää poistamaan se käytöstä puolestasi.",
+    "unauthorized": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään.",
+    "unknown": "Jokin meni vikaan. Yritä uudelleen.",
+    "unsupported_rrule": "Tätä toistoa ei tueta.",
+    "validation_error": "Osa arvoista ei kelpaa.",
+    "wrong_password": "Nykyinen salasana on väärä.",
+    "wrong_email": "Sähköpostiosoite ei vastaa tätä tiliä.",
+    "captcha_failed": "Suorita captcha-tarkistus.",
+    "captcha_unavailable": "Captcha-palveluun ei saatu yhteyttä. Yritä uudelleen.",
+    "captcha_secret_invalid": "Captcha-palvelu ei hyväksy tätä salaista avainta.",
+    "captcha_site_key_required": "Anna sivuston avain.",
+    "captcha_secret_key_required": "Anna salainen avain."
+  },
+  "shell": {
+    "openMenu": "Avaa valikko",
+    "toggleSidebar": "Näytä tai piilota sivupalkki",
+    "today": "Tänään",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "search": "Hae",
+    "newEvent": "Uusi tapahtuma",
+    "calendars": "Kalenterit",
+    "tags": "Tunnisteet",
+    "previousMonth": "Edellinen kuukausi",
+    "nextMonth": "Seuraava kuukausi",
+    "drawerDescription": "Näkymät, kalenterit ja tunnisteet."
+  },
+  "settings": {
+    "title": "Asetukset",
+    "profile": {
+      "title": "Profiili",
+      "timezone": "Aikavyöhyke",
+      "timezoneHint": "Kalenterisi näytetään tällä aikavyöhykkeellä, ja uudet tapahtumat käyttävät sitä.",
+      "language": "Kieli",
+      "languageSystem": "Sama kuin laitteessa",
+      "weekStart": "Viikon ensimmäinen päivä",
+      "monday": "Maanantai",
+      "sunday": "Sunnuntai",
+      "timeFormat": "Ajan muoto",
+      "hours24": "24 tuntia",
+      "hours12": "12 tuntia",
+      "defaultView": "Oletusnäkymä",
+      "defaultViewHint": "Automaattinen näyttää viikon suurella näytöllä ja aikataulun puhelimessa.",
+      "auto": "Automaattinen",
+      "eventTags": "Tunnisteet tapahtumissa",
+      "eventTagsHint": "Viikko-, päivä- ja aikataulunäkymässä. Tapahtuman tiedoissa tunnisteet näkyvät aina.",
+      "eventTags_hidden": "Ei käytössä",
+      "eventTags_markers": "Neliöt",
+      "eventTags_names": "Nimet",
+      "emailReminders": "Lähetä muistutukset myös sähköpostitse",
+      "emailRemindersHint": "Osoitteeseen {email} ilmoitusten lisäksi."
+    },
+    "workingHours": {
+      "title": "Työaika",
+      "show": "Näytä työaika kalenterissa",
+      "showHint": "Työajan ulkopuolinen aika varjostetaan viikko- ja päivänäkymässä.",
+      "off": "Vapaapäivä",
+      "from": "{day}, alkaen",
+      "to": "{day}, asti",
+      "remove": "Poista tämä aika: {day}",
+      "add": "Lisää aika",
+      "invalid": "Jokaisen ajan on päätyttävä alkamisensa jälkeen, eivätkä saman päivän ajat saa mennä päällekkäin.",
+      "save": "Tallenna työaika"
+    },
+    "security": {
+      "title": "Suojaus"
+    },
+    "password": {
+      "title": "Salasana",
+      "current": "Nykyinen salasana",
+      "new": "Uusi salasana",
+      "submit": "Vaihda salasana",
+      "changed": "Salasana vaihdettu. Muut istuntosi on kirjattu ulos."
+    },
+    "sessions": {
+      "title": "Istunnot",
+      "current": "Tämä laite",
+      "lastUsed": "Viimeksi käytetty {time}",
+      "signOut": "Kirjaudu ulos",
+      "signOutOthers": "Kirjaudu ulos muilla laitteilla",
+      "unknown": "Tuntematon laite",
+      "sso": "kertakirjautuminen"
+    },
+    "device": {
+      "title": "Tämä laite",
+      "intro": "Nämä asetukset koskevat vain tätä selainta.",
+      "install": "Asenna sovellus",
+      "installed": "Sovellus on asennettu tälle laitteelle.",
+      "iosIntro": "Asenna sovellus iPhonessa ja iPadissa lisäämällä se Koti-valikkoon. Ilmoitukset toimivat vain siellä.",
+      "iosShare": "Napauta Safarin Jaa-painiketta.",
+      "iosAdd": "Valitse Lisää Koti-valikkoon.",
+      "installButton": "Asenna",
+      "browserMenu": "Selaimesi voi asentaa sovelluksen valikostaan, esimerkiksi kohdasta Asenna sovellus tai Lisää aloitusnäyttöön.",
+      "notifications": "Ilmoitukset",
+      "notificationsIntro": "Muistutukset näkyvät ilmoituksina kaikilla laitteilla, joilla otat ne käyttöön.",
+      "iosPush": "iPhonessa ja iPadissa ilmoitukset toimivat vasta, kun sovellus on Koti-valikossa. Lisää se alla näytetyllä tavalla, avaa se sieltä ja ota ilmoitukset käyttöön.",
+      "noPush": "Tämä selain ei tue ilmoituksia.",
+      "pushDenied": "Ilmoitukset on estetty tältä sivustolta. Salli ne selaimen sivustoasetuksista ja palaa sitten tänne.",
+      "pushOn": "Muistutukset tulevat tälle laitteelle.",
+      "pushTurnOn": "Ota ilmoitukset käyttöön",
+      "pushTurnOff": "Poista ilmoitukset käytöstä"
+    },
+    "totp": {
+      "title": "Kaksivaiheinen vahvistus",
+      "intro": "Pyytää salasanan jälkeen koodin todennussovelluksesta.",
+      "setUp": "Määritä",
+      "scan": "Skannaa tämä koodi todennussovelluksella.",
+      "qr": "QR-koodi todennussovellukselle",
+      "manual": "Tai anna tämä avain käsin:",
+      "enterCode": "Anna sovelluksen näyttämä 6-numeroinen koodi",
+      "confirm": "Ota käyttöön",
+      "saveCodes": "Tallenna nämä palautuskoodit turvalliseen paikkaan. Kullakin niistä voit kirjautua kerran, jos kadotat puhelimesi. Ne näytetään vain nyt.",
+      "on": "Käytössä",
+      "codesLeft": "{count} palautuskoodi jäljellä | {count} palautuskoodia jäljellä",
+      "codeOrRecovery": "Sovelluksen koodi tai palautuskoodi",
+      "renew": "Uudet palautuskoodit",
+      "turnOff": "Poista käytöstä"
+    },
+    "sso": {
+      "title": "Kertakirjautuminen ({provider})",
+      "isLinked": "Tilisi on yhdistetty palveluun {provider}. Voit kirjautua sen kautta.",
+      "notLinked": "Yhdistä {provider}-tilisi, niin voit kirjautua sen kautta.",
+      "unlink": "Irrota",
+      "onlyWay": "Tämä on ainoa tapasi kirjautua sisään, joten sitä ei voi irrottaa.",
+      "linked": "Yhdistetty. Voit nyt kirjautua kertakirjautumisella."
+    },
+    "tokens": {
+      "title": "API-tunnukset",
+      "intro": "Tunnusten avulla skriptit voivat lukea tai muuttaa kalentereitasi REST-rajapinnan kautta. Ne eivät pääse tiliisi, suojausasetuksiin tai ylläpitoon.",
+      "docs": "Lue API-dokumentaatio.",
+      "name": "Nimi",
+      "scope": "Käyttöoikeus",
+      "read": "Luku",
+      "write": "Luku ja kirjoitus",
+      "expiry": "Vanhenee",
+      "days": "{count} päivän päästä | {count} päivän päästä",
+      "never": "Ei koskaan",
+      "create": "Luo tunnus",
+      "once": "Kopioi tunnus nyt. Sitä ei näytetä uudelleen.",
+      "expires": "vanhenee {date}",
+      "used": "käytetty {date}",
+      "unused": "ei käytetty",
+      "revoke": "Peru",
+      "revokeTitle": "Perutaanko ”{name}”?",
+      "revokeMessage": "Tätä tunnusta käyttävät skriptit lakkaavat toimimasta heti."
+    },
+    "deleteAccount": {
+      "title": "Poista tili",
+      "intro": "Poistaa tilisi ja kaikki kalenterisi, tapahtumasi, tunnisteesi ja muistutuksesi. Muille sovelluksille antamasi syöteosoitteet lakkaavat toimimasta. Tätä ei voi kumota.",
+      "email": "Sähköpostiosoitteesi",
+      "submit": "Poista tili",
+      "confirmTitle": "Poistetaanko tilisi?",
+      "confirmMessage": "Kaikki kalenterisi, tapahtumasi, tunnisteesi ja muistutuksesi poistetaan pysyvästi.",
+      "lastAdmin": "Olet ainoa ylläpitäjä. Tee ensin joku muu ylläpitäjäksi."
+    }
+  },
+  "admin": {
+    "title": "Ylläpito",
+    "invite": {
+      "title": "Kutsu käyttäjiä",
+      "description": "Luo linkki ja välitä se eteenpäin tai anna sähköpostiosoite, niin linkki lähetetään myös sinne. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
+      "email": "Sähköpostiosoite (valinnainen)",
+      "create": "Luo kutsulinkki",
+      "copy": "Kopioi linkki",
+      "once": "Toimii kerran. Vanhenee {when}.",
+      "anyone": "Kuka tahansa linkin saanut",
+      "expires": "vanhenee {when}",
+      "revoke": "Peru kutsu",
+      "emailed": "Linkki lähetettiin myös sähköpostitse."
+    },
+    "users": {
+      "title": "Käyttäjät",
+      "admin": "Ylläpitäjä",
+      "inactive": "Poistettu käytöstä",
+      "lastSeen": "Viimeksi paikalla {when}",
+      "actions": "Toiminnot: {name}",
+      "resetLink": "Luo salasanan palautuslinkki",
+      "resetLinkFor": "Salasanan palautuslinkki käyttäjälle {name}. Välitä se eteenpäin. Se toimii kerran.",
+      "resetOnce": "Vanhenee {when}.",
+      "makeAdmin": "Tee ylläpitäjäksi",
+      "revokeAdmin": "Poista ylläpito-oikeudet",
+      "deactivate": "Poista käytöstä",
+      "reactivate": "Ota uudelleen käyttöön",
+      "delete": "Poista tili",
+      "deleteTitle": "Poistetaanko {name}?",
+      "deleteMessage": "Käyttäjän tili, kalenterit ja tapahtumat poistetaan pysyvästi.",
+      "resetTotp": "Poista kaksivaiheinen vahvistus",
+      "resetTotpTitle": "Poistetaanko kaksivaiheinen vahvistus käyttäjältä {name}?",
+      "resetTotpMessage": "Käytä tätä, jos käyttäjä on kadottanut puhelimensa ja palautuskoodinsa. Hän voi ottaa vahvistuksen uudelleen käyttöön.",
+      "twoStep": "Kaksivaiheinen"
+    },
+    "registration": {
+      "title": "Rekisteröityminen",
+      "label": "Salli kenen tahansa luoda tili",
+      "hint": "Kun tämä ei ole käytössä, käyttäjät voivat liittyä vain kutsulinkillä."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Pyydä sisäänkirjautujia ja tilin luojia todistamaan, etteivät he ole botteja. Kertakirjautumiseen tämä ei vaikuta.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Ei käytössä",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (toimii tällä palvelimella)"
+      },
+      "hints": {
+        "none": "Kuka tahansa voi yrittää kirjautua tai rekisteröityä ilman tarkistusta.",
+        "recaptcha": "Käytä v2:n ”En ole robotti” -valintaruudun avainta. Google näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "turnstile": "Cloudflare näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "hcaptcha": "hCaptcha näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "altcha": "Lyhyt laskutoimitus selaimessa, jonka tämä palvelin tarkistaa. Ei vaadi avaimia eikä kerro mitään kolmansille osapuolille."
+      },
+      "placement": "Kysy",
+      "placements": {
+        "login": "Kirjautuessa",
+        "registration": "Rekisteröityminen",
+        "both": "Molemmissa"
+      },
+      "siteKey": "Sivuston avain",
+      "secretKey": "Salainen avain",
+      "secretKeyKept": "Salainen avain on tallennettu. Jätä kenttä tyhjäksi, niin se säilyy.",
+      "test": "Ratkaise captcha varmistaaksesi, että avaimet toimivat"
+    },
+    "limits": {
+      "title": "Rajat",
+      "range": "Anna kokonaisluku väliltä {min}–{max}.",
+      "session_days": {
+        "label": "Uloskirjaus käyttämättömyyden jälkeen (päivää)",
+        "hint": "Kuinka kauan käyttäjät pysyvät kirjautuneina avaamatta sovellusta. Jokainen käynti nollaa ajan."
+      }
+    },
+    "smtp": {
+      "title": "Sähköposti",
+      "intro": "Sähköpostipalvelin muistutuksia, kutsulinkkejä ja salasanan palautuksia varten. Ilman sitä sovellus ei lähetä sähköpostia.",
+      "host": "Sähköpostipalvelin",
+      "hostHint": "Jätä tämä ja lähettäjän osoite tyhjiksi, jos haluat poistaa sähköpostin käytöstä.",
+      "security": "Suojaus",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ei mitään"
+      },
+      "port": "Portti",
+      "portHint": "Tyhjänä käytetään valitun suojauksen tavallista porttia.",
+      "username": "Käyttäjänimi",
+      "password": "Salasana",
+      "passwordKept": "Salasana on tallennettu. Jätä kenttä tyhjäksi, jos haluat säilyttää sen.",
+      "from": "Lähettäjän osoite"
+    },
+    "status": {
+      "title": "Instanssi",
+      "version": "Versio",
+      "users": "Tilit",
+      "email": "Sähköposti",
+      "oidc": "Kertakirjautuminen",
+      "passwordLogin": "Salasanakirjautuminen",
+      "yes": "Määritetty",
+      "no": "Ei määritetty",
+      "on": "Käytössä",
+      "off": "Ei käytössä",
+      "push": "Push-ilmoitukset",
+      "testMail": "Lähetä testiviesti",
+      "testMailSent": "Testiviesti on matkalla osoitteeseen {email}."
+    }
+  },
+  "theme": {
+    "label": "Teema",
+    "system": "Järjestelmä",
+    "light": "Vaalea",
+    "dark": "Tumma"
+  },
+  "views": {
+    "label": "Näkymä",
+    "month": "Kuukausi",
+    "week": "Viikko",
+    "day": "Päivä",
+    "agenda": "Aikataulu"
+  },
+  "palette": {
+    "red": "Punainen",
+    "orange": "Oranssi",
+    "amber": "Meripihka",
+    "lime": "Limetti",
+    "green": "Vihreä",
+    "teal": "Sinivihreä",
+    "cyan": "Syaani",
+    "blue": "Sininen",
+    "indigo": "Indigo",
+    "violet": "Violetti",
+    "pink": "Vaaleanpunainen",
+    "brown": "Ruskea",
+    "graphite": "Grafiitti",
+    "none": "Kalenterin väri"
+  },
+  "event": {
+    "noTitle": "(Ei otsikkoa)",
+    "newTitle": "Uusi tapahtuma",
+    "editTitle": "Muokkaa tapahtumaa",
+    "unsavedTitle": "Tallennetaanko muutokset?",
+    "unsavedMessage": "Muutit tätä tapahtumaa. Tallenna muutokset tai hylkää ne ja sulje muokkain.",
+    "discard": "Hylkää",
+    "title": "Otsikko",
+    "titlePlaceholder": "Lisää otsikko",
+    "calendar": "Kalenteri",
+    "allDay": "Koko päivä",
+    "starts": "Alkaa",
+    "ends": "Päättyy",
+    "lastDay": "Viimeinen päivä",
+    "startTime": "Alkamisaika",
+    "endTime": "Päättymisaika",
+    "endBeforeStart": "Loppu on ennen alkua.",
+    "location": "Sijainti",
+    "description": "Kuvaus",
+    "tags": "Tunnisteet",
+    "moreOptions": "Lisää vaihtoehtoja",
+    "timezone": "Aikavyöhyke",
+    "timezoneHint": "Yllä olevat ajat ovat tällä aikavyöhykkeellä. Uudet tapahtumat käyttävät profiilisi aikavyöhykettä.",
+    "color": "Väri",
+    "delete": "Poista",
+    "edit": "Muokkaa",
+    "readOnly": "Vain luku",
+    "deleted": "Tapahtuma poistettu",
+    "moved": "Tapahtuma siirretty",
+    "moveFailed": "Tapahtumaa ei voitu siirtää. {reason}"
+  },
+  "calendars": {
+    "new": "Uusi kalenteri",
+    "newTitle": "Uusi kalenteri",
+    "editTitle": "Muokkaa kalenteria",
+    "name": "Nimi",
+    "color": "Väri",
+    "actions": "Toiminnot: {name}",
+    "delete": "Poista kalenteri",
+    "deleteTitle": "Poistetaanko {name}?",
+    "deleteMessage": "Kalenteri ja kaikki sen tapahtumat poistetaan pysyvästi.",
+    "description": "Valitse kalenterille nimi ja väri.",
+    "add": "Lisää kalenteri",
+    "settings": "Asetukset",
+    "settingsTitle": "Kalenterin asetukset",
+    "defaultReminder": "Oletusmuistutus",
+    "defaultReminderHint": "Tämän kalenterin uusiin tapahtumiin lisätään aluksi tämä muistutus."
+  },
+  "tags": {
+    "empty": "Tapahtumiin lisäämäsi tunnisteet näkyvät tässä.",
+    "actions": "Toiminnot: {name}",
+    "edit": "Muokkaa",
+    "editTitle": "Muokkaa tunnistetta",
+    "name": "Nimi",
+    "color": "Väri",
+    "delete": "Poista tunniste",
+    "deleteTitle": "Poistetaanko tunniste {name}?",
+    "deleteMessage": "Se poistetaan tapahtumistaan. Tapahtumat säilyvät.",
+    "clearFilter": "Näytä kaikki tapahtumat",
+    "remove": "Poista {name}",
+    "placeholder": "Lisää tunnisteita",
+    "createHint": "Luo ”{name}” painamalla Enter",
+    "description": "Valitse tunnisteelle nimi ja väri."
+  },
+  "agenda": {
+    "empty": "Ei tulevia tapahtumia.",
+    "nothing": "Ei tapahtumia.",
+    "more": "+{count} lisää | +{count} lisää",
+    "moreHint": "Näytä {count} muu tapahtuma | Näytä {count} muuta tapahtumaa"
+  },
+  "zone": {
+    "differs": "Tämän laitteen aikavyöhyke on {device}; kalenterisi näyttää aikavyöhykkeen {profile}.",
+    "switch": "Käytä aikavyöhykettä {device}"
+  },
+  "repeat": {
+    "label": "Toisto",
+    "preset": {
+      "none": "Ei toistoa",
+      "daily": "Joka päivä",
+      "weekdays": "Joka arkipäivä (maanantaista perjantaihin)",
+      "weekly": "Joka viikko: {day}",
+      "monthlyDay": "Joka kuukausi päivänä {date}",
+      "monthlyWeekday": "Joka kuukausi: {nth}",
+      "yearly": "Joka vuosi {month}",
+      "custom": "Muokattu…"
+    },
+    "summary": {
+      "every": {
+        "day": "Joka päivä | {n} päivän välein",
+        "week": "Joka viikko | {n} viikon välein",
+        "month": "Joka kuukausi | {n} kuukauden välein",
+        "year": "Joka vuosi | {n} vuoden välein"
+      },
+      "onDays": "({days})",
+      "onMonthDay": "päivänä {days}",
+      "ordinal": {
+        "first": "ensimmäinen {day}",
+        "second": "toinen {day}",
+        "third": "kolmas {day}",
+        "fourth": "neljäs {day}",
+        "last": "viimeinen {day}"
+      },
+      "count": "kerran | {n} kertaa",
+      "until": "{date} asti",
+      "more": "lisäksi {parts}",
+      "raw": "Mukautettu sääntö: {rule}"
+    },
+    "custom": {
+      "every": "Toistoväli",
+      "unit": {
+        "DAILY": "päivä | päivää",
+        "WEEKLY": "viikko | viikkoa",
+        "MONTHLY": "kuukausi | kuukautta",
+        "YEARLY": "vuosi | vuotta"
+      },
+      "on": "Päivinä",
+      "ends": "Päättyy",
+      "never": "Ei koskaan",
+      "onDate": "Päivänä",
+      "after": "Kun on toistunut",
+      "times": "kerran | kertaa"
+    },
+    "unsupported": "Tämä sääntö on peräisin toisesta kalenterista, ja se säilytetään sellaisenaan, ellet valitse toista.",
+    "keep": "Säilytä: {summary}"
+  },
+  "scope": {
+    "editTitle": "Muuta toistuvaa tapahtumaa",
+    "deleteTitle": "Poista toistuva tapahtuma",
+    "moveTitle": "Siirrä toistuva tapahtuma",
+    "this": "Tämä tapahtuma",
+    "following": "Tämä ja seuraavat tapahtumat",
+    "all": "Kaikki tapahtumat"
+  },
+  "search": {
+    "placeholder": "Hae tapahtumia",
+    "none": "Tapahtumia ei löytynyt."
+  },
+  "subscription": {
+    "title": "Tilaus",
+    "newTitle": "Tilaa kalenteri",
+    "newDescription": "Lisää kalenteri osoitteesta, esimerkiksi juhlapyhien kalenteri. Se on vain luku -tilassa ja päivittyy itsestään.",
+    "url": "Kalenterin osoite",
+    "name": "Nimi",
+    "nameHint": "Jos jätät tämän tyhjäksi, nimenä käytetään osoitteen palvelinnimeä.",
+    "subscribe": "Tilaa",
+    "added": "Tilattu.",
+    "addedWithError": "Tilattu, mutta ensimmäinen päivitys epäonnistui: {error}",
+    "failed": "Viimeisin päivitys epäonnistui: {error}",
+    "lastRefresh": "Päivitetty viimeksi {when}",
+    "never": "Ei vielä päivitetty",
+    "refresh": "Päivitä nyt",
+    "interval": "Päivitys",
+    "minutes": "Minuutin välein | {n} minuutin välein",
+    "hours": "Tunnin välein | {n} tunnin välein",
+    "readOnly": "Tilatun kalenterin tapahtumat ovat vain luku -tilassa. Muutokset tulevat lähteestä.",
+    "hasError": "Viimeisin päivitys epäonnistui"
+  },
+  "transfer": {
+    "title": "Tuonti ja vienti",
+    "description": "Tuo tapahtumia .ics-tiedostosta tai lataa tämä kalenteri .ics-tiedostona.",
+    "export": "Vie .ics",
+    "import": "Tuo .ics",
+    "result": "Luotu {created}, päivitetty {updated}, ohitettu {skipped}."
+  },
+  "feed": {
+    "title": "Salainen osoite",
+    "description": "Lisää tämä kalenteri toiseen kalenterisovellukseen, kuten Google Kalenteriin tai puhelimeen. Siellä se on vain luku -tilassa.",
+    "on": "Luo salainen osoite",
+    "copy": "Kopioi osoite",
+    "secret": "Kuka tahansa, jolla on tämä osoite, näkee tapahtumat. Pidä se yksityisenä.",
+    "replace": "Uusi osoite",
+    "replaceTitle": "Korvataanko salainen osoite?",
+    "replaceMessage": "Nykyinen osoite lakkaa toimimasta. Sitä käyttävät sovellukset tarvitsevat uuden osoitteen.",
+    "off": "Poista käytöstä"
+  },
+  "offline": {
+    "banner": "Olet offline-tilassa. Voit lukea aiemmin ladattua sisältöä, mutta muutokset eivät ole mahdollisia ennen kuin olet taas verkossa."
+  },
+  "pwa": {
+    "updateReady": "Uusi versio on saatavilla.",
+    "reload": "Lataa uudelleen"
+  },
+  "reminders": {
+    "label": "Muistutukset",
+    "add": "Lisää muistutus",
+    "custom": "Muokattu…",
+    "remove": "Poista muistutus",
+    "atStart": "Alkaessa",
+    "before": {
+      "minutes": "{n} minuutti ennen | {n} minuuttia ennen",
+      "hours": "{n} tunti ennen | {n} tuntia ennen",
+      "days": "{n} päivä ennen | {n} päivää ennen"
+    },
+    "sameDay": "Samana päivänä klo {time}",
+    "dayBefore": "Edellisenä päivänä klo {time}",
+    "none": "Ei muistutuksia",
+    "unit": {
+      "minutes": "minuuttia",
+      "hours": "tuntia",
+      "days": "päivää"
+    },
+    "beforeWord": "ennen",
+    "onTheDay": "Samana päivänä",
+    "theDayBefore": "Edellisenä päivänä",
+    "at": "klo"
+  },
+  "oidc": {
+    "signIn": "Kirjaudu {provider}-tilillä",
+    "link": "Yhdistä {provider}-tili"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchaa ei voitu ladata.",
+    "retry": "Yritä uudelleen"
+  }
+}

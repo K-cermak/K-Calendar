@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "undo": "Ongedaan maken",
+    "save": "Opslaan",
+    "saved": "Wijzigingen opgeslagen",
+    "add": "Toevoegen",
+    "done": "Klaar",
+    "loading": "Laden…",
+    "noTimezone": "Geen tijdzone gevonden."
+  },
+  "home": {
+    "version": "Versie {version}"
+  },
+  "notFound": "Deze pagina bestaat niet.",
+  "account": {
+    "displayName": "Weergavenaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "passwordHint": "Minstens 10 tekens.",
+    "menu": "Account",
+    "signOut": "Uitloggen"
+  },
+  "login": {
+    "title": "Inloggen",
+    "submit": "Inloggen",
+    "invalid": "Het e-mailadres of wachtwoord is onjuist.",
+    "forgot": "Wachtwoord vergeten? Vraag je beheerder om een resetlink.",
+    "noAccount": "Nog geen account?",
+    "forgotLink": "Wachtwoord vergeten?",
+    "resetTitle": "Wachtwoord resetten",
+    "resetIntro": "Voer je e-mailadres in. Als het bij een account hoort, is er een link onderweg om een nieuw wachtwoord in te stellen.",
+    "resetSubmit": "Link versturen",
+    "resetSent": "Als er een account bij dit adres hoort, is de link onderweg. Hij werkt 24 uur.",
+    "codeTitle": "Verificatie in twee stappen",
+    "codeHint": "Voer de 6-cijferige code uit je authenticator-app in, of een van je herstelcodes.",
+    "code": "Code",
+    "verify": "Verifiëren",
+    "invalidCode": "De code is onjuist."
+  },
+  "setup": {
+    "title": "{name} instellen",
+    "description": "Maak het beheerdersaccount aan. Daarna kun je anderen uitnodigen.",
+    "submit": "Account maken",
+    "ssoDescription": "Log in met single sign-on. Het eerste account wordt de beheerder."
+  },
+  "invite": {
+    "title": "Je bent uitgenodigd",
+    "description": "Maak je account aan om te beginnen.",
+    "submit": "Account maken"
+  },
+  "reset": {
+    "title": "Nieuw wachtwoord instellen",
+    "description": "Voor {email}. Je wordt uitgelogd op je andere apparaten.",
+    "newPassword": "Nieuw wachtwoord",
+    "submit": "Wachtwoord instellen"
+  },
+  "register": {
+    "title": "Account maken",
+    "submit": "Account maken",
+    "haveAccount": "Heb je al een account?"
+  },
+  "errors": {
+    "account_disabled": "Dit account is gedeactiveerd.",
+    "calendar_for_series": "Verplaats de hele reeks naar een andere agenda.",
+    "cross_origin": "Het verzoek is geweigerd: de app is geopend op een ander adres dan waarvoor hij is ingesteld. Open hem op het ingestelde adres.",
+    "display_name_required": "Voer een weergavenaam in.",
+    "email_disabled": "E-mail is niet ingesteld op deze server.",
+    "smtp_incomplete": "Vul zowel de mailserver als het afzenderadres in, of geen van beide.",
+    "smtp_host_invalid": "Voer de naam van de mailserver in zonder spaties.",
+    "email_failed": "De e-mail kon niet worden verstuurd. Controleer de SMTP-instellingen.",
+    "email_taken": "Er bestaat al een account met dit e-mailadres.",
+    "file_too_large": "Het bestand is groter dan 10 MB.",
+    "insufficient_scope": "Deze token kan alleen lezen.",
+    "invalid_code": "De code is onjuist.",
+    "invalid_date": "Voer een geldige datum in.",
+    "invalid_datetime": "Voer een geldige datum en tijd in.",
+    "invalid_email": "Voer een geldig e-mailadres in.",
+    "invalid_endpoint": "Het pushadres van deze browser is niet toegestaan.",
+    "invalid_ics": "Dit is geen iCalendar-bestand (.ics).",
+    "invalid_link": "Deze link is ongeldig, verlopen of al gebruikt.",
+    "invalid_occurrence": "Deze herhaling bestaat niet.",
+    "invalid_order": "De volgorde kon niet worden opgeslagen.",
+    "invalid_range": "Deze periode is ongeldig.",
+    "invalid_reminder": "Een herinnering kan maximaal vier weken van tevoren zijn.",
+    "invalid_rrule": "Deze herhaling is ongeldig.",
+    "invalid_span": "Het einde moet na het begin liggen.",
+    "invalid_timezone": "Kies een tijdzone uit de lijst.",
+    "invalid_url": "Voer een http-, https- of webcal-adres in.",
+    "last_admin": "De instantie moet minstens één actieve beheerder houden.",
+    "last_calendar": "Houd minstens één eigen agenda over.",
+    "last_login_method": "Dit is je enige manier om in te loggen.",
+    "login_expired": "Het inloggen duurde te lang. Begin opnieuw.",
+    "name_required": "Voer een naam in.",
+    "network": "De server is niet bereikbaar. Controleer je verbinding.",
+    "no_password": "Accounts met single sign-on krijgen verificatie in twee stappen daarvandaan.",
+    "not_admin": "Alleen beheerders kunnen dit doen.",
+    "not_found": "Dit bestaat niet meer.",
+    "not_subscription": "Deze agenda is geen abonnement.",
+    "oidc_failed": "Single sign-on is mislukt. Probeer het opnieuw.",
+    "oidc_no_account": "Er is nog geen account voor je. Vraag een beheerder om er een aan te maken.",
+    "oidc_taken": "Dat single sign-on-account is al gekoppeld aan een ander account.",
+    "password_login_disabled": "Log in met single sign-on.",
+    "password_too_short": "Gebruik minstens 10 tekens.",
+    "range_too_long": "Deze periode is te lang.",
+    "read_only_calendar": "Afspraken in een geabonneerde agenda kunnen niet worden gewijzigd.",
+    "registration_closed": "Registratie is gesloten. Vraag een beheerder om een uitnodiging.",
+    "rule_for_series": "Wijzig de herhaling voor de hele reeks.",
+    "scope_required": "Kies welke afspraken je wilt wijzigen.",
+    "self_change": "Dit kun je niet bij je eigen account doen.",
+    "setup_done": "Deze instantie is al ingesteld.",
+    "setup_required": "Stel eerst de instantie in.",
+    "tag_exists": "Er bestaat al een tag met deze naam.",
+    "times_required": "Stel een begin en een einde in.",
+    "token_not_allowed": "API-tokens kunnen hiervoor niet worden gebruikt.",
+    "too_many_requests": "Te veel pogingen. Probeer het over {seconds} s opnieuw.",
+    "totp_disabled": "Verificatie in twee stappen staat uit.",
+    "totp_enabled": "Verificatie in twee stappen staat al aan.",
+    "totp_not_started": "Begin eerst met het instellen van verificatie in twee stappen.",
+    "totp_unreadable": "Verificatie in twee stappen kan op deze server niet worden gelezen. Vraag je beheerder om het voor je uit te zetten.",
+    "unauthorized": "Je sessie is verlopen. Log opnieuw in.",
+    "unknown": "Er is iets misgegaan. Probeer het opnieuw.",
+    "unsupported_rrule": "Deze herhaling wordt niet ondersteund.",
+    "validation_error": "Sommige waarden zijn ongeldig.",
+    "wrong_password": "Het huidige wachtwoord is onjuist.",
+    "wrong_email": "Het e-mailadres hoort niet bij dit account.",
+    "captcha_failed": "Voltooi de captcha-controle.",
+    "captcha_unavailable": "De captcha-dienst is niet bereikbaar. Probeer het opnieuw.",
+    "captcha_secret_invalid": "De captcha-provider accepteert deze geheime sleutel niet.",
+    "captcha_site_key_required": "Voer de sitesleutel in.",
+    "captcha_secret_key_required": "Voer de geheime sleutel in."
+  },
+  "shell": {
+    "openMenu": "Menu openen",
+    "toggleSidebar": "Zijbalk tonen of verbergen",
+    "today": "Vandaag",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "search": "Zoeken",
+    "newEvent": "Nieuwe afspraak",
+    "calendars": "Agenda's",
+    "tags": "Tags",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "drawerDescription": "Weergaven, agenda's en tags."
+  },
+  "settings": {
+    "title": "Instellingen",
+    "profile": {
+      "title": "Profiel",
+      "timezone": "Tijdzone",
+      "timezoneHint": "Je agenda wordt in deze tijdzone getoond en nieuwe afspraken gebruiken hem.",
+      "language": "Taal",
+      "languageSystem": "Zelfde als het apparaat",
+      "weekStart": "Week begint op",
+      "monday": "Maandag",
+      "sunday": "Zondag",
+      "timeFormat": "Tijdnotatie",
+      "hours24": "24-uurs",
+      "hours12": "12-uurs",
+      "defaultView": "Standaardweergave",
+      "defaultViewHint": "Automatisch is week op een groot scherm en planning op een telefoon.",
+      "auto": "Automatisch",
+      "eventTags": "Tags bij afspraken",
+      "eventTagsHint": "In de week-, dag- en planningweergave. De details van een afspraak tonen de tags altijd.",
+      "eventTags_hidden": "Uit",
+      "eventTags_markers": "Vierkantjes",
+      "eventTags_names": "Namen",
+      "emailReminders": "Herinneringen ook per e-mail versturen",
+      "emailRemindersHint": "Naar {email}, naast de meldingen."
+    },
+    "workingHours": {
+      "title": "Werktijden",
+      "show": "Werktijden in de agenda tonen",
+      "showHint": "Tijd daarbuiten wordt in de week- en dagweergave gearceerd.",
+      "off": "Vrij",
+      "from": "{day}, van",
+      "to": "{day}, tot",
+      "remove": "Deze tijd op {day} verwijderen",
+      "add": "Tijd toevoegen",
+      "invalid": "Elke tijd moet eindigen na het begin, en de tijden van één dag mogen niet overlappen.",
+      "save": "Werktijden opslaan"
+    },
+    "security": {
+      "title": "Beveiliging"
+    },
+    "password": {
+      "title": "Wachtwoord",
+      "current": "Huidig wachtwoord",
+      "new": "Nieuw wachtwoord",
+      "submit": "Wachtwoord wijzigen",
+      "changed": "Wachtwoord gewijzigd. Je bent uitgelogd uit je andere sessies."
+    },
+    "sessions": {
+      "title": "Sessies",
+      "current": "Dit apparaat",
+      "lastUsed": "Laatst gebruikt: {time}",
+      "signOut": "Uitloggen",
+      "signOutOthers": "Overal anders uitloggen",
+      "unknown": "Onbekend apparaat",
+      "sso": "single sign-on"
+    },
+    "device": {
+      "title": "Dit apparaat",
+      "intro": "Deze instellingen gelden alleen voor deze browser.",
+      "install": "De app installeren",
+      "installed": "De app is op dit apparaat geïnstalleerd.",
+      "iosIntro": "Op iPhone en iPad installeer je de app door hem op je beginscherm te zetten. Alleen daar werken meldingen.",
+      "iosShare": "Tik in Safari op de knop ‘Deel’.",
+      "iosAdd": "Kies ‘Zet op beginscherm’.",
+      "installButton": "Installeren",
+      "browserMenu": "Je browser kan de app installeren via zijn menu, bijvoorbeeld met ‘App installeren’ of ‘Toevoegen aan startscherm’.",
+      "notifications": "Meldingen",
+      "notificationsIntro": "Herinneringen verschijnen als meldingen op elk apparaat waarop je ze aanzet.",
+      "iosPush": "Op iPhone en iPad werken meldingen pas als de app op het beginscherm staat. Zet hem daar zoals hieronder beschreven, open hem vanaf daar en zet de meldingen aan.",
+      "noPush": "Deze browser ondersteunt geen meldingen.",
+      "pushDenied": "Meldingen zijn geblokkeerd voor deze site. Sta ze toe in de site-instellingen van je browser en kom dan terug.",
+      "pushOn": "Herinneringen komen binnen op dit apparaat.",
+      "pushTurnOn": "Meldingen aanzetten",
+      "pushTurnOff": "Meldingen uitzetten"
+    },
+    "totp": {
+      "title": "Verificatie in twee stappen",
+      "intro": "Vraagt na je wachtwoord om een code uit een authenticator-app.",
+      "setUp": "Instellen",
+      "scan": "Scan deze code met je authenticator-app.",
+      "qr": "QR-code voor de authenticator-app",
+      "manual": "Of voer deze sleutel handmatig in:",
+      "enterCode": "Voer de 6-cijferige code in die de app toont",
+      "confirm": "Aanzetten",
+      "saveCodes": "Bewaar deze herstelcodes op een veilige plek. Met elke code kun je één keer inloggen als je je telefoon kwijtraakt. Ze worden alleen nu getoond.",
+      "on": "Aan",
+      "codesLeft": "Nog {count} herstelcode over | Nog {count} herstelcodes over",
+      "codeOrRecovery": "Code uit de app of een herstelcode",
+      "renew": "Nieuwe herstelcodes",
+      "turnOff": "Uitzetten"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Je account is gekoppeld aan {provider}. Je kunt daarmee inloggen.",
+      "notLinked": "Koppel je {provider}-account om daarmee in te loggen.",
+      "unlink": "Ontkoppelen",
+      "onlyWay": "Dit is je enige manier om in te loggen, dus je kunt het niet ontkoppelen.",
+      "linked": "Gekoppeld. Je kunt nu inloggen met single sign-on."
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Met tokens kunnen scripts je agenda's lezen of wijzigen via de REST API. Ze hebben geen toegang tot je account, beveiligingsinstellingen of beheer.",
+      "docs": "Lees de API-documentatie.",
+      "name": "Naam",
+      "scope": "Toegang",
+      "read": "Lezen",
+      "write": "Lezen en schrijven",
+      "expiry": "Verloopt",
+      "days": "Over {count} dag | Over {count} dagen",
+      "never": "Nooit",
+      "create": "Token maken",
+      "once": "Kopieer de token nu. Hij wordt niet opnieuw getoond.",
+      "expires": "verloopt op {date}",
+      "used": "gebruikt op {date}",
+      "unused": "nooit gebruikt",
+      "revoke": "Intrekken",
+      "revokeTitle": "‘{name}’ intrekken?",
+      "revokeMessage": "Scripts die deze token gebruiken, werken meteen niet meer."
+    },
+    "deleteAccount": {
+      "title": "Account verwijderen",
+      "intro": "Verwijdert je account met al je agenda's, afspraken, tags en herinneringen. Feedadressen die je aan andere apps hebt gegeven, werken niet meer. Dit kan niet ongedaan worden gemaakt.",
+      "email": "Je e-mailadres",
+      "submit": "Account verwijderen",
+      "confirmTitle": "Je account verwijderen?",
+      "confirmMessage": "Al je agenda's, afspraken, tags en herinneringen worden definitief verwijderd.",
+      "lastAdmin": "Je bent de enige beheerder. Maak eerst iemand anders beheerder."
+    }
+  },
+  "admin": {
+    "title": "Beheer",
+    "invite": {
+      "title": "Mensen uitnodigen",
+      "description": "Maak een link en geef die door, of voer een e-mailadres in om hem daar ook naartoe te sturen. Hij werkt één keer en verloopt na 7 dagen.",
+      "email": "E-mailadres (optioneel)",
+      "create": "Uitnodigingslink maken",
+      "copy": "Link kopiëren",
+      "once": "Werkt één keer. Verloopt {when}.",
+      "anyone": "Iedereen met de link",
+      "expires": "verloopt {when}",
+      "revoke": "Uitnodiging intrekken",
+      "emailed": "De link is ook per e-mail verstuurd."
+    },
+    "users": {
+      "title": "Gebruikers",
+      "admin": "Beheerder",
+      "inactive": "Gedeactiveerd",
+      "lastSeen": "Laatst gezien {when}",
+      "actions": "Acties voor {name}",
+      "resetLink": "Link voor wachtwoordreset maken",
+      "resetLinkFor": "Link voor wachtwoordreset voor {name}. Geef hem door; hij werkt één keer.",
+      "resetOnce": "Verloopt {when}.",
+      "makeAdmin": "Beheerder maken",
+      "revokeAdmin": "Beheerdersrechten intrekken",
+      "deactivate": "Deactiveren",
+      "reactivate": "Opnieuw activeren",
+      "delete": "Account verwijderen",
+      "deleteTitle": "{name} verwijderen?",
+      "deleteMessage": "Het account, de agenda's en de afspraken van deze persoon worden definitief verwijderd.",
+      "resetTotp": "Verificatie in twee stappen uitzetten",
+      "resetTotpTitle": "Verificatie in twee stappen uitzetten voor {name}?",
+      "resetTotpMessage": "Gebruik dit als iemand zijn telefoon en herstelcodes kwijt is. Daarna kan die persoon het opnieuw instellen.",
+      "twoStep": "Twee stappen"
+    },
+    "registration": {
+      "title": "Registratie",
+      "label": "Iedereen mag een account maken",
+      "hint": "Als dit uit staat, kunnen mensen alleen via een uitnodigingslink lid worden."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Vraag mensen die inloggen of een account maken om te bewijzen dat ze geen bot zijn. Single sign-on valt hier niet onder.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Uit",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (draait op deze server)"
+      },
+      "hints": {
+        "none": "Iedereen kan zonder controle proberen in te loggen of zich te registreren.",
+        "recaptcha": "Gebruik een sleutel voor het v2-selectievakje ‘Ik ben geen robot’. Google ziet het IP-adres en de browser van iedereen die het formulier opent.",
+        "turnstile": "Cloudflare ziet het IP-adres en de browser van iedereen die het formulier opent.",
+        "hcaptcha": "hCaptcha ziet het IP-adres en de browser van iedereen die het formulier opent.",
+        "altcha": "Een korte berekening in de browser, gecontroleerd door deze server. Heeft geen sleutels nodig en deelt niets met derden."
+      },
+      "placement": "Vragen bij",
+      "placements": {
+        "login": "Inloggen",
+        "registration": "Registratie",
+        "both": "Beide"
+      },
+      "siteKey": "Sitesleutel",
+      "secretKey": "Geheime sleutel",
+      "secretKeyKept": "Er is een geheime sleutel opgeslagen. Laat dit veld leeg om die te behouden.",
+      "test": "Los de captcha op om te bevestigen dat de sleutels werken"
+    },
+    "limits": {
+      "title": "Limieten",
+      "range": "Voer een geheel getal van {min} tot {max} in.",
+      "session_days": {
+        "label": "Uitloggen na inactiviteit (dagen)",
+        "hint": "Hoelang mensen ingelogd blijven zonder de app te openen. Elk bezoek zet de teller weer op nul."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "De mailserver voor herinneringen, uitnodigingslinks en wachtwoordresets. Zonder mailserver verstuurt de app geen e-mail.",
+      "host": "Mailserver",
+      "hostHint": "Laat dit veld en het afzenderadres leeg om e-mail uit te zetten.",
+      "security": "Beveiliging",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Geen"
+      },
+      "port": "Poort",
+      "portHint": "Leeg gebruikt de gebruikelijke poort voor de gekozen beveiliging.",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "passwordKept": "Er is een wachtwoord opgeslagen. Laat dit veld leeg om het te behouden.",
+      "from": "Afzenderadres"
+    },
+    "status": {
+      "title": "Instantie",
+      "version": "Versie",
+      "users": "Accounts",
+      "email": "E-mail",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Inloggen met wachtwoord",
+      "yes": "Ingesteld",
+      "no": "Niet ingesteld",
+      "on": "Aan",
+      "off": "Uit",
+      "push": "Pushmeldingen",
+      "testMail": "Test-e-mail versturen",
+      "testMailSent": "Er is een test-e-mail onderweg naar {email}."
+    }
+  },
+  "theme": {
+    "label": "Thema",
+    "system": "Systeem",
+    "light": "Licht",
+    "dark": "Donker"
+  },
+  "views": {
+    "label": "Weergave",
+    "month": "Maand",
+    "week": "Week",
+    "day": "Dag",
+    "agenda": "Planning"
+  },
+  "palette": {
+    "red": "Rood",
+    "orange": "Oranje",
+    "amber": "Amber",
+    "lime": "Limoen",
+    "green": "Groen",
+    "teal": "Blauwgroen",
+    "cyan": "Cyaan",
+    "blue": "Blauw",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Roze",
+    "brown": "Bruin",
+    "graphite": "Grafiet",
+    "none": "Agendakleur"
+  },
+  "event": {
+    "noTitle": "(Geen titel)",
+    "newTitle": "Nieuwe afspraak",
+    "editTitle": "Afspraak bewerken",
+    "unsavedTitle": "Wijzigingen opslaan?",
+    "unsavedMessage": "Je hebt deze afspraak gewijzigd. Sla de wijzigingen op, of gooi ze weg en sluit de editor.",
+    "discard": "Weggooien",
+    "title": "Titel",
+    "titlePlaceholder": "Titel toevoegen",
+    "calendar": "Agenda",
+    "allDay": "Hele dag",
+    "starts": "Begint",
+    "ends": "Eindigt",
+    "lastDay": "Laatste dag",
+    "startTime": "Begintijd",
+    "endTime": "Eindtijd",
+    "endBeforeStart": "Het einde ligt voor het begin.",
+    "location": "Locatie",
+    "description": "Beschrijving",
+    "tags": "Tags",
+    "moreOptions": "Meer opties",
+    "timezone": "Tijdzone",
+    "timezoneHint": "De tijden hierboven zijn in deze tijdzone. Nieuwe afspraken gebruiken de tijdzone uit je profiel.",
+    "color": "Kleur",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "readOnly": "Alleen-lezen",
+    "deleted": "Afspraak verwijderd",
+    "moved": "Afspraak verplaatst",
+    "moveFailed": "De afspraak kon niet worden verplaatst. {reason}"
+  },
+  "calendars": {
+    "new": "Nieuwe agenda",
+    "newTitle": "Nieuwe agenda",
+    "editTitle": "Agenda bewerken",
+    "name": "Naam",
+    "color": "Kleur",
+    "actions": "Acties voor {name}",
+    "delete": "Agenda verwijderen",
+    "deleteTitle": "{name} verwijderen?",
+    "deleteMessage": "De agenda en al zijn afspraken worden definitief verwijderd.",
+    "description": "Kies een naam en een kleur voor de agenda.",
+    "add": "Agenda toevoegen",
+    "settings": "Instellingen",
+    "settingsTitle": "Agenda-instellingen",
+    "defaultReminder": "Standaardherinnering",
+    "defaultReminderHint": "Nieuwe afspraken in deze agenda krijgen standaard deze herinnering."
+  },
+  "tags": {
+    "empty": "Tags die je aan afspraken toevoegt, verschijnen hier.",
+    "actions": "Acties voor {name}",
+    "edit": "Bewerken",
+    "editTitle": "Tag bewerken",
+    "name": "Naam",
+    "color": "Kleur",
+    "delete": "Tag verwijderen",
+    "deleteTitle": "De tag {name} verwijderen?",
+    "deleteMessage": "Hij wordt van zijn afspraken gehaald. De afspraken blijven bestaan.",
+    "clearFilter": "Alle afspraken tonen",
+    "remove": "{name} weghalen",
+    "placeholder": "Tags toevoegen",
+    "createHint": "Druk op Enter om ‘{name}’ te maken",
+    "description": "Kies een naam en een kleur voor de tag."
+  },
+  "agenda": {
+    "empty": "Niets gepland.",
+    "nothing": "Geen afspraken.",
+    "more": "+{count} meer | +{count} meer",
+    "moreHint": "Nog {count} afspraak tonen | Nog {count} afspraken tonen"
+  },
+  "zone": {
+    "differs": "Dit apparaat staat op {device}; je agenda toont {profile}.",
+    "switch": "{device} gebruiken"
+  },
+  "repeat": {
+    "label": "Herhalen",
+    "preset": {
+      "none": "Niet herhalen",
+      "daily": "Elke dag",
+      "weekdays": "Elke werkdag (maandag t/m vrijdag)",
+      "weekly": "Elke week op {day}",
+      "monthlyDay": "Elke maand op dag {date}",
+      "monthlyWeekday": "Elke maand op {nth}",
+      "yearly": "Elk jaar op {month}",
+      "custom": "Aangepast…"
+    },
+    "summary": {
+      "every": {
+        "day": "Elke dag | Om de {n} dagen",
+        "week": "Elke week | Om de {n} weken",
+        "month": "Elke maand | Om de {n} maanden",
+        "year": "Elk jaar | Om de {n} jaar"
+      },
+      "onDays": "op {days}",
+      "onMonthDay": "op dag {days}",
+      "ordinal": {
+        "first": "de eerste {day}",
+        "second": "de tweede {day}",
+        "third": "de derde {day}",
+        "fourth": "de vierde {day}",
+        "last": "de laatste {day}"
+      },
+      "count": "één keer | {n} keer",
+      "until": "tot {date}",
+      "more": "met {parts}",
+      "raw": "Aangepaste regel: {rule}"
+    },
+    "custom": {
+      "every": "Om de",
+      "unit": {
+        "DAILY": "dag | dagen",
+        "WEEKLY": "week | weken",
+        "MONTHLY": "maand | maanden",
+        "YEARLY": "jaar | jaar"
+      },
+      "on": "Op",
+      "ends": "Eindigt",
+      "never": "Nooit",
+      "onDate": "Op",
+      "after": "Na",
+      "times": "keer | keer"
+    },
+    "unsupported": "Deze regel komt uit een andere agenda en blijft zoals hij is, tenzij je een andere kiest.",
+    "keep": "Behouden: {summary}"
+  },
+  "scope": {
+    "editTitle": "Terugkerende afspraak wijzigen",
+    "deleteTitle": "Terugkerende afspraak verwijderen",
+    "moveTitle": "Terugkerende afspraak verplaatsen",
+    "this": "Deze afspraak",
+    "following": "Deze en volgende afspraken",
+    "all": "Alle afspraken"
+  },
+  "search": {
+    "placeholder": "Afspraken zoeken",
+    "none": "Geen afspraken gevonden."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "newTitle": "Abonneren op een agenda",
+    "newDescription": "Voeg een agenda toe via een adres, zoals een agenda met feestdagen. Hij blijft alleen-lezen en ververst vanzelf.",
+    "url": "Agenda-adres",
+    "name": "Naam",
+    "nameHint": "Als dit leeg blijft, wordt de hostnaam van het adres gebruikt.",
+    "subscribe": "Abonneren",
+    "added": "Geabonneerd.",
+    "addedWithError": "Geabonneerd, maar de eerste verversing is mislukt: {error}",
+    "failed": "De laatste verversing is mislukt: {error}",
+    "lastRefresh": "Laatst ververst {when}",
+    "never": "Nog niet ververst",
+    "refresh": "Nu verversen",
+    "interval": "Verversen",
+    "minutes": "Elke minuut | Om de {n} minuten",
+    "hours": "Elk uur | Om de {n} uur",
+    "readOnly": "Afspraken in een geabonneerde agenda zijn alleen-lezen. Wijzigingen komen van de bron.",
+    "hasError": "De laatste verversing is mislukt"
+  },
+  "transfer": {
+    "title": "Importeren en exporteren",
+    "description": "Haal afspraken binnen uit een .ics-bestand, of download deze agenda als .ics-bestand.",
+    "export": ".ics exporteren",
+    "import": ".ics importeren",
+    "result": "{created} gemaakt, {updated} bijgewerkt, {skipped} overgeslagen."
+  },
+  "feed": {
+    "title": "Geheim adres",
+    "description": "Voeg deze agenda toe aan een andere agenda-app, zoals Google Agenda of je telefoon. Daar is hij alleen-lezen.",
+    "on": "Geheim adres maken",
+    "copy": "Adres kopiëren",
+    "secret": "Iedereen met dit adres kan de afspraken zien. Houd het privé.",
+    "replace": "Nieuw adres",
+    "replaceTitle": "Geheim adres vervangen?",
+    "replaceMessage": "Het huidige adres werkt dan niet meer. Apps die het gebruiken, hebben het nieuwe nodig.",
+    "off": "Uitzetten"
+  },
+  "offline": {
+    "banner": "Je bent offline. Je kunt lezen wat eerder is geladen; wijzigen kan pas weer als je online bent."
+  },
+  "pwa": {
+    "updateReady": "Er is een nieuwe versie beschikbaar.",
+    "reload": "Opnieuw laden"
+  },
+  "reminders": {
+    "label": "Herinneringen",
+    "add": "Herinnering toevoegen",
+    "custom": "Aangepast…",
+    "remove": "Herinnering verwijderen",
+    "atStart": "Bij aanvang",
+    "before": {
+      "minutes": "{n} minuut van tevoren | {n} minuten van tevoren",
+      "hours": "{n} uur van tevoren | {n} uur van tevoren",
+      "days": "{n} dag van tevoren | {n} dagen van tevoren"
+    },
+    "sameDay": "Op de dag zelf om {time}",
+    "dayBefore": "De dag ervoor om {time}",
+    "none": "Geen herinneringen",
+    "unit": {
+      "minutes": "minuten",
+      "hours": "uur",
+      "days": "dagen"
+    },
+    "beforeWord": "van tevoren",
+    "onTheDay": "Op de dag zelf",
+    "theDayBefore": "De dag ervoor",
+    "at": "om"
+  },
+  "oidc": {
+    "signIn": "Inloggen met {provider}",
+    "link": "{provider} koppelen"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "De captcha kan niet worden geladen.",
+    "retry": "Opnieuw proberen"
+  }
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/vue3/daygrid'
 import timeGridPlugin from '@fullcalendar/vue3/timegrid'
@@ -15,6 +16,7 @@ import type {
 import '@fullcalendar/vue3/skeleton.css'
 import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
+import { isRtl } from '@/i18n'
 import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
 import type { GridChange, GridSpan } from './types'
@@ -33,6 +35,7 @@ const props = defineProps<{
   workingHours: WorkingHours | null
   readOnly: boolean
 }>()
+const { t } = useI18n()
 
 const emit = defineEmits<{
   select: [span: GridSpan, anchor: HTMLElement | null]
@@ -94,6 +97,12 @@ const options = computed<CalendarOptions>(() => ({
   headerToolbar: false,
   height: '100%',
   locale: props.locale,
+  direction: isRtl(props.locale) ? 'rtl' : 'ltr',
+  // FullCalendar's own words, which it would otherwise show in English.
+  allDayText: t('event.allDay'),
+  moreLinkText: (count: number) => t('agenda.more', { count }, count),
+  moreLinkHint: (count: number) => t('agenda.moreHint', { count }, count),
+  closeHint: t('common.close'),
   firstDay: props.weekStart === 'monday' ? 1 : 0,
   now: () => (props.now ? props.now.toString() : new Date()),
   nowIndicator: true,

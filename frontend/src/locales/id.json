@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Kembali",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "undo": "Urungkan",
+    "save": "Simpan",
+    "saved": "Perubahan disimpan",
+    "add": "Tambahkan",
+    "done": "Selesai",
+    "loading": "Memuat…",
+    "noTimezone": "Tidak ada zona waktu yang cocok."
+  },
+  "home": {
+    "version": "Versi {version}"
+  },
+  "notFound": "Halaman ini tidak ada.",
+  "account": {
+    "displayName": "Nama tampilan",
+    "email": "Email",
+    "password": "Sandi",
+    "passwordHint": "Minimal 10 karakter.",
+    "menu": "Akun",
+    "signOut": "Logout"
+  },
+  "login": {
+    "title": "Login",
+    "submit": "Login",
+    "invalid": "Alamat email atau sandi salah.",
+    "forgot": "Lupa sandi? Minta link reset kepada administrator Anda.",
+    "noAccount": "Belum punya akun?",
+    "forgotLink": "Lupa sandi?",
+    "resetTitle": "Reset sandi Anda",
+    "resetIntro": "Masukkan alamat email Anda. Jika alamat tersebut terdaftar di sebuah akun, link untuk menyetel sandi baru akan segera dikirim.",
+    "resetSubmit": "Kirim link",
+    "resetSent": "Jika alamat ini memiliki akun, link sedang dikirim. Link berlaku selama 24 jam.",
+    "codeTitle": "Verifikasi 2 langkah",
+    "codeHint": "Masukkan kode 6 digit dari aplikasi autentikator, atau salah satu kode pemulihan Anda.",
+    "code": "Kode",
+    "verify": "Verifikasi",
+    "invalidCode": "Kode salah."
+  },
+  "setup": {
+    "title": "Siapkan {name}",
+    "description": "Buat akun administrator. Setelah itu, Anda dapat mengundang orang lain.",
+    "submit": "Buat akun",
+    "ssoDescription": "Login dengan single sign-on. Akun pertama akan menjadi administrator."
+  },
+  "invite": {
+    "title": "Anda diundang",
+    "description": "Buat akun Anda untuk memulai.",
+    "submit": "Buat akun"
+  },
+  "reset": {
+    "title": "Setel sandi baru",
+    "description": "Untuk {email}. Anda akan logout dari perangkat lain.",
+    "newPassword": "Sandi baru",
+    "submit": "Setel sandi"
+  },
+  "register": {
+    "title": "Buat akun",
+    "submit": "Buat akun",
+    "haveAccount": "Sudah punya akun?"
+  },
+  "errors": {
+    "account_disabled": "Akun ini telah dinonaktifkan.",
+    "calendar_for_series": "Pindahkan seluruh rangkaian ke kalender lain.",
+    "cross_origin": "Permintaan ditolak: aplikasi dibuka di alamat yang berbeda dari alamat yang dikonfigurasi. Buka aplikasi di alamat yang dikonfigurasi.",
+    "display_name_required": "Masukkan nama tampilan.",
+    "email_disabled": "Email belum disiapkan di server ini.",
+    "smtp_incomplete": "Isi server email dan alamat pengirim, atau kosongkan keduanya.",
+    "smtp_host_invalid": "Masukkan nama server email tanpa spasi.",
+    "email_failed": "Email tidak dapat dikirim. Periksa setelan SMTP.",
+    "email_taken": "Akun dengan alamat email ini sudah ada.",
+    "file_too_large": "File lebih besar dari 10 MB.",
+    "insufficient_scope": "Token ini hanya dapat membaca.",
+    "invalid_code": "Kode salah.",
+    "invalid_date": "Masukkan tanggal yang valid.",
+    "invalid_datetime": "Masukkan tanggal dan waktu yang valid.",
+    "invalid_email": "Masukkan alamat email yang valid.",
+    "invalid_endpoint": "Alamat push browser ini tidak diizinkan.",
+    "invalid_ics": "Ini bukan file iCalendar (.ics).",
+    "invalid_link": "Link ini tidak valid, sudah kedaluwarsa, atau sudah digunakan.",
+    "invalid_occurrence": "Kemunculan acara ini tidak ada.",
+    "invalid_order": "Urutan tidak dapat disimpan.",
+    "invalid_range": "Rentang tersebut tidak valid.",
+    "invalid_reminder": "Pengingat paling lama empat minggu sebelumnya.",
+    "invalid_rrule": "Pengulangan ini tidak valid.",
+    "invalid_span": "Waktu selesai harus setelah waktu mulai.",
+    "invalid_timezone": "Pilih zona waktu dari daftar.",
+    "invalid_url": "Masukkan alamat http, https, atau webcal.",
+    "last_admin": "Instans ini harus memiliki minimal satu administrator aktif.",
+    "last_calendar": "Pertahankan minimal satu kalender milik Anda sendiri.",
+    "last_login_method": "Ini satu-satunya cara Anda untuk login.",
+    "login_expired": "Proses login terlalu lama. Mulai lagi.",
+    "name_required": "Masukkan nama.",
+    "network": "Tidak dapat menghubungi server. Periksa koneksi Anda.",
+    "no_password": "Akun yang menggunakan single sign-on mendapatkan verifikasi 2 langkah dari layanan tersebut.",
+    "not_admin": "Hanya administrator yang dapat melakukan ini.",
+    "not_found": "Item ini sudah tidak ada.",
+    "not_subscription": "Kalender ini bukan langganan.",
+    "oidc_failed": "Single sign-on gagal. Coba lagi.",
+    "oidc_no_account": "Belum ada akun untuk Anda. Minta administrator untuk membuatnya.",
+    "oidc_taken": "Akun single sign-on tersebut sudah ditautkan ke akun lain.",
+    "password_login_disabled": "Login dengan single sign-on.",
+    "password_too_short": "Gunakan minimal 10 karakter.",
+    "range_too_long": "Rentang tersebut terlalu panjang.",
+    "read_only_calendar": "Acara di kalender langganan tidak dapat diubah.",
+    "registration_closed": "Pendaftaran ditutup. Minta undangan kepada administrator.",
+    "rule_for_series": "Ubah pengulangan untuk seluruh rangkaian.",
+    "scope_required": "Pilih acara yang akan diubah.",
+    "self_change": "Anda tidak dapat melakukan ini pada akun Anda sendiri.",
+    "setup_done": "Instans ini sudah disiapkan.",
+    "setup_required": "Siapkan instans terlebih dahulu.",
+    "tag_exists": "Tag dengan nama ini sudah ada.",
+    "times_required": "Tetapkan waktu mulai dan selesai.",
+    "token_not_allowed": "Token API tidak dapat digunakan untuk ini.",
+    "too_many_requests": "Terlalu banyak percobaan. Coba lagi dalam {seconds} detik.",
+    "totp_disabled": "Verifikasi 2 langkah nonaktif.",
+    "totp_enabled": "Verifikasi 2 langkah sudah aktif.",
+    "totp_not_started": "Mulai siapkan verifikasi 2 langkah terlebih dahulu.",
+    "totp_unreadable": "Verifikasi 2 langkah tidak dapat dibaca di server ini. Minta administrator untuk menonaktifkannya bagi Anda.",
+    "unauthorized": "Sesi Anda telah berakhir. Login lagi.",
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "unsupported_rrule": "Pengulangan ini tidak didukung.",
+    "validation_error": "Beberapa nilai tidak valid.",
+    "wrong_password": "Sandi saat ini salah.",
+    "wrong_email": "Alamat email tidak cocok dengan akun ini.",
+    "captcha_failed": "Selesaikan pemeriksaan captcha.",
+    "captcha_unavailable": "Layanan captcha tidak dapat dihubungi. Coba lagi.",
+    "captcha_secret_invalid": "Penyedia captcha tidak menerima kunci rahasia ini.",
+    "captcha_site_key_required": "Masukkan kunci situs.",
+    "captcha_secret_key_required": "Masukkan kunci rahasia."
+  },
+  "shell": {
+    "openMenu": "Buka menu",
+    "toggleSidebar": "Tampilkan atau sembunyikan sidebar",
+    "today": "Hari ini",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "search": "Telusuri",
+    "newEvent": "Acara baru",
+    "calendars": "Kalender",
+    "tags": "Tag",
+    "previousMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "drawerDescription": "Tampilan, kalender, dan tag."
+  },
+  "settings": {
+    "title": "Setelan",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Zona waktu",
+      "timezoneHint": "Kalender Anda ditampilkan dalam zona ini, dan acara baru menggunakannya.",
+      "language": "Bahasa",
+      "languageSystem": "Sama dengan perangkat",
+      "weekStart": "Minggu dimulai pada",
+      "monday": "Senin",
+      "sunday": "Minggu",
+      "timeFormat": "Format waktu",
+      "hours24": "24 jam",
+      "hours12": "12 jam",
+      "defaultView": "Tampilan default",
+      "defaultViewHint": "Otomatis berarti tampilan minggu di layar besar dan agenda di ponsel.",
+      "auto": "Otomatis",
+      "eventTags": "Tag pada acara",
+      "eventTagsHint": "Di tampilan minggu, hari, dan agenda. Detail acara selalu mencantumkan tag.",
+      "eventTags_hidden": "Nonaktif",
+      "eventTags_markers": "Kotak",
+      "eventTags_names": "Nama",
+      "emailReminders": "Kirim pengingat juga lewat email",
+      "emailRemindersHint": "Ke {email}, selain notifikasi."
+    },
+    "workingHours": {
+      "title": "Jam kerja",
+      "show": "Tampilkan jam kerja di kalender",
+      "showHint": "Waktu di luar jam kerja diarsir di tampilan minggu dan hari.",
+      "off": "Tidak bekerja",
+      "from": "{day}, dari",
+      "to": "{day}, sampai",
+      "remove": "Hapus waktu ini pada hari {day}",
+      "add": "Tambahkan waktu",
+      "invalid": "Setiap waktu harus berakhir setelah dimulai, dan waktu-waktu dalam satu hari tidak boleh tumpang tindih.",
+      "save": "Simpan jam kerja"
+    },
+    "security": {
+      "title": "Keamanan"
+    },
+    "password": {
+      "title": "Sandi",
+      "current": "Sandi saat ini",
+      "new": "Sandi baru",
+      "submit": "Ubah sandi",
+      "changed": "Sandi diubah. Anda telah logout dari sesi lainnya."
+    },
+    "sessions": {
+      "title": "Sesi",
+      "current": "Perangkat ini",
+      "lastUsed": "Terakhir digunakan {time}",
+      "signOut": "Logout",
+      "signOutOthers": "Logout dari semua perangkat lain",
+      "unknown": "Perangkat tidak dikenal",
+      "sso": "single sign-on"
+    },
+    "device": {
+      "title": "Perangkat ini",
+      "intro": "Setelan ini hanya berlaku untuk browser ini.",
+      "install": "Instal aplikasi",
+      "installed": "Aplikasi sudah terinstal di perangkat ini.",
+      "iosIntro": "Di iPhone dan iPad, tambahkan aplikasi ke Layar Utama untuk menginstalnya. Notifikasi hanya berfungsi di sana.",
+      "iosShare": "Ketuk tombol Bagikan di Safari.",
+      "iosAdd": "Pilih “Tambah ke Layar Utama”.",
+      "installButton": "Instal",
+      "browserMenu": "Browser Anda dapat menginstal aplikasi dari menunya, misalnya “Instal aplikasi” atau “Tambah ke Layar Utama”.",
+      "notifications": "Notifikasi",
+      "notificationsIntro": "Pengingat muncul sebagai notifikasi di setiap perangkat tempat Anda mengaktifkannya.",
+      "iosPush": "Di iPhone dan iPad, notifikasi hanya berfungsi jika aplikasi sudah ada di Layar Utama. Tambahkan seperti yang ditunjukkan di bawah, buka dari sana, lalu aktifkan notifikasi.",
+      "noPush": "Browser ini tidak mendukung notifikasi.",
+      "pushDenied": "Notifikasi diblokir untuk situs ini. Izinkan di setelan situs browser, lalu kembali ke sini.",
+      "pushOn": "Pengingat dikirim ke perangkat ini.",
+      "pushTurnOn": "Aktifkan notifikasi",
+      "pushTurnOff": "Nonaktifkan notifikasi"
+    },
+    "totp": {
+      "title": "Verifikasi 2 langkah",
+      "intro": "Meminta kode dari aplikasi autentikator setelah Anda memasukkan sandi.",
+      "setUp": "Siapkan",
+      "scan": "Pindai kode ini dengan aplikasi autentikator Anda.",
+      "qr": "Kode QR untuk aplikasi autentikator",
+      "manual": "Atau masukkan kunci ini secara manual:",
+      "enterCode": "Masukkan kode 6 digit yang ditampilkan",
+      "confirm": "Aktifkan",
+      "saveCodes": "Simpan kode pemulihan ini di tempat yang aman. Jika Anda kehilangan ponsel, setiap kode dapat digunakan sekali untuk login. Kode ini hanya ditampilkan sekarang.",
+      "on": "Aktif",
+      "codesLeft": "Tersisa {count} kode pemulihan",
+      "codeOrRecovery": "Kode dari aplikasi, atau kode pemulihan",
+      "renew": "Kode pemulihan baru",
+      "turnOff": "Nonaktifkan"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Akun Anda ditautkan ke {provider}. Anda dapat login dengannya.",
+      "notLinked": "Tautkan akun {provider} Anda untuk login dengannya.",
+      "unlink": "Putuskan tautan",
+      "onlyWay": "Ini satu-satunya cara Anda untuk login, sehingga tautannya tidak dapat diputuskan.",
+      "linked": "Tertaut. Sekarang Anda dapat login dengan single sign-on."
+    },
+    "tokens": {
+      "title": "Token API",
+      "intro": "Token memungkinkan skrip membaca atau mengubah kalender Anda melalui REST API. Token tidak dapat mengakses akun, setelan keamanan, atau administrasi Anda.",
+      "docs": "Baca dokumentasi API.",
+      "name": "Nama",
+      "scope": "Akses",
+      "read": "Hanya baca",
+      "write": "Baca dan tulis",
+      "expiry": "Masa berlaku",
+      "days": "Dalam {count} hari",
+      "never": "Tidak pernah",
+      "create": "Buat token",
+      "once": "Salin token sekarang. Token tidak akan ditampilkan lagi.",
+      "expires": "kedaluwarsa {date}",
+      "used": "digunakan {date}",
+      "unused": "belum pernah digunakan",
+      "revoke": "Cabut",
+      "revokeTitle": "Cabut “{name}”?",
+      "revokeMessage": "Skrip yang menggunakan token ini akan langsung berhenti berfungsi."
+    },
+    "deleteAccount": {
+      "title": "Hapus akun",
+      "intro": "Menghapus akun Anda beserta semua kalender, acara, tag, dan pengingat. Alamat feed yang Anda berikan ke aplikasi lain akan berhenti berfungsi. Tindakan ini tidak dapat diurungkan.",
+      "email": "Alamat email Anda",
+      "submit": "Hapus akun",
+      "confirmTitle": "Hapus akun Anda?",
+      "confirmMessage": "Semua kalender, acara, tag, dan pengingat Anda akan dihapus selamanya.",
+      "lastAdmin": "Anda satu-satunya administrator. Jadikan orang lain administrator terlebih dahulu."
+    }
+  },
+  "admin": {
+    "title": "Administrasi",
+    "invite": {
+      "title": "Undang orang",
+      "description": "Buat link lalu bagikan, atau masukkan alamat email agar link juga dikirim ke sana. Link hanya berlaku sekali dan kedaluwarsa setelah 7 hari.",
+      "email": "Alamat email (opsional)",
+      "create": "Buat link undangan",
+      "copy": "Salin link",
+      "once": "Hanya berlaku sekali. Kedaluwarsa {when}.",
+      "anyone": "Siapa saja yang memiliki link",
+      "expires": "kedaluwarsa {when}",
+      "revoke": "Cabut undangan",
+      "emailed": "Link juga dikirim lewat email."
+    },
+    "users": {
+      "title": "Pengguna",
+      "admin": "Admin",
+      "inactive": "Dinonaktifkan",
+      "lastSeen": "Terakhir aktif {when}",
+      "actions": "Tindakan untuk {name}",
+      "resetLink": "Buat link reset sandi",
+      "resetLinkFor": "Link reset sandi untuk {name}. Bagikan kepadanya; link hanya berlaku sekali.",
+      "resetOnce": "Kedaluwarsa {when}.",
+      "makeAdmin": "Jadikan admin",
+      "revokeAdmin": "Cabut hak admin",
+      "deactivate": "Nonaktifkan",
+      "reactivate": "Aktifkan kembali",
+      "delete": "Hapus akun",
+      "deleteTitle": "Hapus {name}?",
+      "deleteMessage": "Akun, kalender, dan acara pengguna ini akan dihapus selamanya.",
+      "resetTotp": "Nonaktifkan verifikasi 2 langkah",
+      "resetTotpTitle": "Nonaktifkan verifikasi 2 langkah untuk {name}?",
+      "resetTotpMessage": "Gunakan ini jika pengguna kehilangan ponsel sekaligus kode pemulihannya. Mereka dapat menyiapkannya lagi.",
+      "twoStep": "2 langkah"
+    },
+    "registration": {
+      "title": "Pendaftaran",
+      "label": "Izinkan siapa saja membuat akun",
+      "hint": "Jika dinonaktifkan, orang hanya dapat bergabung melalui link undangan."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Minta orang yang login atau membuat akun untuk membuktikan bahwa mereka bukan bot. Single sign-on tidak terpengaruh.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Nonaktif",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (berjalan di server ini)"
+      },
+      "hints": {
+        "none": "Siapa saja dapat mencoba login atau mendaftar tanpa pemeriksaan.",
+        "recaptcha": "Gunakan kunci untuk kotak centang v2 “Saya bukan robot”. Google dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "turnstile": "Cloudflare dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "hcaptcha": "hCaptcha dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "altcha": "Perhitungan singkat di browser yang diperiksa oleh server ini. Tidak memerlukan kunci dan tidak memberi tahu pihak ketiga mana pun."
+      },
+      "placement": "Terapkan pada",
+      "placements": {
+        "login": "Login",
+        "registration": "Pendaftaran",
+        "both": "Keduanya"
+      },
+      "siteKey": "Kunci situs",
+      "secretKey": "Kunci rahasia",
+      "secretKeyKept": "Kunci rahasia sudah disimpan. Biarkan kosong untuk mempertahankannya.",
+      "test": "Selesaikan captcha untuk memastikan kunci berfungsi"
+    },
+    "limits": {
+      "title": "Batas",
+      "range": "Masukkan bilangan bulat dari {min} hingga {max}.",
+      "session_days": {
+        "label": "Logout otomatis setelah tidak aktif (hari)",
+        "hint": "Berapa lama orang tetap login tanpa membuka aplikasi. Hitungan dimulai ulang setiap kali aplikasi dibuka."
+      }
+    },
+    "smtp": {
+      "title": "Email",
+      "intro": "Server email untuk pengingat, link undangan, dan reset sandi. Tanpa server email, aplikasi tidak mengirim email apa pun.",
+      "host": "Server email",
+      "hostHint": "Kosongkan kolom ini dan alamat pengirim untuk menonaktifkan email.",
+      "security": "Keamanan",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Tidak ada"
+      },
+      "port": "Port",
+      "portHint": "Jika kosong, port yang biasa untuk keamanan tersebut akan digunakan.",
+      "username": "Nama pengguna",
+      "password": "Sandi",
+      "passwordKept": "Sandi sudah disimpan. Biarkan kosong untuk mempertahankannya.",
+      "from": "Alamat pengirim"
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Versi",
+      "users": "Akun",
+      "email": "Email",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Login dengan sandi",
+      "yes": "Dikonfigurasi",
+      "no": "Belum dikonfigurasi",
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "push": "Notifikasi push",
+      "testMail": "Kirim email uji",
+      "testMailSent": "Email uji sedang dikirim ke {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Ikuti sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "views": {
+    "label": "Tampilan",
+    "month": "Bulan",
+    "week": "Minggu",
+    "day": "Hari",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Merah",
+    "orange": "Oranye",
+    "amber": "Kuning tua",
+    "lime": "Hijau limau",
+    "green": "Hijau",
+    "teal": "Hijau kebiruan",
+    "cyan": "Sian",
+    "blue": "Biru",
+    "indigo": "Nila",
+    "violet": "Ungu",
+    "pink": "Merah muda",
+    "brown": "Cokelat",
+    "graphite": "Grafit",
+    "none": "Warna kalender"
+  },
+  "event": {
+    "noTitle": "(Tanpa judul)",
+    "newTitle": "Acara baru",
+    "editTitle": "Edit acara",
+    "unsavedTitle": "Simpan perubahan?",
+    "unsavedMessage": "Anda mengubah acara ini. Simpan perubahan, atau buang perubahan dan tutup editor.",
+    "discard": "Buang",
+    "title": "Judul",
+    "titlePlaceholder": "Tambahkan judul",
+    "calendar": "Kalender",
+    "allDay": "Sepanjang hari",
+    "starts": "Mulai",
+    "ends": "Selesai",
+    "lastDay": "Hari terakhir",
+    "startTime": "Waktu mulai",
+    "endTime": "Waktu selesai",
+    "endBeforeStart": "Waktu selesai sebelum waktu mulai.",
+    "location": "Lokasi",
+    "description": "Deskripsi",
+    "tags": "Tag",
+    "moreOptions": "Opsi lainnya",
+    "timezone": "Zona waktu",
+    "timezoneHint": "Waktu di atas menggunakan zona ini. Acara baru menggunakan zona dari profil Anda.",
+    "color": "Warna",
+    "delete": "Hapus",
+    "edit": "Edit",
+    "readOnly": "Hanya baca",
+    "deleted": "Acara dihapus",
+    "moved": "Acara dipindahkan",
+    "moveFailed": "Acara tidak dapat dipindahkan. {reason}"
+  },
+  "calendars": {
+    "new": "Kalender baru",
+    "newTitle": "Kalender baru",
+    "editTitle": "Edit kalender",
+    "name": "Nama",
+    "color": "Warna",
+    "actions": "Tindakan untuk {name}",
+    "delete": "Hapus kalender",
+    "deleteTitle": "Hapus {name}?",
+    "deleteMessage": "Kalender dan semua acaranya akan dihapus selamanya.",
+    "description": "Pilih nama dan warna untuk kalender.",
+    "add": "Tambahkan kalender",
+    "settings": "Setelan",
+    "settingsTitle": "Setelan kalender",
+    "defaultReminder": "Pengingat default",
+    "defaultReminderHint": "Acara baru di kalender ini dimulai dengan pengingat ini."
+  },
+  "tags": {
+    "empty": "Tag yang Anda tambahkan ke acara akan muncul di sini.",
+    "actions": "Tindakan untuk {name}",
+    "edit": "Edit",
+    "editTitle": "Edit tag",
+    "name": "Nama",
+    "color": "Warna",
+    "delete": "Hapus tag",
+    "deleteTitle": "Hapus tag {name}?",
+    "deleteMessage": "Tag ini akan dilepas dari acaranya. Acaranya tetap ada.",
+    "clearFilter": "Tampilkan semua acara",
+    "remove": "Lepas {name}",
+    "placeholder": "Tambahkan tag",
+    "createHint": "Tekan Enter untuk membuat “{name}”",
+    "description": "Pilih nama dan warna untuk tag."
+  },
+  "agenda": {
+    "empty": "Tidak ada acara mendatang.",
+    "nothing": "Tidak ada acara.",
+    "more": "+{count} lainnya",
+    "moreHint": "Tampilkan {count} acara lainnya"
+  },
+  "zone": {
+    "differs": "Perangkat ini berada di {device}; kalender Anda menampilkan {profile}.",
+    "switch": "Gunakan {device}"
+  },
+  "repeat": {
+    "label": "Ulangi",
+    "preset": {
+      "none": "Tidak berulang",
+      "daily": "Setiap hari",
+      "weekdays": "Setiap hari kerja (Senin sampai Jumat)",
+      "weekly": "Setiap minggu pada hari {day}",
+      "monthlyDay": "Setiap bulan pada tanggal {date}",
+      "monthlyWeekday": "Setiap bulan pada {nth}",
+      "yearly": "Setiap tahun pada {month}",
+      "custom": "Kustom…"
+    },
+    "summary": {
+      "every": {
+        "day": "Setiap {n} hari",
+        "week": "Setiap {n} minggu",
+        "month": "Setiap {n} bulan",
+        "year": "Setiap {n} tahun"
+      },
+      "onDays": "pada {days}",
+      "onMonthDay": "pada tanggal {days}",
+      "ordinal": {
+        "first": "{day} pertama",
+        "second": "{day} kedua",
+        "third": "{day} ketiga",
+        "fourth": "{day} keempat",
+        "last": "{day} terakhir"
+      },
+      "count": "{n} kali",
+      "until": "hingga {date}",
+      "more": "dengan {parts}",
+      "raw": "Aturan kustom: {rule}"
+    },
+    "custom": {
+      "every": "Setiap",
+      "unit": {
+        "DAILY": "hari",
+        "WEEKLY": "minggu",
+        "MONTHLY": "bulan",
+        "YEARLY": "tahun"
+      },
+      "on": "Pada",
+      "ends": "Berakhir",
+      "never": "Tidak pernah",
+      "onDate": "Pada tanggal",
+      "after": "Setelah",
+      "times": "kali"
+    },
+    "unsupported": "Aturan ini berasal dari kalender lain dan dipertahankan apa adanya kecuali Anda memilih aturan lain.",
+    "keep": "Pertahankan: {summary}"
+  },
+  "scope": {
+    "editTitle": "Ubah acara berulang",
+    "deleteTitle": "Hapus acara berulang",
+    "moveTitle": "Pindahkan acara berulang",
+    "this": "Acara ini",
+    "following": "Acara ini dan berikutnya",
+    "all": "Semua acara"
+  },
+  "search": {
+    "placeholder": "Telusuri acara",
+    "none": "Tidak ada acara yang ditemukan."
+  },
+  "subscription": {
+    "title": "Langganan",
+    "newTitle": "Berlangganan kalender",
+    "newDescription": "Tambahkan kalender dari sebuah alamat, misalnya kalender hari libur nasional. Kalender ini hanya baca dan diperbarui sendiri.",
+    "url": "Alamat kalender",
+    "name": "Nama",
+    "nameHint": "Jika dikosongkan, nama host dari alamat tersebut akan digunakan.",
+    "subscribe": "Berlangganan",
+    "added": "Berlangganan berhasil.",
+    "addedWithError": "Berlangganan berhasil, tetapi pembaruan pertama gagal: {error}",
+    "failed": "Pembaruan terakhir gagal: {error}",
+    "lastRefresh": "Terakhir diperbarui {when}",
+    "never": "Belum diperbarui",
+    "refresh": "Perbarui sekarang",
+    "interval": "Perbarui",
+    "minutes": "Setiap {n} menit",
+    "hours": "Setiap {n} jam",
+    "readOnly": "Acara di kalender langganan hanya baca. Perubahan berasal dari sumbernya.",
+    "hasError": "Pembaruan terakhir gagal"
+  },
+  "transfer": {
+    "title": "Impor dan ekspor",
+    "description": "Masukkan acara dari file .ics, atau download kalender ini sebagai file .ics.",
+    "export": "Ekspor .ics",
+    "import": "Impor .ics",
+    "result": "Dibuat {created}, diperbarui {updated}, dilewati {skipped}."
+  },
+  "feed": {
+    "title": "Alamat rahasia",
+    "description": "Tambahkan kalender ini ke aplikasi kalender lain, misalnya Google Calendar atau ponsel. Di sana kalender ini hanya baca.",
+    "on": "Buat alamat rahasia",
+    "copy": "Salin alamat",
+    "secret": "Siapa saja yang memiliki alamat ini dapat melihat acaranya. Jaga kerahasiaannya.",
+    "replace": "Alamat baru",
+    "replaceTitle": "Ganti alamat rahasia?",
+    "replaceMessage": "Alamat saat ini akan berhenti berfungsi. Aplikasi yang menggunakannya memerlukan alamat baru.",
+    "off": "Nonaktifkan"
+  },
+  "offline": {
+    "banner": "Anda sedang offline. Anda dapat membaca yang sudah dimuat sebelumnya; perubahan tidak dapat dilakukan sampai Anda kembali online."
+  },
+  "pwa": {
+    "updateReady": "Versi baru tersedia.",
+    "reload": "Muat ulang"
+  },
+  "reminders": {
+    "label": "Pengingat",
+    "add": "Tambahkan pengingat",
+    "custom": "Kustom…",
+    "remove": "Hapus pengingat",
+    "atStart": "Saat dimulai",
+    "before": {
+      "minutes": "{n} menit sebelumnya",
+      "hours": "{n} jam sebelumnya",
+      "days": "{n} hari sebelumnya"
+    },
+    "sameDay": "Pada hari itu pukul {time}",
+    "dayBefore": "Sehari sebelumnya pukul {time}",
+    "none": "Tanpa pengingat",
+    "unit": {
+      "minutes": "menit",
+      "hours": "jam",
+      "days": "hari"
+    },
+    "beforeWord": "sebelumnya",
+    "onTheDay": "Pada hari itu",
+    "theDayBefore": "Sehari sebelumnya",
+    "at": "pukul"
+  },
+  "oidc": {
+    "signIn": "Login dengan {provider}",
+    "link": "Tautkan {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha tidak dapat dimuat.",
+    "retry": "Coba lagi"
+  }
+}

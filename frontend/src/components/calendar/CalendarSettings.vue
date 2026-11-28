@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/vue-query'
 import { Check, Copy, Download, RefreshCw, Upload } from '@lucide/vue'
 import { calendarApi, calendarsQuery } from '@/api/calendar'
 import type { ImportResult, PaletteColor } from '@/api/client'
-import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
@@ -24,8 +23,7 @@ import UiSheet from '@/components/ui/UiSheet.vue'
 const props = defineProps<{ calendarId: number | null }>()
 const open = defineModel<boolean>('open', { required: true })
 
-const { t } = useI18n()
-const me = useMe()
+const { t, locale } = useI18n()
 const confirm = useConfirmStore()
 const calendars = useQuery(calendarsQuery)
 const calendar = computed(
@@ -133,7 +131,7 @@ async function importFile(event: Event): Promise<void> {
 }
 
 function when(iso: string): string {
-  return relativeTime(iso, me.value?.locale ?? 'en')
+  return relativeTime(iso, locale.value)
 }
 </script>
 

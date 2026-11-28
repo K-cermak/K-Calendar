@@ -74,7 +74,7 @@ async function sendTestMail(): Promise<void> {
 const userAction = useSubmit()
 
 function when(iso: string): string {
-  return relativeTime(iso, me.value?.locale ?? 'en')
+  return relativeTime(iso, i18n.locale.value)
 }
 
 async function createInvite(): Promise<void> {

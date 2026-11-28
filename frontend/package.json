@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@intlify/message-compiler": "11.4.24",
     "@intlify/unplugin-vue-i18n": "^11.2.8",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",

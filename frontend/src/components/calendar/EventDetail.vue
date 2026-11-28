@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { Lock, MapPin, Pencil, Trash2, X } from '@lucide/vue'
@@ -17,12 +18,13 @@ const props = defineProps<{
 const emit = defineEmits<{ edit: []; delete: []; close: [] }>()
 
 const me = useMe()
+const { locale } = useI18n()
 const calendars = useQuery(calendarsQuery)
 const calendar = computed(() =>
   calendars.data.value?.find((c) => c.id === props.occurrence.calendar_id),
 )
 const when = computed(() =>
-  me.value ? describeSpan(props.occurrence, me.value.locale, me.value.time_format) : '',
+  me.value ? describeSpan(props.occurrence, locale.value, me.value.time_format) : '',
 )
 const parts = computed(() => (props.description ? linkify(props.description) : []))
 const editable = computed(() => !props.occurrence.read_only && !props.readOnly)

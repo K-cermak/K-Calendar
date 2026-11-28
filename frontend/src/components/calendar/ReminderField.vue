@@ -27,7 +27,7 @@ const words = computed<ReminderWords>(() => ({
   time: (value) =>
     formatTime(
       parseDateTime(`2000-01-01T${value}`),
-      me.value?.locale ?? 'en',
+      i18n.locale.value,
       me.value?.time_format ?? '24',
     ),
 }))

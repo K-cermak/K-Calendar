@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Vissza",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "undo": "Visszavonás",
+    "save": "Mentés",
+    "saved": "Módosítások mentve",
+    "add": "Hozzáadás",
+    "done": "Kész",
+    "loading": "Betöltés…",
+    "noTimezone": "Nincs egyező időzóna."
+  },
+  "home": {
+    "version": "Verzió: {version}"
+  },
+  "notFound": "Ez az oldal nem létezik.",
+  "account": {
+    "displayName": "Megjelenített név",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "passwordHint": "Legalább 10 karakter.",
+    "menu": "Fiók",
+    "signOut": "Kijelentkezés"
+  },
+  "login": {
+    "title": "Bejelentkezés",
+    "submit": "Bejelentkezés",
+    "invalid": "Az e-mail-cím vagy a jelszó nem megfelelő.",
+    "forgot": "Elfelejtetted a jelszavad? Kérj visszaállítási linket a rendszergazdától.",
+    "noAccount": "Még nincs fiókod?",
+    "forgotLink": "Elfelejtetted a jelszavad?",
+    "resetTitle": "Jelszó visszaállítása",
+    "resetIntro": "Add meg az e-mail-címedet. Ha tartozik hozzá fiók, elküldjük a linket, amellyel új jelszót állíthatsz be.",
+    "resetSubmit": "Link küldése",
+    "resetSent": "Ha a címhez tartozik fiók, a linket elküldtük. 24 óráig érvényes.",
+    "codeTitle": "Kétlépcsős azonosítás",
+    "codeHint": "Add meg a hitelesítő alkalmazásod 6 jegyű kódját vagy valamelyik helyreállítási kódodat.",
+    "code": "Kód",
+    "verify": "Ellenőrzés",
+    "invalidCode": "A kód nem megfelelő."
+  },
+  "setup": {
+    "title": "{name} beállítása",
+    "description": "Hozd létre a rendszergazdai fiókot. Utána másokat is meghívhatsz.",
+    "submit": "Fiók létrehozása",
+    "ssoDescription": "Jelentkezz be egyszeri bejelentkezéssel. Az első fiók lesz a rendszergazda."
+  },
+  "invite": {
+    "title": "Meghívást kaptál",
+    "description": "A kezdéshez hozd létre a fiókodat.",
+    "submit": "Fiók létrehozása"
+  },
+  "reset": {
+    "title": "Új jelszó beállítása",
+    "description": "Fiók: {email}. A többi eszközödön kijelentkeztetünk.",
+    "newPassword": "Új jelszó",
+    "submit": "Jelszó beállítása"
+  },
+  "register": {
+    "title": "Fiók létrehozása",
+    "submit": "Fiók létrehozása",
+    "haveAccount": "Már van fiókod?"
+  },
+  "errors": {
+    "account_disabled": "Ezt a fiókot inaktiválták.",
+    "calendar_for_series": "A teljes sorozatot helyezd át másik naptárba.",
+    "cross_origin": "A kérés elutasítva: az alkalmazás más címen van megnyitva, mint amelyre be van állítva. Nyisd meg a beállított címen.",
+    "display_name_required": "Add meg a megjelenített nevet.",
+    "email_disabled": "Ezen a szerveren nincs beállítva e-mail.",
+    "smtp_incomplete": "Add meg a levelezőszervert és a feladó címét is, vagy egyiket se.",
+    "smtp_host_invalid": "A levelezőszerver nevét szóközök nélkül add meg.",
+    "email_failed": "Az e-mailt nem sikerült elküldeni. Ellenőrizd az SMTP-beállításokat.",
+    "email_taken": "Ezzel az e-mail-címmel már létezik fiók.",
+    "file_too_large": "A fájl nagyobb 10 MB-nál.",
+    "insufficient_scope": "Ez a token csak olvasásra jogosít.",
+    "invalid_code": "A kód nem megfelelő.",
+    "invalid_date": "Érvényes dátumot adj meg.",
+    "invalid_datetime": "Érvényes dátumot és időpontot adj meg.",
+    "invalid_email": "Érvényes e-mail-címet adj meg.",
+    "invalid_endpoint": "Ennek a böngészőnek a push-címe nem engedélyezett.",
+    "invalid_ics": "Ez nem iCalendar- (.ics) fájl.",
+    "invalid_link": "Ez a link érvénytelen, lejárt vagy már felhasználták.",
+    "invalid_occurrence": "Ez az előfordulás nem létezik.",
+    "invalid_order": "A sorrendet nem sikerült menteni.",
+    "invalid_range": "Ez az időszak nem érvényes.",
+    "invalid_reminder": "Az emlékeztető legfeljebb négy héttel korábbi lehet.",
+    "invalid_rrule": "Ez az ismétlődés nem érvényes.",
+    "invalid_span": "A befejezésnek a kezdés után kell lennie.",
+    "invalid_timezone": "Válassz időzónát a listából.",
+    "invalid_url": "Http-, https- vagy webcal-címet adj meg.",
+    "last_admin": "A példánynak legalább egy aktív rendszergazdával kell rendelkeznie.",
+    "last_calendar": "Legalább egy saját naptárnak meg kell maradnia.",
+    "last_login_method": "Ez az egyetlen bejelentkezési módod.",
+    "login_expired": "A bejelentkezés túl sokáig tartott. Kezdd újra.",
+    "name_required": "Adj meg egy nevet.",
+    "network": "Nem sikerült elérni a szervert. Ellenőrizd a kapcsolatot.",
+    "no_password": "Az egyszeri bejelentkezést használó fiókok a kétlépcsős azonosítást is onnan kapják.",
+    "not_admin": "Ezt csak rendszergazda teheti meg.",
+    "not_found": "Ez már nem létezik.",
+    "not_subscription": "Ez a naptár nem feliratkozás.",
+    "oidc_failed": "Az egyszeri bejelentkezés nem sikerült. Próbáld újra.",
+    "oidc_no_account": "Még nincs fiókod. Kérd meg egy rendszergazdát, hogy hozzon létre egyet.",
+    "oidc_taken": "Ez az egyszeri bejelentkezési fiók már egy másik fiókhoz van kapcsolva.",
+    "password_login_disabled": "Jelentkezz be egyszeri bejelentkezéssel.",
+    "password_too_short": "Legalább 10 karaktert használj.",
+    "range_too_long": "Ez az időszak túl hosszú.",
+    "read_only_calendar": "A feliratkozott naptárak eseményei nem módosíthatók.",
+    "registration_closed": "A regisztráció le van zárva. Kérj meghívót egy rendszergazdától.",
+    "rule_for_series": "Az ismétlődést a teljes sorozatra módosítsd.",
+    "scope_required": "Válaszd ki, mely eseményeket módosítod.",
+    "self_change": "Ezt a saját fiókodon nem teheted meg.",
+    "setup_done": "Ez a példány már be van állítva.",
+    "setup_required": "Először állítsd be a példányt.",
+    "tag_exists": "Már van ilyen nevű címke.",
+    "times_required": "Adj meg kezdést és befejezést.",
+    "token_not_allowed": "Ehhez nem használhatók API-tokenek.",
+    "too_many_requests": "Túl sok próbálkozás. Próbáld újra {seconds} mp múlva.",
+    "totp_disabled": "A kétlépcsős azonosítás ki van kapcsolva.",
+    "totp_enabled": "A kétlépcsős azonosítás már be van kapcsolva.",
+    "totp_not_started": "Előbb kezdd el a kétlépcsős azonosítás beállítását.",
+    "totp_unreadable": "A kétlépcsős azonosítás ezen a szerveren nem olvasható. Kérd meg a rendszergazdát, hogy kapcsolja ki neked.",
+    "unauthorized": "A munkameneted lejárt. Jelentkezz be újra.",
+    "unknown": "Hiba történt. Próbáld újra.",
+    "unsupported_rrule": "Ez az ismétlődés nem támogatott.",
+    "validation_error": "Néhány érték nem érvényes.",
+    "wrong_password": "A jelenlegi jelszó nem megfelelő.",
+    "wrong_email": "Az e-mail-cím nem egyezik a fiókéval.",
+    "captcha_failed": "Teljesítsd a captcha-ellenőrzést.",
+    "captcha_unavailable": "A captchaszolgáltatás nem érhető el. Próbáld újra.",
+    "captcha_secret_invalid": "A captchaszolgáltató nem fogadja el ezt a titkos kulcsot.",
+    "captcha_site_key_required": "Add meg a webhelykulcsot.",
+    "captcha_secret_key_required": "Add meg a titkos kulcsot."
+  },
+  "shell": {
+    "openMenu": "Menü megnyitása",
+    "toggleSidebar": "Oldalsáv megjelenítése vagy elrejtése",
+    "today": "Ma",
+    "previous": "Előző",
+    "next": "Következő",
+    "search": "Keresés",
+    "newEvent": "Új esemény",
+    "calendars": "Naptárak",
+    "tags": "Címkék",
+    "previousMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "drawerDescription": "Nézetek, naptárak és címkék."
+  },
+  "settings": {
+    "title": "Beállítások",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Időzóna",
+      "timezoneHint": "A naptárad ebben az időzónában jelenik meg, és az új események is ezt használják.",
+      "language": "Nyelv",
+      "languageSystem": "Az eszköz nyelve",
+      "weekStart": "A hét első napja",
+      "monday": "Hétfő",
+      "sunday": "Vasárnap",
+      "timeFormat": "Időformátum",
+      "hours24": "24 órás",
+      "hours12": "12 órás",
+      "defaultView": "Alapértelmezett nézet",
+      "defaultViewHint": "Automatikus módban nagy képernyőn a heti nézet, telefonon a napirend jelenik meg.",
+      "auto": "Automatikus",
+      "eventTags": "Címkék az eseményeken",
+      "eventTagsHint": "A heti, a napi és a napirend nézetben. Az esemény részletei mindig felsorolják a címkéket.",
+      "eventTags_hidden": "Kikapcsolva",
+      "eventTags_markers": "Négyzetek",
+      "eventTags_names": "Nevek",
+      "emailReminders": "Emlékeztetők küldése e-mailben is",
+      "emailRemindersHint": "Ide: {email}, az értesítések mellett."
+    },
+    "workingHours": {
+      "title": "Munkaidő",
+      "show": "Munkaidő megjelenítése a naptárban",
+      "showHint": "A munkaidőn kívüli idő a heti és a napi nézetben árnyékolva jelenik meg.",
+      "off": "Nem munkanap",
+      "from": "{day}, kezdés",
+      "to": "{day}, befejezés",
+      "remove": "Időszak eltávolítása: {day}",
+      "add": "Időszak hozzáadása",
+      "invalid": "Minden időszaknak a kezdése után kell véget érnie, és egy nap időszakai nem fedhetik egymást.",
+      "save": "Munkaidő mentése"
+    },
+    "security": {
+      "title": "Biztonság"
+    },
+    "password": {
+      "title": "Jelszó",
+      "current": "Jelenlegi jelszó",
+      "new": "Új jelszó",
+      "submit": "Jelszó módosítása",
+      "changed": "Jelszó módosítva. A többi munkamenetedből kijelentkeztettünk."
+    },
+    "sessions": {
+      "title": "Munkamenetek",
+      "current": "Ez az eszköz",
+      "lastUsed": "Utoljára használva: {time}",
+      "signOut": "Kijelentkezés",
+      "signOutOthers": "Kijelentkezés minden más eszközön",
+      "unknown": "Ismeretlen eszköz",
+      "sso": "egyszeri bejelentkezés"
+    },
+    "device": {
+      "title": "Ez az eszköz",
+      "intro": "Ezek a beállítások csak erre a böngészőre vonatkoznak.",
+      "install": "Az alkalmazás telepítése",
+      "installed": "Az alkalmazás telepítve van ezen az eszközön.",
+      "iosIntro": "iPhone-on és iPaden a telepítéshez add hozzá az alkalmazást a főképernyőhöz. Az értesítések csak így működnek.",
+      "iosShare": "Koppints a Megosztás gombra a Safariban.",
+      "iosAdd": "Válaszd a Főképernyőhöz adás lehetőséget.",
+      "installButton": "Telepítés",
+      "browserMenu": "A böngésződ a menüjéből is telepítheti az alkalmazást, például az Alkalmazás telepítése vagy a Főképernyőhöz adás paranccsal.",
+      "notifications": "Értesítések",
+      "notificationsIntro": "Az emlékeztetők értesítésként jelennek meg minden eszközön, amelyen bekapcsolod őket.",
+      "iosPush": "iPhone-on és iPaden az értesítések csak akkor működnek, ha az alkalmazás a főképernyőn van. Add hozzá az alább látható módon, nyisd meg onnan, és kapcsold be az értesítéseket.",
+      "noPush": "Ez a böngésző nem támogatja az értesítéseket.",
+      "pushDenied": "Az értesítések le vannak tiltva ennél a webhelynél. Engedélyezd őket a böngésző webhelybeállításaiban, majd térj vissza.",
+      "pushOn": "Az emlékeztetők megérkeznek erre az eszközre.",
+      "pushTurnOn": "Értesítések bekapcsolása",
+      "pushTurnOff": "Értesítések kikapcsolása"
+    },
+    "totp": {
+      "title": "Kétlépcsős azonosítás",
+      "intro": "A jelszó után egy hitelesítő alkalmazás kódját is kéri.",
+      "setUp": "Beállítás",
+      "scan": "Olvasd be ezt a kódot a hitelesítő alkalmazással.",
+      "qr": "QR-kód a hitelesítő alkalmazáshoz",
+      "manual": "Vagy add meg kézzel ezt a kulcsot:",
+      "enterCode": "Írd be az alkalmazásban megjelenő 6 jegyű kódot",
+      "confirm": "Bekapcsolás",
+      "saveCodes": "Mentsd el ezeket a helyreállítási kódokat egy biztonságos helyre. Ha elveszíted a telefonodat, mindegyikkel egyszer bejelentkezhetsz. Csak most jelennek meg.",
+      "on": "Bekapcsolva",
+      "codesLeft": "{count} helyreállítási kód maradt | {count} helyreállítási kód maradt",
+      "codeOrRecovery": "Kód az alkalmazásból vagy helyreállítási kód",
+      "renew": "Új helyreállítási kódok",
+      "turnOff": "Kikapcsolás"
+    },
+    "sso": {
+      "title": "Egyszeri bejelentkezés ({provider})",
+      "isLinked": "A fiókod össze van kapcsolva a következővel: {provider}. Bejelentkezhetsz vele.",
+      "notLinked": "Kapcsold össze a fiókodat a következővel: {provider}. Utána bejelentkezhetsz vele.",
+      "unlink": "Leválasztás",
+      "onlyWay": "Ez az egyetlen bejelentkezési módod, ezért nem választható le.",
+      "linked": "Összekapcsolva. Mostantól egyszeri bejelentkezéssel is beléphetsz."
+    },
+    "tokens": {
+      "title": "API-tokenek",
+      "intro": "A tokenekkel szkriptek olvashatják vagy módosíthatják a naptáraidat a REST API-n keresztül. A fiókodhoz, a biztonsági beállításokhoz és az adminisztrációhoz nem férnek hozzá.",
+      "docs": "Olvasd el az API dokumentációját.",
+      "name": "Név",
+      "scope": "Hozzáférés",
+      "read": "Olvasás",
+      "write": "Olvasás és írás",
+      "expiry": "Lejárat",
+      "days": "{count} nap múlva | {count} nap múlva",
+      "never": "Soha",
+      "create": "Token létrehozása",
+      "once": "Másold ki most a tokent. Később már nem jelenik meg.",
+      "expires": "lejár: {date}",
+      "used": "használva: {date}",
+      "unused": "még nem használták",
+      "revoke": "Visszavonás",
+      "revokeTitle": "Visszavonod ezt a tokent: „{name}”?",
+      "revokeMessage": "Az ezt a tokent használó szkriptek azonnal leállnak."
+    },
+    "deleteAccount": {
+      "title": "Fiók törlése",
+      "intro": "Törli a fiókodat az összes naptáraddal, eseményeddel, címkéddel és emlékeztetőddel együtt. A más alkalmazásoknak megadott hírcsatorna-címek nem működnek tovább. Ez nem vonható vissza.",
+      "email": "Az e-mail-címed",
+      "submit": "Fiók törlése",
+      "confirmTitle": "Törlöd a fiókodat?",
+      "confirmMessage": "Az összes naptárad, eseményed, címkéd és emlékeztetőd véglegesen törlődik.",
+      "lastAdmin": "Te vagy az egyetlen rendszergazda. Előbb tegyél meg rendszergazdának valaki mást."
+    }
+  },
+  "admin": {
+    "title": "Adminisztráció",
+    "invite": {
+      "title": "Felhasználók meghívása",
+      "description": "Hozz létre egy linket, és add tovább, vagy adj meg egy e-mail-címet, hogy oda is elküldjük. Egyszer használható, és 7 nap múlva lejár.",
+      "email": "E-mail-cím (nem kötelező)",
+      "create": "Meghívólink létrehozása",
+      "copy": "Link másolása",
+      "once": "Egyszer használható. Lejár: {when}.",
+      "anyone": "Bárki, akinél a link van",
+      "expires": "lejár: {when}",
+      "revoke": "Meghívó visszavonása",
+      "emailed": "A linket e-mailben is elküldtük."
+    },
+    "users": {
+      "title": "Felhasználók",
+      "admin": "Admin",
+      "inactive": "Inaktív",
+      "lastSeen": "Utoljára aktív: {when}",
+      "actions": "Műveletek: {name}",
+      "resetLink": "Jelszó-visszaállítási link létrehozása",
+      "resetLinkFor": "Jelszó-visszaállítási link ehhez a felhasználóhoz: {name}. Add tovább; egyszer használható.",
+      "resetOnce": "Lejár: {when}.",
+      "makeAdmin": "Admin jog megadása",
+      "revokeAdmin": "Admin jog elvétele",
+      "deactivate": "Inaktiválás",
+      "reactivate": "Újraaktiválás",
+      "delete": "Fiók törlése",
+      "deleteTitle": "Törlöd ezt a felhasználót: {name}?",
+      "deleteMessage": "A fiókja, a naptárai és az eseményei véglegesen törlődnek.",
+      "resetTotp": "Kétlépcsős azonosítás kikapcsolása",
+      "resetTotpTitle": "Kikapcsolod a kétlépcsős azonosítást ennél a felhasználónál: {name}?",
+      "resetTotpMessage": "Akkor használd, ha a felhasználó a telefonját és a helyreállítási kódjait is elvesztette. Később újra beállíthatja.",
+      "twoStep": "Kétlépcsős"
+    },
+    "registration": {
+      "title": "Regisztráció",
+      "label": "Bárki létrehozhat fiókot",
+      "hint": "Kikapcsolt állapotban csak meghívólinkkel lehet csatlakozni."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Arra kéri a bejelentkező és a fiókot létrehozó felhasználókat, hogy igazolják, nem robotok. Az egyszeri bejelentkezést ez nem érinti.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Kikapcsolva",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (ezen a szerveren fut)"
+      },
+      "hints": {
+        "none": "Bárki ellenőrzés nélkül próbálkozhat a bejelentkezéssel vagy a regisztrációval.",
+        "recaptcha": "Egy v2-es, „Nem vagyok robot” jelölőnégyzethez tartozó kulcsot használj. A Google látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "turnstile": "A Cloudflare látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "hcaptcha": "A hCaptcha látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "altcha": "Rövid számítás a böngészőben, amelyet ez a szerver ellenőriz. Nem kell hozzá kulcs, és semmilyen harmadik félnek nem ad át adatot."
+      },
+      "placement": "Hol jelenjen meg",
+      "placements": {
+        "login": "Bejelentkezés",
+        "registration": "Regisztráció",
+        "both": "Mindkettő"
+      },
+      "siteKey": "Webhelykulcs",
+      "secretKey": "Titkos kulcs",
+      "secretKeyKept": "Már van mentett titkos kulcs. Ha meg akarod tartani, hagyd üresen.",
+      "test": "A kulcsok ellenőrzéséhez oldd meg a captchát"
+    },
+    "limits": {
+      "title": "Korlátok",
+      "range": "Adj meg egy egész számot {min} és {max} között.",
+      "session_days": {
+        "label": "Kijelentkeztetés inaktivitás után (nap)",
+        "hint": "Meddig maradnak bejelentkezve a felhasználók, ha nem nyitják meg az alkalmazást. Minden látogatás újraindítja."
+      }
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "A levelezőszerver az emlékeztetőkhöz, a meghívólinkekhez és a jelszó-visszaállításhoz. Enélkül az alkalmazás nem küld e-mailt.",
+      "host": "Levelezőszerver",
+      "hostHint": "Ha ezt és a feladó címét üresen hagyod, az e-mail ki lesz kapcsolva.",
+      "security": "Biztonság",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nincs"
+      },
+      "port": "Port",
+      "portHint": "Üresen a választott biztonsághoz szokásos port lesz használva.",
+      "username": "Felhasználónév",
+      "password": "Jelszó",
+      "passwordKept": "Egy jelszó már el van mentve. Hagyd üresen a mezőt, ha meg akarod tartani.",
+      "from": "Feladó címe"
+    },
+    "status": {
+      "title": "Példány",
+      "version": "Verzió",
+      "users": "Fiókok",
+      "email": "E-mail",
+      "oidc": "Egyszeri bejelentkezés",
+      "passwordLogin": "Jelszavas bejelentkezés",
+      "yes": "Beállítva",
+      "no": "Nincs beállítva",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "push": "Push-értesítések",
+      "testMail": "Teszt e-mail küldése",
+      "testMailSent": "Teszt e-mailt küldtünk ide: {email}."
+    }
+  },
+  "theme": {
+    "label": "Téma",
+    "system": "Rendszer",
+    "light": "Világos",
+    "dark": "Sötét"
+  },
+  "views": {
+    "label": "Nézet",
+    "month": "Hónap",
+    "week": "Hét",
+    "day": "Nap",
+    "agenda": "Napirend"
+  },
+  "palette": {
+    "red": "Piros",
+    "orange": "Narancs",
+    "amber": "Borostyán",
+    "lime": "Citromzöld",
+    "green": "Zöld",
+    "teal": "Kékeszöld",
+    "cyan": "Ciánkék",
+    "blue": "Kék",
+    "indigo": "Indigó",
+    "violet": "Ibolya",
+    "pink": "Rózsaszín",
+    "brown": "Barna",
+    "graphite": "Grafit",
+    "none": "A naptár színe"
+  },
+  "event": {
+    "noTitle": "(Nincs cím)",
+    "newTitle": "Új esemény",
+    "editTitle": "Esemény szerkesztése",
+    "unsavedTitle": "Mented a módosításokat?",
+    "unsavedMessage": "Módosítottad ezt az eseményt. Mentsd a módosításokat, vagy vesd el őket, és zárd be a szerkesztőt.",
+    "discard": "Elvetés",
+    "title": "Cím",
+    "titlePlaceholder": "Cím hozzáadása",
+    "calendar": "Naptár",
+    "allDay": "Egész napos",
+    "starts": "Kezdés",
+    "ends": "Befejezés",
+    "lastDay": "Utolsó nap",
+    "startTime": "Kezdési idő",
+    "endTime": "Befejezési idő",
+    "endBeforeStart": "A befejezés a kezdés előtt van.",
+    "location": "Helyszín",
+    "description": "Leírás",
+    "tags": "Címkék",
+    "moreOptions": "További lehetőségek",
+    "timezone": "Időzóna",
+    "timezoneHint": "A fenti időpontok ebben az időzónában értendők. Az új események a profilodban megadott időzónát használják.",
+    "color": "Szín",
+    "delete": "Törlés",
+    "edit": "Szerkesztés",
+    "readOnly": "Csak olvasható",
+    "deleted": "Esemény törölve",
+    "moved": "Esemény áthelyezve",
+    "moveFailed": "Az eseményt nem sikerült áthelyezni. {reason}"
+  },
+  "calendars": {
+    "new": "Új naptár",
+    "newTitle": "Új naptár",
+    "editTitle": "Naptár szerkesztése",
+    "name": "Név",
+    "color": "Szín",
+    "actions": "Műveletek: {name}",
+    "delete": "Naptár törlése",
+    "deleteTitle": "Törlöd ezt a naptárat: {name}?",
+    "deleteMessage": "A naptár és az összes eseménye véglegesen törlődik.",
+    "description": "Adj nevet és színt a naptárnak.",
+    "add": "Naptár hozzáadása",
+    "settings": "Beállítások",
+    "settingsTitle": "Naptárbeállítások",
+    "defaultReminder": "Alapértelmezett emlékeztető",
+    "defaultReminderHint": "A naptár új eseményei ezzel az emlékeztetővel indulnak."
+  },
+  "tags": {
+    "empty": "Az eseményekhez adott címkék itt jelennek meg.",
+    "actions": "Műveletek: {name}",
+    "edit": "Szerkesztés",
+    "editTitle": "Címke szerkesztése",
+    "name": "Név",
+    "color": "Szín",
+    "delete": "Címke törlése",
+    "deleteTitle": "Törlöd ezt a címkét: {name}?",
+    "deleteMessage": "A címke lekerül az eseményeiről. Az események megmaradnak.",
+    "clearFilter": "Minden esemény megjelenítése",
+    "remove": "Eltávolítás: {name}",
+    "placeholder": "Címkék hozzáadása",
+    "createHint": "Nyomj Entert a(z) „{name}” címke létrehozásához",
+    "description": "Adj nevet és színt a címkének."
+  },
+  "agenda": {
+    "empty": "Nincs közelgő esemény.",
+    "nothing": "Nincsenek események.",
+    "more": "+{count} további | +{count} további",
+    "moreHint": "{count} további esemény megjelenítése | {count} további esemény megjelenítése"
+  },
+  "zone": {
+    "differs": "Ez az eszköz ebben az időzónában van: {device}; a naptárad ezt mutatja: {profile}.",
+    "switch": "Váltás erre: {device}"
+  },
+  "repeat": {
+    "label": "Ismétlődés",
+    "preset": {
+      "none": "Nem ismétlődik",
+      "daily": "Minden nap",
+      "weekdays": "Minden hétköznap (hétfőtől péntekig)",
+      "weekly": "Hetente, ezen a napon: {day}",
+      "monthlyDay": "Havonta, a hónap {date}. napján",
+      "monthlyWeekday": "Havonta: {nth}",
+      "yearly": "Évente: {month}",
+      "custom": "Egyéni…"
+    },
+    "summary": {
+      "every": {
+        "day": "Minden nap | {n} naponta",
+        "week": "Minden héten | {n} hetente",
+        "month": "Minden hónapban | {n} havonta",
+        "year": "Minden évben | {n} évente"
+      },
+      "onDays": "({days})",
+      "onMonthDay": "a hónap {days}. napján",
+      "ordinal": {
+        "first": "első {day}",
+        "second": "második {day}",
+        "third": "harmadik {day}",
+        "fourth": "negyedik {day}",
+        "last": "utolsó {day}"
+      },
+      "count": "egyszer | {n} alkalommal",
+      "until": "eddig: {date}",
+      "more": "továbbá: {parts}",
+      "raw": "Egyéni szabály: {rule}"
+    },
+    "custom": {
+      "every": "Ismétlés gyakorisága",
+      "unit": {
+        "DAILY": "nap | nap",
+        "WEEKLY": "hét | hét",
+        "MONTHLY": "hónap | hónap",
+        "YEARLY": "év | év"
+      },
+      "on": "Napok",
+      "ends": "Vége",
+      "never": "Soha",
+      "onDate": "Ekkor",
+      "after": "Ennyi után",
+      "times": "alkalom | alkalom"
+    },
+    "unsupported": "Ez a szabály egy másik naptárból származik, és változatlanul megmarad, hacsak nem választasz másikat.",
+    "keep": "Megtartás: {summary}"
+  },
+  "scope": {
+    "editTitle": "Ismétlődő esemény módosítása",
+    "deleteTitle": "Ismétlődő esemény törlése",
+    "moveTitle": "Ismétlődő esemény áthelyezése",
+    "this": "Ez az esemény",
+    "following": "Ez és a következő események",
+    "all": "Minden esemény"
+  },
+  "search": {
+    "placeholder": "Keresés az eseményekben",
+    "none": "Nincs találat."
+  },
+  "subscription": {
+    "title": "Feliratkozás",
+    "newTitle": "Feliratkozás naptárra",
+    "newDescription": "Adj hozzá naptárat egy címről, például egy ünnepnapokat tartalmazó naptárat. Csak olvasható marad, és magától frissül.",
+    "url": "Naptár címe",
+    "name": "Név",
+    "nameHint": "Ha üresen hagyod, a cím gépneve lesz a név.",
+    "subscribe": "Feliratkozás",
+    "added": "Feliratkoztál.",
+    "addedWithError": "Feliratkoztál, de az első frissítés nem sikerült: {error}",
+    "failed": "A legutóbbi frissítés nem sikerült: {error}",
+    "lastRefresh": "Utolsó frissítés: {when}",
+    "never": "Még nem frissült",
+    "refresh": "Frissítés most",
+    "interval": "Frissítés",
+    "minutes": "Percenként | {n} percenként",
+    "hours": "Óránként | {n} óránként",
+    "readOnly": "A feliratkozott naptárak eseményei csak olvashatók. A módosítások a forrásból érkeznek.",
+    "hasError": "A legutóbbi frissítés nem sikerült"
+  },
+  "transfer": {
+    "title": "Importálás és exportálás",
+    "description": "Importálj eseményeket egy .ics fájlból, vagy töltsd le ezt a naptárat .ics fájlként.",
+    "export": ".ics exportálása",
+    "import": ".ics importálása",
+    "result": "Létrehozva: {created}, frissítve: {updated}, kihagyva: {skipped}."
+  },
+  "feed": {
+    "title": "Titkos cím",
+    "description": "Add hozzá ezt a naptárat egy másik naptáralkalmazáshoz, például a Google Naptárhoz vagy egy telefonhoz. Ott csak olvasható lesz.",
+    "on": "Titkos cím létrehozása",
+    "copy": "Cím másolása",
+    "secret": "Bárki, akinél ez a cím van, láthatja az eseményeket. Tartsd titokban.",
+    "replace": "Új cím",
+    "replaceTitle": "Lecseréled a titkos címet?",
+    "replaceMessage": "A jelenlegi cím nem működik tovább. Az ezt használó alkalmazásoknak az új címre lesz szükségük.",
+    "off": "Kikapcsolás"
+  },
+  "offline": {
+    "banner": "Offline vagy. A korábban betöltött tartalmat olvashatod, de módosítani csak akkor tudsz, ha újra online leszel."
+  },
+  "pwa": {
+    "updateReady": "Új verzió érhető el.",
+    "reload": "Újratöltés"
+  },
+  "reminders": {
+    "label": "Emlékeztetők",
+    "add": "Emlékeztető hozzáadása",
+    "custom": "Egyéni…",
+    "remove": "Emlékeztető eltávolítása",
+    "atStart": "Kezdéskor",
+    "before": {
+      "minutes": "{n} perccel előtte | {n} perccel előtte",
+      "hours": "{n} órával előtte | {n} órával előtte",
+      "days": "{n} nappal előtte | {n} nappal előtte"
+    },
+    "sameDay": "Aznap {time}-kor",
+    "dayBefore": "Előző nap {time}-kor",
+    "none": "Nincs emlékeztető",
+    "unit": {
+      "minutes": "perccel",
+      "hours": "órával",
+      "days": "nappal"
+    },
+    "beforeWord": "előtte",
+    "onTheDay": "Aznap",
+    "theDayBefore": "Előző nap",
+    "at": "időpont:"
+  },
+  "oidc": {
+    "signIn": "Bejelentkezés ezzel: {provider}",
+    "link": "Összekapcsolás: {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "A captchát nem sikerült betölteni.",
+    "retry": "Újrapróbálás"
+  }
+}

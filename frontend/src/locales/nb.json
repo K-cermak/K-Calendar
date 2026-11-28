@@ -1,0 +1,633 @@
+{
+  "common": {
+    "back": "Tilbake",
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "undo": "Angre",
+    "save": "Lagre",
+    "saved": "Endringene er lagret",
+    "add": "Legg til",
+    "done": "Ferdig",
+    "loading": "Laster inn…",
+    "noTimezone": "Ingen tidssone samsvarer."
+  },
+  "home": {
+    "version": "Versjon {version}"
+  },
+  "notFound": "Denne siden finnes ikke.",
+  "account": {
+    "displayName": "Visningsnavn",
+    "email": "E-post",
+    "password": "Passord",
+    "passwordHint": "Minst 10 tegn.",
+    "menu": "Konto",
+    "signOut": "Logg ut"
+  },
+  "login": {
+    "title": "Logg inn",
+    "submit": "Logg inn",
+    "invalid": "E-postadressen eller passordet er feil.",
+    "forgot": "Glemt passordet? Be administratoren om en tilbakestillingslenke.",
+    "noAccount": "Har du ikke konto ennå?",
+    "forgotLink": "Glemt passordet?",
+    "resetTitle": "Tilbakestill passordet",
+    "resetIntro": "Skriv inn e-postadressen din. Hvis den hører til en konto, er en lenke for å velge et nytt passord på vei.",
+    "resetSubmit": "Send lenken",
+    "resetSent": "Hvis adressen har en konto, er lenken på vei. Den fungerer i 24 timer.",
+    "codeTitle": "Totrinnsbekreftelse",
+    "codeHint": "Skriv inn den sekssifrede koden fra autentiseringsappen eller en av gjenopprettingskodene dine.",
+    "code": "Kode",
+    "verify": "Bekreft",
+    "invalidCode": "Koden er feil."
+  },
+  "setup": {
+    "title": "Konfigurer {name}",
+    "description": "Opprett administratorkontoen. Du kan invitere andre etterpå.",
+    "submit": "Opprett konto",
+    "ssoDescription": "Logg inn med enkel pålogging. Den første kontoen blir administrator."
+  },
+  "invite": {
+    "title": "Du er invitert",
+    "description": "Opprett kontoen din for å komme i gang.",
+    "submit": "Opprett konto"
+  },
+  "reset": {
+    "title": "Velg et nytt passord",
+    "description": "For {email}. Du blir logget ut på de andre enhetene dine.",
+    "newPassword": "Nytt passord",
+    "submit": "Lagre passordet"
+  },
+  "register": {
+    "title": "Opprett en konto",
+    "submit": "Opprett konto",
+    "haveAccount": "Har du allerede en konto?"
+  },
+  "errors": {
+    "account_disabled": "Denne kontoen er deaktivert.",
+    "calendar_for_series": "Flytt hele serien til en annen kalender.",
+    "cross_origin": "Forespørselen ble avvist: appen er åpnet på en annen adresse enn den er konfigurert for. Åpne den på den konfigurerte adressen.",
+    "display_name_required": "Skriv inn et visningsnavn.",
+    "email_disabled": "E-post er ikke konfigurert på denne serveren.",
+    "smtp_incomplete": "Fyll ut både e-postserveren og avsenderadressen, eller ingen av dem.",
+    "smtp_host_invalid": "Skriv inn navnet på e-postserveren uten mellomrom.",
+    "email_failed": "E-posten kunne ikke sendes. Sjekk SMTP-innstillingene.",
+    "email_taken": "Det finnes allerede en konto med denne e-postadressen.",
+    "file_too_large": "Filen er større enn 10 MB.",
+    "insufficient_scope": "Dette tokenet kan bare lese.",
+    "invalid_code": "Koden er feil.",
+    "invalid_date": "Skriv inn en gyldig dato.",
+    "invalid_datetime": "Skriv inn en gyldig dato og et gyldig klokkeslett.",
+    "invalid_email": "Skriv inn en gyldig e-postadresse.",
+    "invalid_endpoint": "Push-adressen til denne nettleseren er ikke tillatt.",
+    "invalid_ics": "Dette er ikke en iCalendar-fil (.ics).",
+    "invalid_link": "Lenken er ugyldig, har utløpt eller er allerede brukt.",
+    "invalid_occurrence": "Denne forekomsten finnes ikke.",
+    "invalid_order": "Rekkefølgen kunne ikke lagres.",
+    "invalid_range": "Tidsrommet er ikke gyldig.",
+    "invalid_reminder": "En påminnelse kan være høyst fire uker før.",
+    "invalid_rrule": "Denne gjentakelsen er ikke gyldig.",
+    "invalid_span": "Slutten må være etter starten.",
+    "invalid_timezone": "Velg en tidssone fra listen.",
+    "invalid_url": "Skriv inn en http-, https- eller webcal-adresse.",
+    "last_admin": "Instansen må ha minst én aktiv administrator.",
+    "last_calendar": "Behold minst én egen kalender.",
+    "last_login_method": "Dette er den eneste måten du kan logge inn på.",
+    "login_expired": "Innloggingen tok for lang tid. Start på nytt.",
+    "name_required": "Skriv inn et navn.",
+    "network": "Kunne ikke nå serveren. Sjekk tilkoblingen.",
+    "no_password": "Kontoer som bruker enkel pålogging, får totrinnsbekreftelse derfra.",
+    "not_admin": "Bare administratorer kan gjøre dette.",
+    "not_found": "Dette finnes ikke lenger.",
+    "not_subscription": "Denne kalenderen er ikke et abonnement.",
+    "oidc_failed": "Enkel pålogging mislyktes. Prøv igjen.",
+    "oidc_no_account": "Det finnes ingen konto for deg ennå. Be en administrator om å opprette en.",
+    "oidc_taken": "Den kontoen for enkel pålogging er allerede koblet til en annen konto.",
+    "password_login_disabled": "Logg inn med enkel pålogging.",
+    "password_too_short": "Bruk minst 10 tegn.",
+    "range_too_long": "Tidsrommet er for langt.",
+    "read_only_calendar": "Hendelser i en abonnert kalender kan ikke endres.",
+    "registration_closed": "Registreringen er stengt. Be en administrator om en invitasjon.",
+    "rule_for_series": "Endre gjentakelsen for hele serien.",
+    "scope_required": "Velg hvilke hendelser som skal endres.",
+    "self_change": "Du kan ikke gjøre dette med din egen konto.",
+    "setup_done": "Denne instansen er allerede konfigurert.",
+    "setup_required": "Konfigurer instansen først.",
+    "tag_exists": "Det finnes allerede en tagg med dette navnet.",
+    "times_required": "Angi en start og en slutt.",
+    "token_not_allowed": "API-tokens kan ikke brukes til dette.",
+    "too_many_requests": "For mange forsøk. Prøv igjen om {seconds} s.",
+    "totp_disabled": "Totrinnsbekreftelse er av.",
+    "totp_enabled": "Totrinnsbekreftelse er allerede på.",
+    "totp_not_started": "Begynn med å konfigurere totrinnsbekreftelse først.",
+    "totp_unreadable": "Totrinnsbekreftelsen kan ikke leses på denne serveren. Be administratoren om å slå den av for deg.",
+    "unauthorized": "Økten din er avsluttet. Logg inn igjen.",
+    "unknown": "Noe gikk galt. Prøv igjen.",
+    "unsupported_rrule": "Denne gjentakelsen støttes ikke.",
+    "validation_error": "Noen av verdiene er ikke gyldige.",
+    "wrong_password": "Det nåværende passordet er feil.",
+    "wrong_email": "E-postadressen samsvarer ikke med denne kontoen.",
+    "captcha_failed": "Fullfør captcha-kontrollen.",
+    "captcha_unavailable": "Kunne ikke nå captcha-tjenesten. Prøv igjen.",
+    "captcha_secret_invalid": "Captcha-leverandøren godtar ikke denne hemmelige nøkkelen.",
+    "captcha_site_key_required": "Skriv inn nettstedsnøkkelen.",
+    "captcha_secret_key_required": "Skriv inn den hemmelige nøkkelen."
+  },
+  "shell": {
+    "openMenu": "Åpne menyen",
+    "toggleSidebar": "Vis eller skjul sidepanelet",
+    "today": "I dag",
+    "previous": "Forrige",
+    "next": "Neste",
+    "search": "Søk",
+    "newEvent": "Ny hendelse",
+    "calendars": "Kalendere",
+    "tags": "Tagger",
+    "previousMonth": "Forrige måned",
+    "nextMonth": "Neste måned",
+    "drawerDescription": "Visninger, kalendere og tagger."
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "profile": {
+      "title": "Profil",
+      "timezone": "Tidssone",
+      "timezoneHint": "Kalenderen din vises i denne tidssonen, og nye hendelser bruker den.",
+      "language": "Språk",
+      "languageSystem": "Samme som enheten",
+      "weekStart": "Uken starter på",
+      "monday": "Mandag",
+      "sunday": "Søndag",
+      "timeFormat": "Tidsformat",
+      "hours24": "24-timers",
+      "hours12": "12-timers",
+      "defaultView": "Standardvisning",
+      "defaultViewHint": "Automatisk betyr uke på en stor skjerm og agenda på en telefon.",
+      "auto": "Automatisk",
+      "eventTags": "Tagger på hendelser",
+      "eventTagsHint": "I uke-, dag- og agendavisningen. Detaljene for en hendelse viser alltid taggene.",
+      "eventTags_hidden": "Av",
+      "eventTags_markers": "Firkanter",
+      "eventTags_names": "Navn",
+      "emailReminders": "Send påminnelser på e-post også",
+      "emailRemindersHint": "Til {email}, i tillegg til varslene."
+    },
+    "workingHours": {
+      "title": "Arbeidstid",
+      "show": "Vis arbeidstid i kalenderen",
+      "showHint": "Tiden utenfor skraveres i uke- og dagvisningen.",
+      "off": "Fri",
+      "from": "{day}, fra",
+      "to": "{day}, til",
+      "remove": "Fjern denne tiden på {day}",
+      "add": "Legg til tid",
+      "invalid": "Hver tid må slutte etter at den starter, og tidene på én dag kan ikke overlappe.",
+      "save": "Lagre arbeidstid"
+    },
+    "security": {
+      "title": "Sikkerhet"
+    },
+    "password": {
+      "title": "Passord",
+      "current": "Nåværende passord",
+      "new": "Nytt passord",
+      "submit": "Endre passord",
+      "changed": "Passordet er endret. De andre øktene dine er logget ut."
+    },
+    "sessions": {
+      "title": "Økter",
+      "current": "Denne enheten",
+      "lastUsed": "Sist brukt {time}",
+      "signOut": "Logg ut",
+      "signOutOthers": "Logg ut på alle andre enheter",
+      "unknown": "Ukjent enhet",
+      "sso": "enkel pålogging"
+    },
+    "device": {
+      "title": "Denne enheten",
+      "intro": "Disse innstillingene gjelder bare for denne nettleseren.",
+      "install": "Installer appen",
+      "installed": "Appen er installert på denne enheten.",
+      "iosIntro": "På iPhone og iPad installerer du appen ved å legge den til på Hjem-skjermen. Varsler fungerer bare der.",
+      "iosShare": "Trykk på Del-knappen i Safari.",
+      "iosAdd": "Velg «Legg til på Hjem-skjerm».",
+      "installButton": "Installer",
+      "browserMenu": "Nettleseren din kan installere appen fra menyen sin, for eksempel med «Installer appen» eller «Legg til på startskjermen».",
+      "notifications": "Varsler",
+      "notificationsIntro": "Påminnelser vises som varsler på alle enheter der du slår dem på.",
+      "iosPush": "På iPhone og iPad fungerer varsler først når appen ligger på Hjem-skjermen. Legg den til som vist nedenfor, åpne den derfra og slå på varsler.",
+      "noPush": "Denne nettleseren støtter ikke varsler.",
+      "pushDenied": "Varsler er blokkert for dette nettstedet. Tillat dem i nettleserens nettstedsinnstillinger, og kom så tilbake.",
+      "pushOn": "Påminnelser kommer frem på denne enheten.",
+      "pushTurnOn": "Slå på varsler",
+      "pushTurnOff": "Slå av varsler"
+    },
+    "totp": {
+      "title": "Totrinnsbekreftelse",
+      "intro": "Ber om en kode fra en autentiseringsapp etter passordet.",
+      "setUp": "Konfigurer",
+      "scan": "Skann denne koden med autentiseringsappen.",
+      "qr": "QR-kode for autentiseringsappen",
+      "manual": "Eller skriv inn denne nøkkelen manuelt:",
+      "enterCode": "Skriv inn den sekssifrede koden som vises",
+      "confirm": "Slå på",
+      "saveCodes": "Lagre disse gjenopprettingskodene på et trygt sted. Hver kode logger deg inn én gang hvis du mister telefonen. De vises bare nå.",
+      "on": "På",
+      "codesLeft": "{count} gjenopprettingskode igjen | {count} gjenopprettingskoder igjen",
+      "codeOrRecovery": "Kode fra appen eller en gjenopprettingskode",
+      "renew": "Nye gjenopprettingskoder",
+      "turnOff": "Slå av"
+    },
+    "sso": {
+      "title": "Enkel pålogging ({provider})",
+      "isLinked": "Kontoen din er koblet til {provider}. Du kan logge inn med den.",
+      "notLinked": "Koble til {provider}-kontoen din for å logge inn med den.",
+      "unlink": "Koble fra",
+      "onlyWay": "Dette er den eneste måten du kan logge inn på, så den kan ikke kobles fra.",
+      "linked": "Koblet til. Nå kan du logge inn med enkel pålogging."
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Med tokens kan skript lese eller endre kalenderne dine via REST-API-et. De har ikke tilgang til kontoen din, sikkerhetsinnstillingene eller administrasjonen.",
+      "docs": "Les API-dokumentasjonen.",
+      "name": "Navn",
+      "scope": "Tilgang",
+      "read": "Lese",
+      "write": "Lese og skrive",
+      "expiry": "Utløper",
+      "days": "Om {count} dag | Om {count} dager",
+      "never": "Aldri",
+      "create": "Opprett token",
+      "once": "Kopier tokenet nå. Det vises ikke igjen.",
+      "expires": "utløper {date}",
+      "used": "brukt {date}",
+      "unused": "aldri brukt",
+      "revoke": "Trekk tilbake",
+      "revokeTitle": "Vil du trekke tilbake «{name}»?",
+      "revokeMessage": "Skript som bruker dette tokenet, slutter å fungere umiddelbart."
+    },
+    "deleteAccount": {
+      "title": "Slett kontoen",
+      "intro": "Sletter kontoen din med alle kalendere, hendelser, tagger og påminnelser. Feedadresser du har gitt til andre apper, slutter å fungere. Dette kan ikke angres.",
+      "email": "E-postadressen din",
+      "submit": "Slett kontoen",
+      "confirmTitle": "Vil du slette kontoen din?",
+      "confirmMessage": "Alle kalenderne, hendelsene, taggene og påminnelsene dine slettes permanent.",
+      "lastAdmin": "Du er den eneste administratoren. Gjør noen andre til administrator først."
+    }
+  },
+  "admin": {
+    "title": "Administrasjon",
+    "invite": {
+      "title": "Inviter personer",
+      "description": "Opprett en lenke og del den videre, eller skriv inn en e-postadresse for å sende den dit også. Den fungerer én gang og utløper etter 7 dager.",
+      "email": "E-postadresse (valgfritt)",
+      "create": "Opprett invitasjonslenke",
+      "copy": "Kopier lenken",
+      "once": "Fungerer én gang. Utløper {when}.",
+      "anyone": "Alle som har lenken",
+      "expires": "utløper {when}",
+      "revoke": "Trekk tilbake invitasjonen",
+      "emailed": "Lenken ble også sendt på e-post."
+    },
+    "users": {
+      "title": "Brukere",
+      "admin": "Admin",
+      "inactive": "Deaktivert",
+      "lastSeen": "Sist sett {when}",
+      "actions": "Handlinger for {name}",
+      "resetLink": "Opprett lenke for tilbakestilling av passord",
+      "resetLinkFor": "Lenke for tilbakestilling av passord for {name}. Del den videre. Den fungerer én gang.",
+      "resetOnce": "Utløper {when}.",
+      "makeAdmin": "Gjør til admin",
+      "revokeAdmin": "Fjern adminrettigheter",
+      "deactivate": "Deaktiver",
+      "reactivate": "Aktiver på nytt",
+      "delete": "Slett kontoen",
+      "deleteTitle": "Vil du slette {name}?",
+      "deleteMessage": "Brukerens konto, kalendere og hendelser slettes permanent.",
+      "resetTotp": "Slå av totrinnsbekreftelse",
+      "resetTotpTitle": "Vil du slå av totrinnsbekreftelse for {name}?",
+      "resetTotpMessage": "Bruk dette hvis brukeren har mistet både telefonen og gjenopprettingskodene. Brukeren kan slå det på igjen.",
+      "twoStep": "Totrinns"
+    },
+    "registration": {
+      "title": "Registrering",
+      "label": "La hvem som helst opprette en konto",
+      "hint": "Når dette er av, kan man bare bli med via en invitasjonslenke."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Be dem som logger inn eller oppretter en konto, om å bevise at de ikke er en bot. Enkel pålogging påvirkes ikke.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Av",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (kjører på denne serveren)"
+      },
+      "hints": {
+        "none": "Hvem som helst kan prøve å logge inn eller registrere seg uten kontroll.",
+        "recaptcha": "Bruk en nøkkel for v2-avmerkingsboksen «Jeg er ikke en robot». Google ser adressen og nettleseren til alle som åpner skjemaet.",
+        "turnstile": "Cloudflare ser adressen og nettleseren til alle som åpner skjemaet.",
+        "hcaptcha": "hCaptcha ser adressen og nettleseren til alle som åpner skjemaet.",
+        "altcha": "En kort beregning i nettleseren som kontrolleres av denne serveren. Krever ingen nøkler og deler ingenting med tredjeparter."
+      },
+      "placement": "Spør ved",
+      "placements": {
+        "login": "Innlogging",
+        "registration": "Registrering",
+        "both": "Begge"
+      },
+      "siteKey": "Nettstedsnøkkel",
+      "secretKey": "Hemmelig nøkkel",
+      "secretKeyKept": "En hemmelig nøkkel er lagret. La feltet stå tomt for å beholde den.",
+      "test": "Løs captchaen for å bekrefte at nøklene fungerer"
+    },
+    "limits": {
+      "title": "Grenser",
+      "range": "Skriv inn et heltall fra {min} til {max}.",
+      "session_days": {
+        "label": "Logg ut etter inaktivitet (dager)",
+        "hint": "Hvor lenge man forblir innlogget uten å åpne appen. Hvert besøk nullstiller tiden."
+      }
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "E-postserveren for påminnelser, invitasjonslenker og tilbakestilling av passord. Uten en slik sender appen ingen e-post.",
+      "host": "E-postserver",
+      "hostHint": "La feltet og avsenderadressen stå tomme for å slå av e-post.",
+      "security": "Sikkerhet",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt bruker den vanlige porten for den valgte sikkerheten.",
+      "username": "Brukernavn",
+      "password": "Passord",
+      "passwordKept": "Et passord er lagret. La feltet stå tomt for å beholde det.",
+      "from": "Avsenderadresse"
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Versjon",
+      "users": "Kontoer",
+      "email": "E-post",
+      "oidc": "Enkel pålogging",
+      "passwordLogin": "Innlogging med passord",
+      "yes": "Konfigurert",
+      "no": "Ikke konfigurert",
+      "on": "På",
+      "off": "Av",
+      "push": "Push-varsler",
+      "testMail": "Send en test-e-post",
+      "testMailSent": "En test-e-post er på vei til {email}."
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "System",
+    "light": "Lyst",
+    "dark": "Mørkt"
+  },
+  "views": {
+    "label": "Visning",
+    "month": "Måned",
+    "week": "Uke",
+    "day": "Dag",
+    "agenda": "Agenda"
+  },
+  "palette": {
+    "red": "Rød",
+    "orange": "Oransje",
+    "amber": "Rav",
+    "lime": "Lime",
+    "green": "Grønn",
+    "teal": "Blågrønn",
+    "cyan": "Cyan",
+    "blue": "Blå",
+    "indigo": "Indigo",
+    "violet": "Fiolett",
+    "pink": "Rosa",
+    "brown": "Brun",
+    "graphite": "Grafitt",
+    "none": "Kalenderfarge"
+  },
+  "event": {
+    "noTitle": "(Uten tittel)",
+    "newTitle": "Ny hendelse",
+    "editTitle": "Rediger hendelse",
+    "unsavedTitle": "Vil du lagre endringene?",
+    "unsavedMessage": "Du har endret denne hendelsen. Lagre endringene, eller forkast dem og lukk redigeringsvinduet.",
+    "discard": "Forkast",
+    "title": "Tittel",
+    "titlePlaceholder": "Legg til en tittel",
+    "calendar": "Kalender",
+    "allDay": "Hele dagen",
+    "starts": "Starter",
+    "ends": "Slutter",
+    "lastDay": "Siste dag",
+    "startTime": "Starttid",
+    "endTime": "Sluttid",
+    "endBeforeStart": "Slutten er før starten.",
+    "location": "Sted",
+    "description": "Beskrivelse",
+    "tags": "Tagger",
+    "moreOptions": "Flere alternativer",
+    "timezone": "Tidssone",
+    "timezoneHint": "Tidene ovenfor er i denne tidssonen. Nye hendelser bruker tidssonen fra profilen din.",
+    "color": "Farge",
+    "delete": "Slett",
+    "edit": "Rediger",
+    "readOnly": "Skrivebeskyttet",
+    "deleted": "Hendelsen er slettet",
+    "moved": "Hendelsen er flyttet",
+    "moveFailed": "Hendelsen kunne ikke flyttes. {reason}"
+  },
+  "calendars": {
+    "new": "Ny kalender",
+    "newTitle": "Ny kalender",
+    "editTitle": "Rediger kalender",
+    "name": "Navn",
+    "color": "Farge",
+    "actions": "Handlinger for {name}",
+    "delete": "Slett kalenderen",
+    "deleteTitle": "Vil du slette {name}?",
+    "deleteMessage": "Kalenderen og alle hendelsene i den slettes permanent.",
+    "description": "Velg et navn og en farge for kalenderen.",
+    "add": "Legg til en kalender",
+    "settings": "Innstillinger",
+    "settingsTitle": "Kalenderinnstillinger",
+    "defaultReminder": "Standardpåminnelse",
+    "defaultReminderHint": "Nye hendelser i denne kalenderen får denne påminnelsen fra start."
+  },
+  "tags": {
+    "empty": "Tagger du legger til på hendelser, vises her.",
+    "actions": "Handlinger for {name}",
+    "edit": "Rediger",
+    "editTitle": "Rediger tagg",
+    "name": "Navn",
+    "color": "Farge",
+    "delete": "Slett taggen",
+    "deleteTitle": "Vil du slette taggen {name}?",
+    "deleteMessage": "Den fjernes fra hendelsene sine. Hendelsene blir værende.",
+    "clearFilter": "Vis alle hendelser",
+    "remove": "Fjern {name}",
+    "placeholder": "Legg til tagger",
+    "createHint": "Trykk på Enter for å opprette «{name}»",
+    "description": "Velg et navn og en farge for taggen."
+  },
+  "agenda": {
+    "empty": "Ingenting planlagt.",
+    "nothing": "Ingen hendelser.",
+    "more": "+{count} til | +{count} til",
+    "moreHint": "Vis {count} hendelse til | Vis {count} hendelser til"
+  },
+  "zone": {
+    "differs": "Denne enheten er i {device}; kalenderen din viser {profile}.",
+    "switch": "Bruk {device}"
+  },
+  "repeat": {
+    "label": "Gjenta",
+    "preset": {
+      "none": "Gjentas ikke",
+      "daily": "Hver dag",
+      "weekdays": "Alle hverdager (mandag til fredag)",
+      "weekly": "Hver uke på {day}",
+      "monthlyDay": "Hver måned den {date}.",
+      "monthlyWeekday": "Hver måned {nth}",
+      "yearly": "Hvert år den {month}",
+      "custom": "Tilpasset…"
+    },
+    "summary": {
+      "every": {
+        "day": "Hver dag | Hver {n}. dag",
+        "week": "Hver uke | Hver {n}. uke",
+        "month": "Hver måned | Hver {n}. måned",
+        "year": "Hvert år | Hvert {n}. år"
+      },
+      "onDays": "på {days}",
+      "onMonthDay": "på dag {days}",
+      "ordinal": {
+        "first": "den første {day}en",
+        "second": "den andre {day}en",
+        "third": "den tredje {day}en",
+        "fourth": "den fjerde {day}en",
+        "last": "den siste {day}en"
+      },
+      "count": "én gang | {n} ganger",
+      "until": "til {date}",
+      "more": "med {parts}",
+      "raw": "Tilpasset regel: {rule}"
+    },
+    "custom": {
+      "every": "Hver",
+      "unit": {
+        "DAILY": "dag | dager",
+        "WEEKLY": "uke | uker",
+        "MONTHLY": "måned | måneder",
+        "YEARLY": "år | år"
+      },
+      "on": "På",
+      "ends": "Slutter",
+      "never": "Aldri",
+      "onDate": "Den",
+      "after": "Etter",
+      "times": "forekomst | forekomster"
+    },
+    "unsupported": "Denne regelen kommer fra en annen kalender og beholdes som den er, med mindre du velger en annen.",
+    "keep": "Behold: {summary}"
+  },
+  "scope": {
+    "editTitle": "Endre en gjentakende hendelse",
+    "deleteTitle": "Slett en gjentakende hendelse",
+    "moveTitle": "Flytt en gjentakende hendelse",
+    "this": "Denne hendelsen",
+    "following": "Denne og påfølgende hendelser",
+    "all": "Alle hendelser"
+  },
+  "search": {
+    "placeholder": "Søk i hendelser",
+    "none": "Fant ingen hendelser."
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "newTitle": "Abonner på en kalender",
+    "newDescription": "Legg til en kalender fra en adresse, for eksempel en kalender med helligdager. Den er skrivebeskyttet og oppdateres av seg selv.",
+    "url": "Kalenderadresse",
+    "name": "Navn",
+    "nameHint": "Hvis feltet står tomt, brukes vertsnavnet i adressen.",
+    "subscribe": "Abonner",
+    "added": "Abonnert.",
+    "addedWithError": "Abonnert, men den første oppdateringen mislyktes: {error}",
+    "failed": "Den siste oppdateringen mislyktes: {error}",
+    "lastRefresh": "Sist oppdatert {when}",
+    "never": "Ikke oppdatert ennå",
+    "refresh": "Oppdater nå",
+    "interval": "Oppdatering",
+    "minutes": "Hvert minutt | Hvert {n}. minutt",
+    "hours": "Hver time | Hver {n}. time",
+    "readOnly": "Hendelser i en abonnert kalender er skrivebeskyttet. Endringer kommer fra kilden.",
+    "hasError": "Den siste oppdateringen mislyktes"
+  },
+  "transfer": {
+    "title": "Import og eksport",
+    "description": "Hent inn hendelser fra en .ics-fil, eller last ned denne kalenderen som en .ics-fil.",
+    "export": "Eksporter .ics",
+    "import": "Importer .ics",
+    "result": "Opprettet: {created}, oppdatert: {updated}, hoppet over: {skipped}."
+  },
+  "feed": {
+    "title": "Hemmelig adresse",
+    "description": "Legg til denne kalenderen i en annen kalenderapp, for eksempel Google Kalender eller en telefon. Der er den skrivebeskyttet.",
+    "on": "Opprett en hemmelig adresse",
+    "copy": "Kopier adressen",
+    "secret": "Alle som har denne adressen, kan se hendelsene. Hold den privat.",
+    "replace": "Ny adresse",
+    "replaceTitle": "Vil du erstatte den hemmelige adressen?",
+    "replaceMessage": "Den nåværende adressen slutter å fungere. Apper som bruker den, trenger den nye.",
+    "off": "Slå av"
+  },
+  "offline": {
+    "banner": "Du er frakoblet. Du kan lese det som ble lastet inn tidligere, men du kan ikke gjøre endringer før du er på nett igjen."
+  },
+  "pwa": {
+    "updateReady": "En ny versjon er tilgjengelig.",
+    "reload": "Last inn på nytt"
+  },
+  "reminders": {
+    "label": "Påminnelser",
+    "add": "Legg til påminnelse",
+    "custom": "Tilpasset…",
+    "remove": "Fjern påminnelsen",
+    "atStart": "Ved start",
+    "before": {
+      "minutes": "{n} minutt før | {n} minutter før",
+      "hours": "{n} time før | {n} timer før",
+      "days": "{n} dag før | {n} dager før"
+    },
+    "sameDay": "Samme dag kl. {time}",
+    "dayBefore": "Dagen før kl. {time}",
+    "none": "Ingen påminnelser",
+    "unit": {
+      "minutes": "minutter",
+      "hours": "timer",
+      "days": "dager"
+    },
+    "beforeWord": "før",
+    "onTheDay": "Samme dag",
+    "theDayBefore": "Dagen før",
+    "at": "kl."
+  },
+  "oidc": {
+    "signIn": "Logg inn med {provider}",
+    "link": "Koble til {provider}"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Kunne ikke laste inn captchaen.",
+    "retry": "Prøv igjen"
+  }
+}

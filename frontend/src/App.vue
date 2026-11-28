@@ -3,8 +3,10 @@ import { onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterView } from 'vue-router'
 import { setLucideProps } from '@lucide/vue'
-import { useMe } from '@/api/session'
-import { applyLocale } from '@/i18n'
+import { api, call } from '@/api/client'
+import { queryClient } from '@/api/queryClient'
+import { meQuery, useMe } from '@/api/session'
+import { applyLocale, deviceLocale } from '@/i18n'
 import { registerServiceWorker, rememberUser } from '@/pwa'
 import { useToastStore } from '@/stores/toast'
 import { applyTheme, rememberTheme } from '@/theme'
@@ -43,6 +45,20 @@ watch(
 )
 
 watch(() => me.value?.locale, applyLocale, { immediate: true })
+
+// The server writes e-mails and push notifications in the language "system" picks here, which it
+// cannot see itself (SPEC 11). Saved quietly: nothing on screen depends on it.
+watch(
+  () => me.value && me.value.locale === 'system' && me.value.device_locale !== deviceLocale(),
+  async (stale) => {
+    if (!stale) return
+    const updated = await call(() =>
+      api.PATCH('/api/v1/me', { body: { device_locale: deviceLocale() } }),
+    ).catch(() => undefined)
+    if (updated) queryClient.setQueryData(meQuery.queryKey, updated)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>

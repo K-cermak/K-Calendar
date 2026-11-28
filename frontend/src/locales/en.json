@@ -153,6 +153,7 @@
       "timezone": "Time zone",
       "timezoneHint": "Your calendar is shown in this zone, and new events use it.",
       "language": "Language",
+      "languageSystem": "Same as the device",
       "weekStart": "Week starts on",
       "monday": "Monday",
       "sunday": "Sunday",
@@ -480,7 +481,9 @@
   },
   "agenda": {
     "empty": "Nothing coming up.",
-    "nothing": "No events."
+    "nothing": "No events.",
+    "more": "+{count} more | +{count} more",
+    "moreHint": "Show {count} more event | Show {count} more events"
   },
   "zone": {
     "differs": "This device is in {device}; your calendar shows {profile}.",

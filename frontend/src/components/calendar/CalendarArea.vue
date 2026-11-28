@@ -36,7 +36,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ select: [day: PlainDate]; opened: [] }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const toast = useToastStore()
 const scopes = useScopeStore()
 const calendars = useQuery(calendarsQuery)
@@ -251,7 +251,7 @@ defineExpose({ newEvent })
     :compact="compact"
     :occurrences="occurrences"
     :now="now"
-    :locale="me.locale"
+    :locale="locale"
     :week-start="me.week_start"
     :time-format="me.time_format"
     :tag-style="me.event_tags"
@@ -268,7 +268,7 @@ defineExpose({ newEvent })
     :today="today"
     :occurrences="occurrences"
     :week-start="me.week_start"
-    :locale="me.locale"
+    :locale="locale"
     :time-format="me.time_format"
     :tag-style="me.event_tags"
     @select="emit('select', $event)"
@@ -279,7 +279,7 @@ defineExpose({ newEvent })
     :anchor="anchor"
     :today="today"
     :tz="me.timezone"
-    :locale="me.locale"
+    :locale="locale"
     :time-format="me.time_format"
     :tag-style="me.event_tags"
     :filter="filter"
