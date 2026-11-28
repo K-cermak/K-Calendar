@@ -42,7 +42,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
         </h2>
         <p class="ui-numeric font-mono text-label text-muted">{{ when }}</p>
       </div>
-      <div class="-mt-1 -mr-1 flex">
+      <div class="-me-1 -mt-1 flex">
         <button
           v-if="editable"
           type="button"
@@ -76,7 +76,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
     <p v-if="calendar" class="flex items-center gap-2 text-label text-muted">
       <span class="size-2" :style="{ background: colorVar(calendar.color) }" aria-hidden="true" />
       {{ calendar.name }}
-      <span v-if="occurrence.read_only" class="ui-badge ml-1 inline-flex gap-1">
+      <span v-if="occurrence.read_only" class="ui-badge ms-1 inline-flex gap-1">
         <Lock :size="10" /> {{ $t('event.readOnly') }}
       </span>
     </p>

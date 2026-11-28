@@ -253,7 +253,7 @@ function cancelDelete(): void {
     </div>
 
     <template v-else-if="enrolment">
-      <ol class="flex list-decimal flex-col gap-4 pl-5">
+      <ol class="flex list-decimal flex-col gap-4 ps-5">
         <li>
           {{ $t('settings.totp.scan') }}
           <div class="mt-3 flex flex-col gap-2">
@@ -389,7 +389,7 @@ function cancelDelete(): void {
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="truncate">
             {{ device(item.user_agent) }}
-            <span v-if="item.current" class="ml-1 text-label text-success">{{
+            <span v-if="item.current" class="ms-1 text-label text-success">{{
               $t('settings.sessions.current')
             }}</span>
           </span>

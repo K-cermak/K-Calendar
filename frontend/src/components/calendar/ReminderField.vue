@@ -78,7 +78,7 @@ function remove(minutes: number): void {
       <li
         v-for="minutes in model"
         :key="minutes"
-        class="flex h-10 items-center justify-between gap-2 pl-3 not-first:border-t not-first:border-line"
+        class="flex h-10 items-center justify-between gap-2 ps-3 not-first:border-t not-first:border-line"
       >
         <span>{{ describeReminder(minutes, allDay, words) }}</span>
         <button

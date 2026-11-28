@@ -39,14 +39,14 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
     <RouterLink
       v-if="!compact"
       to="/"
-      class="hidden w-[188px] shrink-0 items-center gap-2.5 pr-4 lg:flex"
+      class="hidden w-[188px] shrink-0 items-center gap-2.5 pe-4 lg:flex"
       data-testid="app-logo"
     >
       <AppLogo />
       <span class="truncate text-[17px] font-semibold tracking-[-0.02em]">{{ branding.name }}</span>
     </RouterLink>
     <template v-if="!compact">
-      <UiButton size="sm" class="ml-1" @click="emit('today')">{{ $t('shell.today') }}</UiButton>
+      <UiButton size="sm" class="ms-1" @click="emit('today')">{{ $t('shell.today') }}</UiButton>
       <div class="flex">
         <button
           type="button"
@@ -67,7 +67,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       </div>
     </template>
     <h1
-      class="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.02em] sm:ml-2"
+      class="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.02em] sm:ms-2"
       data-testid="range-title"
     >
       {{ title }}
@@ -82,6 +82,6 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       :label="$t('views.label')"
       class="mx-2 self-center"
     />
-    <AccountMenu class="ml-1" />
+    <AccountMenu class="ms-1" />
   </header>
 </template>

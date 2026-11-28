@@ -319,7 +319,7 @@
     transition-duration: var(--motion-fast);
 
     & + & {
-      border-left: 1px solid var(--line);
+      border-inline-start: 1px solid var(--line);
     }
 
     &[aria-checked='true'] {
@@ -580,7 +580,7 @@
     display: inline-block;
     width: 14px;
     height: 14px;
-    margin-right: 4px;
+    margin-inline-end: 4px;
     /* Placed on the text's baseline rather than centred in a box beside it, then lowered so that
        its middle meets the middle of capitals and figures. Centring in the line box left it up to
        a pixel off, depending on how the baseline was rounded. */

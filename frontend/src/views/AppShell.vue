@@ -180,7 +180,7 @@ useSwipe(main, (direction) => {
     <div class="flex min-h-0 flex-1">
       <aside
         v-if="!compact && ui.sidebarOpen && me"
-        class="w-64 shrink-0 overflow-y-auto border-r border-line"
+        class="w-64 shrink-0 overflow-y-auto border-e border-line"
         data-testid="sidebar"
       >
         <SidebarContent
@@ -252,7 +252,7 @@ useSwipe(main, (direction) => {
     <button
       v-if="compact && !readOnly"
       type="button"
-      class="ui-button ui-button--primary ui-button--icon fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 size-14!"
+      class="ui-button ui-button--primary ui-button--icon fixed end-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 size-14!"
       :aria-label="$t('shell.newEvent')"
       data-testid="fab"
       @click="newEvent"

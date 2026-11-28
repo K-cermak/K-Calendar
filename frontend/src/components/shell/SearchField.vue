@@ -109,7 +109,7 @@ const showField = computed(() => !props.compact || expanded.value)
     <div class="relative">
       <Search
         :size="16"
-        class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-faint"
+        class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-faint"
         aria-hidden="true"
       />
       <input
@@ -118,7 +118,7 @@ const showField = computed(() => !props.compact || expanded.value)
         type="text"
         enterkeyhint="search"
         autocomplete="off"
-        class="ui-input h-9! pr-9! pl-9!"
+        class="ui-input h-9! ps-9! pe-9!"
         :placeholder="$t('search.placeholder')"
         :aria-label="$t('shell.search')"
         role="combobox"
@@ -133,7 +133,7 @@ const showField = computed(() => !props.compact || expanded.value)
       <button
         v-if="compact || text"
         type="button"
-        class="ui-icon-button absolute top-1/2 right-0.5 size-8! -translate-y-1/2"
+        class="ui-icon-button absolute end-0.5 top-1/2 size-8! -translate-y-1/2"
         :aria-label="$t('common.close')"
         @mousedown.prevent="close"
       >
@@ -144,7 +144,7 @@ const showField = computed(() => !props.compact || expanded.value)
       v-if="open && query"
       id="search-results"
       role="listbox"
-      class="ui-panel absolute top-full right-0 mt-1 max-h-[70dvh] w-[min(420px,calc(100vw-16px))] overflow-y-auto py-1"
+      class="ui-panel absolute end-0 top-full mt-1 max-h-[70dvh] w-[min(420px,calc(100vw-16px))] overflow-y-auto py-1"
       data-testid="search-results"
     >
       <li v-if="results.isSuccess.value && !items.length" class="px-3 py-3 text-muted">

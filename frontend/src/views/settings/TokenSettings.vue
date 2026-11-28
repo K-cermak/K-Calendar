@@ -145,7 +145,7 @@ onMounted(load)
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="truncate">
             {{ token.name }}
-            <span class="ui-badge ml-1">{{ $t(`settings.tokens.${token.scope}`) }}</span>
+            <span class="ui-badge ms-1">{{ $t(`settings.tokens.${token.scope}`) }}</span>
           </span>
           <span class="ui-meta">
             {{ token.prefix }}… ·

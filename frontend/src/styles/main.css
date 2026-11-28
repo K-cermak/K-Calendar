@@ -81,7 +81,8 @@
 
 @layer components {
   /*
-   * An event: a tint of its colour with a 2 px bar of the full colour on the left (SPEC 11).
+   * An event: a tint of its colour with a 2 px bar of the full colour at the start (SPEC 11),
+   * the left side unless the language is written right to left.
    * Set --event-color on the element, for example to var(--cal-teal).
    */
   .cal-event {
@@ -90,7 +91,7 @@
     flex-direction: column;
     min-width: 0;
     padding: 2px 6px;
-    border-left: 2px solid var(--event-color);
+    border-inline-start: 2px solid var(--event-color);
     background: color-mix(in srgb, var(--event-color) 16%, var(--bg));
     color: var(--ink);
     font-size: var(--size-label);
@@ -99,7 +100,7 @@
   }
 
   .cal-event--selection {
-    border-left-color: var(--accent);
+    border-inline-start-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   }
 

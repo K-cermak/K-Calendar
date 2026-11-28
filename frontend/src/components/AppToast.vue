@@ -7,7 +7,7 @@ const toast = useToastStore()
 
 <template>
   <div
-    class="pointer-events-none fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 grid items-end justify-items-start sm:right-auto sm:left-6"
+    class="pointer-events-none fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 grid items-end justify-items-start sm:start-6 sm:end-auto"
     aria-live="polite"
   >
     <!-- Transitions rather than keyframes: a new message can replace one that is still arriving.

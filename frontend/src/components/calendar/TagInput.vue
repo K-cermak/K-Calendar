@@ -85,7 +85,7 @@ function onKey(event: KeyboardEvent): void {
         {{ name }}
         <button
           type="button"
-          class="-mr-1 grid size-5 cursor-pointer place-items-center text-muted hover:text-ink"
+          class="-me-1 grid size-5 cursor-pointer place-items-center text-muted hover:text-ink"
           :aria-label="$t('tags.remove', { name })"
           @click="remove(name)"
         >

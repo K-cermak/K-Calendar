@@ -22,7 +22,7 @@ const open = defineModel<boolean>('open', { required: true })
         class="cal-drawer fixed inset-y-0 left-0 z-50 flex w-[min(300px,85vw)] flex-col overflow-y-auto border-r border-line bg-bg pt-[env(safe-area-inset-top)] shadow-float outline-none"
         data-testid="drawer"
       >
-        <div class="flex h-14 shrink-0 items-center justify-between border-b border-line pr-2 pl-4">
+        <div class="flex h-14 shrink-0 items-center justify-between border-b border-line ps-4 pe-2">
           <DialogTitle class="flex items-center gap-3 text-[17px] font-semibold tracking-[-0.02em]">
             <AppLogo />
             {{ branding.name }}

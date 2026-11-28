@@ -103,7 +103,7 @@ async function deleteTag(tag: Tag): Promise<void> {
   }
 }
 
-const row = 'group flex min-h-9 items-center gap-2 pl-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
+const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
 </script>
 
 <template>
@@ -229,7 +229,7 @@ const row = 'group flex min-h-9 items-center gap-2 pl-1 pointer-coarse:min-h-11 
         <li v-for="tag in tags.data.value" :key="tag.id" :class="row">
           <button
             type="button"
-            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-left"
+            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-start"
             :aria-pressed="ui.tagFilter.includes(tag.id)"
             @click="ui.toggleTag(tag.id)"
           >

@@ -27,7 +27,7 @@ function focusFirst(event: Event): void {
     <DialogPortal>
       <DialogOverlay class="ui-overlay" />
       <DialogContent class="cal-sheet" @open-auto-focus="focusFirst">
-        <div class="flex h-12 shrink-0 items-center justify-between pr-1 pl-4">
+        <div class="flex h-12 shrink-0 items-center justify-between ps-4 pe-1">
           <DialogTitle class="font-semibold tracking-[-0.01em]" :class="hideTitle && 'sr-only'">
             {{ title }}
           </DialogTitle>
