@@ -122,6 +122,8 @@ const options = computed<CalendarOptions>(() => ({
   unselectCancel: '[data-testid="quick-create"]',
   dayMaxEvents: true,
   dayHeaderFormat: props.view === 'month' ? { weekday: 'short' } : undefined,
+  // A phone's day view names its day in the top bar already.
+  dayHeaders: !(props.view === 'day' && props.compact),
   eventLongPressDelay: 400,
   // A short buzz when a long-press picks an event up, where the device can (Android).
   eventDragStart: () => {

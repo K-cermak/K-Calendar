@@ -40,6 +40,7 @@ const timeText = computed(() => {
     :class="[
       past && !mirror && 'cal-event--past',
       !occurrence.all_day && view !== 'month' && 'cal-event--block',
+      view === 'month' && 'cal-event--chip',
     ]"
     :style="{ '--event-color': colorVar(occurrence.color) }"
     :data-testid="`event-${occurrence.id}`"

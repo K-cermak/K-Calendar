@@ -150,6 +150,27 @@
     min-width: 0;
   }
 
+  /* A month chip puts the time first. Cut to "1…" it would say nothing, so it stays whole, the
+     title gives way, and in a chip too narrow for both the time is left out. */
+  .cal-event--chip {
+    container-type: inline-size;
+  }
+
+  .cal-event__body--inline > .cal-event__time {
+    flex: none;
+  }
+
+  .cal-event__body--inline > .cal-event__title {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  @container (max-width: 100px) {
+    .cal-event__body--inline > .cal-event__time {
+      display: none;
+    }
+  }
+
   @container (max-height: 34px) {
     .cal-event__body {
       flex-direction: row;
