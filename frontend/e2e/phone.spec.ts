@@ -314,3 +314,30 @@ test('a swipe from the left edge opens the drawer, and one back closes it', asyn
   await swipe(page, 250, 20, 400)
   await expect(drawer).toHaveCount(0)
 })
+
+test('pulling the agenda down loads it again', async ({ page }) => {
+  await createEvent(page, { title: 'Gym', start: `${MONDAY}T07:00:00`, end: `${MONDAY}T08:00:00` })
+  await page.goto(`/agenda/${MONDAY}`)
+  await expect(page.getByText('Gym')).toBeVisible()
+  // Added elsewhere, as from another device; the agenda does not know of it yet.
+  await createEvent(page, {
+    title: 'Dentist',
+    start: `${MONDAY}T09:00:00`,
+    end: `${MONDAY}T10:00:00`,
+  })
+  const list = await boxOf(page.getByTestId('agenda'))
+  const cdp = await page.context().newCDPSession(page)
+  const x = list.x + list.width / 2
+  const y = list.y + 60
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  for (let step = 1; step <= 8; step++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y + step * 30 }],
+    })
+  }
+  await expect(page.getByTestId('pull-to-refresh')).toHaveAttribute('data-phase', 'pulling')
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page.getByText('Dentist')).toBeVisible()
+  await expect(page.getByTestId('pull-to-refresh')).toHaveCount(0)
+})
