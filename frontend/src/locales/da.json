@@ -206,6 +206,14 @@
     "device": {
       "title": "Denne enhed",
       "intro": "Disse indstillinger gælder kun for denne enhed.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På en iPhone eller iPad følger teksten også systemets tekststørrelse.",
+      "textSizes": {
+        "s": "Lille",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      },
       "install": "Installer appen",
       "installed": "Appen er installeret på denne enhed.",
       "iosIntro": "På iPhone og iPad installerer du appen ved at føje den til hjemmeskærmen. Notifikationer virker kun der.",

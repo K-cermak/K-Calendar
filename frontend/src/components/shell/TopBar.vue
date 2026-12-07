@@ -44,7 +44,9 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       data-testid="app-logo"
     >
       <AppLogo />
-      <span class="truncate text-[17px] font-semibold tracking-[-0.02em]">{{ branding.name }}</span>
+      <span class="truncate text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
+        branding.name
+      }}</span>
     </RouterLink>
     <template v-if="!compact">
       <UiButton size="sm" class="ms-1" @click="emit('today')">{{ $t('shell.today') }}</UiButton>

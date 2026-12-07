@@ -206,6 +206,14 @@
     "device": {
       "title": "Dit apparaat",
       "intro": "Deze instellingen gelden alleen voor dit apparaat.",
+      "textSize": "Tekstgrootte",
+      "textSizeHint": "Op een iPhone of iPad volgt de tekst ook de tekstgrootte van het systeem.",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standaard",
+        "l": "Groot",
+        "xl": "Extra groot"
+      },
       "install": "De app installeren",
       "installed": "De app is op dit apparaat geïnstalleerd.",
       "iosIntro": "Op iPhone en iPad installeer je de app door hem op je beginscherm te zetten. Alleen daar werken meldingen.",

@@ -206,6 +206,14 @@
     "device": {
       "title": "Tämä laite",
       "intro": "Nämä asetukset koskevat vain tätä laitetta.",
+      "textSize": "Tekstin koko",
+      "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
+      "textSizes": {
+        "s": "Pieni",
+        "m": "Oletus",
+        "l": "Suuri",
+        "xl": "Erittäin suuri"
+      },
       "install": "Asenna sovellus",
       "installed": "Sovellus on asennettu tälle laitteelle.",
       "iosIntro": "Asenna sovellus iPhonessa ja iPadissa lisäämällä se Koti-valikkoon. Ilmoitukset toimivat vain siellä.",

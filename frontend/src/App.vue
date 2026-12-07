@@ -10,6 +10,7 @@ import { applyLocale, deviceLocale } from '@/i18n'
 import { registerServiceWorker, rememberUser } from '@/pwa'
 import { useToastStore } from '@/stores/toast'
 import { applyTheme, rememberTheme } from '@/theme'
+import { startTextSize } from '@/textSize'
 import OfflineBanner from '@/components/OfflineBanner.vue'
 import AppToast from '@/components/AppToast.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
@@ -21,11 +22,12 @@ const me = useMe()
 const toast = useToastStore()
 const { t } = useI18n()
 
-onMounted(() =>
+onMounted(() => {
+  startTextSize()
   registerServiceWorker((reload) =>
     toast.pin(t('pwa.updateReady'), { label: t('pwa.reload'), run: reload }),
-  ),
-)
+  )
+})
 
 watch(
   () => me.value?.id,

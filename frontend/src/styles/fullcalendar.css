@@ -49,13 +49,14 @@
     visibility: hidden;
   }
 
-  /* The grid measures this label to size every slot: 24 px per half hour. The label itself sits
-     on the hour line above, moved there without changing its measured height. */
+  /* The grid measures this label to size every slot: 24 px per half hour at the default text size,
+     more with a larger one, so an event keeps its lines. The label itself sits on the hour line
+     above, moved there without changing its measured height. */
   .cal-fc-slot-header__inner {
     position: relative;
     top: -0.7em;
     display: block;
-    height: 24px;
+    height: calc(var(--type) * 1.5);
     padding-inline: 8px;
     color: var(--faint);
     font-family: var(--font-code);

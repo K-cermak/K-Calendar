@@ -206,6 +206,14 @@
     "device": {
       "title": "Toto zariadenie",
       "intro": "Tieto nastavenia platia iba pre toto zariadenie.",
+      "textSize": "Veľkosť textu",
+      "textSizeHint": "Na iPhone alebo iPade sa text riadi aj veľkosťou textu nastavenou v systéme.",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Predvolená",
+        "l": "Veľká",
+        "xl": "Veľmi veľká"
+      },
       "install": "Nainštalovať aplikáciu",
       "installed": "Aplikácia je v tomto zariadení nainštalovaná.",
       "iosIntro": "Na iPhone a iPade aplikáciu nainštalujete tak, že ju pridáte na plochu. Iba tam fungujú upozornenia.",

@@ -206,6 +206,14 @@
     "device": {
       "title": "Bu cihaz",
       "intro": "Bu ayarlar yalnızca bu cihaz için geçerlidir.",
+      "textSize": "Metin boyutu",
+      "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
+      "textSizes": {
+        "s": "Küçük",
+        "m": "Varsayılan",
+        "l": "Büyük",
+        "xl": "Çok büyük"
+      },
       "install": "Uygulamayı yükle",
       "installed": "Uygulama bu cihazda yüklü.",
       "iosIntro": "iPhone ve iPad'de uygulamayı yüklemek için Ana Ekran'a ekleyin. Bildirimler yalnızca orada çalışır.",

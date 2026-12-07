@@ -206,6 +206,14 @@
     "device": {
       "title": "Este dispositivo",
       "intro": "Estas configurações valem apenas para este dispositivo.",
+      "textSize": "Tamanho do texto",
+      "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho de texto do sistema.",
+      "textSizes": {
+        "s": "Pequeno",
+        "m": "Padrão",
+        "l": "Grande",
+        "xl": "Muito grande"
+      },
       "install": "Instalar o app",
       "installed": "O app está instalado neste dispositivo.",
       "iosIntro": "No iPhone e no iPad, adicione o app à Tela de Início para instalá-lo. As notificações só funcionam assim.",

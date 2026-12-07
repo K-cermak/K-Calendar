@@ -206,6 +206,14 @@
     "device": {
       "title": "這部裝置",
       "intro": "這些設定只適用於這部裝置。",
+      "textSize": "文字大小",
+      "textSizeHint": "在 iPhone 或 iPad 上，文字也會依照系統設定的文字大小顯示。",
+      "textSizes": {
+        "s": "小",
+        "m": "預設",
+        "l": "大",
+        "xl": "特大"
+      },
       "install": "安裝應用程式",
       "installed": "這部裝置已安裝應用程式。",
       "iosIntro": "在 iPhone 和 iPad 上，請將應用程式加入主畫面來安裝。通知只有在從主畫面開啟時才能使用。",

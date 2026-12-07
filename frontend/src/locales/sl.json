@@ -206,6 +206,14 @@
     "device": {
       "title": "Ta naprava",
       "intro": "Te nastavitve veljajo samo za to napravo.",
+      "textSize": "Velikost besedila",
+      "textSizeHint": "Na iPhonu ali iPadu besedilo sledi tudi velikosti besedila, nastavljeni v sistemu.",
+      "textSizes": {
+        "s": "Majhna",
+        "m": "Privzeta",
+        "l": "Velika",
+        "xl": "Zelo velika"
+      },
       "install": "Namesti aplikacijo",
       "installed": "Aplikacija je nameščena v tej napravi.",
       "iosIntro": "V iPhonu in iPadu aplikacijo namestite tako, da jo dodate na začetni zaslon. Obvestila delujejo samo tam.",

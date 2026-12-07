@@ -206,6 +206,14 @@
     "device": {
       "title": "Dieses Gerät",
       "intro": "Diese Einstellungen gelten nur für dieses Gerät.",
+      "textSize": "Textgröße",
+      "textSizeHint": "Auf iPhone und iPad richtet sich der Text auch nach der Textgröße des Systems.",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standard",
+        "l": "Groß",
+        "xl": "Sehr groß"
+      },
       "install": "App installieren",
       "installed": "Die App ist auf diesem Gerät installiert.",
       "iosIntro": "Auf iPhone und iPad installierst du die App, indem du sie zum Home-Bildschirm hinzufügst. Nur dort funktionieren Benachrichtigungen.",

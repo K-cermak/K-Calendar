@@ -206,6 +206,14 @@
     "device": {
       "title": "Ovaj uređaj",
       "intro": "Ove postavke vrijede samo za ovaj uređaj.",
+      "textSize": "Veličina teksta",
+      "textSizeHint": "Na iPhone ili iPad uređaju tekst prati i veličinu teksta postavljenu u sustavu.",
+      "textSizes": {
+        "s": "Mala",
+        "m": "Zadana",
+        "l": "Velika",
+        "xl": "Vrlo velika"
+      },
       "install": "Instaliraj aplikaciju",
       "installed": "Aplikacija je instalirana na ovom uređaju.",
       "iosIntro": "Na iPhoneu i iPadu aplikaciju instalirate tako da je dodate na početni zaslon. Obavijesti rade samo ondje.",

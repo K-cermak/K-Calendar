@@ -206,6 +206,14 @@
     "device": {
       "title": "Den här enheten",
       "intro": "De här inställningarna gäller bara på den här enheten.",
+      "textSize": "Textstorlek",
+      "textSizeHint": "På iPhone och iPad följer texten också systemets textstorlek.",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Extra stor"
+      },
       "install": "Installera appen",
       "installed": "Appen är installerad på den här enheten.",
       "iosIntro": "På iPhone och iPad installerar du appen genom att lägga till den på hemskärmen. Aviseringar fungerar bara där.",

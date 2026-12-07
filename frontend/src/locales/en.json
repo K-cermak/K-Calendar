@@ -206,6 +206,14 @@
     "device": {
       "title": "This device",
       "intro": "These settings apply to this device only.",
+      "textSize": "Text size",
+      "textSizeHint": "On an iPhone or iPad, text also follows the system’s text size.",
+      "textSizes": {
+        "s": "Small",
+        "m": "Default",
+        "l": "Large",
+        "xl": "Extra large"
+      },
       "install": "Install the app",
       "installed": "The app is installed on this device.",
       "iosIntro": "On iPhone and iPad, add the app to the Home Screen to install it. Notifications work only there.",

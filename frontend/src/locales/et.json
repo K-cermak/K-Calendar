@@ -206,6 +206,14 @@
     "device": {
       "title": "See seade",
       "intro": "Need seaded kehtivad ainult selles seadmes.",
+      "textSize": "Teksti suurus",
+      "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
+      "textSizes": {
+        "s": "Väike",
+        "m": "Vaikimisi",
+        "l": "Suur",
+        "xl": "Väga suur"
+      },
       "install": "Installi rakendus",
       "installed": "Rakendus on selles seadmes installitud.",
       "iosIntro": "iPhone'is ja iPadis installimiseks lisa rakendus avakuvale. Märguanded töötavad ainult seal.",

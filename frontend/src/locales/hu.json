@@ -206,6 +206,14 @@
     "device": {
       "title": "Ez az eszköz",
       "intro": "Ezek a beállítások csak erre az eszközre vonatkoznak.",
+      "textSize": "Szövegméret",
+      "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
+      "textSizes": {
+        "s": "Kicsi",
+        "m": "Alapértelmezett",
+        "l": "Nagy",
+        "xl": "Nagyon nagy"
+      },
       "install": "Az alkalmazás telepítése",
       "installed": "Az alkalmazás telepítve van ezen az eszközön.",
       "iosIntro": "iPhone-on és iPaden a telepítéshez add hozzá az alkalmazást a főképernyőhöz. Az értesítések csak így működnek.",

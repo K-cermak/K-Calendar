@@ -206,6 +206,14 @@
     "device": {
       "title": "Šis įrenginys",
       "intro": "Šie nustatymai taikomi tik šiam įrenginiui.",
+      "textSize": "Teksto dydis",
+      "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
+      "textSizes": {
+        "s": "Mažas",
+        "m": "Numatytasis",
+        "l": "Didelis",
+        "xl": "Labai didelis"
+      },
       "install": "Įdiegti programą",
       "installed": "Programa įdiegta šiame įrenginyje.",
       "iosIntro": "„iPhone“ ir „iPad“ įrenginiuose programa įdiegiama pridedant ją prie pagrindinio ekrano. Pranešimai veikia tik ten.",

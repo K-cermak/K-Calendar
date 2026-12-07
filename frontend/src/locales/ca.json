@@ -206,6 +206,14 @@
     "device": {
       "title": "Aquest dispositiu",
       "intro": "Aquesta configuració només s’aplica a aquest dispositiu.",
+      "textSize": "Mida del text",
+      "textSizeHint": "A l’iPhone o l’iPad, el text també segueix la mida del text del sistema.",
+      "textSizes": {
+        "s": "Petita",
+        "m": "Per defecte",
+        "l": "Gran",
+        "xl": "Molt gran"
+      },
       "install": "Instal·la l’aplicació",
       "installed": "L’aplicació està instal·lada en aquest dispositiu.",
       "iosIntro": "A l’iPhone i l’iPad, afegeix l’aplicació a la pantalla d’inici per instal·lar-la. Les notificacions només funcionen així.",

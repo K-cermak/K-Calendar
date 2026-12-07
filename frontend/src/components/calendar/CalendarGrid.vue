@@ -19,6 +19,7 @@ import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { justSwiped } from '@/composables/useRangeSwipe'
 import { isRtl } from '@/i18n'
+import { typeScale } from '@/textSize'
 import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
 import type { GridChange, GridSpan } from './types'
@@ -188,7 +189,8 @@ defineExpose({ unselect: () => calendar.value?.getApi().unselect() })
 </script>
 
 <template>
-  <FullCalendar ref="calendar" :options="options" class="cal-grid">
+  <!-- The grid measures its rows from the hour labels once, so a new text size draws it anew. -->
+  <FullCalendar ref="calendar" :key="typeScale" :options="options" class="cal-grid">
     <template #dayHeaderContent="arg">
       <template v-if="view === 'month' || arg.inPopover">{{ arg.text }}</template>
       <template v-else>

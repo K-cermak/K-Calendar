@@ -31,7 +31,9 @@ useBackDismiss(
         data-testid="drawer"
       >
         <div class="flex h-14 shrink-0 items-center justify-between border-b border-line ps-4 pe-2">
-          <DialogTitle class="flex items-center gap-3 text-[17px] font-semibold tracking-[-0.02em]">
+          <DialogTitle
+            class="flex items-center gap-3 text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]"
+          >
             <AppLogo />
             {{ branding.name }}
           </DialogTitle>

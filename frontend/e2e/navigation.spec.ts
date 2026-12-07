@@ -61,3 +61,22 @@ test('the agenda title follows the week in view', async ({ page }) => {
     .toContain('15')
   expect(first).not.toContain('15')
 })
+
+test('a larger text size enlarges the text and the grid rows, and stays on the device', async ({
+  page,
+  isMobile,
+}) => {
+  const slot = page.locator('.cal-fc-slot-header__inner').nth(10)
+  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  const before = (await slot.boundingBox())?.height ?? 0
+  await page.goto('/settings/device')
+  await page.getByTestId('device-text-size').selectOption('xl')
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).fontSize))
+    .toBe('17.5px')
+  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  await page.reload()
+  await expect(slot).toBeVisible()
+  expect((await slot.boundingBox())?.height ?? 0).toBeGreaterThan(before)
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('17.5px')
+})

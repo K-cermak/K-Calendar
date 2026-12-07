@@ -206,6 +206,14 @@
     "device": {
       "title": "此设备",
       "intro": "这些设置仅适用于此设备。",
+      "textSize": "文字大小",
+      "textSizeHint": "在 iPhone 或 iPad 上，文字还会跟随系统设置的文字大小。",
+      "textSizes": {
+        "s": "小",
+        "m": "默认",
+        "l": "大",
+        "xl": "特大"
+      },
       "install": "安装应用",
       "installed": "此设备上已安装该应用。",
       "iosIntro": "在 iPhone 和 iPad 上，将应用添加到主屏幕即可安装。只有从主屏幕打开时，通知才能正常使用。",

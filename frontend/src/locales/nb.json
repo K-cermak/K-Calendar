@@ -206,6 +206,14 @@
     "device": {
       "title": "Denne enheten",
       "intro": "Disse innstillingene gjelder bare for denne enheten.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På iPhone og iPad følger teksten også tekststørrelsen i systemet.",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      },
       "install": "Installer appen",
       "installed": "Appen er installert på denne enheten.",
       "iosIntro": "På iPhone og iPad installerer du appen ved å legge den til på Hjem-skjermen. Varsler fungerer bare der.",

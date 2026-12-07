@@ -206,6 +206,14 @@
     "device": {
       "title": "Šī ierīce",
       "intro": "Šie iestatījumi attiecas tikai uz šo ierīci.",
+      "textSize": "Teksta lielums",
+      "textSizeHint": "iPhone vai iPad ierīcē teksts ievēro arī sistēmā iestatīto teksta lielumu.",
+      "textSizes": {
+        "s": "Mazs",
+        "m": "Noklusējums",
+        "l": "Liels",
+        "xl": "Ļoti liels"
+      },
       "install": "Instalēt lietotni",
       "installed": "Lietotne ir instalēta šajā ierīcē.",
       "iosIntro": "iPhone un iPad ierīcēs lietotni instalē, pievienojot to sākuma ekrānam. Paziņojumi darbojas tikai tur.",

@@ -35,7 +35,7 @@ function time(value: string): string {
           aria-hidden="true"
         />
         <!-- On a phone the end goes under the start, so the title keeps most of the width. -->
-        <span class="ui-numeric w-16 shrink-0 font-mono text-label text-muted sm:w-28">
+        <span class="ui-numeric w-[4.9em] shrink-0 font-mono text-label text-muted sm:w-[8.6em]">
           <template v-if="item.all_day">{{ $t('event.allDay') }}</template>
           <template v-else>
             {{ time(item.start) }}<span class="max-sm:hidden"> – </span

@@ -206,6 +206,14 @@
     "device": {
       "title": "Perangkat ini",
       "intro": "Setelan ini hanya berlaku untuk perangkat ini.",
+      "textSize": "Ukuran teks",
+      "textSizeHint": "Di iPhone atau iPad, teks juga mengikuti ukuran teks sistem.",
+      "textSizes": {
+        "s": "Kecil",
+        "m": "Default",
+        "l": "Besar",
+        "xl": "Sangat besar"
+      },
       "install": "Instal aplikasi",
       "installed": "Aplikasi sudah terinstal di perangkat ini.",
       "iosIntro": "Di iPhone dan iPad, tambahkan aplikasi ke Layar Utama untuk menginstalnya. Notifikasi hanya berfungsi di sana.",

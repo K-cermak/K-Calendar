@@ -206,6 +206,14 @@
     "device": {
       "title": "Acest dispozitiv",
       "intro": "Aceste setări se aplică doar acestui dispozitiv.",
+      "textSize": "Dimensiunea textului",
+      "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
+      "textSizes": {
+        "s": "Mică",
+        "m": "Implicită",
+        "l": "Mare",
+        "xl": "Foarte mare"
+      },
       "install": "Instalați aplicația",
       "installed": "Aplicația este instalată pe acest dispozitiv.",
       "iosIntro": "Pe iPhone și iPad, adăugați aplicația pe ecranul principal pentru a o instala. Notificările funcționează doar acolo.",

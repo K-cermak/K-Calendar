@@ -206,6 +206,14 @@
     "device": {
       "title": "Thiết bị này",
       "intro": "Các cài đặt này chỉ áp dụng cho thiết bị này.",
+      "textSize": "Cỡ chữ",
+      "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
+      "textSizes": {
+        "s": "Nhỏ",
+        "m": "Mặc định",
+        "l": "Lớn",
+        "xl": "Rất lớn"
+      },
       "install": "Cài đặt ứng dụng",
       "installed": "Ứng dụng đã được cài đặt trên thiết bị này.",
       "iosIntro": "Trên iPhone và iPad, hãy thêm ứng dụng vào Màn hình chính để cài đặt. Thông báo chỉ hoạt động ở đó.",

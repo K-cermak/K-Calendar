@@ -206,6 +206,14 @@
     "device": {
       "title": "이 기기",
       "intro": "이 설정은 이 기기에만 적용됩니다.",
+      "textSize": "텍스트 크기",
+      "textSizeHint": "iPhone 또는 iPad에서는 시스템에서 설정한 텍스트 크기도 따릅니다.",
+      "textSizes": {
+        "s": "작게",
+        "m": "기본",
+        "l": "크게",
+        "xl": "아주 크게"
+      },
       "install": "앱 설치",
       "installed": "이 기기에 앱이 설치되어 있습니다.",
       "iosIntro": "iPhone과 iPad에서는 앱을 홈 화면에 추가하여 설치합니다. 알림은 홈 화면에 추가한 앱에서만 작동합니다.",

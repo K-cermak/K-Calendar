@@ -206,6 +206,14 @@
     "device": {
       "title": "Questo dispositivo",
       "intro": "Queste impostazioni valgono solo per questo dispositivo.",
+      "textSize": "Dimensioni del testo",
+      "textSizeHint": "Su iPhone o iPad il testo segue anche le dimensioni del testo impostate nel sistema.",
+      "textSizes": {
+        "s": "Piccole",
+        "m": "Predefinite",
+        "l": "Grandi",
+        "xl": "Molto grandi"
+      },
       "install": "Installa l’app",
       "installed": "L’app è installata su questo dispositivo.",
       "iosIntro": "Su iPhone e iPad, aggiungi l’app alla schermata Home per installarla. Solo così le notifiche funzionano.",

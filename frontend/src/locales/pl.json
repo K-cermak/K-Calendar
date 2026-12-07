@@ -206,6 +206,14 @@
     "device": {
       "title": "To urządzenie",
       "intro": "Te ustawienia dotyczą tylko tego urządzenia.",
+      "textSize": "Rozmiar tekstu",
+      "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
+      "textSizes": {
+        "s": "Mały",
+        "m": "Domyślny",
+        "l": "Duży",
+        "xl": "Bardzo duży"
+      },
       "install": "Zainstaluj aplikację",
       "installed": "Aplikacja jest zainstalowana na tym urządzeniu.",
       "iosIntro": "Na iPhonie i iPadzie zainstalujesz aplikację, dodając ją do ekranu początkowego. Tylko tam działają powiadomienia.",

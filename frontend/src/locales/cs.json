@@ -206,6 +206,14 @@
     "device": {
       "title": "Toto zařízení",
       "intro": "Tato nastavení platí jen pro toto zařízení.",
+      "textSize": "Velikost textu",
+      "textSizeHint": "Na iPhonu nebo iPadu se text řídí i velikostí textu nastavenou v systému.",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Výchozí",
+        "l": "Velká",
+        "xl": "Velmi velká"
+      },
       "install": "Nainstalovat aplikaci",
       "installed": "Aplikace je v tomto zařízení nainstalovaná.",
       "iosIntro": "Na iPhonu a iPadu aplikaci nainstalujete tak, že ji přidáte na plochu. Jen tam fungují oznámení.",
