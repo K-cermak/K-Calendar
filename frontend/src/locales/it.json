@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Questo dispositivo",
-      "intro": "Queste impostazioni valgono solo per questo browser.",
+      "intro": "Queste impostazioni valgono solo per questo dispositivo.",
       "install": "Installa l’app",
       "installed": "L’app è installata su questo dispositivo.",
       "iosIntro": "Su iPhone e iPad, aggiungi l’app alla schermata Home per installarla. Solo così le notifiche funzionano.",
-      "iosShare": "Tocca il pulsante Condividi in Safari.",
-      "iosAdd": "Scegli Aggiungi alla schermata Home.",
+      "iosShare": "Apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯).",
+      "iosAdd": "Scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non è nell’elenco).",
       "installButton": "Installa",
       "browserMenu": "Il browser può installare l’app dal suo menu, ad esempio con Installa app o Aggiungi alla schermata Home.",
       "notifications": "Notifiche",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "È disponibile una nuova versione.",
-    "reload": "Ricarica"
+    "reload": "Ricarica",
+    "installFirst": "Aggiungi prima l’app alla schermata Home, così accedi una volta sola: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare).",
+    "dismiss": "Ho capito"
   },
   "reminders": {
     "label": "Promemoria",

@@ -3,6 +3,7 @@ import { API_CACHE_NAME } from './offline'
 
 const HOUR_MS = 60 * 60 * 1000
 const LAST_USER_KEY = 'lastUserId'
+const HINT_DISMISSED_KEY = 'installHintDismissed'
 
 /**
  * Registers the service worker. A new version waits until the user asks for it through
@@ -59,6 +60,24 @@ export function isIosSafariTab(): boolean {
     ('standalone' in navigator && (navigator as { standalone?: boolean }).standalone === true) ||
     matchMedia('(display-mode: standalone)').matches
   return ios && !standalone
+}
+
+/** Whether to ask an iOS Safari user to add the app to the Home Screen (SPEC 12). */
+export function wantsInstallHint(): boolean {
+  if (!isIosSafariTab()) return false
+  try {
+    return localStorage.getItem(HINT_DISMISSED_KEY) === null
+  } catch {
+    return true
+  }
+}
+
+export function dismissInstallHint(): void {
+  try {
+    localStorage.setItem(HINT_DISMISSED_KEY, '1')
+  } catch {
+    // Without storage the hint simply comes back next time.
+  }
 }
 
 interface InstallPrompt extends Event {

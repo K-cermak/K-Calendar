@@ -8,8 +8,10 @@ const config = useConfig()
 </script>
 
 <template>
+  <!-- On phones the form starts near the top, so the keyboard rising under it leaves the button
+       in sight; from 640 px it is centred. -->
   <main
-    class="mx-auto flex min-h-dvh w-full max-w-[400px] flex-col justify-center gap-8 px-4 py-10"
+    class="mx-auto flex min-h-dvh w-full max-w-[400px] flex-col justify-start gap-8 px-4 pt-[calc(env(safe-area-inset-top)+40px)] pb-[max(40px,env(safe-area-inset-bottom))] sm:justify-center sm:pb-10"
   >
     <header class="flex flex-col gap-2">
       <p class="text-label font-medium text-muted">{{ branding.name }}</p>

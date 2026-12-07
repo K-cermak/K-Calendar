@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Denne enhed",
-      "intro": "Disse indstillinger gælder kun for denne browser.",
+      "intro": "Disse indstillinger gælder kun for denne enhed.",
       "install": "Installer appen",
       "installed": "Appen er installeret på denne enhed.",
       "iosIntro": "På iPhone og iPad installerer du appen ved at føje den til hjemmeskærmen. Notifikationer virker kun der.",
-      "iosShare": "Tryk på knappen Del i Safari.",
-      "iosAdd": "Vælg »Føj til hjemmeskærm«.",
+      "iosShare": "Åbn menuen Del i Safari (på nyere iPhones ligger den under ⋯).",
+      "iosAdd": "Vælg »Føj til hjemmeskærm« (under »Vis mere«, hvis den ikke står på listen).",
       "installButton": "Installer",
       "browserMenu": "Din browser kan installere appen fra sin menu, for eksempel med »Installer app« eller »Føj til startskærm«.",
       "notifications": "Notifikationer",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Der er en ny version.",
-    "reload": "Genindlæs"
+    "reload": "Genindlæs",
+    "installFirst": "Føj først appen til din hjemmeskærm, så du kun skal logge ind én gang: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der).",
+    "dismiss": "OK"
   },
   "reminders": {
     "label": "Påmindelser",

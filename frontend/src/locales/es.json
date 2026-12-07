@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Este dispositivo",
-      "intro": "Estos ajustes solo se aplican a este navegador.",
+      "intro": "Estos ajustes solo se aplican a este dispositivo.",
       "install": "Instalar la app",
       "installed": "La app está instalada en este dispositivo.",
       "iosIntro": "En iPhone y iPad, añade la app a la pantalla de inicio para instalarla. Las notificaciones solo funcionan así.",
-      "iosShare": "Toca el botón Compartir en Safari.",
-      "iosAdd": "Elige Añadir a pantalla de inicio.",
+      "iosShare": "Abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯).",
+      "iosAdd": "Elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece).",
       "installButton": "Instalar",
       "browserMenu": "Tu navegador puede instalar la app desde su menú, por ejemplo con Instalar app o Añadir a pantalla de inicio.",
       "notifications": "Notificaciones",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Hay una nueva versión disponible.",
-    "reload": "Recargar"
+    "reload": "Recargar",
+    "installFirst": "Añade primero la app a tu pantalla de inicio para iniciar sesión solo una vez: abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯) y elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece).",
+    "dismiss": "Entendido"
   },
   "reminders": {
     "label": "Recordatorios",

@@ -467,6 +467,8 @@ All UI text is written in `frontend/src/locales/en.json` and used through vue-i1
 
 Use `vite-plugin-pwa` in `injectManifest` mode, because the service worker needs custom code for push. The manifest takes its name, short name, theme colour and background colour from `branding.json`. The background colour is the light theme's `bg`, so the launch screen of an installed app does not show a different colour before the first page. The manifest has a fixed `id` (`/`) and names no `lang`, as the interface comes in many languages and follows the device. Provide icons including maskable ones and an Apple touch icon. Show an unobtrusive prompt when a new version of the app is available instead of reloading under the user. The first service worker takes control of the page that installed it at once, so even the first visit, such as the first launch from the iOS Home Screen, reads offline; updates still wait for the prompt.
 
+On iOS Safari outside standalone mode, show a dismissible hint explaining how to add the app to the Home Screen, already on the sign-in page, because a Home Screen app on iOS has its own storage and needs its own sign-in, and only there can it show notifications; it shows inside the app too for those who skipped it, until dismissed in either place. The steps are worded for every iOS version (Share sits under ⋯ on newer iPhones, and "Add to Home Screen" may be under "View More"), since Safari's user agent no longer tells versions apart. (Decided by the owner after 0.4.)
+
 Offline is read-only:
 
 - The app shell is precached, so the app opens without a network. The captcha frame `/captcha.html` is never precached or served from the cache, because its Content-Security-Policy depends on its query (section 6, Captcha).

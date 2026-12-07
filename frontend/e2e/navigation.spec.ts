@@ -22,3 +22,10 @@ test('the back arrow of a settings page opened directly goes to the calendar', a
   await expect(page.getByTestId('range-title')).toBeVisible()
   await expect(page).not.toHaveURL(/\/settings/)
 })
+
+test('with a mouse the sign-in form starts in the e-mail field', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A touch screen keeps the keyboard down until a field is tapped.')
+  await page.context().clearCookies()
+  await page.goto('/login')
+  await expect(page.getByLabel('E-mail')).toBeFocused()
+})

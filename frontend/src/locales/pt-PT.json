@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Este dispositivo",
-      "intro": "Estas definições aplicam-se apenas a este navegador.",
+      "intro": "Estas definições aplicam-se apenas a este dispositivo.",
       "install": "Instalar a aplicação",
       "installed": "A aplicação está instalada neste dispositivo.",
       "iosIntro": "No iPhone e iPad, adicione a aplicação ao ecrã principal para a instalar. As notificações só funcionam aí.",
-      "iosShare": "Toque no botão Partilhar no Safari.",
-      "iosAdd": "Escolha Adicionar ao ecrã principal.",
+      "iosShare": "Abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯).",
+      "iosAdd": "Escolha “Adicionar ao ecrã principal” (em “Ver mais” se não aparecer).",
       "installButton": "Instalar",
       "browserMenu": "O seu navegador pode instalar a aplicação a partir do respetivo menu, por exemplo, Instalar aplicação ou Adicionar ao ecrã principal.",
       "notifications": "Notificações",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Está disponível uma nova versão.",
-    "reload": "Recarregar"
+    "reload": "Recarregar",
+    "installFirst": "Adicione primeiro a aplicação ao ecrã principal, para iniciar sessão só uma vez: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer).",
+    "dismiss": "Entendi"
   },
   "reminders": {
     "label": "Lembretes",

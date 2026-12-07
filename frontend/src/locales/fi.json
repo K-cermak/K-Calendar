@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Tämä laite",
-      "intro": "Nämä asetukset koskevat vain tätä selainta.",
+      "intro": "Nämä asetukset koskevat vain tätä laitetta.",
       "install": "Asenna sovellus",
       "installed": "Sovellus on asennettu tälle laitteelle.",
       "iosIntro": "Asenna sovellus iPhonessa ja iPadissa lisäämällä se Koti-valikkoon. Ilmoitukset toimivat vain siellä.",
-      "iosShare": "Napauta Safarin Jaa-painiketta.",
-      "iosAdd": "Valitse Lisää Koti-valikkoon.",
+      "iosShare": "Avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on kohdassa ⋯).",
+      "iosAdd": "Valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei ole luettelossa).",
       "installButton": "Asenna",
       "browserMenu": "Selaimesi voi asentaa sovelluksen valikostaan, esimerkiksi kohdasta Asenna sovellus tai Lisää aloitusnäyttöön.",
       "notifications": "Ilmoitukset",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Uusi versio on saatavilla.",
-    "reload": "Lataa uudelleen"
+    "reload": "Lataa uudelleen",
+    "installFirst": "Lisää sovellus ensin kotivalikkoon, niin kirjaudut sisään vain kerran: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy).",
+    "dismiss": "Selvä"
   },
   "reminders": {
     "label": "Muistutukset",

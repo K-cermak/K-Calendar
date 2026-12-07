@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Dit apparaat",
-      "intro": "Deze instellingen gelden alleen voor deze browser.",
+      "intro": "Deze instellingen gelden alleen voor dit apparaat.",
       "install": "De app installeren",
       "installed": "De app is op dit apparaat geïnstalleerd.",
       "iosIntro": "Op iPhone en iPad installeer je de app door hem op je beginscherm te zetten. Alleen daar werken meldingen.",
-      "iosShare": "Tik in Safari op de knop ‘Deel’.",
-      "iosAdd": "Kies ‘Zet op beginscherm’.",
+      "iosShare": "Open in Safari het menu ‘Deel’ (op nieuwere iPhones staat het onder ⋯).",
+      "iosAdd": "Kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat).",
       "installButton": "Installeren",
       "browserMenu": "Je browser kan de app installeren via zijn menu, bijvoorbeeld met ‘App installeren’ of ‘Toevoegen aan startscherm’.",
       "notifications": "Meldingen",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Er is een nieuwe versie beschikbaar.",
-    "reload": "Opnieuw laden"
+    "reload": "Opnieuw laden",
+    "installFirst": "Zet de app eerst op je beginscherm, dan hoef je maar één keer in te loggen: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat).",
+    "dismiss": "OK"
   },
   "reminders": {
     "label": "Herinneringen",

@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Thiết bị này",
-      "intro": "Các cài đặt này chỉ áp dụng cho trình duyệt này.",
+      "intro": "Các cài đặt này chỉ áp dụng cho thiết bị này.",
       "install": "Cài đặt ứng dụng",
       "installed": "Ứng dụng đã được cài đặt trên thiết bị này.",
       "iosIntro": "Trên iPhone và iPad, hãy thêm ứng dụng vào Màn hình chính để cài đặt. Thông báo chỉ hoạt động ở đó.",
-      "iosShare": "Nhấn nút Chia sẻ trong Safari.",
-      "iosAdd": "Chọn “Thêm vào MH chính”.",
+      "iosShare": "Mở menu Chia sẻ trong Safari (trên iPhone mới hơn, menu này nằm trong ⋯).",
+      "iosAdd": "Chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không có trong danh sách).",
       "installButton": "Cài đặt",
       "browserMenu": "Trình duyệt của bạn có thể cài đặt ứng dụng từ trình đơn, chẳng hạn như “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.",
       "notifications": "Thông báo",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Đã có phiên bản mới.",
-    "reload": "Tải lại"
+    "reload": "Tải lại",
+    "installFirst": "Hãy thêm ứng dụng này vào màn hình chính trước để chỉ cần đăng nhập một lần: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy).",
+    "dismiss": "Đã hiểu"
   },
   "reminders": {
     "label": "Lời nhắc",

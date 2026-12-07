@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Dieses Gerät",
-      "intro": "Diese Einstellungen gelten nur für diesen Browser.",
+      "intro": "Diese Einstellungen gelten nur für dieses Gerät.",
       "install": "App installieren",
       "installed": "Die App ist auf diesem Gerät installiert.",
       "iosIntro": "Auf iPhone und iPad installierst du die App, indem du sie zum Home-Bildschirm hinzufügst. Nur dort funktionieren Benachrichtigungen.",
-      "iosShare": "Tippe in Safari auf „Teilen“.",
-      "iosAdd": "Wähle „Zum Home-Bildschirm“.",
+      "iosShare": "Öffne in Safari das Teilen-Menü (auf neueren iPhones unter ⋯).",
+      "iosAdd": "Wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es nicht aufgeführt ist).",
       "installButton": "Installieren",
       "browserMenu": "Dein Browser kann die App über sein Menü installieren, zum Beispiel mit „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
       "notifications": "Benachrichtigungen",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Eine neue Version ist verfügbar.",
-    "reload": "Neu laden"
+    "reload": "Neu laden",
+    "installFirst": "Füge die App zuerst zu deinem Home-Bildschirm hinzu, damit du dich nur einmal anmelden musst: Öffne in Safari das Menü „Teilen“ (auf neueren iPhones unter ⋯) und wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es fehlt).",
+    "dismiss": "OK"
   },
   "reminders": {
     "label": "Erinnerungen",

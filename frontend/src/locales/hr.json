@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Ovaj uređaj",
-      "intro": "Ove postavke vrijede samo za ovaj preglednik.",
+      "intro": "Ove postavke vrijede samo za ovaj uređaj.",
       "install": "Instaliraj aplikaciju",
       "installed": "Aplikacija je instalirana na ovom uređaju.",
       "iosIntro": "Na iPhoneu i iPadu aplikaciju instalirate tako da je dodate na početni zaslon. Obavijesti rade samo ondje.",
-      "iosShare": "U Safariju dodirnite gumb Dijeli.",
-      "iosAdd": "Odaberite Dodaj na početni zaslon.",
+      "iosShare": "U Safariju otvorite izbornik Dijeli (na novijim iPhoneima nalazi se pod ⋯).",
+      "iosAdd": "Odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako ga nema na popisu).",
       "installButton": "Instaliraj",
       "browserMenu": "Preglednik može instalirati aplikaciju iz svojeg izbornika, primjerice putem stavke Instaliraj aplikaciju ili Dodaj na početni zaslon.",
       "notifications": "Obavijesti",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Dostupna je nova verzija.",
-    "reload": "Ponovno učitaj"
+    "reload": "Ponovno učitaj",
+    "installFirst": "Najprije dodajte aplikaciju na početni zaslon kako biste se prijavili samo jednom: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi).",
+    "dismiss": "U redu"
   },
   "reminders": {
     "label": "Podsjetnici",

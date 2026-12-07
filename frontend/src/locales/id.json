@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Perangkat ini",
-      "intro": "Setelan ini hanya berlaku untuk browser ini.",
+      "intro": "Setelan ini hanya berlaku untuk perangkat ini.",
       "install": "Instal aplikasi",
       "installed": "Aplikasi sudah terinstal di perangkat ini.",
       "iosIntro": "Di iPhone dan iPad, tambahkan aplikasi ke Layar Utama untuk menginstalnya. Notifikasi hanya berfungsi di sana.",
-      "iosShare": "Ketuk tombol Bagikan di Safari.",
-      "iosAdd": "Pilih “Tambah ke Layar Utama”.",
+      "iosShare": "Buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯).",
+      "iosAdd": "Pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
       "installButton": "Instal",
       "browserMenu": "Browser Anda dapat menginstal aplikasi dari menunya, misalnya “Instal aplikasi” atau “Tambah ke Layar Utama”.",
       "notifications": "Notifikasi",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Versi baru tersedia.",
-    "reload": "Muat ulang"
+    "reload": "Muat ulang",
+    "installFirst": "Tambahkan dulu aplikasi ini ke layar utama agar Anda cukup login sekali: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
+    "dismiss": "Oke"
   },
   "reminders": {
     "label": "Pengingat",

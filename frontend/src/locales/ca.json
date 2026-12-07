@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Aquest dispositiu",
-      "intro": "Aquesta configuració només s’aplica a aquest navegador.",
+      "intro": "Aquesta configuració només s’aplica a aquest dispositiu.",
       "install": "Instal·la l’aplicació",
       "installed": "L’aplicació està instal·lada en aquest dispositiu.",
       "iosIntro": "A l’iPhone i l’iPad, afegeix l’aplicació a la pantalla d’inici per instal·lar-la. Les notificacions només funcionen així.",
-      "iosShare": "Toca el botó Comparteix al Safari.",
-      "iosAdd": "Tria Afegeix a la pantalla d’inici.",
+      "iosShare": "Obre el menú Comparteix del Safari (als iPhone més nous és sota ⋯).",
+      "iosAdd": "Tria Afegeix a la pantalla d’inici (a «Mostra’n més» si no hi surt).",
       "installButton": "Instal·la",
       "browserMenu": "El navegador pot instal·lar l’aplicació des del seu menú, per exemple amb Instal·la l’aplicació o Afegeix a la pantalla d’inici.",
       "notifications": "Notificacions",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Hi ha una versió nova disponible.",
-    "reload": "Torna a carregar"
+    "reload": "Torna a carregar",
+    "installFirst": "Afegeix primer l’aplicació a la pantalla d’inici, així només iniciaràs la sessió una vegada: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt).",
+    "dismiss": "Entesos"
   },
   "reminders": {
     "label": "Recordatoris",

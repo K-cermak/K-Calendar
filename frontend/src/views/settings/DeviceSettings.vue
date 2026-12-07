@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { Bell, BellOff, Share, SquarePlus } from '@lucide/vue'
+import { Bell, BellOff } from '@lucide/vue'
 import { useConfig } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
 import { canInstall, install, isInstalled, isIosSafariTab } from '@/pwa'
 import { isSubscribed, pushSupported, subscribe, unsubscribe } from '@/push'
+import IosInstallSteps from '@/components/pwa/IosInstallSteps.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 
@@ -86,14 +87,7 @@ async function installApp(): Promise<void> {
       <UiNotice v-if="installed" tone="success">{{ $t('settings.device.installed') }}</UiNotice>
       <div v-else-if="ios" class="ui-box" data-testid="ios-hint">
         <p>{{ $t('settings.device.iosIntro') }}</p>
-        <ol class="flex flex-col gap-2 text-label">
-          <li class="flex items-center gap-2">
-            <Share :size="16" aria-hidden="true" /> {{ $t('settings.device.iosShare') }}
-          </li>
-          <li class="flex items-center gap-2">
-            <SquarePlus :size="16" aria-hidden="true" /> {{ $t('settings.device.iosAdd') }}
-          </li>
-        </ol>
+        <IosInstallSteps />
       </div>
       <UiButton v-else-if="installable" class="self-start" @click="installApp">
         {{ $t('settings.device.installButton') }}

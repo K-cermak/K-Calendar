@@ -219,3 +219,43 @@ test('menus rise from the bottom and close beside them, by a drag down and by Ba
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(menu).toHaveCount(0)
 })
+
+test.describe('in Safari on an iPhone', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1',
+  })
+
+  test('the Home Screen hint comes before signing in, and once dismissed stays away', async ({
+    page,
+    user,
+  }) => {
+    await page.goto(`/agenda/${MONDAY}`)
+    await expect(page.getByTestId('install-hint')).toBeVisible()
+
+    await page.context().clearCookies()
+    await page.goto('/login')
+    const hint = page.getByTestId('install-hint')
+    await expect(hint).toContainText('Home Screen')
+    await hint.getByRole('button', { name: 'Got it' }).click()
+    await expect(hint).toHaveCount(0)
+
+    await page.getByLabel('E-mail').fill(user.email)
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByTestId('range-title')).toBeVisible()
+    await expect(page.getByTestId('install-hint')).toHaveCount(0)
+  })
+})
+
+test('the sign-in form leaves the keyboard down and its button in the upper half', async ({
+  page,
+}) => {
+  await page.context().clearCookies()
+  await page.goto('/login')
+  const button = page.getByRole('button', { name: 'Sign in' })
+  await expect(button).toBeVisible()
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY')
+  const box = await boxOf(button)
+  expect(box.y + box.height).toBeLessThan((page.viewportSize()?.height ?? 0) / 2)
+})

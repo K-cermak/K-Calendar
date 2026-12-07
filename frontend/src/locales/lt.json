@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Šis įrenginys",
-      "intro": "Šie nustatymai taikomi tik šiai naršyklei.",
+      "intro": "Šie nustatymai taikomi tik šiam įrenginiui.",
       "install": "Įdiegti programą",
       "installed": "Programa įdiegta šiame įrenginyje.",
       "iosIntro": "„iPhone“ ir „iPad“ įrenginiuose programa įdiegiama pridedant ją prie pagrindinio ekrano. Pranešimai veikia tik ten.",
-      "iosShare": "„Safari“ palieskite mygtuką „Bendrinti“.",
-      "iosAdd": "Pasirinkite „Pridėti prie pagrindinio ekrano“.",
+      "iosShare": "„Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯).",
+      "iosAdd": "Pasirinkite „Pridėti prie pagrindinio ekrano“ (jei sąraše nėra, – po „Rodyti daugiau“).",
       "installButton": "Įdiegti",
       "browserMenu": "Naršyklė gali įdiegti programą per savo meniu, pavyzdžiui, „Įdiegti programą“ arba „Pridėti prie pagrindinio ekrano“.",
       "notifications": "Pranešimai",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Yra nauja versija.",
-    "reload": "Įkelti iš naujo"
+    "reload": "Įkelti iš naujo",
+    "installFirst": "Pirmiausia pridėkite programą prie pagrindinio ekrano, kad prisijungtumėte tik kartą: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti).",
+    "dismiss": "Supratau"
   },
   "reminders": {
     "label": "Priminimai",

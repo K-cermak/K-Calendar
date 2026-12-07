@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Ta naprava",
-      "intro": "Te nastavitve veljajo samo za ta brskalnik.",
+      "intro": "Te nastavitve veljajo samo za to napravo.",
       "install": "Namesti aplikacijo",
       "installed": "Aplikacija je nameščena v tej napravi.",
       "iosIntro": "V iPhonu in iPadu aplikacijo namestite tako, da jo dodate na začetni zaslon. Obvestila delujejo samo tam.",
-      "iosShare": "V Safariju tapnite gumb Deli.",
-      "iosAdd": "Izberite Dodaj na začetni zaslon.",
+      "iosShare": "V Safariju odprite meni Deli (na novejših iPhonih je pod ⋯).",
+      "iosAdd": "Izberite »Dodaj na začetni zaslon« (pod »Pokaži več«, če ga ni na seznamu).",
       "installButton": "Namesti",
       "browserMenu": "Brskalnik lahko aplikacijo namesti iz svojega menija, na primer z ukazom Namesti aplikacijo ali Dodaj na začetni zaslon.",
       "notifications": "Obvestila",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "Na voljo je nova različica.",
-    "reload": "Znova naloži"
+    "reload": "Znova naloži",
+    "installFirst": "Najprej dodajte aplikacijo na začetni zaslon, da se boste prijavili samo enkrat: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu).",
+    "dismiss": "Razumem"
   },
   "reminders": {
     "label": "Opomniki",

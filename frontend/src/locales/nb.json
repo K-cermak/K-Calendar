@@ -204,12 +204,12 @@
     },
     "device": {
       "title": "Denne enheten",
-      "intro": "Disse innstillingene gjelder bare for denne nettleseren.",
+      "intro": "Disse innstillingene gjelder bare for denne enheten.",
       "install": "Installer appen",
       "installed": "Appen er installert på denne enheten.",
       "iosIntro": "På iPhone og iPad installerer du appen ved å legge den til på Hjem-skjermen. Varsler fungerer bare der.",
-      "iosShare": "Trykk på Del-knappen i Safari.",
-      "iosAdd": "Velg «Legg til på Hjem-skjerm».",
+      "iosShare": "Åpne Del-menyen i Safari (på nyere iPhone ligger den under ⋯).",
+      "iosAdd": "Velg «Legg til på Hjem-skjerm» (under «Vis mer» hvis den ikke står i listen).",
       "installButton": "Installer",
       "browserMenu": "Nettleseren din kan installere appen fra menyen sin, for eksempel med «Installer appen» eller «Legg til på startskjermen».",
       "notifications": "Varsler",
@@ -602,7 +602,9 @@
   },
   "pwa": {
     "updateReady": "En ny versjon er tilgjengelig.",
-    "reload": "Last inn på nytt"
+    "reload": "Last inn på nytt",
+    "installFirst": "Legg til appen på Hjem-skjermen først, så du bare trenger å logge inn én gang: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der).",
+    "dismiss": "Skjønner"
   },
   "reminders": {
     "label": "Påminnelser",

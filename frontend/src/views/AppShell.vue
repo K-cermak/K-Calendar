@@ -23,6 +23,7 @@ import type { CalendarView } from '@/router'
 import { useUiStore } from '@/stores/ui'
 import CalendarArea from '@/components/calendar/CalendarArea.vue'
 import ZoneBanner from '@/components/calendar/ZoneBanner.vue'
+import InstallHint from '@/components/pwa/InstallHint.vue'
 import PhoneDrawer from '@/components/shell/PhoneDrawer.vue'
 import SidebarContent from '@/components/shell/SidebarContent.vue'
 import TopBar from '@/components/shell/TopBar.vue'
@@ -173,6 +174,7 @@ useRangeSwipe(main, (direction) => {
       @next="nav.step(1)"
     />
     <ZoneBanner />
+    <InstallHint class="m-2" />
     <div class="flex min-h-0 flex-1">
       <aside
         v-if="!compact && ui.sidebarOpen && me"
