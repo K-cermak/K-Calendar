@@ -30,13 +30,49 @@
   --font-text: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* Numbers that align or read as data (times, dates, counts) and codes such as token prefixes. */
   --font-code: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --size-body: 14px;
-  --size-label: 13px;
-  --size-meta: 12px;
+  /* The type unit, 16 px at the default text size. Every font size is a multiple of it, so a larger
+     text size (data-text-size on the root, or iOS's own below) enlarges the text without scaling
+     the layout around it, which stays in px. */
+  --text-scale: 1;
+  --type: calc(1rem * var(--text-scale));
+  --size-body: calc(var(--type) * 0.875); /* 14 px */
+  --size-label: calc(var(--type) * 0.8125); /* 13 px */
+  --size-meta: calc(var(--type) * 0.75); /* 12 px */
 
   --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-fast: 150ms;
   --motion: 240ms;
+  /* A box travelling across the screen, such as a card growing into a dialog. The ease-out curve
+     above covers most of such a distance in the first frame or two, which reads as a jump, so this
+     one starts gently. */
+  --motion-travel-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-travel-in: 210ms;
+  --motion-travel-out: 180ms;
+}
+
+:root[data-text-size='s'] {
+  --text-scale: 0.875;
+}
+
+:root[data-text-size='l'] {
+  --text-scale: 1.125;
+}
+
+:root[data-text-size='xl'] {
+  --text-scale: 1.25;
+}
+
+/*
+ * On iOS the root takes the system text size (Dynamic Type), 17 px by default, and the type unit is
+ * scaled back so that the default still gives 16 px. It stops at twice the default, past which
+ * notes would be a word or two per line. macOS Safari knows the keyword too but has no such setting,
+ * so -webkit-touch-callout, which only iOS supports, keeps it to iOS.
+ */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  :root {
+    font: -apple-system-body;
+    --type: min(calc(1rem * 16 / 17 * var(--text-scale)), 32px);
+  }
 }
 
 :root[data-theme='light'] {

@@ -17,6 +17,8 @@
 
 /* Resetting the default palette, radii and shadows means a raw colour or a rounded corner cannot slip in through a utility class. */
 @theme {
+  /* Spacing in px, so that only the text grows with the text size (tokens.css), not the layout. */
+  --spacing: 4px;
   --color-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
@@ -29,6 +31,17 @@
   --font-sans: var(--font-text);
   --font-mono: var(--font-code);
 
+  /* Tailwind's text sizes on the type unit, so they follow the text size too. */
+  --text-xs: calc(var(--type) * 0.75);
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: calc(var(--type) * 0.875);
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: var(--type);
+  --text-base--line-height: 1.5;
+  --text-lg: calc(var(--type) * 1.125);
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: calc(var(--type) * 1.25);
+  --text-xl--line-height: calc(1.75 / 1.25);
   --text-label: var(--size-label);
   --text-label--line-height: 1.4;
   --text-meta: var(--size-meta);
@@ -211,6 +224,14 @@
     height: 20px;
     background: var(--swatch-color);
   }
+}
+
+/* Reka places popovers and menus beside their trigger with a transform on a wrapper; as a bottom
+   sheet on a phone (.ui-sheet) the panel places itself, which it can only do against the viewport
+   while no transform (or the promise of one) makes the wrapper its frame. */
+[data-reka-popper-content-wrapper]:has(> .ui-sheet) {
+  transform: none !important;
+  will-change: auto !important;
 }
 
 /* The phone drawer slides in from the left; with reduced motion it fades. */

@@ -1,5 +1,11 @@
 /* Element defaults and shared keyframes, on top of tokens.css. Plain CSS, like the tokens. */
 @layer base {
+  /* Android paints its own grey-blue box over whatever is tapped; pressed states are drawn by the
+     elements themselves (.ui-press, :active). */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   /* A phone held sideways has a notch on one side; nothing is laid out under it. */
   body {
     padding-left: env(safe-area-inset-left);
@@ -72,6 +78,18 @@
 @keyframes ui-fade-out {
   to {
     opacity: 0;
+  }
+}
+
+@keyframes ui-sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ui-sheet-sink {
+  to {
+    transform: translateY(100%);
   }
 }
 
