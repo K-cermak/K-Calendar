@@ -7,7 +7,7 @@ import { api, call } from '@/api/client'
 import { queryClient } from '@/api/queryClient'
 import { meQuery, useMe } from '@/api/session'
 import { applyLocale, deviceLocale } from '@/i18n'
-import { registerServiceWorker, rememberUser } from '@/pwa'
+import { registerServiceWorker, rememberUser, trackVisualViewport } from '@/pwa'
 import { useToastStore } from '@/stores/toast'
 import { applyTheme, rememberTheme } from '@/theme'
 import { startTextSize } from '@/textSize'
@@ -23,6 +23,7 @@ const toast = useToastStore()
 const { t } = useI18n()
 
 onMounted(() => {
+  trackVisualViewport()
   startTextSize()
   registerServiceWorker((reload) =>
     toast.pin(t('pwa.updateReady'), { label: t('pwa.reload'), run: reload }),
