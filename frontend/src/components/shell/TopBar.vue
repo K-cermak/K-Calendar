@@ -95,7 +95,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       v-if="compact"
       type="button"
       class="ui-icon-button"
-      :aria-label="$t('shell.today')"
+      :aria-label="`${$t('shell.today')} ${today?.day ?? ''}`"
       :title="$t('shell.today')"
       data-testid="today"
       @click="emit('today')"

@@ -39,9 +39,7 @@ function time(value: string): string {
           <template v-if="item.all_day">{{ $t('event.allDay') }}</template>
           <template v-else>
             {{ time(item.start) }}<span class="max-sm:hidden"> – </span
-            ><span class="max-sm:block max-sm:text-meta max-sm:text-faint">{{
-              time(item.end)
-            }}</span>
+            ><span class="max-sm:block max-sm:text-meta">{{ time(item.end) }}</span>
           </template>
         </span>
         <span class="flex min-w-0 flex-1 flex-col">
