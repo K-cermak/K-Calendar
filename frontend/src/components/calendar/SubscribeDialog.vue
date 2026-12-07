@@ -20,6 +20,7 @@ import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 import { useBackDismiss } from '@/composables/useBackDismiss'
+import { focusAutofocusField } from '@/components/ui/focus'
 
 /** Adds a read-only calendar that follows an ICS address, such as public holidays (SPEC 10). */
 const open = defineModel<boolean>('open', { required: true })
@@ -68,7 +69,11 @@ async function save(): Promise<void> {
   <DialogRoot v-model:open="open">
     <DialogPortal>
       <DialogOverlay class="ui-overlay" />
-      <DialogContent class="ui-dialog max-w-[480px]!" data-testid="subscribe-dialog">
+      <DialogContent
+        @open-auto-focus="focusAutofocusField"
+        class="ui-dialog max-w-[480px]!"
+        data-testid="subscribe-dialog"
+      >
         <DialogTitle class="ui-dialog__title">{{ $t('subscription.newTitle') }}</DialogTitle>
         <DialogDescription class="text-label text-muted">
           {{ $t('subscription.newDescription') }}

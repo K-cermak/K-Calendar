@@ -9,6 +9,7 @@ import {
 } from 'reka-ui'
 import { X } from '@lucide/vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { focusAutofocusField } from './focus'
 import SheetHandle from './SheetHandle.vue'
 
 /**
@@ -20,17 +21,6 @@ defineProps<{ title: string; hideTitle?: boolean; bare?: boolean }>()
 const open = defineModel<boolean>('open', { required: true })
 
 const phone = useMediaQuery('(max-width: 767px)')
-
-/**
- * The field marked autofocus, such as a new event's title, rather than the close button. Without
- * one the sheet itself takes the focus: a close button focused at once would show a focus ring.
- */
-function focusFirst(event: Event): void {
-  const content = event.target as HTMLElement | null
-  const target = content?.querySelector<HTMLElement>('[autofocus]')
-  event.preventDefault()
-  ;(target ?? content)?.focus({ preventScroll: true })
-}
 </script>
 
 <template>
@@ -38,7 +28,7 @@ function focusFirst(event: Event): void {
     <DialogPortal>
       <!-- On a phone level with the drawer (z 50), so a sheet opened from it dims the drawer too. -->
       <DialogOverlay :class="phone ? 'ui-sheet-backdrop z-50' : 'ui-overlay'" />
-      <DialogContent class="ui-sheet cal-sheet" @open-auto-focus="focusFirst">
+      <DialogContent class="ui-sheet cal-sheet" @open-auto-focus="focusAutofocusField">
         <SheetHandle v-if="phone" @close="open = false" />
         <DialogTitle v-if="bare" class="sr-only">{{ title }}</DialogTitle>
         <div v-else class="flex h-12 shrink-0 items-center justify-between ps-4 pe-1">
