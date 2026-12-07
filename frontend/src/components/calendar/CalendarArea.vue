@@ -306,7 +306,7 @@ defineExpose({ newEvent })
     v-if="compact"
     v-model:open="detailOpen"
     :title="detail?.title || $t('event.noTitle')"
-    hide-title
+    bare
   >
     <EventDetailView
       v-if="detail"
