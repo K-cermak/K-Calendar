@@ -2,5 +2,6 @@
   "name": "K-Calendar",
   "short_name": "K-Calendar",
   "description": "A self-hosted personal calendar",
-  "theme_color": "#171717"
+  "theme_color": "#171717",
+  "background_color": "#ffffff"
 }

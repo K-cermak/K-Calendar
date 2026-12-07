@@ -11,7 +11,15 @@ const LAST_USER_KEY = 'lastUserId'
 export function registerServiceWorker(onUpdate: (reload: () => Promise<void>) => void): void {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return
   const update = registerSW({
-    onNeedRefresh: () => onUpdate(() => update(true)),
+    onNeedRefresh: () =>
+      onUpdate(() => {
+        // The plugin reloads only a page that a worker already controlled when it loaded; a page
+        // the very first worker took over (clientsClaim) would stay on the old version.
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {
+          once: true,
+        })
+        return update(true)
+      }),
     onRegisteredSW: (_url, registration) => {
       if (!registration) return
       // An installed app can stay open for days; it looks for a new version now and then.

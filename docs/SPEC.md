@@ -26,7 +26,7 @@ The people who will use it:
 - The interface in many languages, following the device's by default
 - Light and dark theme
 
-The app's name lives only in `branding.json` at the repository root (app name, short name, description, theme colour); the backend, the frontend and the web manifest all read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the logo in the top bar and the phone drawer; the app shows it next to the name rather than using the wordmark, so a rename needs no new artwork in the app, and as a picture it is exempt from the colour rules of section 11. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
+The app's name lives only in `branding.json` at the repository root (app name, short name, description, theme colour, and the background colour of the launch screen); the backend, the frontend and the web manifest all read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the logo in the top bar and the phone drawer; the app shows it next to the name rather than using the wordmark, so a rename needs no new artwork in the app, and as a picture it is exempt from the colour rules of section 11. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
 
 ### Out of scope
 
@@ -85,7 +85,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 ## 3. Repository layout
 
 ```
-branding.json            app name, short name, description, theme colour
+branding.json            app name, short name, description, theme and launch screen colours
 Dockerfile
 docker-compose.yml       example deployment
 justfile
@@ -464,7 +464,7 @@ All UI text is written in `frontend/src/locales/en.json` and used through vue-i1
 
 ## 12. PWA and offline
 
-Use `vite-plugin-pwa` in `injectManifest` mode, because the service worker needs custom code for push. The manifest takes its name, short name and theme colour from `branding.json`. Provide icons including maskable ones and an Apple touch icon. Show an unobtrusive prompt when a new version of the app is available instead of reloading under the user.
+Use `vite-plugin-pwa` in `injectManifest` mode, because the service worker needs custom code for push. The manifest takes its name, short name, theme colour and background colour from `branding.json`. The background colour is the light theme's `bg`, so the launch screen of an installed app does not show a different colour before the first page. The manifest has a fixed `id` (`/`) and names no `lang`, as the interface comes in many languages and follows the device. Provide icons including maskable ones and an Apple touch icon. Show an unobtrusive prompt when a new version of the app is available instead of reloading under the user. The first service worker takes control of the page that installed it at once, so even the first visit, such as the first launch from the iOS Home Screen, reads offline; updates still wait for the prompt.
 
 Offline is read-only:
 
