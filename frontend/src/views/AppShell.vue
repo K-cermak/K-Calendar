@@ -14,6 +14,7 @@ import {
 import { queryClient } from '@/api/queryClient'
 import type { Occurrence } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useCalendarNav } from '@/composables/useCalendarNav'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOnline } from '@/composables/useOnline'
@@ -22,7 +23,9 @@ import { parseDate, rangeTitle, visibleRange, type PlainDate } from '@/dates'
 import type { CalendarView } from '@/router'
 import { useUiStore } from '@/stores/ui'
 import CalendarArea from '@/components/calendar/CalendarArea.vue'
+import MonthGrid from '@/components/calendar/MonthGrid.vue'
 import ZoneBanner from '@/components/calendar/ZoneBanner.vue'
+import UiSheet from '@/components/ui/UiSheet.vue'
 import InstallHint from '@/components/pwa/InstallHint.vue'
 import PhoneDrawer from '@/components/shell/PhoneDrawer.vue'
 import SidebarContent from '@/components/shell/SidebarContent.vue'
@@ -155,9 +158,23 @@ function newEvent(): void {
   area.value?.newEvent()
 }
 
+// The agenda moves by a week, as its arrows do on a wide screen.
 useRangeSwipe(main, (direction) => {
-  if (compact.value && nav.view.value !== 'agenda') nav.step(direction)
+  if (compact.value) nav.step(direction)
 })
+
+// A phone has no mini month; its top bar title opens one in a sheet.
+const datePicker = ref(false)
+useBackDismiss(
+  () => datePicker.value,
+  () => {
+    datePicker.value = false
+  },
+)
+function pickDate(day: PlainDate): void {
+  datePicker.value = false
+  nav.goTo(day)
+}
 </script>
 
 <template>
@@ -167,7 +184,9 @@ useRangeSwipe(main, (direction) => {
       :compact="compact"
       :title="title"
       :loading="rangeLoading"
+      :today="nav.today.value"
       @update:view="nav.setView"
+      @pick-date="datePicker = true"
       @menu="toggleMenu"
       @today="nav.goToday"
       @previous="nav.step(-1)"
@@ -216,6 +235,22 @@ useRangeSwipe(main, (direction) => {
         />
       </main>
     </div>
+    <UiSheet
+      v-if="compact && me && nav.anchor.value"
+      v-model:open="datePicker"
+      :title="$t('shell.goToDate')"
+    >
+      <div data-testid="date-picker">
+        <MonthGrid
+          :selected="nav.anchor.value"
+          :today="nav.today.value"
+          :week-start="me.week_start"
+          :locale="locale"
+          large
+          @select="pickDate"
+        />
+      </div>
+    </UiSheet>
     <PhoneDrawer v-if="compact && me" v-model:open="ui.drawerOpen">
       <div class="flex flex-col">
         <div

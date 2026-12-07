@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ChevronLeft, ChevronRight, Menu, PanelLeft } from '@lucide/vue'
+import { ChevronDown, ChevronLeft, ChevronRight, Menu, PanelLeft } from '@lucide/vue'
+import type { PlainDate } from '@/dates'
 import { VIEWS, type CalendarView } from '@/router'
 import branding from '@branding'
 import AppLogo from '@/components/AppLogo.vue'
@@ -12,9 +13,9 @@ import UiSpinner from '@/components/ui/UiSpinner.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 
 /** Desktop: today, previous, next, the range, views and search. Phone: a compact version (SPEC 11). */
-defineProps<{ compact: boolean; title: string; loading?: boolean }>()
+defineProps<{ compact: boolean; title: string; loading?: boolean; today?: PlainDate | null }>()
 const view = defineModel<CalendarView>('view', { required: true })
-const emit = defineEmits<{ menu: []; today: []; previous: []; next: [] }>()
+const emit = defineEmits<{ menu: []; today: []; previous: []; next: []; pickDate: [] }>()
 
 const { t } = useI18n()
 const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`views.${value}`) })))
@@ -70,10 +71,40 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       class="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.02em] sm:ms-2"
       data-testid="range-title"
     >
-      {{ title }}
+      <!-- On a phone, which has no mini month, the title opens one to pick a date from. -->
+      <button
+        v-if="compact"
+        type="button"
+        class="ui-press flex min-h-11 max-w-full cursor-pointer items-center gap-1 text-start"
+        aria-haspopup="dialog"
+        data-testid="pick-date"
+        @click="emit('pickDate')"
+      >
+        <span class="truncate">{{ title }}</span>
+        <ChevronDown :size="16" class="shrink-0 text-muted" aria-hidden="true" />
+        <span class="sr-only">{{ $t('shell.goToDate') }}</span>
+      </button>
+      <template v-else>{{ title }}</template>
     </h1>
     <!-- Shown only when loading takes a moment, so a quick load does not flicker. -->
     <span v-if="loading" class="cal-delayed flex text-muted"><UiSpinner /></span>
+    <!-- Today's day number in a small square, as a phone has no room for the word. -->
+    <button
+      v-if="compact"
+      type="button"
+      class="ui-icon-button"
+      :aria-label="$t('shell.today')"
+      :title="$t('shell.today')"
+      data-testid="today"
+      @click="emit('today')"
+    >
+      <span
+        class="grid size-5 place-items-center border-[1.6px] border-current font-mono text-[10px] leading-none font-semibold tabular-nums"
+        aria-hidden="true"
+      >
+        {{ today?.day }}
+      </span>
+    </button>
     <SearchField :compact="compact" />
     <UiSegmented
       v-if="!compact"

@@ -259,3 +259,32 @@ test('the sign-in form leaves the keyboard down and its button in the upper half
   const box = await boxOf(button)
   expect(box.y + box.height).toBeLessThan((page.viewportSize()?.height ?? 0) / 2)
 })
+
+test('the top bar goes back to today and to any date', async ({ page }) => {
+  await page.goto(`/day/${MONDAY}`)
+  await page.getByTestId('pick-date').click()
+  const picker = page.getByTestId('date-picker')
+  await expect(picker).toBeVisible()
+  await picker.getByRole('button', { name: /10 February 2027|February 10, 2027/ }).click()
+  await expect(picker).toHaveCount(0)
+  await expect(page).toHaveURL(/\/day\/2027-02-10$/)
+  await page.getByTestId('today').click()
+  await expect(page).toHaveURL(/\/day$/)
+})
+
+test('a swipe moves the agenda by a week', async ({ page }) => {
+  await page.goto(`/agenda/${MONDAY}`)
+  await expect(page.getByTestId('range-title')).toBeVisible()
+  const area = await boxOf(page.getByTestId('calendar-area'))
+  const cdp = await page.context().newCDPSession(page)
+  const y = area.y + area.height / 2
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 40, y }] })
+  for (let step = 1; step <= 2; step++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: 40 + step * 120, y }],
+    })
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page).toHaveURL(/\/agenda\/2027-01-25$/)
+})

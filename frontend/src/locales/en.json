@@ -138,6 +138,7 @@
     "today": "Today",
     "previous": "Previous",
     "next": "Next",
+    "goToDate": "Go to a date",
     "search": "Search",
     "newEvent": "New event",
     "calendars": "Calendars",

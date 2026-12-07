@@ -387,7 +387,7 @@ Design for a phone first, then widen.
 
 **Desktop** (wide viewport): a collapsible sidebar with a mini month for navigation, the calendar list and tag filters; a top bar with the app icon and name (on screens at least 1024 px wide, where there is room), today, previous and next, the current range as a title, the view switcher and search. Default view is week.
 
-**Phone** (narrow viewport): no sidebar, a drawer in its place. A compact top bar. A floating button creates an event. Swiping left or right moves to the previous or next range. Default view is agenda.
+**Phone** (narrow viewport): no sidebar, a drawer in its place. A compact top bar with the menu, the range title, a Today button (today's day number in a small square) and search; tapping the range title opens a month to pick a date from. A floating button creates an event. Swiping left or right moves to the previous or next range, in the agenda by a week. Default view is agenda. (Today, the date picker and the agenda swipe decided by the owner after 0.4.)
 
 - **Month**: on desktop, the usual grid with event chips and "+N more". On a phone, the cells show only coloured dots, and the events of the selected day are listed under the grid.
 - **Week**: seven days on desktop, three days on a phone.
