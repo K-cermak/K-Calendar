@@ -120,6 +120,25 @@ const pull = usePullToRefresh(
   refresh,
 )
 
+/*
+ * The spinner at the end of the list stands for loading more days: not for a refresh, which pulling
+ * the list down shows with its own spinner. It shows only once loading takes a moment, and stays
+ * through the short gaps between pages loaded one after another, so it does not flicker.
+ */
+const SHOW_AFTER_MS = 300
+const HIDE_AFTER_MS = 400
+const loadingMore = computed(() => pages.isPending.value || pages.isFetchingNextPage.value)
+const spinner = ref(false)
+let spinnerTimer: ReturnType<typeof setTimeout> | undefined
+watch(loadingMore, (loading) => {
+  clearTimeout(spinnerTimer)
+  spinnerTimer = setTimeout(
+    () => (spinner.value = loading),
+    loading ? SHOW_AFTER_MS : HIDE_AFTER_MS,
+  )
+})
+onUnmounted(() => clearTimeout(spinnerTimer))
+
 function dayLabel(day: string): string {
   return formatDate(parseDate(day), props.locale, {
     weekday: 'short',
@@ -169,8 +188,8 @@ function dayLabel(day: string): string {
       </section>
       <!-- Tall enough that the last day scrolls clear of the round button on a phone. -->
       <div ref="sentinel" class="flex h-24 justify-center pt-6 text-muted">
-        <UiSpinner v-if="pages.isFetching.value" />
-        <span v-if="pages.isFetching.value" class="sr-only">{{ $t('common.loading') }}</span>
+        <UiSpinner v-if="spinner" class="animate-fade" />
+        <span v-if="loadingMore" class="sr-only">{{ $t('common.loading') }}</span>
       </div>
     </div>
   </div>
