@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ChevronDown, ChevronLeft, ChevronRight, Menu, PanelLeft } from '@lucide/vue'
+import { ChevronDown, ChevronLeft, ChevronRight, Menu } from '@lucide/vue'
 import type { PlainDate } from '@/dates'
 import { VIEWS, type CalendarView } from '@/router'
 import branding from '@branding'
@@ -32,8 +32,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       data-testid="menu-button"
       @click="emit('menu')"
     >
-      <Menu v-if="compact" />
-      <PanelLeft v-else />
+      <Menu :size="20" />
     </button>
     <!-- As wide as the sidebar below it, so Today starts where the calendar does. Left out on
          narrower screens, where the range title needs the room. -->
