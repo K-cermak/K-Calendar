@@ -23,7 +23,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
 
 <template>
   <header
-    class="relative flex h-14 shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)] sm:px-3"
+    class="relative flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)] sm:px-3"
   >
     <button
       type="button"

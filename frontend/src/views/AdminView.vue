@@ -387,7 +387,9 @@ async function deleteUser(user: AdminUser): Promise<void> {
 </script>
 
 <template>
-  <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 py-6 sm:py-10">
+  <main
+    class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-6 sm:pt-[calc(40px+env(safe-area-inset-top))] sm:pb-10"
+  >
     <header class="flex items-center gap-3">
       <button
         type="button"
