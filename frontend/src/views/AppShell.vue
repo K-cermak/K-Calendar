@@ -18,7 +18,10 @@ import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useCalendarNav } from '@/composables/useCalendarNav'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOnline } from '@/composables/useOnline'
-import { useRangeSwipe } from '@/composables/useRangeSwipe'
+import { DRAWER_EDGE_PX, useRangeSwipe } from '@/composables/useRangeSwipe'
+import { useSwipe } from '@/composables/useSwipe'
+import { openLayerCount } from '@/history'
+import { iosHomeScreenApp } from '@/pwa'
 import { parseDate, rangeTitle, visibleRange, type PlainDate } from '@/dates'
 import type { CalendarView } from '@/router'
 import { useUiStore } from '@/stores/ui'
@@ -177,6 +180,21 @@ function newEvent(): void {
 // The agenda moves by a week, as its arrows do on a wide screen.
 useRangeSwipe(main, (direction) => {
   if (compact.value) step(direction)
+})
+
+/*
+ * A swipe from the phone's left edge opens the drawer. With a sheet or dialog open it does not;
+ * in the iOS Home Screen app, which has no back gesture of its own, it closes that layer instead.
+ */
+useSwipe({
+  start: (x) => compact.value && !ui.drawerOpen && x <= DRAWER_EDGE_PX,
+  direction: () => 1,
+  threshold: () => 80,
+  end: (commit) => {
+    if (!commit) return
+    if (openLayerCount() === 0) ui.drawerOpen = true
+    else if (iosHomeScreenApp()) window.history.back()
+  },
 })
 
 // A phone has no mini month; its top bar title opens one in a sheet.

@@ -3,6 +3,8 @@ import { onScopeDispose, watch, type Ref } from 'vue'
 const MIN_DISTANCE = 60
 const MAX_DRIFT = 40
 const MAX_DURATION_MS = 600
+/** How far from the left edge a swipe that opens the phone drawer may start (SPEC 11). */
+export const DRAWER_EDGE_PX = 48
 // A swipe ends with a finger lifting over the grid, which would also read as a tap on it.
 const TAP_AFTER_SWIPE_MS = 400
 
@@ -25,8 +27,9 @@ export function useRangeSwipe(
 
   const down = (e: TouchEvent) => {
     const touch = e.touches[0]
+    // A touch at the left edge is the phone drawer's swipe.
     start =
-      e.touches.length === 1 && touch
+      e.touches.length === 1 && touch && touch.clientX > DRAWER_EDGE_PX
         ? { x: touch.clientX, y: touch.clientY, time: Date.now() }
         : null
   }

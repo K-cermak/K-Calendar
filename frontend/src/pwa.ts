@@ -52,6 +52,11 @@ export async function rememberUser(userId: number | null): Promise<void> {
   if (last !== null && userId !== null && last !== String(userId)) await clearPersonalCaches()
 }
 
+/** The app opened from the iOS Home Screen, which has no system back gesture. */
+export function iosHomeScreenApp(): boolean {
+  return 'standalone' in navigator && (navigator as { standalone?: boolean }).standalone === true
+}
+
 export function isIosSafariTab(): boolean {
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||

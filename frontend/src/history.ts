@@ -155,6 +155,11 @@ export function closeLayer(layer: Layer): void {
   schedule()
 }
 
+/** How many transient layers are open, the drawer among them. */
+export function openLayerCount(): number {
+  return stack.length
+}
+
 /** Resolves once the history has caught up with the layers, before the app moves through it itself. */
 export async function layersSettled(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve))

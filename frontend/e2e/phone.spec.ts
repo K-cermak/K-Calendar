@@ -278,13 +278,39 @@ test('a swipe moves the agenda by a week', async ({ page }) => {
   const area = await boxOf(page.getByTestId('calendar-area'))
   const cdp = await page.context().newCDPSession(page)
   const y = area.y + area.height / 2
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 40, y }] })
+  // Clear of the left edge, which opens the drawer.
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 80, y }] })
   for (let step = 1; step <= 2; step++) {
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchMove',
-      touchPoints: [{ x: 40 + step * 120, y }],
+      touchPoints: [{ x: 80 + step * 120, y }],
     })
   }
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(page).toHaveURL(/\/agenda\/2027-01-25$/)
+})
+
+async function swipe(page: Page, from: number, to: number, y: number): Promise<void> {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] })
+  for (let step = 1; step <= 4; step++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: from + ((to - from) * step) / 4, y }],
+    })
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
+test('a swipe from the left edge opens the drawer, and one back closes it', async ({ page }) => {
+  await page.goto(`/day/${MONDAY}`)
+  await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
+  await swipe(page, 10, 250, 400)
+  const drawer = page.getByTestId('drawer')
+  await expect(drawer).toBeVisible()
+  // The edge belongs to the drawer, so the day did not change.
+  await expect(page).toHaveURL(new RegExp(`/day/${MONDAY}$`))
+  await page.waitForTimeout(300)
+  await swipe(page, 250, 20, 400)
+  await expect(drawer).toHaveCount(0)
 })

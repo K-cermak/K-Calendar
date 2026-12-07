@@ -8,6 +8,7 @@ import { api, call, type AdminUser, type CreatedLink, type PendingInvite } from 
 import type { components } from '@/api/schema'
 import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { goBack } from '@/router'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
@@ -384,6 +385,12 @@ async function deleteUser(user: AdminUser): Promise<void> {
     await users.refetch()
   })
 }
+
+// The iOS Home Screen app has no back gesture of its own; a swipe from the edge goes back here.
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
+)
 </script>
 
 <template>

@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft } from '@lucide/vue'
+import { useEdgeBack } from '@/composables/useEdgeBack'
 import { goBack } from '@/router'
 
 const sections = ['profile', 'security', 'tokens', 'device'] as const
@@ -41,6 +42,12 @@ watch(
     measure()
   },
   { immediate: true },
+)
+
+// The iOS Home Screen app has no back gesture of its own; a swipe from the edge goes back here.
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
 )
 </script>
 
