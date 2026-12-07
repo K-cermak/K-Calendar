@@ -76,13 +76,20 @@ function onSelect(span: GridSpan, element: HTMLElement | null): void {
   quickOpen.value = true
 }
 
-function onDateClick(span: GridSpan): void {
+async function onDateClick(span: GridSpan): Promise<void> {
+  await calendarsLoaded()
   const draft = draftFor(span)
   if (draft) openEditor({ kind: 'create', draft })
 }
 
+// A tap that comes before the calendars have loaded still opens the editor, once they have.
+async function calendarsLoaded(): Promise<void> {
+  if (!calendars.data.value) await calendars.suspense().catch(() => undefined)
+}
+
 /** The "new event" button: the next full hour today, or 9:00 on another day. */
-function newEvent(): void {
+async function newEvent(): Promise<void> {
+  await calendarsLoaded()
   const day = props.anchor
   const now = props.now
   const start =

@@ -42,7 +42,7 @@ const ui = useUiStore()
 const compact = useMediaQuery('(max-width: 767px)')
 const now = useClock(() => me.value?.timezone)
 const calendars = useQuery(calendarsQuery)
-const area = ref<{ newEvent: () => void } | null>(null)
+const area = ref<{ newEvent: () => Promise<void> } | null>(null)
 const main = ref<HTMLElement | null>(null)
 
 /** The user's default: week on a wide screen and agenda on a phone, unless they chose one. */
@@ -174,7 +174,7 @@ function selectDay(day: PlainDate): void {
 
 function newEvent(): void {
   ui.drawerOpen = false
-  area.value?.newEvent()
+  void area.value?.newEvent()
 }
 
 // The agenda moves by a week, as its arrows do on a wide screen.
