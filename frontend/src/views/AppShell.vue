@@ -136,11 +136,27 @@ function shows(o: Occurrence): boolean {
 }
 const visibleOccurrences = computed(() => (occurrences.data.value?.items ?? []).filter(shows))
 
-const title = computed(() =>
-  nav.anchor.value && me.value
-    ? rangeTitle(nav.view.value, nav.anchor.value, locale.value, me.value.week_start, compact.value)
-    : '',
+// The first day in view of the agenda, which names the week in the title as the list scrolls.
+const agendaDay = ref<PlainDate | null>(null)
+watch(
+  () => [nav.view.value, nav.anchor.value?.toString()],
+  () => (agendaDay.value = null),
 )
+
+/** Previous or next range; the agenda moves on from the week its title names. */
+function step(direction: -1 | 1): void {
+  if (nav.view.value === 'agenda' && agendaDay.value) {
+    nav.goTo(agendaDay.value.add({ weeks: direction }), 'agenda', compact.value)
+  } else {
+    nav.step(direction)
+  }
+}
+const title = computed(() => {
+  const day = (nav.view.value === 'agenda' && agendaDay.value) || nav.anchor.value
+  return day && me.value
+    ? rangeTitle(nav.view.value, day, locale.value, me.value.week_start, compact.value)
+    : ''
+})
 
 function toggleMenu(): void {
   if (compact.value) ui.drawerOpen = true
@@ -160,7 +176,7 @@ function newEvent(): void {
 
 // The agenda moves by a week, as its arrows do on a wide screen.
 useRangeSwipe(main, (direction) => {
-  if (compact.value) nav.step(direction)
+  if (compact.value) step(direction)
 })
 
 // A phone has no mini month; its top bar title opens one in a sheet.
@@ -189,8 +205,8 @@ function pickDate(day: PlainDate): void {
       @pick-date="datePicker = true"
       @menu="toggleMenu"
       @today="nav.goToday"
-      @previous="nav.step(-1)"
-      @next="nav.step(1)"
+      @previous="step(-1)"
+      @next="step(1)"
     />
     <ZoneBanner />
     <InstallHint class="m-2" />
@@ -232,6 +248,7 @@ function pickDate(day: PlainDate): void {
           :pending-open="pendingOpen"
           @select="(day) => nav.goTo(day)"
           @opened="pendingOpen = null"
+          @first-day="agendaDay = $event"
         />
       </main>
     </div>

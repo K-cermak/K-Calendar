@@ -17,7 +17,10 @@ const props = defineProps<{
   tagStyle: EventTagStyle
   filter: (o: Occurrence) => boolean
 }>()
-const emit = defineEmits<{ open: [occurrence: Occurrence, el: HTMLElement] }>()
+const emit = defineEmits<{
+  open: [occurrence: Occurrence, el: HTMLElement]
+  firstDay: [day: PlainDate]
+}>()
 
 const PAGE_DAYS = 30
 
@@ -72,6 +75,26 @@ watch(
   { flush: 'post' },
 )
 
+// The title names the week of the first day in view, so it follows the list as it scrolls.
+const list = ref<HTMLElement | null>(null)
+let shownDay = ''
+let frame = 0
+function onScroll(): void {
+  if (frame) return
+  frame = requestAnimationFrame(() => {
+    frame = 0
+    const top = list.value?.getBoundingClientRect().top ?? 0
+    const sections = list.value?.querySelectorAll<HTMLElement>('section[data-day]') ?? []
+    const first = [...sections].find((section) => section.getBoundingClientRect().bottom > top + 1)
+    const day = first?.dataset.day
+    if (day && day !== shownDay) {
+      shownDay = day
+      emit('firstDay', parseDate(day))
+    }
+  })
+}
+onUnmounted(() => cancelAnimationFrame(frame))
+
 function dayLabel(day: string): string {
   return formatDate(parseDate(day), props.locale, {
     weekday: 'short',
@@ -82,7 +105,7 @@ function dayLabel(day: string): string {
 </script>
 
 <template>
-  <div class="h-full overflow-y-auto" data-testid="agenda">
+  <div ref="list" class="h-full overflow-y-auto" data-testid="agenda" @scroll.passive="onScroll">
     <p
       v-if="pages.isSuccess.value && !groups.length && !pages.hasNextPage.value"
       class="p-8 text-center text-muted"
@@ -94,6 +117,7 @@ function dayLabel(day: string): string {
     <section
       v-for="group in groups"
       :key="group.day"
+      :data-day="group.day"
       class="flex flex-col border-b border-line sm:flex-row sm:items-baseline sm:px-6 sm:py-3"
     >
       <h2

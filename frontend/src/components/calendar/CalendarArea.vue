@@ -35,7 +35,7 @@ const props = defineProps<{
   readOnly: boolean
   pendingOpen: Occurrence | null
 }>()
-const emit = defineEmits<{ select: [day: PlainDate]; opened: [] }>()
+const emit = defineEmits<{ select: [day: PlainDate]; opened: []; firstDay: [day: PlainDate] }>()
 
 const { t, locale } = useI18n()
 const toast = useToastStore()
@@ -291,6 +291,7 @@ defineExpose({ newEvent })
     :tag-style="me.event_tags"
     :filter="filter"
     @open="openDetail"
+    @first-day="emit('firstDay', $event)"
   />
 
   <QuickCreate
