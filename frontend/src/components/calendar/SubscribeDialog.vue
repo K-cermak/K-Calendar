@@ -19,9 +19,17 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 /** Adds a read-only calendar that follows an ICS address, such as public holidays (SPEC 10). */
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 const { t } = useI18n()
 const toast = useToastStore()
 

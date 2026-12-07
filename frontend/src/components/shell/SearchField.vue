@@ -6,6 +6,7 @@ import { keepPreviousData, useQuery } from '@tanstack/vue-query'
 import { Search, X } from '@lucide/vue'
 import { api, call } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { colorVar } from '@/palette'
 import { describeSpan } from '@/text'
 
@@ -90,6 +91,9 @@ function onKey(event: KeyboardEvent): void {
 }
 
 const showField = computed(() => !props.compact || expanded.value)
+
+// On a phone the open field lies over the top bar; Back closes it as its ✕ does.
+useBackDismiss(() => props.compact && expanded.value, close)
 </script>
 
 <template>
@@ -103,17 +107,17 @@ const showField = computed(() => !props.compact || expanded.value)
   >
     <Search />
   </button>
-  <!-- On a phone the field lies over the whole top bar, and its results take the full width under
+  <!-- On a phone the field covers the whole top bar, and its results take the full width under
        it; anchored to the field's end at a desktop width, they would run off the start edge. -->
   <div
     v-else
     :class="
       compact
-        ? 'absolute inset-x-2 top-[calc(env(safe-area-inset-top)+10px)] z-30'
+        ? 'absolute inset-0 z-30 flex items-center bg-bg px-2 pt-[env(safe-area-inset-top)]'
         : 'relative w-64'
     "
   >
-    <div class="relative">
+    <div class="relative flex-1">
       <Search
         :size="16"
         class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-faint"
@@ -151,8 +155,8 @@ const showField = computed(() => !props.compact || expanded.value)
       v-if="open && query"
       id="search-results"
       role="listbox"
-      class="ui-panel absolute end-0 top-full mt-1 max-h-[70dvh] overflow-y-auto py-1"
-      :class="compact ? 'w-full' : 'w-[min(420px,calc(100vw-16px))]'"
+      class="ui-panel absolute top-full mt-1 max-h-[70dvh] overflow-y-auto py-1"
+      :class="compact ? 'inset-x-2' : 'end-0 w-[min(420px,calc(100vw-16px))]'"
       data-testid="search-results"
     >
       <li v-if="results.isSuccess.value && !items.length" class="px-3 py-3 text-muted">

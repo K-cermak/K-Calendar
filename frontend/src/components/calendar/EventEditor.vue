@@ -14,6 +14,7 @@ import { calendarsQuery, eventApi } from '@/api/calendar'
 import type { EventDetail } from '@/api/client'
 import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { draftFromEvent, moveStart, problem, toBody, toggleAllDay, type Draft } from '@/eventDraft'
 import { useScopeStore } from '@/stores/scope'
 import ColorPicker from './ColorPicker.vue'
@@ -82,6 +83,24 @@ function requestClose(value: boolean): void {
   if (changed.value) askingToSave.value = true
   else open.value = false
 }
+
+// Back on a touch screen closes the editor as Esc does: with changes it asks first, and the editor
+// stays open under the question.
+useBackDismiss(
+  () => open.value,
+  () => {
+    if (pending.value) return false
+    requestClose(false)
+    return !askingToSave.value
+  },
+)
+// Back from the question goes back to the editor, as its Cancel does.
+useBackDismiss(
+  () => askingToSave.value,
+  () => {
+    askingToSave.value = false
+  },
+)
 
 function discard(): void {
   askingToSave.value = false

@@ -62,3 +62,115 @@ test('search results stay on the screen', async ({ page }) => {
   await results.getByRole('option').click()
   await expect(page.getByTestId('event-detail')).toBeVisible()
 })
+
+/** Waits until the history has an entry for each open layer, so Back has one to take. */
+async function layers(page: Page, count: number): Promise<void> {
+  await expect
+    .poll(() => page.evaluate(() => (history.state as { layer?: number } | null)?.layer ?? 0))
+    .toBe(count)
+}
+
+/** The day view, then the agenda through the drawer: a page inside the app to go back to. */
+async function agendaAfterDay(page: Page): Promise<void> {
+  await page.goto(`/day/${MONDAY}`)
+  await page.getByTestId('menu-button').click()
+  await page.getByTestId('drawer').getByRole('radio', { name: 'Agenda' }).click()
+  await expect(page).toHaveURL(/\/agenda\//)
+  await expect(page.getByTestId('drawer')).toHaveCount(0)
+}
+
+test('Back closes the drawer before it leaves the page', async ({ page }) => {
+  await agendaAfterDay(page)
+  const url = page.url()
+  await page.getByTestId('menu-button').click()
+  await expect(page.getByTestId('drawer')).toBeVisible()
+  await layers(page, 1)
+  await page.goBack()
+  await expect(page.getByTestId('drawer')).toHaveCount(0)
+  expect(page.url()).toBe(url)
+  await layers(page, 0)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/day\//)
+})
+
+test('Back closes the event detail, and a detail closed by hand leaves nothing behind', async ({
+  page,
+}) => {
+  await createEvent(page, { title: 'Gym', start: `${MONDAY}T07:00:00`, end: `${MONDAY}T08:00:00` })
+  await agendaAfterDay(page)
+  const url = page.url()
+  const gym = page.locator('[data-testid^="agenda-"]').filter({ hasText: 'Gym' })
+  await gym.click()
+  await expect(page.getByTestId('event-detail')).toBeVisible()
+  await layers(page, 1)
+  await page.goBack()
+  await expect(page.getByTestId('event-detail')).toHaveCount(0)
+  expect(page.url()).toBe(url)
+
+  await gym.click()
+  await expect(page.getByTestId('event-detail')).toBeVisible()
+  await page.getByTestId('event-detail').getByRole('button', { name: 'Close' }).click()
+  await expect(page.getByTestId('event-detail')).toHaveCount(0)
+  await layers(page, 0)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/day\//)
+})
+
+test('Back on an editor with changes asks first', async ({ page }) => {
+  await agendaAfterDay(page)
+  await page.getByTestId('fab').click()
+  const editor = page.getByTestId('event-editor')
+  await editor.locator('#event-title').fill('Something typed')
+  await layers(page, 1)
+  await page.goBack()
+  const question = page.getByTestId('unsaved-dialog')
+  await expect(question).toBeVisible()
+  await expect(page).toHaveURL(/\/agenda\//)
+  await layers(page, 2)
+  // Back from the question returns to the editor, with what was typed.
+  await page.goBack()
+  await expect(question).toHaveCount(0)
+  await expect(editor.locator('#event-title')).toHaveValue('Something typed')
+  await layers(page, 1)
+  await page.goBack()
+  await expect(question).toBeVisible()
+  await layers(page, 2)
+  await question.getByRole('button', { name: 'Discard' }).click()
+  await expect(editor).toHaveCount(0)
+  await expect(page).toHaveURL(/\/agenda\//)
+  await layers(page, 0)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/day\//)
+})
+
+test('swiping through days does not fill the history', async ({ page }) => {
+  await agendaAfterDay(page)
+  await page.getByTestId('menu-button').click()
+  await page.getByTestId('drawer').getByRole('radio', { name: 'Day' }).click()
+  await expect(page).toHaveURL(/\/day\//)
+  // The drawer's backdrop takes touches until it has faded out.
+  await expect(page.getByTestId('drawer')).toHaveCount(0)
+  await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
+  const before = await page.evaluate(() => history.length)
+  const area = page.getByTestId('calendar-area')
+  const box = await boxOf(area)
+  const cdp = await page.context().newCDPSession(page)
+  for (let i = 0; i < 3; i++) {
+    const y = box.y + box.height / 2
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width - 40, y }],
+    })
+    for (let step = 1; step <= 2; step++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: box.x + box.width - 40 - step * 120, y }],
+      })
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect(page).toHaveURL(new RegExp(`/day/2027-02-0${i + 2}`))
+  }
+  expect(await page.evaluate(() => history.length)).toBe(before)
+  // The finger lifting over the grid at the end of a swipe is not a tap on an empty time.
+  await expect(page.getByTestId('event-editor')).toHaveCount(0)
+})

@@ -10,8 +10,16 @@ import {
 import { X } from '@lucide/vue'
 import branding from '@branding'
 import AppLogo from '@/components/AppLogo.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 </script>
 
 <template>

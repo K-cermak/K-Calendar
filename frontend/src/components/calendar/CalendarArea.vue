@@ -7,6 +7,7 @@ import { calendarsQuery, eventApi, eventQuery } from '@/api/calendar'
 import type { EventDetail, Me, Occurrence, OccurrenceList } from '@/api/client'
 import { queryClient } from '@/api/queryClient'
 import { useSubmit } from '@/composables/useSubmit'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import type { PlainDate, PlainDateTime } from '@/dates'
 import { draftFromEvent, draftFromSpan, toBody, type Draft } from '@/eventDraft'
 import type { CalendarView } from '@/router'
@@ -101,6 +102,12 @@ function closedQuick(open: boolean): void {
 const detail = ref<Occurrence | null>(null)
 const detailAnchor = ref<DOMRect | null>(null)
 const detailOpen = ref(false)
+useBackDismiss(
+  () => detailOpen.value,
+  () => {
+    detailOpen.value = false
+  },
+)
 const detailEvent = useQuery(
   computed(() => ({
     ...eventQuery(detail.value?.event_id ?? 0, detail.value?.occurrence ?? null),

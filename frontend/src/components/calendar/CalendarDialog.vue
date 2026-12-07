@@ -17,10 +17,18 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 /** Create a calendar, or rename and recolour one. */
 const props = defineProps<{ calendar: Calendar | null }>()
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 
 const name = ref('')
 const color = ref<PaletteColor | null>('blue')

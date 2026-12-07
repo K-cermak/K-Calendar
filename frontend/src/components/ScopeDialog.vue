@@ -8,9 +8,14 @@ import {
   AlertDialogTitle,
 } from 'reka-ui'
 import { useScopeStore, type Scope } from '@/stores/scope'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import UiButton from '@/components/ui/UiButton.vue'
 
 const store = useScopeStore()
+useBackDismiss(
+  () => store.request !== null,
+  () => store.answer(null),
+)
 const choice = ref<Scope>('this')
 
 watch(

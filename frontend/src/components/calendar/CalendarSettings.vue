@@ -15,6 +15,7 @@ import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 import UiSheet from '@/components/ui/UiSheet.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 /**
  * Everything about one calendar: name and colour, and import, export and the secret feed for a
@@ -22,6 +23,13 @@ import UiSheet from '@/components/ui/UiSheet.vue'
  */
 const props = defineProps<{ calendarId: number | null }>()
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 
 const { t, locale } = useI18n()
 const confirm = useConfirmStore()

@@ -17,10 +17,18 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 /** Rename a tag or change its colour. */
 const props = defineProps<{ tag: Tag | null }>()
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 
 const name = ref('')
 const color = ref<PaletteColor | null>(null)

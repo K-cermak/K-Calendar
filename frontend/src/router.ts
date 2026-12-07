@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { queryClient } from '@/api/queryClient'
 import { configQuery, meQuery } from '@/api/session'
+import { installLayers, layersSettled } from '@/history'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -98,6 +99,8 @@ export const routes: RouteRecordRaw[] = [
 
 export const router = createRouter({ history: createWebHistory(), routes })
 
+installLayers(router)
+
 router.beforeEach(async (to) => {
   let config
   try {
@@ -124,6 +127,8 @@ router.beforeEach(async (to) => {
  * history to come back to; a page opened directly goes to `fallback` instead.
  */
 export async function goBack(fallback: string): Promise<void> {
+  // A layer closing on the way out (a sheet, a confirmation) first takes its own entry back.
+  await layersSettled()
   if (window.history.state?.back) router.back()
   else await router.replace(fallback)
 }
