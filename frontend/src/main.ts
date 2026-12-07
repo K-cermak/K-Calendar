@@ -15,6 +15,8 @@ import './styles/main.css'
 applyTheme(rememberedTheme())
 captureInstallPrompt()
 blockPageZoom()
+// iOS Safari applies :active, the pressed state of rows and events, only below a touch listener.
+document.addEventListener('touchstart', () => {}, { passive: true })
 
 // A session revoked elsewhere (another device, deactivation) shows up as a 401 on any request.
 function onFailure(error: unknown): void {

@@ -87,7 +87,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
       :href="mapsUrl(occurrence.location)"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-start gap-2 text-ink hover:text-accent"
+      class="flex items-start gap-2 text-ink hover:text-accent pointer-coarse:py-2.5"
     >
       <MapPin :size="16" class="mt-0.5 text-muted" />
       <span class="break-words">{{ occurrence.location }}</span>

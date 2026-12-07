@@ -144,7 +144,7 @@ useBackDismiss(() => props.compact && expanded.value, close)
       <button
         v-if="compact || text"
         type="button"
-        class="ui-icon-button absolute end-0.5 top-1/2 size-8! -translate-y-1/2"
+        class="ui-icon-button ui-hit absolute end-0.5 top-1/2 size-8! -translate-y-1/2"
         :aria-label="$t('common.close')"
         @mousedown.prevent="close"
       >
@@ -167,7 +167,7 @@ useBackDismiss(() => props.compact && expanded.value, close)
         :key="item.occurrence_id"
         role="option"
         :aria-selected="i === active"
-        class="flex cursor-pointer gap-3 px-3 py-2"
+        class="ui-press flex cursor-pointer gap-3 px-3 py-2"
         :class="[i === active && 'bg-hover-tint', !item.upcoming && 'opacity-70']"
         @mousedown.prevent="choose(i)"
         @mousemove="active = i"

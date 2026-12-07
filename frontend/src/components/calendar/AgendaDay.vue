@@ -25,7 +25,7 @@ function timeLabel(o: Occurrence): string {
     <li v-for="item in items" :key="item.id">
       <button
         type="button"
-        class="flex w-full cursor-pointer items-baseline gap-3 px-2 py-1.5 text-start hover:bg-hover-tint pointer-coarse:py-3"
+        class="ui-press flex w-full cursor-pointer items-baseline gap-3 px-2 py-1.5 text-start hover:bg-hover-tint pointer-coarse:py-3"
         :data-testid="`agenda-${item.id}`"
         @click="emit('open', item, $event.currentTarget as HTMLElement)"
       >

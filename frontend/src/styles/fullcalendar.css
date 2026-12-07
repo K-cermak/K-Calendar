@@ -271,6 +271,15 @@
     cursor: pointer;
   }
 
+  /* A touch screen has no hover, so an event shows it is pressed, as .ui-press does; it waits a
+     moment, so a finger that only starts a scroll does not flash it. */
+  @media (pointer: coarse) {
+    .fc-event:active .cal-event {
+      box-shadow: inset 0 0 0 100vmax var(--hover-tint);
+      transition: box-shadow var(--motion-fast) var(--motion-ease) 60ms;
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .cal-fc-more:hover,
     .cal-fc-nav-link:hover {

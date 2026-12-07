@@ -59,7 +59,7 @@ function switchZone(): void {
     </button>
     <button
       type="button"
-      class="ui-icon-button size-8! shrink-0"
+      class="ui-icon-button shrink-0 pointer-fine:size-8!"
       :aria-label="$t('common.close')"
       @click="dismiss"
     >

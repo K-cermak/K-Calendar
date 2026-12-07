@@ -98,7 +98,8 @@ async function deleteTag(tag: Tag): Promise<void> {
   }
 }
 
-const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
+const row =
+  'ui-press group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
 </script>
 
 <template>
@@ -128,7 +129,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
         <UiMenu
           v-if="!readOnly"
           :label="$t('calendars.add')"
-          :trigger-class="[iconButton, 'size-8!']"
+          :trigger-class="[iconButton, 'pointer-fine:size-8!']"
           testid="add-calendar"
         >
           <template #trigger><Plus :size="16" /></template>
@@ -146,7 +147,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
       </div>
       <ul>
         <li v-for="calendar in calendars.data.value" :key="calendar.id" :class="row">
-          <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1">
+          <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1">
             <input
               type="checkbox"
               class="peer sr-only"
@@ -190,7 +191,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
             :label="$t('calendars.actions', { name: calendar.name })"
             :trigger-class="[
               iconButton,
-              'size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
+              'pointer-fine:size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
             ]"
           >
             <template #trigger><EllipsisVertical :size="16" /></template>
@@ -212,7 +213,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
         <li v-for="tag in tags.data.value" :key="tag.id" :class="row">
           <button
             type="button"
-            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-start"
+            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1 text-start"
             :aria-pressed="ui.tagFilter.includes(tag.id)"
             @click="ui.toggleTag(tag.id)"
           >
@@ -232,7 +233,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
             :label="$t('tags.actions', { name: tag.name })"
             :trigger-class="[
               iconButton,
-              'size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
+              'pointer-fine:size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
             ]"
           >
             <template #trigger><EllipsisVertical :size="16" /></template>

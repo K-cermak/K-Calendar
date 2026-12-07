@@ -221,7 +221,7 @@ async function save(): Promise<void> {
         </select>
       </UiField>
 
-      <label class="flex cursor-pointer items-center gap-3 self-start">
+      <label class="flex cursor-pointer items-center gap-3 self-start pointer-coarse:min-h-11">
         <UiCheckbox :model-value="draft.all_day" @update:model-value="setAllDay" />
         {{ $t('event.allDay') }}
       </label>
@@ -301,7 +301,7 @@ async function save(): Promise<void> {
 
       <button
         type="button"
-        class="ui-disclosure self-start"
+        class="ui-disclosure self-start pointer-coarse:min-h-11"
         :aria-expanded="moreOptions"
         @click="moreOptions = !moreOptions"
       >
