@@ -15,6 +15,7 @@ import { api, call, type AdminUser, type CreatedLink, type PendingInvite } from 
 import type { components } from '@/api/schema'
 import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
+import { goBack } from '@/router'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
 import { useToastStore } from '@/stores/toast'
@@ -394,9 +395,16 @@ async function deleteUser(user: AdminUser): Promise<void> {
 <template>
   <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 py-6 sm:py-10">
     <header class="flex items-center gap-3">
-      <RouterLink to="/" class="ui-icon-button" :aria-label="$t('common.back')">
+      <button
+        type="button"
+        class="ui-icon-button"
+        :aria-label="$t('common.back')"
+        :title="$t('common.back')"
+        data-testid="page-back"
+        @click="goBack('/')"
+      >
         <ArrowLeft />
-      </RouterLink>
+      </button>
       <h1 class="text-xl leading-tight">{{ $t('admin.title') }}</h1>
     </header>
 

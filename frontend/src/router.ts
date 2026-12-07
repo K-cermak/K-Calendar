@@ -119,6 +119,15 @@ router.beforeEach(async (to) => {
   return true
 })
 
+/**
+ * Back to the page the user came from inside the app, so the page being left does not stay in the
+ * history to come back to; a page opened directly goes to `fallback` instead.
+ */
+export async function goBack(fallback: string): Promise<void> {
+  if (window.history.state?.back) router.back()
+  else await router.replace(fallback)
+}
+
 /** Where to go after signing in: the page that sent the user to the login screen, if it is ours. */
 export function afterSignIn(next: unknown): string {
   return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/'
