@@ -102,6 +102,7 @@ function more(): void {
             :placeholder="$t('event.titlePlaceholder')"
             :aria-label="$t('event.title')"
             maxlength="500"
+            enterkeyhint="done"
             autofocus
           />
           <p class="ui-meta font-mono">{{ when }}</p>

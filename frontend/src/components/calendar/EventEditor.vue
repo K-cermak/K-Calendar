@@ -207,6 +207,7 @@ async function save(): Promise<void> {
         maxlength="500"
         :placeholder="$t('event.titlePlaceholder')"
         :aria-label="$t('event.title')"
+        enterkeyhint="done"
         :autofocus="!editing || finePointer"
       />
       <UiField :label="$t('event.calendar')" for="event-calendar">
