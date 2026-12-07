@@ -3,6 +3,15 @@ import { onScopeDispose, watch, type Ref } from 'vue'
 const MIN_DISTANCE = 60
 const MAX_DRIFT = 40
 const MAX_DURATION_MS = 600
+// A swipe ends with a finger lifting over the grid, which would also read as a tap on it.
+const TAP_AFTER_SWIPE_MS = 400
+
+let lastSwipe = -Infinity
+
+/** Whether a swipe has just ended, so the tap the grid sees in the same lift is not one. */
+export function justSwiped(): boolean {
+  return performance.now() - lastSwipe < TAP_AFTER_SWIPE_MS
+}
 
 /**
  * Calls back with -1 or 1 after a quick horizontal swipe (right means back). Slow or vertical
@@ -25,7 +34,10 @@ export function useSwipe(target: Ref<HTMLElement | null>, onSwipe: (direction: -
     const dy = touch.clientY - start.y
     const quick = Date.now() - start.time < MAX_DURATION_MS
     start = null
-    if (quick && Math.abs(dx) >= MIN_DISTANCE && Math.abs(dy) <= MAX_DRIFT) onSwipe(dx < 0 ? 1 : -1)
+    if (quick && Math.abs(dx) >= MIN_DISTANCE && Math.abs(dy) <= MAX_DRIFT) {
+      lastSwipe = performance.now()
+      onSwipe(dx < 0 ? 1 : -1)
+    }
   }
 
   const stop = watch(

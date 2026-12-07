@@ -16,6 +16,7 @@ import type {
 import '@fullcalendar/vue3/skeleton.css'
 import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
+import { justSwiped } from '@/composables/useSwipe'
 import { isRtl } from '@/i18n'
 import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
@@ -136,7 +137,7 @@ const options = computed<CalendarOptions>(() => ({
     )
   },
   dateClick: (info: DateClickInfo) => {
-    if (!props.compact || props.readOnly) return
+    if (!props.compact || props.readOnly || justSwiped()) return
     emit('dateClick', { start: wallClock(info.date, info.allDay), end: '', allDay: info.allDay })
   },
   eventClick: (info: EventClickInfo) => {
