@@ -16,7 +16,7 @@ import type {
 import '@fullcalendar/vue3/skeleton.css'
 import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
-import { justSwiped } from '@/composables/useSwipe'
+import { justSwiped } from '@/composables/useRangeSwipe'
 import { isRtl } from '@/i18n'
 import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'

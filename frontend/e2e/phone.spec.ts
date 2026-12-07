@@ -174,3 +174,48 @@ test('swiping through days does not fill the history', async ({ page }) => {
   // The finger lifting over the grid at the end of a swipe is not a tap on an empty time.
   await expect(page.getByTestId('event-editor')).toHaveCount(0)
 })
+
+test('menus rise from the bottom and close beside them, by a drag down and by Back', async ({
+  page,
+}) => {
+  await page.goto(`/agenda/${MONDAY}`)
+  const menu = page.getByRole('menu')
+  const height = page.viewportSize()?.height ?? 0
+
+  await page.getByTestId('account-menu').click()
+  await expect(menu).toBeVisible()
+  // Once it has risen, it lies along the bottom edge at the full width.
+  const risen = () =>
+    expect
+      .poll(async () => {
+        const box = await boxOf(menu)
+        return [box.x, Math.round(box.y + box.height)]
+      })
+      .toEqual([0, height])
+  await risen()
+  await page.getByTestId('sheet-backdrop').click({ position: { x: 20, y: 20 } })
+  await expect(menu).toHaveCount(0)
+
+  await page.getByTestId('account-menu').click()
+  await expect(menu).toBeVisible()
+  await layers(page, 1)
+  await page.goBack()
+  await expect(menu).toHaveCount(0)
+  await expect(page).toHaveURL(/\/agenda\//)
+
+  await page.getByTestId('account-menu').click()
+  await risen()
+  const handle = await boxOf(page.getByTestId('sheet-handle'))
+  const cdp = await page.context().newCDPSession(page)
+  const x = handle.x + handle.width / 2
+  const y = handle.y + handle.height / 2
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  for (let step = 1; step <= 6; step++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y + step * 40 }],
+    })
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(menu).toHaveCount(0)
+})

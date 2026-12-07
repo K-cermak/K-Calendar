@@ -17,7 +17,7 @@ import { useMe } from '@/api/session'
 import { useCalendarNav } from '@/composables/useCalendarNav'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOnline } from '@/composables/useOnline'
-import { useSwipe } from '@/composables/useSwipe'
+import { useRangeSwipe } from '@/composables/useRangeSwipe'
 import { parseDate, rangeTitle, visibleRange, type PlainDate } from '@/dates'
 import type { CalendarView } from '@/router'
 import { useUiStore } from '@/stores/ui'
@@ -154,7 +154,7 @@ function newEvent(): void {
   area.value?.newEvent()
 }
 
-useSwipe(main, (direction) => {
+useRangeSwipe(main, (direction) => {
   if (compact.value && nav.view.value !== 'agenda') nav.step(direction)
 })
 </script>
