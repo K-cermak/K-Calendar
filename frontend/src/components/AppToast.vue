@@ -1,12 +1,39 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { X } from '@lucide/vue'
 import { useToastStore } from '@/stores/toast'
 
 const toast = useToastStore()
+
+// On phones the toast spans the bottom of the screen, where the floating button sits; it tells the
+// button through --snackbar-offset how far to move up while it shows, so it never covers it.
+const GAP_PX = 8
+const box = ref<HTMLElement | null>(null)
+let height = 0
+
+function publish(): void {
+  const offset = toast.current && height > 0 ? height + GAP_PX : 0
+  document.documentElement.style.setProperty('--snackbar-offset', `${offset}px`)
+}
+
+const observer = new ResizeObserver(([entry]) => {
+  height = entry?.borderBoxSize[0]?.blockSize ?? entry?.contentRect.height ?? 0
+  publish()
+})
+watch(() => toast.current, publish)
+onMounted(() => {
+  if (box.value) observer.observe(box.value)
+  publish()
+})
+onBeforeUnmount(() => {
+  observer.disconnect()
+  document.documentElement.style.removeProperty('--snackbar-offset')
+})
 </script>
 
 <template>
   <div
+    ref="box"
     class="pointer-events-none fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 grid items-end justify-items-start sm:start-6 sm:end-auto"
     aria-live="polite"
   >

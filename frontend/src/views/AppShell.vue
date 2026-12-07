@@ -245,15 +245,20 @@ useSwipe(main, (direction) => {
         />
       </div>
     </PhoneDrawer>
-    <button
+    <!-- A wrapper moves the button up above a toast, so the button keeps its own transitions. -->
+    <div
       v-if="compact && !readOnly"
-      type="button"
-      class="ui-button ui-button--primary ui-button--icon fixed end-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 size-14!"
-      :aria-label="$t('shell.newEvent')"
-      data-testid="fab"
-      @click="newEvent"
+      class="fixed end-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 translate-y-[calc(var(--snackbar-offset,0px)*-1)] transition-[translate] duration-240 ease-out motion-reduce:transition-none"
     >
-      <Plus :size="24" />
-    </button>
+      <button
+        type="button"
+        class="ui-button ui-button--primary ui-button--icon size-14!"
+        :aria-label="$t('shell.newEvent')"
+        data-testid="fab"
+        @click="newEvent"
+      >
+        <Plus :size="24" />
+      </button>
+    </div>
   </div>
 </template>
