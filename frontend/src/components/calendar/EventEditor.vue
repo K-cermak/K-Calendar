@@ -13,6 +13,7 @@ import {
 import { calendarsQuery, eventApi } from '@/api/calendar'
 import type { EventDetail } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
 import { useBackDismiss } from '@/composables/useBackDismiss'
 import { draftFromEvent, moveStart, problem, toBody, toggleAllDay, type Draft } from '@/eventDraft'
@@ -42,6 +43,9 @@ const writable = computed(() => (calendars.data.value ?? []).filter((c) => !c.re
 const { pending, error, run } = useSubmit()
 
 const scopes = useScopeStore()
+// On a touch screen the keyboard would rise over an event opened only to change its time, so the
+// title takes the focus there only for a new event.
+const finePointer = useMediaQuery('(pointer: fine)')
 const draft = ref<Draft | null>(null)
 const moreOptions = ref(false)
 const attempted = ref(false)
@@ -203,10 +207,14 @@ async function save(): Promise<void> {
         maxlength="500"
         :placeholder="$t('event.titlePlaceholder')"
         :aria-label="$t('event.title')"
-        autofocus
+        :autofocus="!editing || finePointer"
       />
       <UiField :label="$t('event.calendar')" for="event-calendar">
-        <select id="event-calendar" v-model="draft.calendar_id" class="ui-select">
+        <select
+          id="event-calendar"
+          v-model="draft.calendar_id"
+          class="ui-select max-md:w-full max-md:self-stretch"
+        >
           <option v-for="calendar in writable" :key="calendar.id" :value="calendar.id">
             {{ calendar.name }}
           </option>
@@ -318,7 +326,11 @@ async function save(): Promise<void> {
       </div>
 
       <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>
-      <div class="flex items-center gap-3 border-t border-line pt-4">
+      <!-- In reach while the form scrolls, on a phone as much as in a short window. It sticks past
+           the scrolling area's bottom padding, so nothing shows through under it. -->
+      <div
+        class="sticky -bottom-4 z-10 -mx-4 -mb-4 flex items-center gap-3 border-t border-line bg-bg p-4"
+      >
         <UiButton
           v-if="editing"
           variant="danger"

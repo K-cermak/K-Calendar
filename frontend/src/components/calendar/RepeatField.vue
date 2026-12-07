@@ -80,7 +80,12 @@ const units: Freq[] = ['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY']
   <div class="flex flex-col gap-3">
     <div class="ui-field">
       <label for="event-repeat" class="ui-label">{{ $t('repeat.label') }}</label>
-      <select id="event-repeat" v-model="choice" class="ui-select" data-testid="repeat-select">
+      <select
+        id="event-repeat"
+        v-model="choice"
+        class="ui-select max-md:w-full max-md:self-stretch"
+        data-testid="repeat-select"
+      >
         <option v-if="original && keepable" value="unsupported">
           {{ $t('repeat.keep', { summary: summarize(original, words) }) }}
         </option>
