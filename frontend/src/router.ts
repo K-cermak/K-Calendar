@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { queryClient } from '@/api/queryClient'
 import { configQuery, meQuery } from '@/api/session'
+import { installLayers, layersSettled } from '@/history'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -98,6 +99,8 @@ export const routes: RouteRecordRaw[] = [
 
 export const router = createRouter({ history: createWebHistory(), routes })
 
+installLayers(router)
+
 router.beforeEach(async (to) => {
   let config
   try {
@@ -118,6 +121,17 @@ router.beforeEach(async (to) => {
   if (to.meta.admin && !me?.is_admin) return { name: 'home' }
   return true
 })
+
+/**
+ * Back to the page the user came from inside the app, so the page being left does not stay in the
+ * history to come back to; a page opened directly goes to `fallback` instead.
+ */
+export async function goBack(fallback: string): Promise<void> {
+  // A layer closing on the way out (a sheet, a confirmation) first takes its own entry back.
+  await layersSettled()
+  if (window.history.state?.back) router.back()
+  else await router.replace(fallback)
+}
 
 /** Where to go after signing in: the page that sent the user to the login screen, if it is ours. */
 export function afterSignIn(next: unknown): string {

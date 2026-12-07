@@ -1,0 +1,82 @@
+import { createEvent } from './api'
+import { expect, test } from './helpers'
+
+test('leaving settings does not leave settings pages to go back to', async ({ page }) => {
+  await page.goto('/agenda')
+  await expect(page.getByTestId('range-title')).toBeVisible()
+  await page.getByTestId('account-menu').click()
+  await page.getByRole('menuitem', { name: 'Settings' }).click()
+  await expect(page).toHaveURL(/\/settings\/profile$/)
+  for (const section of ['security', 'tokens', 'device']) {
+    await page.getByTestId(`settings-${section}`).click()
+    await expect(page).toHaveURL(new RegExp(`/settings/${section}$`))
+  }
+  await page.getByTestId('page-back').click()
+  await expect(page).toHaveURL(/\/agenda$/)
+  await page.goBack()
+  await expect(page).not.toHaveURL(/\/settings/)
+})
+
+test('the back arrow of a settings page opened directly goes to the calendar', async ({ page }) => {
+  await page.goto('/settings/device')
+  await page.getByTestId('page-back').click()
+  await expect(page.getByTestId('range-title')).toBeVisible()
+  await expect(page).not.toHaveURL(/\/settings/)
+})
+
+test('with a mouse the sign-in form starts in the e-mail field', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A touch screen keeps the keyboard down until a field is tapped.')
+  await page.context().clearCookies()
+  await page.goto('/login')
+  await expect(page.getByLabel('E-mail')).toBeFocused()
+})
+
+test('the agenda title follows the week in view', async ({ page }) => {
+  // Enough weeks after the one scrolled to that the list can bring it to the top.
+  const days = Array.from({ length: 10 }, (_, week) =>
+    new Date(Date.UTC(2027, 1, 1 + week * 7)).toISOString().slice(0, 10),
+  )
+  for (const day of days) {
+    for (const hour of ['08', '10', '12', '14', '16']) {
+      await createEvent(page, {
+        title: `Busy ${day} ${hour}`,
+        start: `${day}T${hour}:00:00`,
+        end: `${day}T${hour}:30:00`,
+      })
+    }
+  }
+  await page.goto('/agenda/2027-02-01')
+  const title = page.getByTestId('range-title')
+  await expect(page.getByText('Busy 2027-02-01 08')).toBeVisible()
+  const first = await title.textContent()
+  // The list may first have to load further before that day can scroll to the top.
+  await expect
+    .poll(async () => {
+      await page.getByTestId('agenda').evaluate((list) => {
+        const day = list.querySelector('section[data-day="2027-02-15"]') as HTMLElement
+        list.scrollTop += day.getBoundingClientRect().top - list.getBoundingClientRect().top + 2
+      })
+      return title.textContent()
+    })
+    .toContain('15')
+  expect(first).not.toContain('15')
+})
+
+test('a larger text size enlarges the text and the grid rows, and stays on the device', async ({
+  page,
+  isMobile,
+}) => {
+  const slot = page.locator('.cal-fc-slot-header__inner').nth(10)
+  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  const before = (await slot.boundingBox())?.height ?? 0
+  await page.goto('/settings/device')
+  await page.getByTestId('device-text-size').selectOption('xl')
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).fontSize))
+    .toBe('17.5px')
+  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  await page.reload()
+  await expect(slot).toBeVisible()
+  expect((await slot.boundingBox())?.height ?? 0).toBeGreaterThan(before)
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('17.5px')
+})

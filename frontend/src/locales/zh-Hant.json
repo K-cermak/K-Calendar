@@ -138,6 +138,7 @@
     "today": "今天",
     "previous": "上一個",
     "next": "下一個",
+    "goToDate": "前往日期",
     "search": "搜尋",
     "newEvent": "新增活動",
     "calendars": "日曆",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "這部裝置",
-      "intro": "這些設定只適用於這個瀏覽器。",
+      "intro": "這些設定只適用於這部裝置。",
+      "textSize": "文字大小",
+      "textSizeHint": "在 iPhone 或 iPad 上，文字也會依照系統設定的文字大小顯示。",
+      "textSizes": {
+        "s": "小",
+        "m": "預設",
+        "l": "大",
+        "xl": "特大"
+      },
       "install": "安裝應用程式",
       "installed": "這部裝置已安裝應用程式。",
       "iosIntro": "在 iPhone 和 iPad 上，請將應用程式加入主畫面來安裝。通知只有在從主畫面開啟時才能使用。",
-      "iosShare": "點一下 Safari 中的「分享」按鈕。",
-      "iosAdd": "選擇「加入主畫面」。",
+      "iosShare": "打開 Safari 的「分享」選單（在較新的 iPhone 上位於 ⋯ 中）。",
+      "iosAdd": "選擇「加入主畫面」（若清單中沒有，則在「顯示更多」中）。",
       "installButton": "安裝",
       "browserMenu": "你的瀏覽器可以從選單安裝應用程式，例如「安裝應用程式」或「加入主畫面」。",
       "notifications": "通知",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "有新版本可用。",
-    "reload": "重新載入"
+    "reload": "重新載入",
+    "installFirst": "請先將這個應用程式加入主畫面，這樣只需登入一次：打開 Safari 的「分享」選單（在較新的 iPhone 上位於 ⋯ 中），再選擇「加入主畫面」（如果沒有列出，請在「顯示更多」中尋找）。",
+    "dismiss": "我知道了"
   },
   "reminders": {
     "label": "提醒",

@@ -138,6 +138,7 @@
     "today": "Täna",
     "previous": "Eelmine",
     "next": "Järgmine",
+    "goToDate": "Mine kuupäevale",
     "search": "Otsi",
     "newEvent": "Uus sündmus",
     "calendars": "Kalendrid",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "See seade",
-      "intro": "Need seaded kehtivad ainult selles brauseris.",
+      "intro": "Need seaded kehtivad ainult selles seadmes.",
+      "textSize": "Teksti suurus",
+      "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
+      "textSizes": {
+        "s": "Väike",
+        "m": "Vaikimisi",
+        "l": "Suur",
+        "xl": "Väga suur"
+      },
       "install": "Installi rakendus",
       "installed": "Rakendus on selles seadmes installitud.",
       "iosIntro": "iPhone'is ja iPadis installimiseks lisa rakendus avakuvale. Märguanded töötavad ainult seal.",
-      "iosShare": "Puuduta Safaris nuppu Jaga.",
-      "iosAdd": "Vali Lisa avakuvale.",
+      "iosShare": "Ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all).",
+      "iosAdd": "Vali „Lisa avakuvale“ (kui seda loendis pole, siis „Kuva rohkem“ alt).",
       "installButton": "Installi",
       "browserMenu": "Sinu brauser saab rakenduse installida oma menüüst, näiteks valikuga Installi rakendus või Lisa avakuvale.",
       "notifications": "Märguanded",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Saadaval on uus versioon.",
-    "reload": "Laadi uuesti"
+    "reload": "Laadi uuesti",
+    "installFirst": "Lisa rakendus kõigepealt avakuvale, siis pead sisse logima ainult üks kord: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt).",
+    "dismiss": "Selge"
   },
   "reminders": {
     "label": "Meeldetuletused",

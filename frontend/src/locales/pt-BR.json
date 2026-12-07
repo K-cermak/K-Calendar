@@ -138,6 +138,7 @@
     "today": "Hoje",
     "previous": "Anterior",
     "next": "Próximo",
+    "goToDate": "Ir para uma data",
     "search": "Pesquisar",
     "newEvent": "Novo evento",
     "calendars": "Agendas",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Este dispositivo",
-      "intro": "Estas configurações valem apenas para este navegador.",
+      "intro": "Estas configurações valem apenas para este dispositivo.",
+      "textSize": "Tamanho do texto",
+      "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho de texto do sistema.",
+      "textSizes": {
+        "s": "Pequeno",
+        "m": "Padrão",
+        "l": "Grande",
+        "xl": "Muito grande"
+      },
       "install": "Instalar o app",
       "installed": "O app está instalado neste dispositivo.",
       "iosIntro": "No iPhone e no iPad, adicione o app à Tela de Início para instalá-lo. As notificações só funcionam assim.",
-      "iosShare": "Toque no botão Compartilhar no Safari.",
-      "iosAdd": "Escolha Adicionar à Tela de Início.",
+      "iosShare": "Abra o menu Compartilhar do Safari (nos iPhones mais novos ele fica em ⋯).",
+      "iosAdd": "Escolha “Adicionar à Tela de Início” (em “Ver Mais” se não aparecer).",
       "installButton": "Instalar",
       "browserMenu": "Seu navegador pode instalar o app pelo menu dele, por exemplo em Instalar app ou Adicionar à tela inicial.",
       "notifications": "Notificações",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Uma nova versão está disponível.",
-    "reload": "Recarregar"
+    "reload": "Recarregar",
+    "installFirst": "Adicione primeiro o app à sua tela de início, para entrar só uma vez: abra o menu Compartilhar do Safari (nos iPhones mais recentes ele fica em ⋯) e escolha “Adicionar à Tela de Início” (em “Ver Mais”, se não aparecer).",
+    "dismiss": "Entendi"
   },
   "reminders": {
     "label": "Lembretes",

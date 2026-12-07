@@ -138,6 +138,7 @@
     "today": "오늘",
     "previous": "이전",
     "next": "다음",
+    "goToDate": "날짜로 이동",
     "search": "검색",
     "newEvent": "새 일정",
     "calendars": "캘린더",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "이 기기",
-      "intro": "이 설정은 이 브라우저에만 적용됩니다.",
+      "intro": "이 설정은 이 기기에만 적용됩니다.",
+      "textSize": "텍스트 크기",
+      "textSizeHint": "iPhone 또는 iPad에서는 시스템에서 설정한 텍스트 크기도 따릅니다.",
+      "textSizes": {
+        "s": "작게",
+        "m": "기본",
+        "l": "크게",
+        "xl": "아주 크게"
+      },
       "install": "앱 설치",
       "installed": "이 기기에 앱이 설치되어 있습니다.",
       "iosIntro": "iPhone과 iPad에서는 앱을 홈 화면에 추가하여 설치합니다. 알림은 홈 화면에 추가한 앱에서만 작동합니다.",
-      "iosShare": "Safari에서 공유 버튼을 탭하세요.",
-      "iosAdd": "‘홈 화면에 추가’를 선택하세요.",
+      "iosShare": "Safari에서 공유 메뉴를 여세요(최신 iPhone에서는 ⋯ 안에 있습니다).",
+      "iosAdd": "‘홈 화면에 추가’를 선택하세요(목록에 없으면 ‘더 보기’ 안에 있습니다).",
       "installButton": "설치",
       "browserMenu": "브라우저 메뉴에서 앱을 설치할 수 있습니다(예: ‘앱 설치’ 또는 ‘홈 화면에 추가’).",
       "notifications": "알림",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "새 버전이 있습니다.",
-    "reload": "새로고침"
+    "reload": "새로고침",
+    "installFirst": "로그인을 한 번만 하도록 먼저 이 앱을 홈 화면에 추가하세요. Safari의 공유 메뉴를 열고(최신 iPhone에서는 ⋯ 안에 있습니다) ‘홈 화면에 추가’를 선택하세요(보이지 않으면 ‘더 보기’ 안에 있습니다).",
+    "dismiss": "확인"
   },
   "reminders": {
     "label": "리마인더",

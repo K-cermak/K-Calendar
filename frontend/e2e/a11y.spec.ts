@@ -37,6 +37,17 @@ async function expectAccessible(page: Page, where: string): Promise<void> {
   expect.soft(found, found.join('\n')).toEqual([])
 }
 
+/**
+ * Waits for the editor to close and, on a phone, for its history entry to go: going to another
+ * page while that step back is on its way would be cancelled by it.
+ */
+async function editorClosed(page: Page): Promise<void> {
+  await expect(page.getByTestId('event-editor')).toHaveCount(0)
+  await expect
+    .poll(() => page.evaluate(() => (history.state as { layer?: number } | null)?.layer ?? 0))
+    .toBe(0)
+}
+
 async function expectNoSidewaysScroll(page: Page, where: string): Promise<void> {
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -81,6 +92,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await newEvent(page, isMobile)
     await expectAccessible(page, 'editor')
     await page.keyboard.press('Escape')
+    await editorClosed(page)
 
     for (const view of ['month', 'agenda']) {
       await page.goto(`/${view}/${MONDAY}`)
@@ -138,6 +150,7 @@ test.describe('at 360 px', () => {
     await expect(page.getByTestId('event-editor')).toBeVisible()
     await expectNoSidewaysScroll(page, 'editor')
     await page.keyboard.press('Escape')
+    await editorClosed(page)
     for (const path of SETTINGS) {
       await page.goto(path)
       await expect(page.getByRole('heading').first()).toBeVisible()

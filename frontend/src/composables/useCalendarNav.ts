@@ -46,11 +46,14 @@ export function useCalendarNav(
     anchor,
     today,
     setView: (next: CalendarView) => go(next, anchor.value),
-    goToday: () => go(view.value, null),
+    // On a phone, swiping through days and back to today replaces the address rather than adding
+    // to the history, so Back leaves the calendar instead of walking back through every day.
+    goToday: () => go(view.value, null, compact.value),
     goTo: (date: PlainDate, nextView: CalendarView = view.value, replace = false) =>
       go(nextView, date, replace),
     step: (direction: -1 | 1) => {
-      if (anchor.value) go(view.value, shift(view.value, anchor.value, direction, compact.value))
+      if (!anchor.value) return
+      go(view.value, shift(view.value, anchor.value, direction, compact.value), compact.value)
     },
   }
 }

@@ -89,7 +89,7 @@ const MAX_DOTS = 3
       <div class="flex">
         <button
           type="button"
-          class="ui-icon-button size-8!"
+          class="ui-icon-button pointer-fine:size-8!"
           :aria-label="$t('shell.previousMonth')"
           @click="move(-1)"
         >
@@ -97,7 +97,7 @@ const MAX_DOTS = 3
         </button>
         <button
           type="button"
-          class="ui-icon-button size-8!"
+          class="ui-icon-button pointer-fine:size-8!"
           :aria-label="$t('shell.nextMonth')"
           @click="move(1)"
         >
@@ -123,7 +123,7 @@ const MAX_DOTS = 3
           <td v-for="day in week" :key="day.toString()" class="p-0">
             <button
               type="button"
-              class="mx-auto flex w-full cursor-pointer flex-col items-center gap-0.5 hover:bg-hover-tint"
+              class="ui-press mx-auto flex w-full cursor-pointer flex-col items-center gap-0.5 hover:bg-hover-tint"
               :class="large ? 'h-12 pt-1.5' : 'h-8 justify-center'"
               :aria-label="
                 formatDate(day, locale, { day: 'numeric', month: 'long', year: 'numeric' })

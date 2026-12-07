@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 40px;
+    min-height: 40px;
     padding: 0 16px;
     border: 1px solid var(--line);
     background: var(--bg);
@@ -62,7 +62,7 @@
   }
 
   .ui-button--sm {
-    height: 32px;
+    min-height: 32px;
     padding: 0 12px;
   }
 
@@ -108,11 +108,48 @@
     }
   }
 
+  /* A tap target of at least 44 × 44 px around a smaller control on touch screens:
+     <button class="ui-hit">. The area is the control's ::after, so the control must not clip its
+     overflow, and a positioned control keeps its own position. */
+  .ui-hit {
+    @media (pointer: coarse) {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: max(100%, 44px);
+        translate: -50% -50%;
+      }
+    }
+  }
+
+  /* A card or row that shows it is pressed on touch screens, which have no hover: <a class="ui-press">.
+     The tint is an inset shadow, so it also covers a background set inline, such as a note's colour.
+     It waits a moment before it shows, so a finger that only starts a scroll does not flash it; an
+     element with its own transition utility lists box-shadow in it for the wait to work. */
+  .ui-press {
+    transition-property: box-shadow;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+
+    @media (pointer: coarse) {
+      &:active {
+        box-shadow: inset 0 0 0 100vmax var(--hover-tint);
+        transition-delay: 60ms;
+      }
+    }
+  }
+
   /* Text fields and selects: <input class="ui-input">, <textarea class="ui-input">. */
   .ui-input,
   .ui-select {
     width: 100%;
-    height: 40px;
+    /* 40 px, or more when the text size calls for it. */
+    height: max(40px, calc(var(--size-body) * 1.5 + 12px));
     padding: 0 12px;
     border: 1px solid var(--line);
     background: var(--bg);
@@ -311,7 +348,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 32px;
+    min-height: 32px;
     padding: 0 12px;
     color: var(--muted);
     cursor: pointer;
@@ -331,6 +368,16 @@
   .ui-segmented__option--icon {
     width: 32px;
     padding: 0;
+  }
+
+  @media (pointer: coarse) {
+    .ui-segmented__option {
+      min-height: 44px;
+    }
+
+    .ui-segmented__option--icon {
+      width: 44px;
+    }
   }
 
   /* Banner: .ui-notice.ui-notice--success > svg.ui-notice__icon + content. */
@@ -422,7 +469,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 40px;
+    min-height: 40px;
     padding: 0 12px;
     color: var(--ink);
     font-size: var(--size-body);
@@ -439,6 +486,14 @@
       cursor: not-allowed;
       color: var(--faint);
     }
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+
+      &:active {
+        background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+      }
+    }
   }
 
   .ui-menu-label {
@@ -451,6 +506,69 @@
     height: 1px;
     margin: 4px 0;
     background: var(--line);
+  }
+
+  /* Menus and pickers on a phone rise from the bottom: .ui-sheet-backdrop behind
+     .ui-sheet > .ui-sheet__handle + content. The page may keep --viewport-bottom at the height an
+     on-screen keyboard covers, and the sheet then stays above it. .ui-sheet--bar is a row of controls
+     standing in for a toolbar at the bottom, with no handle and no backdrop. */
+  .ui-sheet {
+    position: fixed;
+    right: 0;
+    bottom: var(--viewport-bottom, 0px);
+    left: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    max-height: min(85dvh, calc(100dvh - var(--viewport-bottom, 0px) - 16px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: var(--float);
+    outline: none;
+    animation: ui-sheet-rise var(--motion) var(--motion-ease) both;
+
+    &[data-state='closed'] {
+      animation: ui-sheet-sink var(--motion-fast) var(--motion-ease) both;
+    }
+  }
+
+  .ui-sheet--bar {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .ui-sheet__handle {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    height: 24px;
+    cursor: grab;
+    touch-action: none;
+
+    &::before {
+      content: '';
+      width: 32px;
+      height: 3px;
+      background: var(--line-hover);
+    }
+  }
+
+  .ui-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    /* Takes the tap that closes the sheet even over a modal dialog, which turns off pointer events
+       on the page around it. */
+    pointer-events: auto;
+    animation: ui-fade var(--motion) var(--motion-ease) both;
   }
 
   /* Modal dialog: .ui-overlay behind .ui-dialog > .ui-dialog__title, content, .ui-dialog__actions. */
@@ -490,7 +608,7 @@
   }
 
   .ui-dialog__title {
-    font-size: 16px;
+    font-size: var(--type);
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -514,12 +632,16 @@
   }
 
   .ui-snackbar__action {
-    height: 36px;
+    min-height: 36px;
     padding: 0 12px;
     color: var(--accent);
     font-weight: 500;
     cursor: pointer;
     transition: background-color var(--motion-fast);
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
   }
 
   /* Usage bar: .ui-meter[role=meter] > .ui-meter__bar with an inline width. */
@@ -559,7 +681,7 @@
   }
 
   .ui-section-title {
-    font-size: 16px;
+    font-size: var(--type);
     font-weight: 600;
     letter-spacing: -0.02em;
   }
@@ -655,6 +777,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ui-sheet {
+      animation-name: ui-fade;
+    }
+
+    .ui-sheet[data-state='closed'] {
+      animation-name: ui-fade-out;
+    }
+
     .ui-panel,
     .ui-dialog,
     .ui-notice,

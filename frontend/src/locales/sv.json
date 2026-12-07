@@ -138,6 +138,7 @@
     "today": "Idag",
     "previous": "Föregående",
     "next": "Nästa",
+    "goToDate": "Gå till datum",
     "search": "Sök",
     "newEvent": "Ny händelse",
     "calendars": "Kalendrar",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Den här enheten",
-      "intro": "De här inställningarna gäller bara i den här webbläsaren.",
+      "intro": "De här inställningarna gäller bara på den här enheten.",
+      "textSize": "Textstorlek",
+      "textSizeHint": "På iPhone och iPad följer texten också systemets textstorlek.",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Extra stor"
+      },
       "install": "Installera appen",
       "installed": "Appen är installerad på den här enheten.",
       "iosIntro": "På iPhone och iPad installerar du appen genom att lägga till den på hemskärmen. Aviseringar fungerar bara där.",
-      "iosShare": "Tryck på Dela-knappen i Safari.",
-      "iosAdd": "Välj ”Lägg till på hemskärmen”.",
+      "iosShare": "Öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯).",
+      "iosAdd": "Välj ”Lägg till på hemskärmen” (under ”Visa mer” om den inte finns i listan).",
       "installButton": "Installera",
       "browserMenu": "Din webbläsare kan installera appen från sin meny, till exempel med ”Installera app” eller ”Lägg till på startskärmen”.",
       "notifications": "Aviseringar",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "En ny version finns tillgänglig.",
-    "reload": "Läs in igen"
+    "reload": "Läs in igen",
+    "installFirst": "Lägg först till appen på hemskärmen, så behöver du bara logga in en gång: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns).",
+    "dismiss": "Uppfattat"
   },
   "reminders": {
     "label": "Påminnelser",

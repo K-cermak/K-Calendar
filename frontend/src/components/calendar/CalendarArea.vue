@@ -7,6 +7,7 @@ import { calendarsQuery, eventApi, eventQuery } from '@/api/calendar'
 import type { EventDetail, Me, Occurrence, OccurrenceList } from '@/api/client'
 import { queryClient } from '@/api/queryClient'
 import { useSubmit } from '@/composables/useSubmit'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import type { PlainDate, PlainDateTime } from '@/dates'
 import { draftFromEvent, draftFromSpan, toBody, type Draft } from '@/eventDraft'
 import type { CalendarView } from '@/router'
@@ -34,7 +35,7 @@ const props = defineProps<{
   readOnly: boolean
   pendingOpen: Occurrence | null
 }>()
-const emit = defineEmits<{ select: [day: PlainDate]; opened: [] }>()
+const emit = defineEmits<{ select: [day: PlainDate]; opened: []; firstDay: [day: PlainDate] }>()
 
 const { t, locale } = useI18n()
 const toast = useToastStore()
@@ -75,13 +76,20 @@ function onSelect(span: GridSpan, element: HTMLElement | null): void {
   quickOpen.value = true
 }
 
-function onDateClick(span: GridSpan): void {
+async function onDateClick(span: GridSpan): Promise<void> {
+  await calendarsLoaded()
   const draft = draftFor(span)
   if (draft) openEditor({ kind: 'create', draft })
 }
 
+// A tap that comes before the calendars have loaded still opens the editor, once they have.
+async function calendarsLoaded(): Promise<void> {
+  if (!calendars.data.value) await calendars.suspense().catch(() => undefined)
+}
+
 /** The "new event" button: the next full hour today, or 9:00 on another day. */
-function newEvent(): void {
+async function newEvent(): Promise<void> {
+  await calendarsLoaded()
   const day = props.anchor
   const now = props.now
   const start =
@@ -101,6 +109,12 @@ function closedQuick(open: boolean): void {
 const detail = ref<Occurrence | null>(null)
 const detailAnchor = ref<DOMRect | null>(null)
 const detailOpen = ref(false)
+useBackDismiss(
+  () => detailOpen.value,
+  () => {
+    detailOpen.value = false
+  },
+)
 const detailEvent = useQuery(
   computed(() => ({
     ...eventQuery(detail.value?.event_id ?? 0, detail.value?.occurrence ?? null),
@@ -284,6 +298,7 @@ defineExpose({ newEvent })
     :tag-style="me.event_tags"
     :filter="filter"
     @open="openDetail"
+    @first-day="emit('firstDay', $event)"
   />
 
   <QuickCreate
@@ -299,7 +314,7 @@ defineExpose({ newEvent })
     v-if="compact"
     v-model:open="detailOpen"
     :title="detail?.title || $t('event.noTitle')"
-    hide-title
+    bare
   >
     <EventDetailView
       v-if="detail"

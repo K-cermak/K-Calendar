@@ -13,7 +13,9 @@ import {
 import { calendarsQuery, eventApi } from '@/api/calendar'
 import type { EventDetail } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { draftFromEvent, moveStart, problem, toBody, toggleAllDay, type Draft } from '@/eventDraft'
 import { useScopeStore } from '@/stores/scope'
 import ColorPicker from './ColorPicker.vue'
@@ -41,6 +43,9 @@ const writable = computed(() => (calendars.data.value ?? []).filter((c) => !c.re
 const { pending, error, run } = useSubmit()
 
 const scopes = useScopeStore()
+// On a touch screen the keyboard would rise over an event opened only to change its time, so the
+// title takes the focus there only for a new event.
+const finePointer = useMediaQuery('(pointer: fine)')
 const draft = ref<Draft | null>(null)
 const moreOptions = ref(false)
 const attempted = ref(false)
@@ -82,6 +87,24 @@ function requestClose(value: boolean): void {
   if (changed.value) askingToSave.value = true
   else open.value = false
 }
+
+// Back on a touch screen closes the editor as Esc does: with changes it asks first, and the editor
+// stays open under the question.
+useBackDismiss(
+  () => open.value,
+  () => {
+    if (pending.value) return false
+    requestClose(false)
+    return !askingToSave.value
+  },
+)
+// Back from the question goes back to the editor, as its Cancel does.
+useBackDismiss(
+  () => askingToSave.value,
+  () => {
+    askingToSave.value = false
+  },
+)
 
 function discard(): void {
   askingToSave.value = false
@@ -184,17 +207,22 @@ async function save(): Promise<void> {
         maxlength="500"
         :placeholder="$t('event.titlePlaceholder')"
         :aria-label="$t('event.title')"
-        autofocus
+        enterkeyhint="done"
+        :autofocus="!editing || finePointer"
       />
       <UiField :label="$t('event.calendar')" for="event-calendar">
-        <select id="event-calendar" v-model="draft.calendar_id" class="ui-select">
+        <select
+          id="event-calendar"
+          v-model="draft.calendar_id"
+          class="ui-select max-md:w-full max-md:self-stretch"
+        >
           <option v-for="calendar in writable" :key="calendar.id" :value="calendar.id">
             {{ calendar.name }}
           </option>
         </select>
       </UiField>
 
-      <label class="flex cursor-pointer items-center gap-3 self-start">
+      <label class="flex cursor-pointer items-center gap-3 self-start pointer-coarse:min-h-11">
         <UiCheckbox :model-value="draft.all_day" @update:model-value="setAllDay" />
         {{ $t('event.allDay') }}
       </label>
@@ -274,7 +302,7 @@ async function save(): Promise<void> {
 
       <button
         type="button"
-        class="ui-disclosure self-start"
+        class="ui-disclosure self-start pointer-coarse:min-h-11"
         :aria-expanded="moreOptions"
         @click="moreOptions = !moreOptions"
       >
@@ -299,7 +327,11 @@ async function save(): Promise<void> {
       </div>
 
       <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>
-      <div class="flex items-center gap-3 border-t border-line pt-4">
+      <!-- In reach while the form scrolls, on a phone as much as in a short window. It sticks past
+           the scrolling area's bottom padding, so nothing shows through under it. -->
+      <div
+        class="sticky -bottom-4 z-10 -mx-4 -mb-4 flex items-center gap-3 border-t border-line bg-bg p-4"
+      >
         <UiButton
           v-if="editing"
           variant="danger"

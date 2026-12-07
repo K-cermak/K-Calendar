@@ -2,23 +2,19 @@
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuPortal,
-  DropdownMenuRoot,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from 'reka-ui'
+import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
 import { ArrowLeft, Check, Copy, EllipsisVertical, X } from '@lucide/vue'
 import { api, call, type AdminUser, type CreatedLink, type PendingInvite } from '@/api/client'
 import type { components } from '@/api/schema'
 import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
+import { useEdgeBack } from '@/composables/useEdgeBack'
+import { goBack } from '@/router'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
 import { useToastStore } from '@/stores/toast'
-import { iconButton, menuItem, menuPanel } from '@/components/ui/menu'
+import { iconButton, menuItem } from '@/components/ui/menu'
+import UiMenu from '@/components/ui/UiMenu.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiField from '@/components/ui/UiField.vue'
@@ -389,14 +385,31 @@ async function deleteUser(user: AdminUser): Promise<void> {
     await users.refetch()
   })
 }
+
+// The iOS Home Screen app has no back gesture of its own; a swipe from the edge goes back here.
+useEdgeBack(
+  () => true,
+  () => void goBack('/'),
+)
 </script>
 
 <template>
-  <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 py-6 sm:py-10">
-    <header class="flex items-center gap-3">
-      <RouterLink to="/" class="ui-icon-button" :aria-label="$t('common.back')">
+  <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 pb-6 sm:pb-10">
+    <!-- Sticky, with a background of its own: iOS colours the status bar from such an element at
+         the top edge, and only that follows a change of theme without a restart. -->
+    <header
+      class="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-bg px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-2 sm:pt-[calc(40px+env(safe-area-inset-top))]"
+    >
+      <button
+        type="button"
+        class="ui-icon-button"
+        :aria-label="$t('common.back')"
+        :title="$t('common.back')"
+        data-testid="page-back"
+        @click="goBack('/')"
+      >
         <ArrowLeft />
-      </RouterLink>
+      </button>
       <h1 class="text-xl leading-tight">{{ $t('admin.title') }}</h1>
     </header>
 
@@ -476,55 +489,45 @@ async function deleteUser(user: AdminUser): Promise<void> {
           <span v-if="!user.is_active" class="ui-badge ui-badge--error">
             {{ $t('admin.users.inactive') }}
           </span>
-          <DropdownMenuRoot :modal="false">
-            <DropdownMenuTrigger
-              :class="iconButton"
-              :aria-label="$t('admin.users.actions', { name: user.display_name })"
-              data-testid="user-actions"
+          <UiMenu
+            :label="$t('admin.users.actions', { name: user.display_name })"
+            :trigger-class="[iconButton]"
+            testid="user-actions"
+          >
+            <template #trigger><EllipsisVertical :size="18" /></template>
+            <DropdownMenuItem
+              :class="menuItem"
+              :disabled="!user.is_active"
+              @select="createResetLink(user)"
             >
-              <EllipsisVertical :size="18" />
-            </DropdownMenuTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuContent :class="menuPanel" align="end" :side-offset="4">
-                <DropdownMenuItem
-                  :class="menuItem"
-                  :disabled="!user.is_active"
-                  @select="createResetLink(user)"
-                >
-                  {{ $t('admin.users.resetLink') }}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  v-if="user.totp_enabled"
-                  :class="menuItem"
-                  @select="resetTotp(user)"
-                >
-                  {{ $t('admin.users.resetTotp') }}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator class="ui-menu-separator" />
-                <DropdownMenuItem
-                  :class="menuItem"
-                  :disabled="user.is_admin && (isSelf(user) || lastAdmin(user))"
-                  @select="updateUser(user, { is_admin: !user.is_admin })"
-                >
-                  {{ $t(user.is_admin ? 'admin.users.revokeAdmin' : 'admin.users.makeAdmin') }}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  :class="menuItem"
-                  :disabled="user.is_active && (isSelf(user) || lastAdmin(user))"
-                  @select="updateUser(user, { is_active: !user.is_active })"
-                >
-                  {{ $t(user.is_active ? 'admin.users.deactivate' : 'admin.users.reactivate') }}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  :class="[menuItem, 'text-danger']"
-                  :disabled="isSelf(user) || lastAdmin(user)"
-                  @select="deleteUser(user)"
-                >
-                  {{ $t('admin.users.delete') }}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuPortal>
-          </DropdownMenuRoot>
+              {{ $t('admin.users.resetLink') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem v-if="user.totp_enabled" :class="menuItem" @select="resetTotp(user)">
+              {{ $t('admin.users.resetTotp') }}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator class="ui-menu-separator" />
+            <DropdownMenuItem
+              :class="menuItem"
+              :disabled="user.is_admin && (isSelf(user) || lastAdmin(user))"
+              @select="updateUser(user, { is_admin: !user.is_admin })"
+            >
+              {{ $t(user.is_admin ? 'admin.users.revokeAdmin' : 'admin.users.makeAdmin') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              :class="menuItem"
+              :disabled="user.is_active && (isSelf(user) || lastAdmin(user))"
+              @select="updateUser(user, { is_active: !user.is_active })"
+            >
+              {{ $t(user.is_active ? 'admin.users.deactivate' : 'admin.users.reactivate') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              :class="[menuItem, 'text-danger']"
+              :disabled="isSelf(user) || lastAdmin(user)"
+              @select="deleteUser(user)"
+            >
+              {{ $t('admin.users.delete') }}
+            </DropdownMenuItem>
+          </UiMenu>
         </li>
       </ul>
       <UiNotice v-if="userAction.error.value" tone="error">{{ userAction.error.value }}</UiNotice>

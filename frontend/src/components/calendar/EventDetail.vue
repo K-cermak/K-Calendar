@@ -32,18 +32,17 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
 
 <template>
   <div class="flex flex-col gap-3" data-testid="event-detail">
+    <!-- The time has a line of its own under the title row, which the buttons share, so that a
+         usual "Mon, Dec 7 · 10:30 – 12:00" does not wrap. -->
     <div class="flex items-start gap-3">
       <span
         class="mt-1.5 size-3 shrink-0"
         :style="{ background: colorVar(occurrence.color) }"
         aria-hidden="true"
       />
-      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-        <h2 class="text-base font-semibold tracking-[-0.01em] break-words">
-          {{ occurrence.title || $t('event.noTitle') }}
-        </h2>
-        <p class="ui-numeric font-mono text-label text-muted">{{ when }}</p>
-      </div>
+      <h2 class="min-w-0 flex-1 text-base font-semibold tracking-[-0.01em] break-words">
+        {{ occurrence.title || $t('event.noTitle') }}
+      </h2>
       <div class="-me-1 -mt-1 flex">
         <button
           v-if="editable"
@@ -75,6 +74,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
         </button>
       </div>
     </div>
+    <p class="ui-numeric -mt-2 ps-6 font-mono text-label text-muted">{{ when }}</p>
     <p v-if="calendar" class="flex items-center gap-2 text-label text-muted">
       <span class="size-2" :style="{ background: colorVar(calendar.color) }" aria-hidden="true" />
       {{ calendar.name }}
@@ -87,7 +87,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
       :href="mapsUrl(occurrence.location)"
       target="_blank"
       rel="noopener noreferrer"
-      class="flex items-start gap-2 text-ink hover:text-accent"
+      class="flex items-start gap-2 text-ink hover:text-accent pointer-coarse:py-2.5"
     >
       <MapPin :size="16" class="mt-0.5 text-muted" />
       <span class="break-words">{{ occurrence.location }}</span>

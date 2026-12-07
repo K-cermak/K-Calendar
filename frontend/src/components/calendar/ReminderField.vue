@@ -94,7 +94,7 @@ function remove(minutes: number): void {
     <select
       v-if="model.length < 10 && !custom"
       v-model="choice"
-      class="ui-select"
+      class="ui-select max-md:w-full max-md:self-stretch"
       :aria-label="$t('reminders.add')"
       data-testid="reminder-add"
       @change="pick"

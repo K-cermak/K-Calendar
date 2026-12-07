@@ -138,6 +138,7 @@
     "today": "Šodien",
     "previous": "Iepriekšējais",
     "next": "Nākamais",
+    "goToDate": "Doties uz datumu",
     "search": "Meklēt",
     "newEvent": "Jauns notikums",
     "calendars": "Kalendāri",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Šī ierīce",
-      "intro": "Šie iestatījumi attiecas tikai uz šo pārlūkprogrammu.",
+      "intro": "Šie iestatījumi attiecas tikai uz šo ierīci.",
+      "textSize": "Teksta lielums",
+      "textSizeHint": "iPhone vai iPad ierīcē teksts ievēro arī sistēmā iestatīto teksta lielumu.",
+      "textSizes": {
+        "s": "Mazs",
+        "m": "Noklusējums",
+        "l": "Liels",
+        "xl": "Ļoti liels"
+      },
       "install": "Instalēt lietotni",
       "installed": "Lietotne ir instalēta šajā ierīcē.",
       "iosIntro": "iPhone un iPad ierīcēs lietotni instalē, pievienojot to sākuma ekrānam. Paziņojumi darbojas tikai tur.",
-      "iosShare": "Safari pārlūkā pieskarieties pogai Kopīgot.",
-      "iosAdd": "Izvēlieties Pievienot sākuma ekrānam.",
+      "iosShare": "Safari pārlūkā atveriet izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯).",
+      "iosAdd": "Izvēlieties “Pievienot sākuma ekrānam” (zem “Rādīt vairāk”, ja tās nav sarakstā).",
       "installButton": "Instalēt",
       "browserMenu": "Pārlūkprogramma var instalēt lietotni no savas izvēlnes, piemēram, ar komandu Instalēt lietotni vai Pievienot sākuma ekrānam.",
       "notifications": "Paziņojumi",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Pieejama jauna versija.",
-    "reload": "Pārlādēt"
+    "reload": "Pārlādēt",
+    "installFirst": "Vispirms pievienojiet lietotni sākuma ekrānam, lai pierakstītos tikai vienreiz: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama).",
+    "dismiss": "Skaidrs"
   },
   "reminders": {
     "label": "Atgādinājumi",

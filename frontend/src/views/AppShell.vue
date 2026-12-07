@@ -14,15 +14,22 @@ import {
 import { queryClient } from '@/api/queryClient'
 import type { Occurrence } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useCalendarNav } from '@/composables/useCalendarNav'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOnline } from '@/composables/useOnline'
+import { DRAWER_EDGE_PX, useRangeSwipe } from '@/composables/useRangeSwipe'
 import { useSwipe } from '@/composables/useSwipe'
+import { openLayerCount } from '@/history'
+import { iosHomeScreenApp } from '@/pwa'
 import { parseDate, rangeTitle, visibleRange, type PlainDate } from '@/dates'
 import type { CalendarView } from '@/router'
 import { useUiStore } from '@/stores/ui'
 import CalendarArea from '@/components/calendar/CalendarArea.vue'
+import MonthGrid from '@/components/calendar/MonthGrid.vue'
 import ZoneBanner from '@/components/calendar/ZoneBanner.vue'
+import UiSheet from '@/components/ui/UiSheet.vue'
+import InstallHint from '@/components/pwa/InstallHint.vue'
 import PhoneDrawer from '@/components/shell/PhoneDrawer.vue'
 import SidebarContent from '@/components/shell/SidebarContent.vue'
 import TopBar from '@/components/shell/TopBar.vue'
@@ -35,7 +42,7 @@ const ui = useUiStore()
 const compact = useMediaQuery('(max-width: 767px)')
 const now = useClock(() => me.value?.timezone)
 const calendars = useQuery(calendarsQuery)
-const area = ref<{ newEvent: () => void } | null>(null)
+const area = ref<{ newEvent: () => Promise<void> } | null>(null)
 const main = ref<HTMLElement | null>(null)
 
 /** The user's default: week on a wide screen and agenda on a phone, unless they chose one. */
@@ -132,11 +139,27 @@ function shows(o: Occurrence): boolean {
 }
 const visibleOccurrences = computed(() => (occurrences.data.value?.items ?? []).filter(shows))
 
-const title = computed(() =>
-  nav.anchor.value && me.value
-    ? rangeTitle(nav.view.value, nav.anchor.value, locale.value, me.value.week_start, compact.value)
-    : '',
+// The first day in view of the agenda, which names the week in the title as the list scrolls.
+const agendaDay = ref<PlainDate | null>(null)
+watch(
+  () => [nav.view.value, nav.anchor.value?.toString()],
+  () => (agendaDay.value = null),
 )
+
+/** Previous or next range; the agenda moves on from the week its title names. */
+function step(direction: -1 | 1): void {
+  if (nav.view.value === 'agenda' && agendaDay.value) {
+    nav.goTo(agendaDay.value.add({ weeks: direction }), 'agenda', compact.value)
+  } else {
+    nav.step(direction)
+  }
+}
+const title = computed(() => {
+  const day = (nav.view.value === 'agenda' && agendaDay.value) || nav.anchor.value
+  return day && me.value
+    ? rangeTitle(nav.view.value, day, locale.value, me.value.week_start, compact.value)
+    : ''
+})
 
 function toggleMenu(): void {
   if (compact.value) ui.drawerOpen = true
@@ -151,12 +174,41 @@ function selectDay(day: PlainDate): void {
 
 function newEvent(): void {
   ui.drawerOpen = false
-  area.value?.newEvent()
+  void area.value?.newEvent()
 }
 
-useSwipe(main, (direction) => {
-  if (compact.value && nav.view.value !== 'agenda') nav.step(direction)
+// The agenda moves by a week, as its arrows do on a wide screen.
+useRangeSwipe(main, (direction) => {
+  if (compact.value) step(direction)
 })
+
+/*
+ * A swipe from the phone's left edge opens the drawer. With a sheet or dialog open it does not;
+ * in the iOS Home Screen app, which has no back gesture of its own, it closes that layer instead.
+ */
+useSwipe({
+  start: (x) => compact.value && !ui.drawerOpen && x <= DRAWER_EDGE_PX,
+  direction: () => 1,
+  threshold: () => 80,
+  end: (commit) => {
+    if (!commit) return
+    if (openLayerCount() === 0) ui.drawerOpen = true
+    else if (iosHomeScreenApp()) window.history.back()
+  },
+})
+
+// A phone has no mini month; its top bar title opens one in a sheet.
+const datePicker = ref(false)
+useBackDismiss(
+  () => datePicker.value,
+  () => {
+    datePicker.value = false
+  },
+)
+function pickDate(day: PlainDate): void {
+  datePicker.value = false
+  nav.goTo(day)
+}
 </script>
 
 <template>
@@ -166,13 +218,16 @@ useSwipe(main, (direction) => {
       :compact="compact"
       :title="title"
       :loading="rangeLoading"
+      :today="nav.today.value"
       @update:view="nav.setView"
+      @pick-date="datePicker = true"
       @menu="toggleMenu"
       @today="nav.goToday"
-      @previous="nav.step(-1)"
-      @next="nav.step(1)"
+      @previous="step(-1)"
+      @next="step(1)"
     />
     <ZoneBanner />
+    <InstallHint class="m-2" />
     <div class="flex min-h-0 flex-1">
       <aside
         v-if="!compact && ui.sidebarOpen && me"
@@ -211,9 +266,26 @@ useSwipe(main, (direction) => {
           :pending-open="pendingOpen"
           @select="(day) => nav.goTo(day)"
           @opened="pendingOpen = null"
+          @first-day="agendaDay = $event"
         />
       </main>
     </div>
+    <UiSheet
+      v-if="compact && me && nav.anchor.value"
+      v-model:open="datePicker"
+      :title="$t('shell.goToDate')"
+    >
+      <div data-testid="date-picker">
+        <MonthGrid
+          :selected="nav.anchor.value"
+          :today="nav.today.value"
+          :week-start="me.week_start"
+          :locale="locale"
+          large
+          @select="pickDate"
+        />
+      </div>
+    </UiSheet>
     <PhoneDrawer v-if="compact && me" v-model:open="ui.drawerOpen">
       <div class="flex flex-col">
         <div
@@ -245,15 +317,20 @@ useSwipe(main, (direction) => {
         />
       </div>
     </PhoneDrawer>
-    <button
+    <!-- A wrapper moves the button up above a toast, so the button keeps its own transitions. -->
+    <div
       v-if="compact && !readOnly"
-      type="button"
-      class="ui-button ui-button--primary ui-button--icon fixed end-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 size-14!"
-      :aria-label="$t('shell.newEvent')"
-      data-testid="fab"
-      @click="newEvent"
+      class="fixed end-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-20 translate-y-[calc(var(--snackbar-offset,0px)*-1)] transition-[translate] duration-240 ease-out motion-reduce:transition-none"
     >
-      <Plus :size="24" />
-    </button>
+      <button
+        type="button"
+        class="ui-button ui-button--primary ui-button--icon size-14!"
+        :aria-label="$t('shell.newEvent')"
+        data-testid="fab"
+        @click="newEvent"
+      >
+        <Plus :size="24" />
+      </button>
+    </div>
   </div>
 </template>

@@ -5,10 +5,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { api, call, type Me } from '@/api/client'
 import { signedIn, useConfig } from '@/api/session'
 import { useCaptcha } from '@/composables/useCaptcha'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
 import { afterSignIn } from '@/router'
 import AuthLayout from '@/components/AuthLayout.vue'
 import CaptchaFrame from '@/components/CaptchaFrame.vue'
+import InstallHint from '@/components/pwa/InstallHint.vue'
 import OidcButton from '@/components/OidcButton.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
@@ -18,6 +20,8 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 const route = useRoute()
 const router = useRouter()
 const config = useConfig()
+// A field focused at once would raise a phone's keyboard over the form before it is read.
+const finePointer = useMediaQuery('(pointer: fine)')
 const { pending, error, failure, attempt } = useSubmit({ unauthorized: 'login.invalid' })
 const { config: captcha, token: captchaToken, afterFailure } = useCaptcha('login')
 
@@ -94,6 +98,7 @@ async function submitCode(): Promise<void> {
   <AuthLayout
     :title="$t(pendingToken ? 'login.codeTitle' : resetting ? 'login.resetTitle' : 'login.title')"
   >
+    <InstallHint v-if="!pendingToken" sign-in />
     <UiNotice v-if="redirectError" tone="error">{{ redirectError }}</UiNotice>
     <form
       v-if="pendingToken"
@@ -158,7 +163,7 @@ async function submitCode(): Promise<void> {
           type="email"
           autocomplete="username"
           required
-          autofocus
+          :autofocus="finePointer"
         />
       </UiField>
       <UiField :label="$t('account.password')" for="login-password">

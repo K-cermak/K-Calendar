@@ -142,7 +142,7 @@ test('closing the editor with changes asks to save, cancel or discard', async ({
   await editor.getByLabel('Title').fill('Dentist at 8')
   // The corner of the dimmed page, which neither the dialog nor the phone's sheet covers.
   await page
-    .locator('.ui-overlay')
+    .locator('.ui-overlay, .ui-sheet-backdrop')
     .last()
     .click({ position: { x: 8, y: 8 } })
   await expect(prompt.getByRole('button', { name: 'Save' })).toBeFocused()

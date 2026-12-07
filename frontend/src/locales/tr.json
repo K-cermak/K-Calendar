@@ -138,6 +138,7 @@
     "today": "Bugün",
     "previous": "Önceki",
     "next": "Sonraki",
+    "goToDate": "Bir tarihe git",
     "search": "Ara",
     "newEvent": "Yeni etkinlik",
     "calendars": "Takvimler",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Bu cihaz",
-      "intro": "Bu ayarlar yalnızca bu tarayıcı için geçerlidir.",
+      "intro": "Bu ayarlar yalnızca bu cihaz için geçerlidir.",
+      "textSize": "Metin boyutu",
+      "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
+      "textSizes": {
+        "s": "Küçük",
+        "m": "Varsayılan",
+        "l": "Büyük",
+        "xl": "Çok büyük"
+      },
       "install": "Uygulamayı yükle",
       "installed": "Uygulama bu cihazda yüklü.",
       "iosIntro": "iPhone ve iPad'de uygulamayı yüklemek için Ana Ekran'a ekleyin. Bildirimler yalnızca orada çalışır.",
-      "iosShare": "Safari'de Paylaş düğmesine dokunun.",
-      "iosAdd": "Ana Ekrana Ekle'yi seçin.",
+      "iosShare": "Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır).",
+      "iosAdd": "“Ana Ekrana Ekle”yi seçin (listede yoksa “Daha Fazla Göster” altındadır).",
       "installButton": "Yükle",
       "browserMenu": "Tarayıcınız uygulamayı kendi menüsünden yükleyebilir; örneğin Uygulamayı yükle veya Ana ekrana ekle seçeneğiyle.",
       "notifications": "Bildirimler",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Yeni bir sürüm mevcut.",
-    "reload": "Yeniden yükle"
+    "reload": "Yeniden yükle",
+    "installFirst": "Yalnızca bir kez oturum açmak için önce bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır).",
+    "dismiss": "Anladım"
   },
   "reminders": {
     "label": "Hatırlatıcılar",

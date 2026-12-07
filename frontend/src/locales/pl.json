@@ -138,6 +138,7 @@
     "today": "Dzisiaj",
     "previous": "Wstecz",
     "next": "Dalej",
+    "goToDate": "Przejdź do daty",
     "search": "Szukaj",
     "newEvent": "Nowe wydarzenie",
     "calendars": "Kalendarze",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "To urządzenie",
-      "intro": "Te ustawienia dotyczą tylko tej przeglądarki.",
+      "intro": "Te ustawienia dotyczą tylko tego urządzenia.",
+      "textSize": "Rozmiar tekstu",
+      "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
+      "textSizes": {
+        "s": "Mały",
+        "m": "Domyślny",
+        "l": "Duży",
+        "xl": "Bardzo duży"
+      },
       "install": "Zainstaluj aplikację",
       "installed": "Aplikacja jest zainstalowana na tym urządzeniu.",
       "iosIntro": "Na iPhonie i iPadzie zainstalujesz aplikację, dodając ją do ekranu początkowego. Tylko tam działają powiadomienia.",
-      "iosShare": "Stuknij przycisk Udostępnij w Safari.",
-      "iosAdd": "Wybierz Do ekranu początkowego.",
+      "iosShare": "Otwórz menu Udostępnij w Safari (na nowszych iPhone’ach jest pod ⋯).",
+      "iosAdd": "Wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli nie ma go na liście).",
       "installButton": "Zainstaluj",
       "browserMenu": "Przeglądarka może zainstalować aplikację ze swojego menu, na przykład opcją Zainstaluj aplikację lub Dodaj do ekranu głównego.",
       "notifications": "Powiadomienia",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Dostępna jest nowa wersja.",
-    "reload": "Odśwież"
+    "reload": "Odśwież",
+    "installFirst": "Najpierw dodaj aplikację do ekranu początkowego, aby zalogować się tylko raz: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać).",
+    "dismiss": "Rozumiem"
   },
   "reminders": {
     "label": "Przypomnienia",

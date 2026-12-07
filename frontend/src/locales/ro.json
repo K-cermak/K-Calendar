@@ -138,6 +138,7 @@
     "today": "Astăzi",
     "previous": "Anterior",
     "next": "Următor",
+    "goToDate": "Mergi la o dată",
     "search": "Căutați",
     "newEvent": "Eveniment nou",
     "calendars": "Calendare",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Acest dispozitiv",
-      "intro": "Aceste setări se aplică doar acestui browser.",
+      "intro": "Aceste setări se aplică doar acestui dispozitiv.",
+      "textSize": "Dimensiunea textului",
+      "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
+      "textSizes": {
+        "s": "Mică",
+        "m": "Implicită",
+        "l": "Mare",
+        "xl": "Foarte mare"
+      },
       "install": "Instalați aplicația",
       "installed": "Aplicația este instalată pe acest dispozitiv.",
       "iosIntro": "Pe iPhone și iPad, adăugați aplicația pe ecranul principal pentru a o instala. Notificările funcționează doar acolo.",
-      "iosShare": "Atingeți butonul Partajează din Safari.",
-      "iosAdd": "Alegeți Adaugă pe ecranul principal.",
+      "iosShare": "Deschideți meniul Partajează din Safari (pe iPhone-urile mai noi este sub ⋯).",
+      "iosAdd": "Alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe” dacă nu apare în listă).",
       "installButton": "Instalați",
       "browserMenu": "Browserul poate instala aplicația din meniul său, de exemplu prin Instalează aplicația sau Adaugă pe ecranul principal.",
       "notifications": "Notificări",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Este disponibilă o versiune nouă.",
-    "reload": "Reîncărcați"
+    "reload": "Reîncărcați",
+    "installFirst": "Adăugați mai întâi aplicația pe ecranul principal, ca să vă conectați o singură dată: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare).",
+    "dismiss": "Am înțeles"
   },
   "reminders": {
     "label": "Mementouri",

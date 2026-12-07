@@ -11,10 +11,18 @@ import { describeSpan } from '@/text'
 import { exclusiveEnd } from '@/dates'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
 
 /** The small popover after clicking or dragging on the grid: a title and Enter (SPEC 11). */
 const props = defineProps<{ draft: Draft | null; anchor: DOMRect | null }>()
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 const emit = defineEmits<{ more: [draft: Draft] }>()
 
 const me = useMe()
@@ -94,6 +102,7 @@ function more(): void {
             :placeholder="$t('event.titlePlaceholder')"
             :aria-label="$t('event.title')"
             maxlength="500"
+            enterkeyhint="done"
             autofocus
           />
           <p class="ui-meta font-mono">{{ when }}</p>

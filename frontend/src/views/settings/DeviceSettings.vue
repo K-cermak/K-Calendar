@@ -1,14 +1,31 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { Bell, BellOff, Share, SquarePlus } from '@lucide/vue'
+import { Bell, BellOff } from '@lucide/vue'
 import { useConfig } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
 import { canInstall, install, isInstalled, isIosSafariTab } from '@/pwa'
+import {
+  rememberedTextSize,
+  parseTextSize,
+  setTextSize,
+  textSizes,
+  type TextSize,
+} from '@/textSize'
 import { isSubscribed, pushSupported, subscribe, unsubscribe } from '@/push'
+import IosInstallSteps from '@/components/pwa/IosInstallSteps.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import UiField from '@/components/ui/UiField.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 
 const config = useConfig()
+
+const textSize = ref<TextSize>(rememberedTextSize())
+function chooseTextSize(event: Event): void {
+  const size = parseTextSize((event.target as HTMLSelectElement).value)
+  if (!size) return
+  textSize.value = size
+  setTextSize(size)
+}
 const supported = pushSupported()
 const subscribed = ref(false)
 const denied = ref(supported && Notification.permission === 'denied')
@@ -50,6 +67,23 @@ async function installApp(): Promise<void> {
   <section class="flex flex-col gap-4" data-testid="device-settings">
     <h2 class="ui-section-title">{{ $t('settings.device.title') }}</h2>
     <p class="text-muted">{{ $t('settings.device.intro') }}</p>
+    <UiField
+      :label="$t('settings.device.textSize')"
+      for="device-text-size"
+      :hint="$t('settings.device.textSizeHint')"
+    >
+      <select
+        id="device-text-size"
+        class="ui-select"
+        :value="textSize"
+        data-testid="device-text-size"
+        @change="chooseTextSize"
+      >
+        <option v-for="size in textSizes" :key="size" :value="size">
+          {{ $t(`settings.device.textSizes.${size}`) }}
+        </option>
+      </select>
+    </UiField>
     <div class="flex flex-col gap-3" data-testid="push-settings">
       <h3 class="font-medium">{{ $t('settings.device.notifications') }}</h3>
       <p class="text-label text-muted">{{ $t('settings.device.notificationsIntro') }}</p>
@@ -86,14 +120,7 @@ async function installApp(): Promise<void> {
       <UiNotice v-if="installed" tone="success">{{ $t('settings.device.installed') }}</UiNotice>
       <div v-else-if="ios" class="ui-box" data-testid="ios-hint">
         <p>{{ $t('settings.device.iosIntro') }}</p>
-        <ol class="flex flex-col gap-2 text-label">
-          <li class="flex items-center gap-2">
-            <Share :size="16" aria-hidden="true" /> {{ $t('settings.device.iosShare') }}
-          </li>
-          <li class="flex items-center gap-2">
-            <SquarePlus :size="16" aria-hidden="true" /> {{ $t('settings.device.iosAdd') }}
-          </li>
-        </ol>
+        <IosInstallSteps />
       </div>
       <UiButton v-else-if="installable" class="self-start" @click="installApp">
         {{ $t('settings.device.installButton') }}

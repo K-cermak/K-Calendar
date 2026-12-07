@@ -2,13 +2,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuery } from '@tanstack/vue-query'
-import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuPortal,
-  DropdownMenuRoot,
-  DropdownMenuTrigger,
-} from 'reka-ui'
+import { DropdownMenuItem } from 'reka-ui'
 import { Check, CircleAlert, EllipsisVertical, Plus, Rss } from '@lucide/vue'
 import {
   calendarApi,
@@ -29,7 +23,8 @@ import CalendarSettings from '@/components/calendar/CalendarSettings.vue'
 import SubscribeDialog from '@/components/calendar/SubscribeDialog.vue'
 import MonthGrid from '@/components/calendar/MonthGrid.vue'
 import TagDialog from '@/components/calendar/TagDialog.vue'
-import { iconButton, menuItem, menuPanel } from '@/components/ui/menu'
+import { iconButton, menuItem } from '@/components/ui/menu'
+import UiMenu from '@/components/ui/UiMenu.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 
 /** What the desktop sidebar and the phone drawer share (SPEC 7, 11). */
@@ -103,7 +98,8 @@ async function deleteTag(tag: Tag): Promise<void> {
   }
 }
 
-const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
+const row =
+  'ui-press group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
 </script>
 
 <template>
@@ -130,34 +126,28 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
     <section class="flex flex-col gap-1" data-testid="calendar-list">
       <div class="flex items-center justify-between">
         <h2 class="text-label font-medium text-muted">{{ $t('shell.calendars') }}</h2>
-        <DropdownMenuRoot v-if="!readOnly" :modal="false">
-          <DropdownMenuTrigger
-            :class="iconButton"
-            class="size-8!"
-            :aria-label="$t('calendars.add')"
-            data-testid="add-calendar"
+        <UiMenu
+          v-if="!readOnly"
+          :label="$t('calendars.add')"
+          :trigger-class="[iconButton, 'pointer-fine:size-8!']"
+          testid="add-calendar"
+        >
+          <template #trigger><Plus :size="16" /></template>
+          <DropdownMenuItem :class="menuItem" data-testid="new-calendar" @select="newCalendar">
+            {{ $t('calendars.new') }}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            :class="menuItem"
+            data-testid="new-subscription"
+            @select="subscribeOpen = true"
           >
-            <Plus :size="16" />
-          </DropdownMenuTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuContent :class="menuPanel" align="end" :side-offset="4">
-              <DropdownMenuItem :class="menuItem" data-testid="new-calendar" @select="newCalendar">
-                {{ $t('calendars.new') }}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                :class="menuItem"
-                data-testid="new-subscription"
-                @select="subscribeOpen = true"
-              >
-                {{ $t('subscription.newTitle') }}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenuPortal>
-        </DropdownMenuRoot>
+            {{ $t('subscription.newTitle') }}
+          </DropdownMenuItem>
+        </UiMenu>
       </div>
       <ul>
         <li v-for="calendar in calendars.data.value" :key="calendar.id" :class="row">
-          <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1">
+          <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1">
             <input
               type="checkbox"
               class="peer sr-only"
@@ -196,28 +186,22 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
               :aria-label="$t('subscription.hasError')"
             />
           </label>
-          <DropdownMenuRoot v-if="!readOnly" :modal="false">
-            <DropdownMenuTrigger
-              :class="iconButton"
-              class="size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100"
-              :aria-label="$t('calendars.actions', { name: calendar.name })"
-            >
-              <EllipsisVertical :size="16" />
-            </DropdownMenuTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuContent :class="menuPanel" align="end" :side-offset="4">
-                <DropdownMenuItem :class="menuItem" @select="openSettings(calendar)">
-                  {{ $t('calendars.settings') }}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  :class="[menuItem, 'text-danger']"
-                  @select="deleteCalendar(calendar)"
-                >
-                  {{ $t('calendars.delete') }}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuPortal>
-          </DropdownMenuRoot>
+          <UiMenu
+            v-if="!readOnly"
+            :label="$t('calendars.actions', { name: calendar.name })"
+            :trigger-class="[
+              iconButton,
+              'pointer-fine:size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
+            ]"
+          >
+            <template #trigger><EllipsisVertical :size="16" /></template>
+            <DropdownMenuItem :class="menuItem" @select="openSettings(calendar)">
+              {{ $t('calendars.settings') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem :class="[menuItem, 'text-danger']" @select="deleteCalendar(calendar)">
+              {{ $t('calendars.delete') }}
+            </DropdownMenuItem>
+          </UiMenu>
         </li>
       </ul>
     </section>
@@ -229,7 +213,7 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
         <li v-for="tag in tags.data.value" :key="tag.id" :class="row">
           <button
             type="button"
-            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1 text-start"
+            class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1 text-start"
             :aria-pressed="ui.tagFilter.includes(tag.id)"
             @click="ui.toggleTag(tag.id)"
           >
@@ -244,25 +228,22 @@ const row = 'group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 
               >{{ tag.name }}</span
             >
           </button>
-          <DropdownMenuRoot v-if="!readOnly" :modal="false">
-            <DropdownMenuTrigger
-              :class="iconButton"
-              class="size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100"
-              :aria-label="$t('tags.actions', { name: tag.name })"
-            >
-              <EllipsisVertical :size="16" />
-            </DropdownMenuTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuContent :class="menuPanel" align="end" :side-offset="4">
-                <DropdownMenuItem :class="menuItem" @select="editTag(tag)">
-                  {{ $t('tags.edit') }}
-                </DropdownMenuItem>
-                <DropdownMenuItem :class="[menuItem, 'text-danger']" @select="deleteTag(tag)">
-                  {{ $t('tags.delete') }}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuPortal>
-          </DropdownMenuRoot>
+          <UiMenu
+            v-if="!readOnly"
+            :label="$t('tags.actions', { name: tag.name })"
+            :trigger-class="[
+              iconButton,
+              'pointer-fine:size-8! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100',
+            ]"
+          >
+            <template #trigger><EllipsisVertical :size="16" /></template>
+            <DropdownMenuItem :class="menuItem" @select="editTag(tag)">
+              {{ $t('tags.edit') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem :class="[menuItem, 'text-danger']" @select="deleteTag(tag)">
+              {{ $t('tags.delete') }}
+            </DropdownMenuItem>
+          </UiMenu>
         </li>
       </ul>
       <button

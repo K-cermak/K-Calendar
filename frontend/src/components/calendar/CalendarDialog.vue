@@ -17,10 +17,19 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import { useBackDismiss } from '@/composables/useBackDismiss'
+import { focusAutofocusField } from '@/components/ui/focus'
 
 /** Create a calendar, or rename and recolour one. */
 const props = defineProps<{ calendar: Calendar | null }>()
 const open = defineModel<boolean>('open', { required: true })
+// Back on a touch screen closes it (SPEC 11, Interactions).
+useBackDismiss(
+  () => open.value,
+  () => {
+    open.value = false
+  },
+)
 
 const name = ref('')
 const color = ref<PaletteColor | null>('blue')
@@ -46,7 +55,11 @@ async function save(): Promise<void> {
   <DialogRoot v-model:open="open">
     <DialogPortal>
       <DialogOverlay class="ui-overlay" />
-      <DialogContent class="ui-dialog" data-testid="calendar-dialog">
+      <DialogContent
+        @open-auto-focus="focusAutofocusField"
+        class="ui-dialog"
+        data-testid="calendar-dialog"
+      >
         <DialogTitle class="ui-dialog__title">
           {{ $t(calendar ? 'calendars.editTitle' : 'calendars.newTitle') }}
         </DialogTitle>

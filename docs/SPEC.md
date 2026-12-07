@@ -26,7 +26,7 @@ The people who will use it:
 - The interface in many languages, following the device's by default
 - Light and dark theme
 
-The app's name lives only in `branding.json` at the repository root (app name, short name, description, theme colour); the backend, the frontend and the web manifest all read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the logo in the top bar and the phone drawer; the app shows it next to the name rather than using the wordmark, so a rename needs no new artwork in the app, and as a picture it is exempt from the colour rules of section 11. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
+The app's name lives only in `branding.json` at the repository root (app name, short name, description, theme colour, and the background colour of the launch screen); the backend, the frontend and the web manifest all read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the logo in the top bar and the phone drawer; the app shows it next to the name rather than using the wordmark, so a rename needs no new artwork in the app, and as a picture it is exempt from the colour rules of section 11. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
 
 ### Out of scope
 
@@ -85,7 +85,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 ## 3. Repository layout
 
 ```
-branding.json            app name, short name, description, theme colour
+branding.json            app name, short name, description, theme and launch screen colours
 Dockerfile
 docker-compose.yml       example deployment
 justfile
@@ -387,12 +387,12 @@ Design for a phone first, then widen.
 
 **Desktop** (wide viewport): a collapsible sidebar with a mini month for navigation, the calendar list and tag filters; a top bar with the app icon and name (on screens at least 1024 px wide, where there is room), today, previous and next, the current range as a title, the view switcher and search. Default view is week.
 
-**Phone** (narrow viewport): no sidebar, a drawer in its place. A compact top bar. A floating button creates an event. Swiping left or right moves to the previous or next range. Default view is agenda.
+**Phone** (narrow viewport): no sidebar, a drawer in its place. A compact top bar with the menu, the range title, a Today button (today's day number in a small square) and search; tapping the range title opens a month to pick a date from. A floating button creates an event. Swiping left or right moves to the previous or next range, in the agenda by a week. Default view is agenda. (Today, the date picker and the agenda swipe decided by the owner after 0.4.)
 
 - **Month**: on desktop, the usual grid with event chips and "+N more". On a phone, the cells show only coloured dots, and the events of the selected day are listed under the grid.
 - **Week**: seven days on desktop, three days on a phone.
 - **Day**: one day with the time grid.
-- **Agenda**: a chronological list grouped by day that loads further into the future as the user scrolls. Previous and next move it by a week, and the title names that week.
+- **Agenda**: a chronological list grouped by day that loads further into the future as the user scrolls. Previous and next move it by a week, and the title names the week of the first day in view. On a wide screen each day sits beside its events; on a phone it is a heading above them, held at the top while they scroll, and each event shows its start time with the end under it, so the titles keep most of the width. (The phone layout and the title following the scroll decided by the owner after 0.4.)
 
 The time grid scrolls to the current time on load and shows a line for now. All-day events sit in a strip above the grid.
 
@@ -401,10 +401,13 @@ The time grid scrolls to the current time on load and shows a line for now. All-
 - **Quick create**: clicking an empty slot, or dragging across a range, opens a small popover with a title field, the time already filled in, and a calendar selector. Enter or Save saves it, Cancel closes it. A "more options" link opens the full editor with what was typed so far. On a phone, tapping a slot or the floating button opens the full editor as a bottom sheet.
 - **Leaving the editor**: Esc, a click beside the editor and its close button close it at once when nothing changed. With changes they ask first: Save (the default, so Enter saves), Cancel (back to the editor) or Discard. The editor's own Cancel button discards without asking.
 - **Event detail**: clicking an event opens a popover (bottom sheet on a phone) with its details and edit and delete actions.
-- **Drag and drop**: move between times and days, resize from the bottom edge, drag between the all-day strip and the grid. On touch devices a long press starts the drag, so that scrolling still works.
+- **Drag and drop**: move between times and days, resize from the bottom edge, drag between the all-day strip and the grid. On touch devices a long press starts the drag, so that scrolling still works; the device gives a short buzz when the event is picked up, where it can (Android). (Decided by the owner after 0.4.)
 - **Search**: a field in the top bar (an icon that expands on a phone) with results in a dropdown as the user types.
 - **Undo**: after a delete or a move, a toast offers undo for a few seconds.
-- **Zoom**: the app does not zoom like a web page: no pinch or double-tap zoom, and no zoom when a field gets focus on iOS (the viewport's `maximum-scale=1`, plus cancelled pinch gestures on iOS, which ignores it). On Android the on-screen keyboard shrinks the layout (`interactive-widget=resizes-content`), so the buttons of a sheet stay in view. Decided by the owner, as in K-Notes; because of it the axe rule `meta-viewport` is switched off in the accessibility test.
+- **Back on phones**: on touch screens the system Back gesture closes the topmost transient layer (drawer, sheet, dialog, menu, the open search) before it navigates; an editor with changes asks first, as Esc does. Each open layer has a history entry with the same URL; a layer closed another way removes its entry again, so the next Back goes straight to the previous page. On a phone, swiping to the previous or next range and going back to today replace the address instead of adding to the history, so Back leaves the calendar rather than walking back through every day. (Decided by the owner after 0.4.)
+- **Pull to refresh**: on touch screens, pulling the agenda down from its top loads it again, with the calendars and the profile. A spinner in a small square on `bg` with a hairline border follows the finger with some resistance; past about 70 px, releasing starts the refresh and the spinner keeps turning until it ends. A failed refresh (offline, the server out of reach) says so in a toast; a successful one says nothing. It does nothing while a sheet, dialog or menu is open, and it replaces the browser's own pull-to-refresh, which would reload the app. (Decided by the owner after 0.4.)
+- **Edge swipes on phones**: a swipe from the left edge (within 48 px of it) opens the phone drawer, and a swipe back towards it, on the drawer or beside it, closes it; the swipe between ranges leaves that edge to the drawer. In the iOS Home Screen app, which has no system back gesture, a swipe from the edge where lines start leaves settings and the administration as their back arrows do, and with a sheet or dialog open on the calendar it closes that instead of opening the drawer. The in-app back controls stay. (Decided by the owner after 0.4.)
+- **Zoom**: the app does not zoom like a web page: no pinch or double-tap zoom, and no zoom when a field gets focus on iOS (the viewport's `maximum-scale=1`, plus cancelled pinch gestures on iOS, which ignores it). On Android the on-screen keyboard shrinks the layout (`interactive-widget=resizes-content`), so the buttons of a sheet stay in view. Decided by the owner, as in K-Notes; because of it the axe rule `meta-viewport` is switched off in the accessibility test. Text can be enlarged instead: the device setting "Text size" (small, default, large, extra large) scales all text, and on iOS the text also follows the system text size (Dynamic Type: the root takes `-apple-system-body`, scaled so that the system's default keeps the default sizes), up to twice the default. Spacing and the layout stay in px, apart from the rows of the time grid, which grow with the text so an event keeps its lines. The setting is kept on the device, not in the profile, as a phone and a laptop may want different sizes. (Added by the owner after 0.4.)
 
 ### Visual design
 
@@ -416,7 +419,7 @@ What defines the style:
 - **Square corners.** Border radius is zero on everything: buttons, inputs, event blocks, dialogs, chips, checkboxes, colour swatches, the floating button. The only round thing is a loading spinner. This is the trait that separates the owner's variant from stock Vercel, so do not soften it.
 - **Hairlines, not shadows.** Surfaces are separated by 1 px borders in the line colour. Cards and panels have no shadow and no fill different from the page. Popovers, menus and sheets float above a busy grid, so they get the border plus one soft shadow token; modal dialogs also dim the page behind them.
 - **Geist and Geist Mono.** Sans for everything, mono with tabular figures for numbers that should align or read as data: times in the grid gutter and on events, dates in the agenda, counts, token prefixes. Self-host both through their npm font packages. Do not load them from Google Fonts: the app must work offline, under a strict CSP, and without telling a third party who uses it.
-- **Small, dense type.** 14 px base, 13 px medium-weight labels in the muted colour, 12 px mono for meta. Headings are weight 600 with slightly negative letter spacing. Nothing heavier than 600.
+- **Small, dense type.** 14 px base, 13 px medium-weight labels in the muted colour, 12 px mono for meta. Headings are weight 600 with slightly negative letter spacing. Nothing heavier than 600. These are the sizes at the default text size: every font size is a multiple of one type unit (`--type`, 16 px by default), which the text size setting and iOS's system text size enlarge (see Zoom).
 - **Thin square icons.** Lucide, drawn at stroke width 1.6 with square line caps and mitred joins set globally, so they match the reference's icons.
 - **Quiet state changes.** Hover darkens a border or tints the background with a few percent of ink (`color-mix`), and only applies under `(hover: hover) and (pointer: fine)` so that touch devices do not get stuck hover states. Focus shows an ink border with a 3 px translucent ring on inputs, and a 2 px ink outline on buttons and links. Colour transitions take 150 ms. Movement is small (a few pixels) and uses the reference's ease-out curve. Under `prefers-reduced-motion`, movement becomes a fade or nothing.
 
@@ -445,7 +448,7 @@ Applying it to a calendar, which the reference does not cover:
 - **Tags.** A chip is a small square of the tag's colour followed by its name, inside a hairline border. A marker on an event is the square alone.
 - **Controls.** Inputs are 40 px high. Primary buttons are solid accent with white text; secondary buttons are a hairline border on `bg`; destructive actions use `danger` as text or border and are never solid by default. Segmented controls (the view switcher) are joined hairline boxes with the active one inverted to ink on `bg`.
 - **Banners** (offline, device zone, errors) follow the reference's notice: a border and a faint tint of one tone colour, with a thin icon.
-- **Phone.** Sheets rise from the bottom with square corners and a hairline top border. Tap targets are at least 44 px even where the visual is smaller.
+- **Phone.** Menus, pickers and sheets rise from the bottom with square corners and a hairline top border, over a dimmed page, and close with a tap beside them, a drag down or Back. The drag can start anywhere on the sheet once the finger moves mostly downwards with nothing above it left to scroll, so taps on items and scrolling a list keep working; past a quarter of the sheet's height or on a quick flick it closes, and otherwise it settles back. A sheet that holds a form keeps its Cancel and Save in reach while the form scrolls. Fields that suggest as one types (time zone, tags) keep their list under the field. Tap targets are at least 44 px even where the visual is smaller. (Decided by the owner after 0.4.)
 
 Themes follow the system by default, with light and dark as explicit choices in the profile settings and, for a quick switch, in the account menu. The theme is saved in the profile, so it follows the user across devices. Every interactive element is reachable and operable from the keyboard, and dialogs trap and restore focus (Reka UI handles most of that).
 
@@ -464,7 +467,9 @@ All UI text is written in `frontend/src/locales/en.json` and used through vue-i1
 
 ## 12. PWA and offline
 
-Use `vite-plugin-pwa` in `injectManifest` mode, because the service worker needs custom code for push. The manifest takes its name, short name and theme colour from `branding.json`. Provide icons including maskable ones and an Apple touch icon. Show an unobtrusive prompt when a new version of the app is available instead of reloading under the user.
+Use `vite-plugin-pwa` in `injectManifest` mode, because the service worker needs custom code for push. The manifest takes its name, short name, theme colour and background colour from `branding.json`. The background colour is the light theme's `bg`, so the launch screen of an installed app does not show a different colour before the first page. The manifest has a fixed `id` (`/`) and names no `lang`, as the interface comes in many languages and follows the device. Provide icons including maskable ones and an Apple touch icon. Show an unobtrusive prompt when a new version of the app is available instead of reloading under the user. The first service worker takes control of the page that installed it at once, so even the first visit, such as the first launch from the iOS Home Screen, reads offline; updates still wait for the prompt.
+
+On iOS Safari outside standalone mode, show a dismissible hint explaining how to add the app to the Home Screen, already on the sign-in page, because a Home Screen app on iOS has its own storage and needs its own sign-in, and only there can it show notifications; it shows inside the app too for those who skipped it, until dismissed in either place. The steps are worded for every iOS version (Share sits under ⋯ on newer iPhones, and "Add to Home Screen" may be under "View More"), since Safari's user agent no longer tells versions apart. (Decided by the owner after 0.4.)
 
 Offline is read-only:
 
@@ -540,7 +545,7 @@ One limit is not an environment variable but an instance setting an admin change
 
 **Backups and cleanup.** The app does not make backups itself. Backup is stopping the container and copying the data directory; restore is the same in reverse, and the README explains both. Once a night the background loop deletes expired sessions, used or expired invites, and old `notification_log` rows.
 
-**CI.** GitHub Actions. On every push and pull request: lint, type checks and unit tests for both sides, a check that the generated API types are current, a Docker build, and the Playwright suite against that image. On a version tag: build for `linux/amd64` and `linux/arm64` and push to `ghcr.io` under the repository's own name, tagged with the version and `latest`.
+**CI.** GitHub Actions. On every push and pull request: lint, type checks and unit tests for both sides, a check that the generated API types are current, a Docker build, and the Playwright suite against that image. On a version tag: build for `linux/amd64` and `linux/arm64` and push to `ghcr.io` under the repository's own name, tagged with the version and `latest`. On a push to the `dev` branch: the same checks, then the same multi-architecture image pushed with only the `dev` tag, never `latest`, so the development state can be tried on a server before a release.
 
 **Repository files.** `README.md` (what it is, a screenshot, quick start, configuration table, HTTPS note, backup and restore, admin CLI, how to add a translation, development setup), `LICENSE.md` (MIT), `CONTRIBUTING.md`. There is no changelog file: the notes of each GitHub release are written by hand, in the form given in `CONTRIBUTING.md`.
 

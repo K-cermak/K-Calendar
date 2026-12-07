@@ -138,6 +138,7 @@
     "today": "Ma",
     "previous": "Előző",
     "next": "Következő",
+    "goToDate": "Ugrás dátumra",
     "search": "Keresés",
     "newEvent": "Új esemény",
     "calendars": "Naptárak",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Ez az eszköz",
-      "intro": "Ezek a beállítások csak erre a böngészőre vonatkoznak.",
+      "intro": "Ezek a beállítások csak erre az eszközre vonatkoznak.",
+      "textSize": "Szövegméret",
+      "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
+      "textSizes": {
+        "s": "Kicsi",
+        "m": "Alapértelmezett",
+        "l": "Nagy",
+        "xl": "Nagyon nagy"
+      },
       "install": "Az alkalmazás telepítése",
       "installed": "Az alkalmazás telepítve van ezen az eszközön.",
       "iosIntro": "iPhone-on és iPaden a telepítéshez add hozzá az alkalmazást a főképernyőhöz. Az értesítések csak így működnek.",
-      "iosShare": "Koppints a Megosztás gombra a Safariban.",
-      "iosAdd": "Válaszd a Főképernyőhöz adás lehetőséget.",
+      "iosShare": "Nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt található).",
+      "iosAdd": "Válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak” alatt, ha nincs a listában).",
       "installButton": "Telepítés",
       "browserMenu": "A böngésződ a menüjéből is telepítheti az alkalmazást, például az Alkalmazás telepítése vagy a Főképernyőhöz adás paranccsal.",
       "notifications": "Értesítések",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Új verzió érhető el.",
-    "reload": "Újratöltés"
+    "reload": "Újratöltés",
+    "installFirst": "Először add hozzá az alkalmazást a kezdőképernyőhöz, így csak egyszer kell bejelentkezned: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod).",
+    "dismiss": "Értem"
   },
   "reminders": {
     "label": "Emlékeztetők",

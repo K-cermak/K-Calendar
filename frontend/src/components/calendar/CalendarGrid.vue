@@ -16,7 +16,10 @@ import type {
 import '@fullcalendar/vue3/skeleton.css'
 import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
+import { useMediaQuery } from '@/composables/useMediaQuery'
+import { justSwiped } from '@/composables/useRangeSwipe'
 import { isRtl } from '@/i18n'
+import { typeScale } from '@/textSize'
 import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
 import type { GridChange, GridSpan } from './types'
@@ -45,6 +48,7 @@ const emit = defineEmits<{
 }>()
 
 const calendar = ref<InstanceType<typeof FullCalendar> | null>(null)
+const coarse = useMediaQuery('(pointer: coarse)')
 
 /*
  * The grid runs in UTC and gets wall-clock strings, so it does no time zone arithmetic of its own:
@@ -119,7 +123,13 @@ const options = computed<CalendarOptions>(() => ({
   unselectCancel: '[data-testid="quick-create"]',
   dayMaxEvents: true,
   dayHeaderFormat: props.view === 'month' ? { weekday: 'short' } : undefined,
+  // A phone's day view names its day in the top bar already.
+  dayHeaders: !(props.view === 'day' && props.compact),
   eventLongPressDelay: 400,
+  // A short buzz when a long-press picks an event up, where the device can (Android).
+  eventDragStart: () => {
+    if (coarse.value) navigator.vibrate?.(10)
+  },
   selectLongPressDelay: 400,
   eventTimeFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   slotHeaderFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
@@ -136,7 +146,7 @@ const options = computed<CalendarOptions>(() => ({
     )
   },
   dateClick: (info: DateClickInfo) => {
-    if (!props.compact || props.readOnly) return
+    if (!props.compact || props.readOnly || justSwiped()) return
     emit('dateClick', { start: wallClock(info.date, info.allDay), end: '', allDay: info.allDay })
   },
   eventClick: (info: EventClickInfo) => {
@@ -179,7 +189,8 @@ defineExpose({ unselect: () => calendar.value?.getApi().unselect() })
 </script>
 
 <template>
-  <FullCalendar ref="calendar" :options="options" class="cal-grid">
+  <!-- The grid measures its rows from the hour labels once, so a new text size draws it anew. -->
+  <FullCalendar ref="calendar" :key="typeScale" :options="options" class="cal-grid">
     <template #dayHeaderContent="arg">
       <template v-if="view === 'month' || arg.inPopover">{{ arg.text }}</template>
       <template v-else>

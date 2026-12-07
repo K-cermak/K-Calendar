@@ -138,6 +138,7 @@
     "today": "Dnes",
     "previous": "Předchozí",
     "next": "Další",
+    "goToDate": "Přejít na datum",
     "search": "Hledat",
     "newEvent": "Nová událost",
     "calendars": "Kalendáře",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Toto zařízení",
-      "intro": "Tato nastavení platí jen pro tento prohlížeč.",
+      "intro": "Tato nastavení platí jen pro toto zařízení.",
+      "textSize": "Velikost textu",
+      "textSizeHint": "Na iPhonu nebo iPadu se text řídí i velikostí textu nastavenou v systému.",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Výchozí",
+        "l": "Velká",
+        "xl": "Velmi velká"
+      },
       "install": "Nainstalovat aplikaci",
       "installed": "Aplikace je v tomto zařízení nainstalovaná.",
       "iosIntro": "Na iPhonu a iPadu aplikaci nainstalujete tak, že ji přidáte na plochu. Jen tam fungují oznámení.",
-      "iosShare": "V Safari klepněte na tlačítko Sdílet.",
-      "iosAdd": "Zvolte Přidat na plochu.",
+      "iosShare": "V Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯).",
+      "iosAdd": "Zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“).",
       "installButton": "Nainstalovat",
       "browserMenu": "Prohlížeč umí aplikaci nainstalovat ze své nabídky, například volbou Nainstalovat aplikaci nebo Přidat na plochu.",
       "notifications": "Oznámení",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "K dispozici je nová verze.",
-    "reload": "Načíst znovu"
+    "reload": "Načíst znovu",
+    "installFirst": "Nejdřív si aplikaci přidejte na plochu, ať se přihlašujete jen jednou: v Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯) a zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“).",
+    "dismiss": "Rozumím"
   },
   "reminders": {
     "label": "Připomenutí",

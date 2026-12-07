@@ -138,6 +138,7 @@
     "today": "Today",
     "previous": "Previous",
     "next": "Next",
+    "goToDate": "Go to a date",
     "search": "Search",
     "newEvent": "New event",
     "calendars": "Calendars",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "This device",
-      "intro": "These settings apply to this browser only.",
+      "intro": "These settings apply to this device only.",
+      "textSize": "Text size",
+      "textSizeHint": "On an iPhone or iPad, text also follows the system’s text size.",
+      "textSizes": {
+        "s": "Small",
+        "m": "Default",
+        "l": "Large",
+        "xl": "Extra large"
+      },
       "install": "Install the app",
       "installed": "The app is installed on this device.",
       "iosIntro": "On iPhone and iPad, add the app to the Home Screen to install it. Notifications work only there.",
-      "iosShare": "Tap the Share button in Safari.",
-      "iosAdd": "Choose Add to Home Screen.",
+      "iosShare": "Open Safari’s Share menu (on newer iPhones it is under ⋯).",
+      "iosAdd": "Choose “Add to Home Screen” (under “View More” if it is not listed).",
       "installButton": "Install",
       "browserMenu": "Your browser can install the app from its menu, for example Install app or Add to Home Screen.",
       "notifications": "Notifications",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "A new version is available.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "installFirst": "Add this app to your Home Screen first, so you only sign in once: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed).",
+    "dismiss": "Got it"
   },
   "reminders": {
     "label": "Reminders",

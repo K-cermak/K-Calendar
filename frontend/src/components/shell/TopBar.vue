@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ChevronLeft, ChevronRight, Menu, PanelLeft } from '@lucide/vue'
+import { ChevronDown, ChevronLeft, ChevronRight, Menu } from '@lucide/vue'
+import type { PlainDate } from '@/dates'
 import { VIEWS, type CalendarView } from '@/router'
 import branding from '@branding'
 import AppLogo from '@/components/AppLogo.vue'
@@ -12,17 +13,20 @@ import UiSpinner from '@/components/ui/UiSpinner.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 
 /** Desktop: today, previous, next, the range, views and search. Phone: a compact version (SPEC 11). */
-defineProps<{ compact: boolean; title: string; loading?: boolean }>()
+defineProps<{ compact: boolean; title: string; loading?: boolean; today?: PlainDate | null }>()
 const view = defineModel<CalendarView>('view', { required: true })
-const emit = defineEmits<{ menu: []; today: []; previous: []; next: [] }>()
+const emit = defineEmits<{ menu: []; today: []; previous: []; next: []; pickDate: [] }>()
 
 const { t } = useI18n()
 const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`views.${value}`) })))
 </script>
 
 <template>
+  <!-- Sticky, with a background of its own, although the bar never moves: iOS colours the status
+       bar from such an element at the top edge, and only that follows a change of theme without a
+       restart. -->
   <header
-    class="relative flex h-14 shrink-0 items-center gap-2 border-b border-line px-2 pt-[env(safe-area-inset-top)] sm:px-3"
+    class="sticky top-0 z-20 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-line bg-bg px-2 pt-[env(safe-area-inset-top)] sm:px-3"
   >
     <button
       type="button"
@@ -31,8 +35,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       data-testid="menu-button"
       @click="emit('menu')"
     >
-      <Menu v-if="compact" />
-      <PanelLeft v-else />
+      <Menu :size="20" />
     </button>
     <!-- As wide as the sidebar below it, so Today starts where the calendar does. Left out on
          narrower screens, where the range title needs the room. -->
@@ -43,7 +46,9 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       data-testid="app-logo"
     >
       <AppLogo />
-      <span class="truncate text-[17px] font-semibold tracking-[-0.02em]">{{ branding.name }}</span>
+      <span class="truncate text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
+        branding.name
+      }}</span>
     </RouterLink>
     <template v-if="!compact">
       <UiButton size="sm" class="ms-1" @click="emit('today')">{{ $t('shell.today') }}</UiButton>
@@ -70,10 +75,40 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       class="min-w-0 flex-1 truncate text-base font-semibold tracking-[-0.02em] sm:ms-2"
       data-testid="range-title"
     >
-      {{ title }}
+      <!-- On a phone, which has no mini month, the title opens one to pick a date from. -->
+      <button
+        v-if="compact"
+        type="button"
+        class="ui-press flex min-h-11 max-w-full cursor-pointer items-center gap-1 text-start"
+        aria-haspopup="dialog"
+        data-testid="pick-date"
+        @click="emit('pickDate')"
+      >
+        <span class="truncate">{{ title }}</span>
+        <ChevronDown :size="16" class="shrink-0 text-muted" aria-hidden="true" />
+        <span class="sr-only">{{ $t('shell.goToDate') }}</span>
+      </button>
+      <template v-else>{{ title }}</template>
     </h1>
     <!-- Shown only when loading takes a moment, so a quick load does not flicker. -->
     <span v-if="loading" class="cal-delayed flex text-muted"><UiSpinner /></span>
+    <!-- Today's day number in a small square, as a phone has no room for the word. -->
+    <button
+      v-if="compact"
+      type="button"
+      class="ui-icon-button"
+      :aria-label="`${$t('shell.today')} ${today?.day ?? ''}`"
+      :title="$t('shell.today')"
+      data-testid="today"
+      @click="emit('today')"
+    >
+      <span
+        class="grid size-5 place-items-center border-[1.6px] border-current font-mono text-[10px] leading-none font-semibold tabular-nums"
+        aria-hidden="true"
+      >
+        {{ today?.day }}
+      </span>
+    </button>
     <SearchField :compact="compact" />
     <UiSegmented
       v-if="!compact"

@@ -138,6 +138,7 @@
     "today": "Aujourd’hui",
     "previous": "Précédent",
     "next": "Suivant",
+    "goToDate": "Aller à une date",
     "search": "Rechercher",
     "newEvent": "Nouvel événement",
     "calendars": "Agendas",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Cet appareil",
-      "intro": "Ces paramètres s’appliquent uniquement à ce navigateur.",
+      "intro": "Ces paramètres s’appliquent uniquement à cet appareil.",
+      "textSize": "Taille du texte",
+      "textSizeHint": "Sur iPhone ou iPad, le texte suit aussi la taille du texte du système.",
+      "textSizes": {
+        "s": "Petite",
+        "m": "Par défaut",
+        "l": "Grande",
+        "xl": "Très grande"
+      },
       "install": "Installer l’application",
       "installed": "L’application est installée sur cet appareil.",
       "iosIntro": "Sur iPhone et iPad, ajoutez l’application à l’écran d’accueil pour l’installer. Les notifications ne fonctionnent que de cette façon.",
-      "iosShare": "Touchez le bouton Partager dans Safari.",
-      "iosAdd": "Choisissez Sur l’écran d’accueil.",
+      "iosShare": "Ouvrez le menu Partager de Safari (sur les iPhone récents, il se trouve sous ⋯).",
+      "iosAdd": "Choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas).",
       "installButton": "Installer",
       "browserMenu": "Votre navigateur peut installer l’application depuis son menu, par exemple avec Installer l’application ou Ajouter à l’écran d’accueil.",
       "notifications": "Notifications",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Une nouvelle version est disponible.",
-    "reload": "Actualiser"
+    "reload": "Actualiser",
+    "installFirst": "Ajoutez d’abord l’application à votre écran d’accueil pour ne vous connecter qu’une seule fois : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas).",
+    "dismiss": "J’ai compris"
   },
   "reminders": {
     "label": "Rappels",

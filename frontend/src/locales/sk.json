@@ -138,6 +138,7 @@
     "today": "Dnes",
     "previous": "Predchádzajúce",
     "next": "Ďalšie",
+    "goToDate": "Prejsť na dátum",
     "search": "Hľadať",
     "newEvent": "Nová udalosť",
     "calendars": "Kalendáre",
@@ -204,12 +205,20 @@
     },
     "device": {
       "title": "Toto zariadenie",
-      "intro": "Tieto nastavenia platia iba pre tento prehliadač.",
+      "intro": "Tieto nastavenia platia iba pre toto zariadenie.",
+      "textSize": "Veľkosť textu",
+      "textSizeHint": "Na iPhone alebo iPade sa text riadi aj veľkosťou textu nastavenou v systéme.",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Predvolená",
+        "l": "Veľká",
+        "xl": "Veľmi veľká"
+      },
       "install": "Nainštalovať aplikáciu",
       "installed": "Aplikácia je v tomto zariadení nainštalovaná.",
       "iosIntro": "Na iPhone a iPade aplikáciu nainštalujete tak, že ju pridáte na plochu. Iba tam fungujú upozornenia.",
-      "iosShare": "V Safari klepnite na tlačidlo Zdieľať.",
-      "iosAdd": "Vyberte Pridať na plochu.",
+      "iosShare": "V Safari otvorte ponuku Zdieľať (na novších iPhonoch je pod ⋯).",
+      "iosAdd": "Vyberte „Pridať na plochu“ (ak tam nie je, nájdete ju pod „Zobraziť viac“).",
       "installButton": "Nainštalovať",
       "browserMenu": "Prehliadač dokáže aplikáciu nainštalovať zo svojej ponuky, napríklad voľbou Nainštalovať aplikáciu alebo Pridať na plochu.",
       "notifications": "Upozornenia",
@@ -602,7 +611,9 @@
   },
   "pwa": {
     "updateReady": "Je k dispozícii nová verzia.",
-    "reload": "Načítať znova"
+    "reload": "Načítať znova",
+    "installFirst": "Najprv si aplikáciu pridajte na plochu, aby ste sa prihlasovali len raz: v Safari otvorte ponuku Zdieľať (na novších iPhonoch je pod ⋯) a zvoľte „Pridať na plochu“ (ak tam nie je, je pod „Zobraziť viac“).",
+    "dismiss": "Rozumiem"
   },
   "reminders": {
     "label": "Pripomienky",
