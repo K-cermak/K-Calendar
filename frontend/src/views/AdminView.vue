@@ -394,10 +394,12 @@ useEdgeBack(
 </script>
 
 <template>
-  <main
-    class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-6 sm:pt-[calc(40px+env(safe-area-inset-top))] sm:pb-10"
-  >
-    <header class="flex items-center gap-3">
+  <main class="mx-auto flex w-full max-w-[600px] flex-col gap-10 px-4 pb-6 sm:pb-10">
+    <!-- Sticky, with a background of its own: iOS colours the status bar from such an element at
+         the top edge, and only that follows a change of theme without a restart. -->
+    <header
+      class="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-bg px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-2 sm:pt-[calc(40px+env(safe-area-inset-top))]"
+    >
       <button
         type="button"
         class="ui-icon-button"
