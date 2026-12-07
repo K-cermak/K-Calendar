@@ -103,10 +103,15 @@ const showField = computed(() => !props.compact || expanded.value)
   >
     <Search />
   </button>
+  <!-- On a phone the field lies over the whole top bar, and its results take the full width under
+       it; anchored to the field's end at a desktop width, they would run off the start edge. -->
   <div
     v-else
-    class="relative"
-    :class="compact ? 'absolute inset-x-2 top-[calc(env(safe-area-inset-top)+8px)] z-30' : 'w-64'"
+    :class="
+      compact
+        ? 'absolute inset-x-2 top-[calc(env(safe-area-inset-top)+10px)] z-30'
+        : 'relative w-64'
+    "
   >
     <div class="relative">
       <Search
@@ -146,7 +151,8 @@ const showField = computed(() => !props.compact || expanded.value)
       v-if="open && query"
       id="search-results"
       role="listbox"
-      class="ui-panel absolute end-0 top-full mt-1 max-h-[70dvh] w-[min(420px,calc(100vw-16px))] overflow-y-auto py-1"
+      class="ui-panel absolute end-0 top-full mt-1 max-h-[70dvh] overflow-y-auto py-1"
+      :class="compact ? 'w-full' : 'w-[min(420px,calc(100vw-16px))]'"
       data-testid="search-results"
     >
       <li v-if="results.isSuccess.value && !items.length" class="px-3 py-3 text-muted">

@@ -43,3 +43,22 @@ test('the floating button moves up above a toast', async ({ page }) => {
   await fab.click()
   await expect(page.getByTestId('event-editor')).toBeVisible()
 })
+
+test('search results stay on the screen', async ({ page }) => {
+  await createEvent(page, {
+    title: 'Stand-up',
+    start: `${MONDAY}T09:00:00`,
+    end: `${MONDAY}T09:15:00`,
+  })
+  await page.goto(`/agenda/${MONDAY}`)
+  await page.getByTestId('search-open').click()
+  await page.getByTestId('search-input').fill('stand')
+  const results = page.getByTestId('search-results')
+  await expect(results.getByRole('option')).toHaveCount(1)
+  const box = await boxOf(results)
+  const width = page.viewportSize()?.width ?? 0
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(width)
+  await results.getByRole('option').click()
+  await expect(page.getByTestId('event-detail')).toBeVisible()
+})
