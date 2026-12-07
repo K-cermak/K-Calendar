@@ -13,9 +13,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ open: [occurrence: Occurrence, el: HTMLElement] }>()
 
-function timeLabel(o: Occurrence): string {
-  const format = (v: string) => formatTime(parseDateTime(v), props.locale, props.timeFormat)
-  return `${format(o.start)} – ${format(o.end)}`
+function time(value: string): string {
+  return formatTime(parseDateTime(value), props.locale, props.timeFormat)
 }
 </script>
 
@@ -35,8 +34,15 @@ function timeLabel(o: Occurrence): string {
           :style="{ background: colorVar(item.color) }"
           aria-hidden="true"
         />
-        <span class="ui-numeric w-28 shrink-0 font-mono text-label text-muted">
-          {{ item.all_day ? $t('event.allDay') : timeLabel(item) }}
+        <!-- On a phone the end goes under the start, so the title keeps most of the width. -->
+        <span class="ui-numeric w-16 shrink-0 font-mono text-label text-muted sm:w-28">
+          <template v-if="item.all_day">{{ $t('event.allDay') }}</template>
+          <template v-else>
+            {{ time(item.start) }}<span class="max-sm:hidden"> – </span
+            ><span class="max-sm:block max-sm:text-meta max-sm:text-faint">{{
+              time(item.end)
+            }}</span>
+          </template>
         </span>
         <span class="flex min-w-0 flex-1 flex-col">
           <span class="truncate">{{ item.title || $t('event.noTitle') }}</span>
