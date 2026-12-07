@@ -1,9 +1,10 @@
 name: CI
 
 on:
-  # Tags run it through the release workflow, which publishes only when it passes.
+  # Tags and the dev branch run it through the release and dev image workflows,
+  # which publish only when it passes.
   push:
-    branches: ['**']
+    branches: ['**', '!dev']
   pull_request:
   workflow_call:
 

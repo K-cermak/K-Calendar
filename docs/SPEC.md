@@ -540,7 +540,7 @@ One limit is not an environment variable but an instance setting an admin change
 
 **Backups and cleanup.** The app does not make backups itself. Backup is stopping the container and copying the data directory; restore is the same in reverse, and the README explains both. Once a night the background loop deletes expired sessions, used or expired invites, and old `notification_log` rows.
 
-**CI.** GitHub Actions. On every push and pull request: lint, type checks and unit tests for both sides, a check that the generated API types are current, a Docker build, and the Playwright suite against that image. On a version tag: build for `linux/amd64` and `linux/arm64` and push to `ghcr.io` under the repository's own name, tagged with the version and `latest`.
+**CI.** GitHub Actions. On every push and pull request: lint, type checks and unit tests for both sides, a check that the generated API types are current, a Docker build, and the Playwright suite against that image. On a version tag: build for `linux/amd64` and `linux/arm64` and push to `ghcr.io` under the repository's own name, tagged with the version and `latest`. On a push to the `dev` branch: the same checks, then the same multi-architecture image pushed with only the `dev` tag, never `latest`, so the development state can be tried on a server before a release.
 
 **Repository files.** `README.md` (what it is, a screenshot, quick start, configuration table, HTTPS note, backup and restore, admin CLI, how to add a translation, development setup), `LICENSE.md` (MIT), `CONTRIBUTING.md`. There is no changelog file: the notes of each GitHub release are written by hand, in the form given in `CONTRIBUTING.md`.
 
