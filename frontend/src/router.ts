@@ -133,7 +133,20 @@ export async function goBack(fallback: string): Promise<void> {
   else await router.replace(fallback)
 }
 
+/**
+ * Whether a redirect target stays on this site. Browsers read a backslash as a slash and drop tabs
+ * and newlines, so "/\evil.test" would leave it.
+ */
+export function isLocalPath(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    value.startsWith('/') &&
+    !value.startsWith('//') &&
+    ![...value].some((c) => c === '\\' || c < ' ' || c === '\x7f')
+  )
+}
+
 /** Where to go after signing in: the page that sent the user to the login screen, if it is ours. */
 export function afterSignIn(next: unknown): string {
-  return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '/'
+  return isLocalPath(next) ? next : '/'
 }

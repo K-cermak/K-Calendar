@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { KeyRound } from '@lucide/vue'
 import { useConfig } from '@/api/session'
+import { isLocalPath } from '@/router'
 import UiButton from '@/components/ui/UiButton.vue'
 
 /**
@@ -15,7 +16,7 @@ const leaving = ref(false)
 
 function start(): void {
   const params = new URLSearchParams()
-  if (typeof props.next === 'string' && props.next.startsWith('/')) params.set('next', props.next)
+  if (isLocalPath(props.next)) params.set('next', props.next)
   if (props.link) params.set('link', '1')
   leaving.value = true
   window.location.assign(`/api/v1/auth/oidc/login?${params}`)
