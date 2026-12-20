@@ -80,3 +80,30 @@ test('a larger text size enlarges the text and the grid rows, and stays on the d
   expect((await slot.boundingBox())?.height ?? 0).toBeGreaterThan(before)
   expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('17.5px')
 })
+
+test('the now line waits for the server clock, and the grid scrolls to it', async ({
+  page,
+  isMobile,
+}) => {
+  let now = ''
+  await page.route('**/api/v1/me/clock*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    const response = await route.fetch()
+    now = ((await response.json()) as { now: string }).now
+    await route.fulfill({ response })
+  })
+  // With a date in the address the grid opens at once, before the clock has answered.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(new Date())
+  await page.goto(`/${isMobile ? 'day' : 'week'}/${today}`)
+  await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
+  // Until then, a browser clock read in UTC would put the line at the wrong hour.
+  await expect(page.locator('.cal-fc-now-line')).toHaveCount(0)
+  const line = page.locator('.cal-fc-now-line').first()
+  await expect(line).toBeInViewport()
+  const hour = Number(now.slice(11, 13))
+  const label = (h: number) =>
+    page.locator('.cal-fc-slot-header').filter({ hasText: `${String(h).padStart(2, '0')}:00` })
+  const lineY = (await line.boundingBox())!.y
+  expect(lineY).toBeGreaterThanOrEqual((await label(hour).boundingBox())!.y - 2)
+  if (hour < 23) expect(lineY).toBeLessThanOrEqual((await label(hour + 1).boundingBox())!.y + 2)
+})

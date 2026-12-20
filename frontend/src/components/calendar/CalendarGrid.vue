@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/vue3/daygrid'
@@ -24,6 +24,7 @@ import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
 import type { GridChange, GridSpan } from './types'
 import { calendarTheme } from './theme'
+import { clockOptions, scrollTime } from './gridClock'
 
 const props = defineProps<{
   view: 'month' | 'week' | 'day'
@@ -55,14 +56,6 @@ const coarse = useMediaQuery('(pointer: coarse)')
  * what it shows and what it hands back after a drag are plain wall-clock values in the display
  * zone, and the server converts them (SPEC 5).
  */
-/**
- * Opens the grid an hour before `hour`. A quarter of an hour more stays above it, because each
- * hour's label sits on its line and would otherwise be cut in half at the top edge.
- */
-function scrollTime(hour: number): string {
-  const first = Math.max(0, hour - 1)
-  return first === 0 ? '00:00:00' : `${String(first - 1).padStart(2, '0')}:45:00`
-}
 
 function wallClock(date: Date | null, allDay: boolean): string {
   const iso = (date ?? new Date(0)).toISOString()
@@ -108,12 +101,10 @@ const options = computed<CalendarOptions>(() => ({
   moreLinkHint: (count: number) => t('agenda.moreHint', { count }, count),
   closeHint: t('common.close'),
   firstDay: props.weekStart === 'monday' ? 1 : 0,
-  now: () => (props.now ? props.now.toString() : new Date()),
-  nowIndicator: true,
+  ...clockOptions(props.now),
   // Only the time grid: the month view would shade whole days off, which reads as unavailable.
   businessHours:
     props.workingHours && props.view !== 'month' ? toBusinessHours(props.workingHours) : false,
-  scrollTime: scrollTime(props.now?.hour ?? 9),
   views: { timeGridThreeDay: { type: 'timeGrid', duration: { days: PHONE_WEEK_DAYS } } },
   editable: !props.readOnly,
   selectable: !props.readOnly && !props.compact,
@@ -134,6 +125,7 @@ const options = computed<CalendarOptions>(() => ({
   eventTimeFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   slotHeaderFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   events: events.value,
+  eventsSet: scrollToNow,
   select: (info: DateSelectInfo) => {
     emit(
       'select',
@@ -178,8 +170,49 @@ watch(
     if (!api) return
     if (api.view.type !== view) api.changeView(view, anchor)
     else api.gotoDate(anchor)
+    stopObservingScroller()
   },
 )
+
+/*
+ * The grid is drawn anew once the server's clock is in: FullCalendar keeps the now it started
+ * with, and without the clock that is the browser's, read as UTC wall-clock time.
+ */
+const gridKey = computed(() => `${typeScale.value}:${props.now !== null}`)
+
+/*
+ * The grid scrolls to the current time on load (SPEC 11), and keeps it there until the user
+ * touches or scrolls it: once events are in, a taller all-day row shrinks the scroller and can
+ * push the late hours out of view.
+ */
+const userMoved = ref(false)
+let scrollerSize: ResizeObserver | null = null
+function scrollToNow(): void {
+  const hour = props.now?.hour
+  if (hour === undefined || userMoved.value || props.view === 'month') return
+  void nextTick(() => {
+    calendar.value?.getApi().scrollToTime(scrollTime(hour))
+    observeScroller()
+  })
+}
+function observeScroller(): void {
+  if (scrollerSize) return
+  // The component renders a fragment, so its own $el is a text node.
+  const root = (calendar.value?.$el as Node | undefined)?.parentElement
+  let element = root?.querySelector('.cal-fc-slot') ?? null
+  while (element && element !== root && !/auto|scroll/.test(getComputedStyle(element).overflowY))
+    element = element.parentElement
+  if (!element || element === root) return
+  scrollerSize = new ResizeObserver(scrollToNow)
+  scrollerSize.observe(element)
+}
+function stopObservingScroller(): void {
+  scrollerSize?.disconnect()
+  scrollerSize = null
+}
+watch(userMoved, stopObservingScroller)
+watch(gridKey, stopObservingScroller)
+onBeforeUnmount(stopObservingScroller)
 
 function weekday(date: Date): string {
   return new Intl.DateTimeFormat(props.locale, { weekday: 'short', timeZone: 'UTC' }).format(date)
@@ -190,7 +223,15 @@ defineExpose({ unselect: () => calendar.value?.getApi().unselect() })
 
 <template>
   <!-- The grid measures its rows from the hour labels once, so a new text size draws it anew. -->
-  <FullCalendar ref="calendar" :key="typeScale" :options="options" class="cal-grid">
+  <FullCalendar
+    ref="calendar"
+    :key="gridKey"
+    :options="options"
+    class="cal-grid"
+    @pointerdown.capture="userMoved = true"
+    @wheel.passive="userMoved = true"
+    @keydown="userMoved = true"
+  >
     <template #dayHeaderContent="arg">
       <template v-if="view === 'month' || arg.inPopover">{{ arg.text }}</template>
       <template v-else>
