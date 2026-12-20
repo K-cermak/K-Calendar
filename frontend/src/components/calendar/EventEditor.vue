@@ -326,12 +326,15 @@ async function save(): Promise<void> {
         </div>
       </div>
 
-      <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>
       <!-- In reach while the form scrolls, on a phone as much as in a short window. It sticks past
-           the scrolling area's bottom padding, so nothing shows through under it. -->
+           the scrolling area's bottom padding, so nothing shows through under it. A failed save
+           says so here, next to the button that was pressed, rather than below the fold. -->
       <div
-        class="sticky -bottom-4 z-10 -mx-4 -mb-4 flex items-center gap-3 border-t border-line bg-bg p-4"
+        class="sticky -bottom-4 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-3 border-t border-line bg-bg p-4"
       >
+        <UiNotice v-if="error" tone="error" class="basis-full" data-testid="editor-error">
+          {{ error }}
+        </UiNotice>
         <UiButton
           v-if="editing"
           variant="danger"

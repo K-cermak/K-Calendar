@@ -174,3 +174,15 @@ test('the chosen time stays marked while quick create is filled in', async ({ pa
   await quick.getByLabel('Title').click()
   await expect(page.getByTestId('selection-mirror')).toBeVisible()
 })
+
+test('a save that fails says so where the Save button is', async ({ page, isMobile }) => {
+  await openGrid(page, isMobile, MONDAY)
+  const editor = await newEvent(page, isMobile)
+  await editor.getByLabel('Title').fill('Dentist')
+  await page.route('**/api/v1/events', (route) =>
+    route.request().method() === 'POST' ? route.abort('internetdisconnected') : route.fallback(),
+  )
+  await editor.getByTestId('editor-save').click()
+  await expect(page.getByTestId('editor-error')).toBeInViewport()
+  await expect(page.getByTestId('editor-error')).toContainText('Could not reach the server')
+})
