@@ -18,6 +18,7 @@ import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { justSwiped } from '@/composables/useRangeSwipe'
+import { SLOP_PX } from '@/composables/useSwipe'
 import { isRtl } from '@/i18n'
 import { typeScale } from '@/textSize'
 import { toBusinessHours } from '@/workingHours'
@@ -50,6 +51,34 @@ const emit = defineEmits<{
 
 const calendar = ref<InstanceType<typeof FullCalendar> | null>(null)
 const coarse = useMediaQuery('(pointer: coarse)')
+
+// How long a finger rests on an event or an empty time before it picks it up.
+const LONG_PRESS_MS = 400
+
+/*
+ * A finger that moves before the long press has picked an event up is swiping or scrolling, as
+ * the usual touch slop rule has it. FullCalendar drops the pending drag only when the page scrolls
+ * under the touch, which a sideways swipe never does, so the swipe would move the event once the
+ * delay has passed. A moving finger therefore tells it about a scroll.
+ */
+let pressStart: { x: number; y: number; at: number } | null = null
+function onTouchStart(event: TouchEvent): void {
+  const touch = event.touches[0]
+  pressStart =
+    event.touches.length === 1 && touch
+      ? { x: touch.clientX, y: touch.clientY, at: event.timeStamp }
+      : null
+}
+function onTouchMove(event: TouchEvent): void {
+  const touch = event.touches[0]
+  if (!pressStart || !touch) return
+  const moved = Math.hypot(touch.clientX - pressStart.x, touch.clientY - pressStart.y)
+  if (event.timeStamp - pressStart.at >= LONG_PRESS_MS) pressStart = null
+  else if (moved >= SLOP_PX) {
+    pressStart = null
+    event.target?.dispatchEvent(new Event('scroll'))
+  }
+}
 
 /*
  * The grid runs in UTC and gets wall-clock strings, so it does no time zone arithmetic of its own:
@@ -116,12 +145,12 @@ const options = computed<CalendarOptions>(() => ({
   dayHeaderFormat: props.view === 'month' ? { weekday: 'short' } : undefined,
   // A phone's day view names its day in the top bar already.
   dayHeaders: !(props.view === 'day' && props.compact),
-  eventLongPressDelay: 400,
+  eventLongPressDelay: LONG_PRESS_MS,
   // A short buzz when a long-press picks an event up, where the device can (Android).
   eventDragStart: () => {
     if (coarse.value) navigator.vibrate?.(10)
   },
-  selectLongPressDelay: 400,
+  selectLongPressDelay: LONG_PRESS_MS,
   eventTimeFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   slotHeaderFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   events: events.value,
@@ -231,6 +260,8 @@ defineExpose({ unselect: () => calendar.value?.getApi().unselect() })
     @pointerdown.capture="userMoved = true"
     @wheel.passive="userMoved = true"
     @keydown="userMoved = true"
+    @touchstart.passive="onTouchStart"
+    @touchmove.passive="onTouchMove"
   >
     <template #dayHeaderContent="arg">
       <template v-if="view === 'month' || arg.inPopover">{{ arg.text }}</template>

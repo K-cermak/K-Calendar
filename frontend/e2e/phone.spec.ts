@@ -302,6 +302,39 @@ async function swipe(page: Page, from: number, to: number, y: number): Promise<v
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 }
 
+test('a slow swipe that starts on an event does not move it', async ({ page }) => {
+  await createEvent(page, {
+    title: 'Advent concert',
+    start: `${MONDAY}T10:00:00`,
+    end: `${MONDAY}T11:30:00`,
+  })
+  await page.goto(`/day/${MONDAY}`)
+  const block = page.locator('.cal-event').filter({ hasText: 'Advent concert' })
+  await block.scrollIntoViewIfNeeded()
+  const from = await boxOf(block)
+  const y = from.y + from.height / 2
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: from.x + 20, y }],
+  })
+  // 200 px in 700 ms: the long press would pick the event up halfway through.
+  for (let step = 1; step <= 7; step++) {
+    await page.waitForTimeout(100)
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: from.x + 20 + step * 28, y }],
+    })
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await page.waitForTimeout(500)
+  await expect(page.getByTestId('toast')).toHaveCount(0)
+  const events = (await (
+    await page.request.get(`/api/v1/occurrences?start=${MONDAY}&end=2027-02-08&tz=Europe/Prague`)
+  ).json()) as { items: { title: string; start: string }[] }
+  expect(events.items.find((o) => o.title === 'Advent concert')?.start).toBe(`${MONDAY}T10:00:00`)
+})
+
 test('a swipe from the left edge opens the drawer, and one back closes it', async ({ page }) => {
   await page.goto(`/day/${MONDAY}`)
   await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
