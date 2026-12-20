@@ -273,6 +273,12 @@
   }
 }
 
+/* Pulled out by a swipe, the drawer and its backdrop are already in place. */
+.cal-drawer.is-swiped[data-state='open'],
+.cal-drawer-overlay.is-swiped[data-state='open'] {
+  animation: none;
+}
+
 @keyframes drawer-in {
   from {
     transform: translateX(-100%);

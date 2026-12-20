@@ -17,7 +17,7 @@ import '@fullcalendar/vue3/skeleton.css'
 import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
 import { useMediaQuery } from '@/composables/useMediaQuery'
-import { justSwiped } from '@/composables/useRangeSwipe'
+import { justSwiped, setGridDrag } from '@/composables/useRangeSwipe'
 import { SLOP_PX } from '@/composables/useSwipe'
 import { isRtl } from '@/i18n'
 import { typeScale } from '@/textSize'
@@ -148,8 +148,10 @@ const options = computed<CalendarOptions>(() => ({
   eventLongPressDelay: LONG_PRESS_MS,
   // A short buzz when a long-press picks an event up, where the device can (Android).
   eventDragStart: () => {
+    setGridDrag(true)
     if (coarse.value) navigator.vibrate?.(10)
   },
+  eventDragStop: () => setGridDrag(false),
   selectLongPressDelay: LONG_PRESS_MS,
   eventTimeFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },
   slotHeaderFormat: { hour: 'numeric', minute: '2-digit', hourCycle: hourCycle.value },

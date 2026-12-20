@@ -18,7 +18,7 @@ import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useCalendarNav } from '@/composables/useCalendarNav'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOnline } from '@/composables/useOnline'
-import { DRAWER_EDGE_PX, useRangeSwipe } from '@/composables/useRangeSwipe'
+import { drawerEdge, gridDragging, useRangeSwipe } from '@/composables/useRangeSwipe'
 import { useSwipe } from '@/composables/useSwipe'
 import { openLayerCount } from '@/history'
 import { iosHomeScreenApp } from '@/pwa'
@@ -44,6 +44,9 @@ const now = useClock(() => me.value?.timezone)
 const calendars = useQuery(calendarsQuery)
 const area = ref<{ newEvent: () => Promise<void> } | null>(null)
 const main = ref<HTMLElement | null>(null)
+const drawer = ref<{ follow: (extent: number) => void; settle: (toOpen: boolean) => void } | null>(
+  null,
+)
 
 /** The user's default: week on a wide screen and agenda on a phone, unless they chose one. */
 const defaultView = computed<CalendarView>(() => {
@@ -183,17 +186,28 @@ useRangeSwipe(main, (direction) => {
 })
 
 /*
- * A swipe from the phone's left edge opens the drawer. With a sheet or dialog open it does not;
- * in the iOS Home Screen app, which has no back gesture of its own, it closes that layer instead.
+ * A swipe that starts in the phone's left quarter pulls the drawer out under the finger. With a
+ * sheet or dialog open it does not; in the iOS Home Screen app, which has no back gesture of its
+ * own, a swipe from the very edge closes that layer instead.
  */
+const LAYER_EDGE_PX = 48
+let overLayer = false
 useSwipe({
-  start: (x) => compact.value && !ui.drawerOpen && x <= DRAWER_EDGE_PX,
+  start: (x) => {
+    if (!compact.value || ui.drawerOpen) return false
+    overLayer = openLayerCount() > 0
+    return x <= (overLayer ? LAYER_EDGE_PX : drawerEdge())
+  },
+  // A long press that has picked an event up keeps the touch.
+  allowed: () => !gridDragging(),
   direction: () => 1,
   threshold: () => 80,
+  move: (distance) => {
+    if (!overLayer) drawer.value?.follow(distance)
+  },
   end: (commit) => {
-    if (!commit) return
-    if (openLayerCount() === 0) ui.drawerOpen = true
-    else if (iosHomeScreenApp()) window.history.back()
+    if (!overLayer) drawer.value?.settle(commit)
+    else if (commit && iosHomeScreenApp()) window.history.back()
   },
 })
 
@@ -286,7 +300,7 @@ function pickDate(day: PlainDate): void {
         />
       </div>
     </UiSheet>
-    <PhoneDrawer v-if="compact && me" v-model:open="ui.drawerOpen">
+    <PhoneDrawer v-if="compact && me" ref="drawer" v-model:open="ui.drawerOpen">
       <div class="flex flex-col">
         <div
           class="ui-segmented mx-4 mt-4 flex! self-stretch!"

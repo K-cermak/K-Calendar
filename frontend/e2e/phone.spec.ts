@@ -278,22 +278,23 @@ test('a swipe moves the agenda by a week', async ({ page }) => {
   const area = await boxOf(page.getByTestId('calendar-area'))
   const cdp = await page.context().newCDPSession(page)
   const y = area.y + area.height / 2
-  // Clear of the left edge, which opens the drawer.
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 80, y }] })
+  // Clear of the left quarter, which opens the drawer.
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 140, y }] })
   for (let step = 1; step <= 2; step++) {
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchMove',
-      touchPoints: [{ x: 80 + step * 120, y }],
+      touchPoints: [{ x: 140 + step * 120, y }],
     })
   }
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(page).toHaveURL(/\/agenda\/2027-01-25$/)
 })
 
-async function swipe(page: Page, from: number, to: number, y: number): Promise<void> {
+async function swipe(page: Page, from: number, to: number, y: number, ms = 0): Promise<void> {
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] })
   for (let step = 1; step <= 4; step++) {
+    if (ms) await page.waitForTimeout(ms / 4)
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchMove',
       touchPoints: [{ x: from + ((to - from) * step) / 4, y }],
@@ -345,6 +346,44 @@ test('a swipe from the left edge opens the drawer, and one back closes it', asyn
   await expect(page).toHaveURL(new RegExp(`/day/${MONDAY}$`))
   await page.waitForTimeout(300)
   await swipe(page, 250, 20, 400)
+  await expect(drawer).toHaveCount(0)
+})
+
+test('the drawer follows the finger that pulls it out', async ({ page }) => {
+  await page.goto(`/day/${MONDAY}`)
+  await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 10, y: 400 }],
+  })
+  for (const x of [30, 60, 110]) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 400 }] })
+  }
+  const drawer = page.getByTestId('drawer')
+  // Part of it is out while the finger is still down.
+  const midway = await boxOf(drawer)
+  expect(midway.x).toBeLessThan(0)
+  expect(midway.x + midway.width).toBeGreaterThan(60)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect.poll(async () => Math.round((await boxOf(drawer)).x)).toBe(0)
+})
+
+test('a swipe from the left quarter opens the drawer, and one further right moves the day, however slow', async ({
+  page,
+}) => {
+  await page.goto(`/day/${MONDAY}`)
+  await expect(page.locator('.cal-fc-lane').first()).toBeVisible()
+  const quarter = (page.viewportSize()?.width ?? 0) / 4
+  await swipe(page, quarter - 10, quarter + 200, 400, 800)
+  const drawer = page.getByTestId('drawer')
+  await expect(drawer).toBeVisible()
+  await expect(page).toHaveURL(new RegExp(`/day/${MONDAY}$`))
+  await page.waitForTimeout(300)
+  await swipe(page, 250, 20, 400)
+  await expect(drawer).toHaveCount(0)
+  await swipe(page, quarter + 20, quarter + 220, 400, 800)
+  await expect(page).toHaveURL(/\/day\/2027-01-31$/)
   await expect(drawer).toHaveCount(0)
 })
 
