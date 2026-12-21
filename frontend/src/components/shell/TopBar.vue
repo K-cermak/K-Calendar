@@ -112,7 +112,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
     </h1>
     <!-- Shown only when loading takes a moment, so a quick load does not flicker. -->
     <span v-if="loading" class="cal-delayed flex text-muted"><UiSpinner /></span>
-    <!-- Today's day number in a small square, as a phone has no room for the word. -->
+    <!-- A calendar with today's day number in it, as a phone has no room for the word. -->
     <button
       v-if="compact"
       type="button"
@@ -122,12 +122,28 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
       data-testid="today"
       @click="emit('today')"
     >
-      <span
-        class="grid size-5 place-items-center border-[1.6px] border-current font-mono text-[10px] leading-none font-semibold tabular-nums"
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="square"
         aria-hidden="true"
       >
-        {{ today?.day }}
-      </span>
+        <path d="M3.875 4.875h16.25v16.25H3.875zM8 2.5v3.5M16 2.5v3.5M3.875 8.75h16.25" />
+        <text
+          x="12"
+          y="18.6"
+          text-anchor="middle"
+          fill="currentColor"
+          stroke="none"
+          class="font-mono text-[8.5px] font-semibold tabular-nums"
+        >
+          {{ today?.day }}
+        </text>
+      </svg>
     </button>
     <SearchField :compact="cramped" />
     <UiSegmented
