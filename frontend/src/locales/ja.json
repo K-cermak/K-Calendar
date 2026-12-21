@@ -317,7 +317,11 @@
       "resetTotp": "2段階認証をオフにする",
       "resetTotpTitle": "{name} の2段階認証をオフにしますか？",
       "resetTotpMessage": "スマートフォンとリカバリーコードの両方をなくした場合に使用します。本人があとで再設定できます。",
-      "twoStep": "2段階認証"
+      "twoStep": "2段階認証",
+      "deactivated": "{name} のアカウントを無効にしました",
+      "reactivated": "{name} のアカウントを再度有効にしました",
+      "madeAdmin": "{name} は管理者になりました",
+      "adminRevoked": "{name} は管理者ではなくなりました"
     },
     "registration": {
       "title": "登録",

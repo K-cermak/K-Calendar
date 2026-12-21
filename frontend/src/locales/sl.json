@@ -317,7 +317,11 @@
       "resetTotp": "Izklopi preverjanje v dveh korakih",
       "resetTotpTitle": "Želite izklopiti preverjanje v dveh korakih za {name}?",
       "resetTotpMessage": "To uporabite, če je uporabnik izgubil telefon in obnovitvene kode. Preverjanje lahko pozneje znova nastavi.",
-      "twoStep": "Dva koraka"
+      "twoStep": "Dva koraka",
+      "deactivated": "Račun uporabnika {name} je deaktiviran",
+      "reactivated": "Račun uporabnika {name} je spet aktiven",
+      "madeAdmin": "{name} ima zdaj skrbniške pravice",
+      "adminRevoked": "{name} nima več skrbniških pravic"
     },
     "registration": {
       "title": "Registracija",

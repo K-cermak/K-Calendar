@@ -317,7 +317,11 @@
       "resetTotp": "关闭两步验证",
       "resetTotpTitle": "要关闭 {name} 的两步验证吗？",
       "resetTotpMessage": "适用于对方丢失了手机和恢复码的情况。对方之后可以重新设置。",
-      "twoStep": "两步验证"
+      "twoStep": "两步验证",
+      "deactivated": "已停用 {name} 的账户",
+      "reactivated": "{name} 的账户已重新启用",
+      "madeAdmin": "{name} 现在是管理员",
+      "adminRevoked": "{name} 不再是管理员"
     },
     "registration": {
       "title": "注册",

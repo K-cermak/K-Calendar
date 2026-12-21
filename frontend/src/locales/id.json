@@ -317,7 +317,11 @@
       "resetTotp": "Nonaktifkan verifikasi 2 langkah",
       "resetTotpTitle": "Nonaktifkan verifikasi 2 langkah untuk {name}?",
       "resetTotpMessage": "Gunakan ini jika pengguna kehilangan ponsel sekaligus kode pemulihannya. Mereka dapat menyiapkannya lagi.",
-      "twoStep": "2 langkah"
+      "twoStep": "2 langkah",
+      "deactivated": "Akun {name} dinonaktifkan",
+      "reactivated": "Akun {name} aktif kembali",
+      "madeAdmin": "{name} sekarang admin",
+      "adminRevoked": "{name} bukan admin lagi"
     },
     "registration": {
       "title": "Pendaftaran",

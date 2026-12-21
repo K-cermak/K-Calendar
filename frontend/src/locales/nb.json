@@ -317,7 +317,11 @@
       "resetTotp": "Slå av totrinnsbekreftelse",
       "resetTotpTitle": "Vil du slå av totrinnsbekreftelse for {name}?",
       "resetTotpMessage": "Bruk dette hvis brukeren har mistet både telefonen og gjenopprettingskodene. Brukeren kan slå det på igjen.",
-      "twoStep": "Totrinns"
+      "twoStep": "Totrinns",
+      "deactivated": "{name} er deaktivert",
+      "reactivated": "{name} er aktiv igjen",
+      "madeAdmin": "{name} er nå admin",
+      "adminRevoked": "{name} er ikke lenger admin"
     },
     "registration": {
       "title": "Registrering",

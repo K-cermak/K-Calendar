@@ -317,7 +317,11 @@
       "resetTotp": "Desactiva la verificació en dos passos",
       "resetTotpTitle": "Vols desactivar la verificació en dos passos per a {name}?",
       "resetTotpMessage": "Fes-ho servir si ha perdut el telèfon i els codis de recuperació. La podrà tornar a configurar.",
-      "twoStep": "Dos passos"
+      "twoStep": "Dos passos",
+      "deactivated": "S’ha desactivat el compte de {name}",
+      "reactivated": "El compte de {name} torna a estar actiu",
+      "madeAdmin": "{name} ara té drets d’administrador",
+      "adminRevoked": "{name} ja no té drets d’administrador"
     },
     "registration": {
       "title": "Registre",

@@ -317,7 +317,11 @@
       "resetTotp": "Slå totrinsbekræftelse fra",
       "resetTotpTitle": "Slå totrinsbekræftelse fra for {name}?",
       "resetTotpMessage": "Brug dette, når personen har mistet sin telefon og sine gendannelseskoder. Personen kan konfigurere det igen bagefter.",
-      "twoStep": "Totrins"
+      "twoStep": "Totrins",
+      "deactivated": "{name} er deaktiveret",
+      "reactivated": "{name} er aktiv igen",
+      "madeAdmin": "{name} er nu admin",
+      "adminRevoked": "{name} er ikke længere admin"
     },
     "registration": {
       "title": "Registrering",

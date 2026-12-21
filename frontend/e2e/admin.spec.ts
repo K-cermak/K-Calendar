@@ -95,3 +95,40 @@ test('an admin sets up the mail server, whose password is never shown', async ({
   // Without a user name the password goes too.
   await expect(form).not.toContainText('A password is saved')
 })
+
+test('a change to a user says what it did, and a deactivation can be undone', async ({
+  page,
+  user,
+}) => {
+  await page.request.post('/api/v1/auth/login', {
+    data: { email: admin.email, password: admin.password },
+  })
+  await page.goto('/admin')
+  const row = page.getByTestId('users').getByRole('listitem').filter({ hasText: user.email })
+  // While one toast gives way to the next, both are on the page.
+  const toast = (text: string) => page.getByTestId('toast').filter({ hasText: text })
+  const act = async (action: string) => {
+    await row.getByRole('button', { name: 'Actions for Tester' }).click()
+    await page.getByRole('menuitem', { name: action }).click()
+  }
+
+  await act('Deactivate')
+  await expect(toast('Tester is deactivated')).toBeVisible()
+  await expect(row).toContainText('Deactivated')
+  await toast('Tester is deactivated').getByRole('button', { name: 'Undo' }).click()
+  await expect(toast('Tester is active again')).toBeVisible()
+  await expect(row).not.toContainText('Deactivated')
+  const login = await page.request.post('/api/v1/auth/login', {
+    data: { email: user.email, password: user.password },
+  })
+  expect(login.ok()).toBe(true)
+  await page.request.post('/api/v1/auth/login', {
+    data: { email: admin.email, password: admin.password },
+  })
+
+  await act('Make admin')
+  await expect(toast('Tester is now an admin')).toBeVisible()
+  await expect(toast('Tester is now an admin').getByRole('button', { name: 'Undo' })).toHaveCount(0)
+  await act('Remove admin rights')
+  await expect(toast('Tester is no longer an admin')).toBeVisible()
+})

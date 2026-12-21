@@ -317,7 +317,11 @@
       "resetTotp": "Poista kaksivaiheinen vahvistus",
       "resetTotpTitle": "Poistetaanko kaksivaiheinen vahvistus käyttäjältä {name}?",
       "resetTotpMessage": "Käytä tätä, jos käyttäjä on kadottanut puhelimensa ja palautuskoodinsa. Hän voi ottaa vahvistuksen uudelleen käyttöön.",
-      "twoStep": "Kaksivaiheinen"
+      "twoStep": "Kaksivaiheinen",
+      "deactivated": "Käyttäjän {name} tili on poistettu käytöstä",
+      "reactivated": "Käyttäjän {name} tili on taas käytössä",
+      "madeAdmin": "Käyttäjällä {name} on nyt ylläpito-oikeudet",
+      "adminRevoked": "Käyttäjällä {name} ei ole enää ylläpito-oikeuksia"
     },
     "registration": {
       "title": "Rekisteröityminen",

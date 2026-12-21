@@ -317,7 +317,11 @@
       "resetTotp": "Išjungti patvirtinimą dviem veiksmais",
       "resetTotpTitle": "Išjungti patvirtinimą dviem veiksmais naudotojui {name}?",
       "resetTotpMessage": "Naudokite, kai naudotojas prarado telefoną ir atkūrimo kodus. Vėliau jis galės jį nustatyti iš naujo.",
-      "twoStep": "Dviem veiksmais"
+      "twoStep": "Dviem veiksmais",
+      "deactivated": "Naudotojo {name} paskyra deaktyvuota",
+      "reactivated": "Naudotojo {name} paskyra vėl aktyvi",
+      "madeAdmin": "Naudotojas {name} dabar turi administratoriaus teises",
+      "adminRevoked": "Naudotojas {name} nebeturi administratoriaus teisių"
     },
     "registration": {
       "title": "Registracija",

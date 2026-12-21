@@ -317,7 +317,11 @@
       "resetTotp": "Izslēgt divpakāpju verifikāciju",
       "resetTotpTitle": "Vai izslēgt divpakāpju verifikāciju lietotājam {name}?",
       "resetTotpMessage": "Izmantojiet šo, ja lietotājs ir pazaudējis tālruni un atkopšanas kodus. Vēlāk to var iestatīt no jauna.",
-      "twoStep": "Divpakāpju"
+      "twoStep": "Divpakāpju",
+      "deactivated": "Lietotāja {name} konts ir deaktivizēts",
+      "reactivated": "Lietotāja {name} konts atkal ir aktīvs",
+      "madeAdmin": "Lietotājam {name} tagad ir administratora tiesības",
+      "adminRevoked": "Lietotājam {name} vairs nav administratora tiesību"
     },
     "registration": {
       "title": "Reģistrācija",

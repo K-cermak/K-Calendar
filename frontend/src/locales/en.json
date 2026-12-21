@@ -317,7 +317,11 @@
       "resetTotp": "Turn off two-step verification",
       "resetTotpTitle": "Turn off two-step verification for {name}?",
       "resetTotpMessage": "Use this when they lost their phone and their recovery codes. They can set it up again.",
-      "twoStep": "Two-step"
+      "twoStep": "Two-step",
+      "deactivated": "{name} is deactivated",
+      "reactivated": "{name} is active again",
+      "madeAdmin": "{name} is now an admin",
+      "adminRevoked": "{name} is no longer an admin"
     },
     "registration": {
       "title": "Registration",

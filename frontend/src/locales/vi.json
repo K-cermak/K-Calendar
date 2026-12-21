@@ -317,7 +317,11 @@
       "resetTotp": "Tắt xác minh 2 bước",
       "resetTotpTitle": "Tắt xác minh 2 bước cho {name}?",
       "resetTotpMessage": "Dùng khi người này bị mất cả điện thoại lẫn mã khôi phục. Họ có thể thiết lập lại sau.",
-      "twoStep": "2 bước"
+      "twoStep": "2 bước",
+      "deactivated": "Đã vô hiệu hóa tài khoản của {name}",
+      "reactivated": "Tài khoản của {name} đã hoạt động lại",
+      "madeAdmin": "{name} giờ là quản trị viên",
+      "adminRevoked": "{name} không còn là quản trị viên"
     },
     "registration": {
       "title": "Đăng ký",

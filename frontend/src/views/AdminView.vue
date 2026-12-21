@@ -330,17 +330,30 @@ function lastAdmin(user: AdminUser): boolean {
   return user.is_admin && user.is_active && activeAdmins.value <= 1
 }
 
-async function updateUser(
-  user: AdminUser,
-  body: components['schemas']['AdminUserUpdate'],
-): Promise<void> {
+type UserChange = { is_admin: boolean } | { is_active: boolean }
+
+function changedText(user: AdminUser, body: UserChange): string {
+  const name = { name: user.display_name }
+  if ('is_active' in body)
+    return i18n.t(body.is_active ? 'admin.users.reactivated' : 'admin.users.deactivated', name)
+  return i18n.t(body.is_admin ? 'admin.users.madeAdmin' : 'admin.users.adminRevoked', name)
+}
+
+async function updateUser(user: AdminUser, body: UserChange): Promise<void> {
   const ok = await userAction.run(async () => {
     await call(() =>
       api.PATCH('/api/v1/admin/users/{user_id}', { params: { path: { user_id: user.id } }, body }),
     )
     await users.refetch()
   })
-  if (ok) toast.show(i18n.t('common.saved'))
+  if (!ok) return
+  // A deactivation acts at once, with no question first; Undo lets the account in again, though
+  // the sessions it ended stay ended.
+  const undo =
+    'is_active' in body && !body.is_active
+      ? { label: i18n.t('common.undo'), run: () => updateUser(user, { is_active: true }) }
+      : undefined
+  toast.show(changedText(user, body), undo)
 }
 
 async function createResetLink(user: AdminUser): Promise<void> {

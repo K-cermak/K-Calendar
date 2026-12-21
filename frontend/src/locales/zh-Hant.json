@@ -317,7 +317,11 @@
       "resetTotp": "關閉兩步驟驗證",
       "resetTotpTitle": "要為 {name} 關閉兩步驟驗證嗎？",
       "resetTotpMessage": "適用於對方同時遺失手機和備用碼的情況。對方之後可以重新設定。",
-      "twoStep": "兩步驟驗證"
+      "twoStep": "兩步驟驗證",
+      "deactivated": "已停用 {name} 的帳戶",
+      "reactivated": "{name} 的帳戶已重新啟用",
+      "madeAdmin": "{name} 現在是管理員",
+      "adminRevoked": "{name} 不再是管理員"
     },
     "registration": {
       "title": "註冊",

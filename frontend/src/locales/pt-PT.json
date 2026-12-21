@@ -317,7 +317,11 @@
       "resetTotp": "Desativar a validação em dois passos",
       "resetTotpTitle": "Desativar a validação em dois passos de {name}?",
       "resetTotpMessage": "Utilize esta opção se a pessoa tiver perdido o telemóvel e os códigos de recuperação. Poderá configurá-la novamente.",
-      "twoStep": "Dois passos"
+      "twoStep": "Dois passos",
+      "deactivated": "A conta de {name} foi desativada",
+      "reactivated": "A conta de {name} está novamente ativa",
+      "madeAdmin": "{name} tem agora direitos de administrador",
+      "adminRevoked": "{name} já não tem direitos de administrador"
     },
     "registration": {
       "title": "Registo",

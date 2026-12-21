@@ -317,7 +317,11 @@
       "resetTotp": "إيقاف التحقق بخطوتين",
       "resetTotpTitle": "هل تريد إيقاف التحقق بخطوتين للمستخدم {name}؟",
       "resetTotpMessage": "استخدم هذا الخيار إذا فقد المستخدم هاتفه ورموز الاسترداد. يمكنه إعداده مرة أخرى.",
-      "twoStep": "خطوتان"
+      "twoStep": "خطوتان",
+      "deactivated": "تم تعطيل حساب {name}",
+      "reactivated": "أُعيد تفعيل حساب {name}",
+      "madeAdmin": "أصبحت لدى {name} صلاحيات المشرف",
+      "adminRevoked": "لم تعد لدى {name} صلاحيات المشرف"
     },
     "registration": {
       "title": "التسجيل",

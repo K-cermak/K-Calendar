@@ -317,7 +317,11 @@
       "resetTotp": "Bestätigung in zwei Schritten deaktivieren",
       "resetTotpTitle": "Bestätigung in zwei Schritten für {name} deaktivieren?",
       "resetTotpMessage": "Nutze das, wenn die Person ihr Smartphone und ihre Wiederherstellungscodes verloren hat. Sie kann die Bestätigung danach neu einrichten.",
-      "twoStep": "Zwei Schritte"
+      "twoStep": "Zwei Schritte",
+      "deactivated": "Das Konto von {name} ist deaktiviert",
+      "reactivated": "Das Konto von {name} ist wieder aktiv",
+      "madeAdmin": "{name} hat jetzt Adminrechte",
+      "adminRevoked": "{name} hat keine Adminrechte mehr"
     },
     "registration": {
       "title": "Registrierung",

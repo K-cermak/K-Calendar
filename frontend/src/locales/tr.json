@@ -317,7 +317,11 @@
       "resetTotp": "İki adımlı doğrulamayı kapat",
       "resetTotpTitle": "{name} için iki adımlı doğrulama kapatılsın mı?",
       "resetTotpMessage": "Kullanıcı telefonunu ve kurtarma kodlarını kaybettiyse bunu kullanın. Doğrulamayı daha sonra yeniden kurabilir.",
-      "twoStep": "İki adım"
+      "twoStep": "İki adım",
+      "deactivated": "{name} hesabı devre dışı bırakıldı",
+      "reactivated": "{name} hesabı yeniden etkin",
+      "madeAdmin": "{name} artık yönetici",
+      "adminRevoked": "{name} artık yönetici değil"
     },
     "registration": {
       "title": "Kayıt",

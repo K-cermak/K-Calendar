@@ -317,7 +317,11 @@
       "resetTotp": "Lülita kaheastmeline kinnitamine välja",
       "resetTotpTitle": "Kas lülitada kasutaja {name} kaheastmeline kinnitamine välja?",
       "resetTotpMessage": "Kasuta seda, kui kasutaja on kaotanud nii telefoni kui ka taastekoodid. Ta saab selle uuesti seadistada.",
-      "twoStep": "Kaheastmeline"
+      "twoStep": "Kaheastmeline",
+      "deactivated": "Kasutaja {name} konto on desaktiveeritud",
+      "reactivated": "Kasutaja {name} konto on jälle aktiivne",
+      "madeAdmin": "Kasutajal {name} on nüüd adminiõigused",
+      "adminRevoked": "Kasutajal {name} pole enam adminiõigusi"
     },
     "registration": {
       "title": "Registreerimine",

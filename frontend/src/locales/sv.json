@@ -317,7 +317,11 @@
       "resetTotp": "Stäng av tvåstegsverifiering",
       "resetTotpTitle": "Stänga av tvåstegsverifiering för {name}?",
       "resetTotpMessage": "Använd detta om användaren har tappat bort både telefonen och återställningskoderna. Användaren kan aktivera det igen.",
-      "twoStep": "Tvåsteg"
+      "twoStep": "Tvåsteg",
+      "deactivated": "{name} är inaktiverad",
+      "reactivated": "{name} är aktiv igen",
+      "madeAdmin": "{name} är nu admin",
+      "adminRevoked": "{name} är inte längre admin"
     },
     "registration": {
       "title": "Registrering",

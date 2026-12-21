@@ -317,7 +317,11 @@
       "resetTotp": "Disattiva verifica in due passaggi",
       "resetTotpTitle": "Disattivare la verifica in due passaggi per {name}?",
       "resetTotpMessage": "Usa questa opzione se la persona ha perso il telefono e i codici di recupero. Potrà configurarla di nuovo.",
-      "twoStep": "Due passaggi"
+      "twoStep": "Due passaggi",
+      "deactivated": "L’account di {name} è disattivato",
+      "reactivated": "L’account di {name} è di nuovo attivo",
+      "madeAdmin": "{name} ora ha i diritti di amministratore",
+      "adminRevoked": "{name} non ha più i diritti di amministratore"
     },
     "registration": {
       "title": "Registrazione",

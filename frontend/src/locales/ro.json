@@ -317,7 +317,11 @@
       "resetTotp": "Dezactivați verificarea în doi pași",
       "resetTotpTitle": "Dezactivați verificarea în doi pași pentru {name}?",
       "resetTotpMessage": "Folosiți această opțiune când persoana și-a pierdut telefonul și codurile de recuperare. O poate configura din nou.",
-      "twoStep": "Doi pași"
+      "twoStep": "Doi pași",
+      "deactivated": "Contul lui {name} este dezactivat",
+      "reactivated": "Contul lui {name} este din nou activ",
+      "madeAdmin": "{name} are acum drepturi de administrator",
+      "adminRevoked": "{name} nu mai are drepturi de administrator"
     },
     "registration": {
       "title": "Înregistrare",

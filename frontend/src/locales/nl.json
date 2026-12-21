@@ -317,7 +317,11 @@
       "resetTotp": "Verificatie in twee stappen uitzetten",
       "resetTotpTitle": "Verificatie in twee stappen uitzetten voor {name}?",
       "resetTotpMessage": "Gebruik dit als iemand zijn telefoon en herstelcodes kwijt is. Daarna kan die persoon het opnieuw instellen.",
-      "twoStep": "Twee stappen"
+      "twoStep": "Twee stappen",
+      "deactivated": "Het account van {name} is gedeactiveerd",
+      "reactivated": "Het account van {name} is weer actief",
+      "madeAdmin": "{name} heeft nu beheerdersrechten",
+      "adminRevoked": "{name} heeft geen beheerdersrechten meer"
     },
     "registration": {
       "title": "Registratie",

@@ -317,7 +317,11 @@
       "resetTotp": "Desativar a verificação em duas etapas",
       "resetTotpTitle": "Desativar a verificação em duas etapas de {name}?",
       "resetTotpMessage": "Use quando a pessoa tiver perdido o celular e os códigos de recuperação. Ela poderá configurá-la de novo.",
-      "twoStep": "Duas etapas"
+      "twoStep": "Duas etapas",
+      "deactivated": "A conta de {name} foi desativada",
+      "reactivated": "A conta de {name} está ativa de novo",
+      "madeAdmin": "{name} agora tem direitos de administrador",
+      "adminRevoked": "{name} não tem mais direitos de administrador"
     },
     "registration": {
       "title": "Cadastro",

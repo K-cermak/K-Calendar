@@ -317,7 +317,11 @@
       "resetTotp": "Vypnout dvoufázové ověření",
       "resetTotpTitle": "Vypnout dvoufázové ověření uživateli {name}?",
       "resetTotpMessage": "Použijte, když uživatel ztratil telefon i záložní kódy. Ověření si pak může nastavit znovu.",
-      "twoStep": "2FA"
+      "twoStep": "2FA",
+      "deactivated": "Účet uživatele {name} je deaktivovaný",
+      "reactivated": "Účet uživatele {name} je znovu aktivní",
+      "madeAdmin": "{name} má teď práva správce",
+      "adminRevoked": "{name} už nemá práva správce"
     },
     "registration": {
       "title": "Registrace",

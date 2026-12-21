@@ -317,7 +317,11 @@
       "resetTotp": "Isključi potvrdu u dva koraka",
       "resetTotpTitle": "Isključiti potvrdu u dva koraka za korisnika {name}?",
       "resetTotpMessage": "Upotrijebite ovo kada korisnik izgubi telefon i pričuvne kodove. Poslije je može ponovno postaviti.",
-      "twoStep": "Dva koraka"
+      "twoStep": "Dva koraka",
+      "deactivated": "Račun korisnika {name} je deaktiviran",
+      "reactivated": "Račun korisnika {name} ponovno je aktivan",
+      "madeAdmin": "{name} sada ima administratorska prava",
+      "adminRevoked": "{name} više nema administratorska prava"
     },
     "registration": {
       "title": "Registracija",

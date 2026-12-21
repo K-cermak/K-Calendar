@@ -317,7 +317,11 @@
       "resetTotp": "Kétlépcsős azonosítás kikapcsolása",
       "resetTotpTitle": "Kikapcsolod a kétlépcsős azonosítást ennél a felhasználónál: {name}?",
       "resetTotpMessage": "Akkor használd, ha a felhasználó a telefonját és a helyreállítási kódjait is elvesztette. Később újra beállíthatja.",
-      "twoStep": "Kétlépcsős"
+      "twoStep": "Kétlépcsős",
+      "deactivated": "{name} fiókja inaktív",
+      "reactivated": "{name} fiókja újra aktív",
+      "madeAdmin": "{name} mostantól admin",
+      "adminRevoked": "{name} már nem admin"
     },
     "registration": {
       "title": "Regisztráció",

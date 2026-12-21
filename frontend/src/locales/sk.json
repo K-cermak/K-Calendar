@@ -317,7 +317,11 @@
       "resetTotp": "Vypnúť dvojstupňové overenie",
       "resetTotpTitle": "Vypnúť dvojstupňové overenie používateľovi {name}?",
       "resetTotpMessage": "Použite, keď používateľ stratil telefón aj záložné kódy. Overenie si potom môže nastaviť znova.",
-      "twoStep": "2FA"
+      "twoStep": "2FA",
+      "deactivated": "Účet používateľa {name} je deaktivovaný",
+      "reactivated": "Účet používateľa {name} je znova aktívny",
+      "madeAdmin": "{name} má teraz práva správcu",
+      "adminRevoked": "{name} už nemá práva správcu"
     },
     "registration": {
       "title": "Registrácia",

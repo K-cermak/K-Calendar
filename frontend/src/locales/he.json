@@ -317,7 +317,11 @@
       "resetTotp": "השבתת האימות הדו-שלבי",
       "resetTotpTitle": "להשבית את האימות הדו-שלבי של {name}?",
       "resetTotpMessage": "לשימוש כשהמשתמש איבד את הטלפון ואת קודי השחזור. אפשר יהיה להגדיר את האימות מחדש.",
-      "twoStep": "דו-שלבי"
+      "twoStep": "דו-שלבי",
+      "deactivated": "החשבון של {name} הושבת",
+      "reactivated": "החשבון של {name} פעיל שוב",
+      "madeAdmin": "ל-{name} יש עכשיו הרשאות ניהול",
+      "adminRevoked": "ל-{name} כבר אין הרשאות ניהול"
     },
     "registration": {
       "title": "הרשמה",
