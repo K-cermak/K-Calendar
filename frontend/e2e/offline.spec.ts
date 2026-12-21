@@ -60,3 +60,24 @@ test('a server out of reach counts as offline until it answers again', async ({
   await expect(banner).toHaveCount(0, { timeout: 15_000 })
   await expect(page.getByTestId(isMobile ? 'fab' : 'new-event')).toBeVisible()
 })
+
+test('an app started offline shows the profile as last changed', async ({ page, context }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('calendar-area')).toBeVisible()
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+  await page.getByTestId('account-menu').click()
+  const saved = page.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/me') && response.request().method() === 'PATCH',
+  )
+  await page.getByTestId('theme-dark').click()
+  await saved
+  // Only what the server keeps counts: the theme this device remembers is gone.
+  await page.evaluate(() => localStorage.removeItem('theme'))
+
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByTestId('calendar-area')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})

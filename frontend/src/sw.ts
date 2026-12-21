@@ -117,6 +117,23 @@ registerRoute(
   },
 )
 
+/*
+ * A profile change answers with the whole profile. Kept as the answer to reading it, an app started
+ * offline shows the profile as it is now, not as it was when last read.
+ */
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname === '/api/v1/me',
+  async ({ request, url }) => {
+    const response = await fetch(request)
+    if (response.ok) {
+      const cache = await caches.open(API_CACHE)
+      await cache.put(url.href, withHeader(response.clone(), FETCHED_AT_HEADER, String(Date.now())))
+    }
+    return response
+  },
+  'PATCH',
+)
+
 // The first worker takes over the page that installed it, so even the first visit, such as the
 // first launch from the iOS Home Screen, reads offline. An update still waits for "Reload".
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))

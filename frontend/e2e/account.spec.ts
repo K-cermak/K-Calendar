@@ -128,8 +128,13 @@ test('the theme chosen in the account menu is saved and follows the user', async
   await page.goto('/')
   await expect(page.getByTestId('calendar-area')).toBeVisible()
   await page.getByTestId('account-menu').click()
+  // The theme shows before the server has it.
+  const saved = page.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/me') && response.request().method() === 'PATCH',
+  )
   await page.getByTestId('theme-dark').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await saved
 
   const context = await browser.newContext()
   const other = await context.newPage()
