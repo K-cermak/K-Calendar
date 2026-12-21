@@ -304,10 +304,11 @@
   overflow: hidden;
   /* iOS leaves a strip between the keyboard's floating bar and the sheet above it. A copy of the
      sheet's surface, 80 px lower, fills it with the sheet rather than the dimmed page; it is not an
-     elevation shadow, and the overflow above would clip a pseudo-element doing the same. */
+     elevation shadow, and the overflow above would clip a pseudo-element doing the same. It comes
+     first, so it is drawn over the float shadow, which would draw a line where the sheet ends. */
   box-shadow:
-    var(--float),
-    0 80px 0 var(--bg);
+    0 80px 0 var(--bg),
+    var(--float);
 
   @media (min-width: 768px) {
     box-shadow: var(--float);
