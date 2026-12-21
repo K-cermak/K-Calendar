@@ -13,7 +13,6 @@ import ThemeSwitch from '@/components/ThemeSwitch.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import WorkingHoursSettings from './WorkingHoursSettings.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
-import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
@@ -24,7 +23,7 @@ const me = useMe()
 const config = useConfig()
 const toast = useToastStore()
 const mutation = useUpdateProfile()
-const { error, run } = useSubmit()
+const { pending, error, run } = useSubmit()
 
 const name = ref(me.value?.display_name ?? '')
 watch(
@@ -66,9 +65,17 @@ async function update(patch: ProfileUpdate): Promise<void> {
   toast.show(t('common.saved'))
 }
 
+// Saved on Enter or on leaving the field, as every other field here saves when it changes.
 async function saveName(): Promise<void> {
+  const current = me.value?.display_name
   const trimmed = name.value.trim()
-  if (trimmed) await update({ display_name: trimmed })
+  if (pending.value || current === undefined || trimmed === current) return
+  // Nobody is nameless: an emptied field goes back to the name it had.
+  if (!trimmed) {
+    name.value = current
+    return
+  }
+  await update({ display_name: trimmed })
 }
 
 function selected(event: Event): string {
@@ -82,12 +89,14 @@ function selected(event: Event): string {
     <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>
     <form @submit.prevent="saveName">
       <UiField :label="$t('account.displayName')" for="profile-name">
-        <div class="ui-input-row">
-          <UiInput id="profile-name" v-model="name" maxlength="100" autocomplete="name" />
-          <UiButton type="submit" :disabled="!name.trim() || name.trim() === me.display_name">
-            {{ $t('common.save') }}
-          </UiButton>
-        </div>
+        <UiInput
+          id="profile-name"
+          v-model="name"
+          maxlength="100"
+          autocomplete="name"
+          enterkeyhint="done"
+          @blur="saveName"
+        />
       </UiField>
     </form>
     <UiField :label="$t('account.email')" for="profile-email">

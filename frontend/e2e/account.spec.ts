@@ -235,3 +235,17 @@ test('working hours with a break shade the rest of the day in the grid', async (
   await openGrid(page, isMobile, MONDAY)
   await expect(page.locator('.cal-fc-off-hours').first()).toBeAttached()
 })
+
+test('the display name saves on leaving the field, and cannot be left empty', async ({ page }) => {
+  await page.goto('/settings/profile')
+  const field = page.getByLabel('Display name')
+  await field.fill('Grace')
+  await field.press('Tab')
+  await expect(page.getByTestId('toast')).toContainText('Changes saved')
+  await page.reload()
+  await expect(field).toHaveValue('Grace')
+
+  await field.fill('  ')
+  await field.press('Enter')
+  await expect(field).toHaveValue('Grace')
+})
