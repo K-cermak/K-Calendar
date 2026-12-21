@@ -249,3 +249,34 @@ test('the display name saves on leaving the field, and cannot be left empty', as
   await field.press('Enter')
   await expect(field).toHaveValue('Grace')
 })
+
+test('a new account is checked field by field, with the server’s answer under its field', async ({
+  browser,
+  playwright,
+  baseURL,
+  user,
+}) => {
+  const api = await playwright.request.newContext({ baseURL })
+  await api.post('/api/v1/auth/login', { data: { email: admin.email, password: admin.password } })
+  const invite = (await (await api.post('/api/v1/admin/invites', { data: {} })).json()) as {
+    url: string
+  }
+  await api.dispose()
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.goto(new URL(invite.url).pathname)
+  const submit = page.getByRole('button', { name: 'Create account' })
+  await submit.click()
+  await expect(page.getByText('Enter a display name.')).toBeVisible()
+  await expect(page.getByText('Enter a valid e-mail address.')).toBeVisible()
+  await expect(page.getByText('Use at least 10 characters.')).toBeVisible()
+  await expect(page.getByLabel('Display name')).toBeFocused()
+
+  await page.getByLabel('Display name').fill('Second me')
+  await page.getByLabel('E-mail').fill(user.email)
+  await page.getByLabel('Password').fill('a long enough password')
+  await submit.click()
+  const taken = page.locator('#account-email-error')
+  await expect(taken).toHaveText('An account with this e-mail address already exists.')
+  await context.close()
+})

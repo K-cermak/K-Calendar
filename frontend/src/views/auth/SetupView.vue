@@ -13,7 +13,7 @@ import OidcButton from '@/components/OidcButton.vue'
 import { useConfig } from '@/api/session'
 
 const router = useRouter()
-const { pending, error, attempt } = useSubmit()
+const { pending, error, failure, attempt } = useSubmit()
 const config = useConfig()
 
 const email = ref('')
@@ -57,6 +57,7 @@ async function submit(): Promise<void> {
       :submit-label="$t('setup.submit')"
       :pending="pending"
       :error="error"
+      :error-code="failure?.code"
       @submit="submit"
     />
   </AuthLayout>

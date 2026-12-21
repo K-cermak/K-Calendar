@@ -52,6 +52,7 @@ async function submit(): Promise<void> {
       :submit-label="$t('register.submit')"
       :pending="pending"
       :error="error"
+      :error-code="failure?.code"
       @submit="submit"
     >
       <CaptchaFrame
