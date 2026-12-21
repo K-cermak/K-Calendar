@@ -11,8 +11,8 @@ import { colorVar } from '@/palette'
 import { describeSpan } from '@/text'
 
 /**
- * Search in the top bar, with results as the user types (SPEC 9, 11). On a phone it is an icon
- * that opens the field over the bar.
+ * Search in the top bar, with results as the user types (SPEC 9, 11). Where the bar is short of
+ * room, as on a phone, it is an icon that opens the field over the bar.
  */
 const props = defineProps<{ compact: boolean }>()
 
@@ -156,7 +156,9 @@ useBackDismiss(() => props.compact && expanded.value, close)
       id="search-results"
       role="listbox"
       class="ui-panel absolute top-full mt-1 max-h-[70dvh] overflow-y-auto py-1"
-      :class="compact ? 'inset-x-2' : 'end-0 w-[min(420px,calc(100vw-16px))]'"
+      :class="
+        compact ? 'inset-x-2 md:start-auto md:w-[420px]' : 'end-0 w-[min(420px,calc(100vw-16px))]'
+      "
       data-testid="search-results"
     >
       <li v-if="results.isSuccess.value && !items.length" class="px-3 py-3 text-muted">

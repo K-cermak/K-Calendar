@@ -157,12 +157,16 @@ function step(direction: -1 | 1): void {
     nav.step(direction)
   }
 }
-const title = computed(() => {
+// Short of a wide screen, the top bar has little room for the title, and the brief form fits.
+const cramped = useMediaQuery('(max-width: 1279px)')
+function titleOf(today: PlainDate | null): string {
   const day = (nav.view.value === 'agenda' && agendaDay.value) || nav.anchor.value
   return day && me.value
-    ? rangeTitle(nav.view.value, day, locale.value, me.value.week_start, compact.value)
+    ? rangeTitle(nav.view.value, day, locale.value, me.value.week_start, compact.value, today)
     : ''
-})
+}
+const title = computed(() => titleOf(cramped.value ? nav.today.value : null))
+const fullTitle = computed(() => titleOf(null))
 
 function toggleMenu(): void {
   if (compact.value) ui.drawerOpen = true
@@ -231,6 +235,8 @@ function pickDate(day: PlainDate): void {
       :view="nav.view.value"
       :compact="compact"
       :title="title"
+      :full-title="fullTitle"
+      :cramped="cramped"
       :loading="rangeLoading"
       :today="nav.today.value"
       @update:view="nav.setView"

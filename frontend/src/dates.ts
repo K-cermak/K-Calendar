@@ -100,32 +100,38 @@ export function formatTime(value: PlainDateTime, locale: string, timeFormat: '12
   })
 }
 
+/**
+ * The title of the range in view. Given `today`, for a top bar short of room, it leaves out the
+ * year while the range lies in today's year, and names the month briefly.
+ */
 export function rangeTitle(
   view: CalendarView,
   anchor: PlainDate,
   locale: string,
   weekStart: WeekStart,
   compact: boolean,
+  today: PlainDate | null = null,
 ): string {
-  if (view === 'month') return formatDate(anchor, locale, { month: 'long', year: 'numeric' })
-  if (view === 'day') {
-    return formatDate(anchor, locale, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    })
-  }
   // The agenda list runs on past the week, but the arrows move by a week, so the title names it.
   const { start, end } =
     view === 'agenda'
       ? { start: anchor, end: shift('agenda', anchor, 1, compact) }
-      : visibleRange(view, anchor, weekStart, compact)
-  return formatDateRange(start, end.subtract({ days: 1 }), locale, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
+      : view === 'week'
+        ? visibleRange(view, anchor, weekStart, compact)
+        : { start: anchor, end: anchor.add({ days: 1 }) }
+  const last = end.subtract({ days: 1 })
+  const thisYear = !!today && start.year === today.year && last.year === today.year
+  const year = thisYear ? {} : { year: 'numeric' as const }
+  if (view === 'month') return formatDate(anchor, locale, { month: 'long', ...year })
+  if (view === 'day') {
+    return formatDate(anchor, locale, {
+      weekday: 'short',
+      day: 'numeric',
+      month: today ? 'short' : 'long',
+      ...year,
+    })
+  }
+  return formatDateRange(start, last, locale, { day: 'numeric', month: 'short', ...year })
 }
 
 /** All-day events end exclusively in the API (like iCalendar); people think of the last day. */

@@ -107,3 +107,21 @@ test('the now line waits for the server clock, and the grid scrolls to it', asyn
   expect(lineY).toBeGreaterThanOrEqual((await label(hour).boundingBox())!.y - 2)
   if (hour < 23) expect(lineY).toBeLessThanOrEqual((await label(hour + 1).boundingBox())!.y + 2)
 })
+
+test('the range title fits the top bar', async ({ page, isMobile }) => {
+  // A day of this year, whose title can leave the year out, far from its turn.
+  const day = `${new Date().getFullYear()}-06-10`
+  for (const width of isMobile ? [320] : [820, 1024]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const view of ['day', 'week', 'month', 'agenda']) {
+      await page.goto(`/${view}/${day}`)
+      const title = page.getByTestId('range-title')
+      await expect(title).toBeVisible()
+      const fits = await title.evaluate((heading) => {
+        const shown = heading.querySelector('span:not(.sr-only)') ?? heading
+        return shown.clientWidth > 0 && shown.scrollWidth <= shown.clientWidth
+      })
+      expect(fits, `${view} at ${width} px`).toBe(true)
+    }
+  }
+})

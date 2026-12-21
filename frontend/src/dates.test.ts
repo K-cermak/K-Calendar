@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { CalendarView } from '@/router'
 import {
   exclusiveEnd,
   formatTime,
@@ -69,5 +70,19 @@ describe('formatting', () => {
     expect(rangeTitle('agenda', d('2026-11-27'), 'en', 'monday', true).replace(/\s/g, ' ')).toBe(
       'Nov 27 – Dec 3, 2026',
     )
+  })
+
+  it('titles briefly, without the year while the range is in this one', () => {
+    const today = d('2026-12-20')
+    const brief = (view: CalendarView, day: string, locale: string) =>
+      rangeTitle(view, d(day), locale, 'monday', false, today).replace(/\s/g, ' ')
+    expect(brief('day', '2026-12-20', 'en')).toBe('Sun, Dec 20')
+    expect(brief('day', '2027-01-04', 'en')).toBe('Mon, Jan 4, 2027')
+    expect(brief('month', '2026-12-01', 'en')).toBe('December')
+    expect(brief('week', '2026-12-16', 'en')).toBe('Dec 14 – 20')
+    expect(brief('week', '2026-12-30', 'en')).toBe('Dec 28, 2026 – Jan 3, 2027')
+    expect(brief('week', '2026-12-16', 'cs')).toBe('14. 12. – 20. 12.')
+    expect(brief('week', '2026-12-16', 'de')).toBe('14.–20. Dez.')
+    expect(brief('agenda', '2026-12-20', 'ar')).toBe('20–26 ديسمبر')
   })
 })

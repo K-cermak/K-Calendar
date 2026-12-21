@@ -13,7 +13,16 @@ import UiSpinner from '@/components/ui/UiSpinner.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 
 /** Desktop: today, previous, next, the range, views and search. Phone: a compact version (SPEC 11). */
-defineProps<{ compact: boolean; title: string; loading?: boolean; today?: PlainDate | null }>()
+defineProps<{
+  compact: boolean
+  /** Below a wide screen, where search folds into an icon to leave the title room. */
+  cramped: boolean
+  title: string
+  /** The title with nothing left out, for screen readers when `title` is the brief form. */
+  fullTitle: string
+  loading?: boolean
+  today?: PlainDate | null
+}>()
 const view = defineModel<CalendarView>('view', { required: true })
 const emit = defineEmits<{ menu: []; today: []; previous: []; next: []; pickDate: [] }>()
 
@@ -26,7 +35,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
        bar from such an element at the top edge, and only that follows a change of theme without a
        restart. -->
   <header
-    class="sticky top-0 z-20 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-line bg-bg px-2 pt-[env(safe-area-inset-top)] sm:px-3"
+    class="sticky top-0 z-20 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-1 border-b border-line bg-bg px-2 pt-[env(safe-area-inset-top)] min-[360px]:gap-2 sm:px-3"
   >
     <button
       type="button"
@@ -84,11 +93,22 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
         data-testid="pick-date"
         @click="emit('pickDate')"
       >
-        <span class="truncate">{{ title }}</span>
-        <ChevronDown :size="16" class="shrink-0 text-muted" aria-hidden="true" />
+        <span class="truncate" :aria-hidden="title !== fullTitle || undefined">{{ title }}</span>
+        <span v-if="title !== fullTitle" class="sr-only">{{ fullTitle }}</span>
+        <!-- The narrowest phones need its room for the title. -->
+        <ChevronDown
+          :size="16"
+          class="hidden shrink-0 text-muted min-[360px]:block"
+          aria-hidden="true"
+        />
         <span class="sr-only">{{ $t('shell.goToDate') }}</span>
       </button>
-      <template v-else>{{ title }}</template>
+      <template v-else>
+        <span class="block truncate" :aria-hidden="title !== fullTitle || undefined">{{
+          title
+        }}</span>
+        <span v-if="title !== fullTitle" class="sr-only">{{ fullTitle }}</span>
+      </template>
     </h1>
     <!-- Shown only when loading takes a moment, so a quick load does not flicker. -->
     <span v-if="loading" class="cal-delayed flex text-muted"><UiSpinner /></span>
@@ -109,7 +129,7 @@ const viewOptions = computed(() => VIEWS.map((value) => ({ value, label: t(`view
         {{ today?.day }}
       </span>
     </button>
-    <SearchField :compact="compact" />
+    <SearchField :compact="cramped" />
     <UiSegmented
       v-if="!compact"
       v-model="view"
