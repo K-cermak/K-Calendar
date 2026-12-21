@@ -14,6 +14,7 @@ import {
   type SubscriptionCreate,
   type TagUpdate,
 } from './client'
+import { answeredAt } from '@/offline'
 import { queryClient } from './queryClient'
 import type { Scope } from '@/stores/scope'
 
@@ -230,12 +231,17 @@ export function useClock(tz: MaybeRefOrGetter<string | undefined>) {
   const query = useQuery(
     computed(() => ({
       queryKey: ['clock', toValue(tz)],
-      queryFn: async () => ({
-        ...(await call(() =>
-          api.GET('/api/v1/me/clock', { params: { query: { tz: toValue(tz) } } }),
-        )),
-        fetchedAt: Date.now(),
-      }),
+      queryFn: async () => {
+        let fetchedAt = Date.now()
+        const clock = await call(async () => {
+          const result = await api.GET('/api/v1/me/clock', {
+            params: { query: { tz: toValue(tz) } },
+          })
+          fetchedAt = answeredAt(result.response.headers)
+          return result
+        })
+        return { ...clock, fetchedAt }
+      },
       enabled: !!toValue(tz),
       staleTime: 60_000,
       refetchInterval: 5 * 60_000,

@@ -11,6 +11,17 @@ export const API_CACHE_NAME = 'api-v1'
 /** Set on a response the service worker gave from its cache because the server did not answer. */
 export const FROM_CACHE_HEADER = 'X-From-Cache'
 
+/** When the service worker fetched a response it keeps, in ms since the epoch on this device. */
+export const FETCHED_AT_HEADER = 'X-Fetched-At'
+
+/**
+ * When the server gave this answer: now, unless it comes from the service worker's cache. The
+ * server's clock goes on from there by the time since, measured on this device (SPEC 5).
+ */
+export function answeredAt(headers: Headers, now = Date.now()): number {
+  return Number(headers.get(FETCHED_AT_HEADER)) || now
+}
+
 /** What a proxy in front of a server that is down answers with. */
 export const GATEWAY_FAILURES: readonly number[] = [502, 503, 504]
 

@@ -12,6 +12,7 @@ import {
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import {
   API_CACHE_NAME,
+  FETCHED_AT_HEADER,
   FROM_CACHE_HEADER,
   GATEWAY_FAILURES,
   occurrencesWithin,
@@ -41,15 +42,19 @@ const READABLE = [
   /^\/api\/v1\/events\/\d+$/,
 ]
 
-/** Tells the page that the server did not answer, so the app goes read-only (SPEC 12). */
-function fromCache(response: Response): Response {
+function withHeader(response: Response, name: string, value: string): Response {
   const headers = new Headers(response.headers)
-  headers.set(FROM_CACHE_HEADER, '1')
+  headers.set(name, value)
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,
   })
+}
+
+/** Tells the page that the server did not answer, so the app goes read-only (SPEC 12). */
+function fromCache(response: Response): Response {
+  return withHeader(response, FROM_CACHE_HEADER, '1')
 }
 
 function withTimeout(request: Request): Promise<Response> {
@@ -94,7 +99,12 @@ registerRoute(
       const response = await withTimeout(request)
       // A self-hosted server behind a proxy is out of reach as much as one without a network.
       if (GATEWAY_FAILURES.includes(response.status)) throw new Error('gateway')
-      if (response.ok) await cache.put(request, response.clone())
+      // Read back offline, the clock has to know how old its answer is.
+      if (response.ok)
+        await cache.put(
+          request,
+          withHeader(response.clone(), FETCHED_AT_HEADER, String(Date.now())),
+        )
       // A refused session must not be answered from the cache later.
       if (response.status === 401) await caches.delete(API_CACHE)
       return response
