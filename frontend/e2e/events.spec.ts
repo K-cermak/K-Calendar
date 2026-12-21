@@ -292,3 +292,25 @@ test('a click on a time starts an hour, as a tap does on a phone', async ({ page
   await expect(quick).toContainText('14:30')
   await expect(page.getByTestId('selection-mirror')).toBeVisible()
 })
+
+test('a calendar’s name waits for a tap on a touch screen, but a new calendar starts with it', async ({
+  page,
+  isMobile,
+}) => {
+  await openGrid(page, isMobile, MONDAY)
+  if (isMobile) await page.getByTestId('menu-button').click()
+  await page.getByRole('button', { name: 'Actions for Personal' }).click()
+  await page.getByRole('menuitem', { name: 'Settings' }).click()
+  const name = page.locator('#settings-name')
+  await expect(name).toBeVisible()
+  if (isMobile) await expect(name).not.toBeFocused()
+  else await expect(name).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(name).toHaveCount(0)
+
+  if (isMobile && !(await page.getByTestId('drawer').isVisible()))
+    await page.getByTestId('menu-button').click()
+  await page.getByTestId('add-calendar').click()
+  await page.getByTestId('new-calendar').click()
+  await expect(page.locator('#calendar-name')).toBeFocused()
+})

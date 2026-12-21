@@ -12,6 +12,7 @@ import {
 import { calendarApi } from '@/api/calendar'
 import type { Calendar, PaletteColor } from '@/api/client'
 import { useSubmit } from '@/composables/useSubmit'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import ColorPicker from './ColorPicker.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
@@ -22,6 +23,9 @@ import { focusAutofocusField } from '@/components/ui/focus'
 
 /** Create a calendar, or rename and recolour one. */
 const props = defineProps<{ calendar: Calendar | null }>()
+// A new calendar starts with its name; an existing one's would open a phone's keyboard over the
+// colours, the likelier reason to come.
+const finePointer = useMediaQuery('(pointer: fine)')
 const open = defineModel<boolean>('open', { required: true })
 // Back on a touch screen closes it (SPEC 11, Interactions).
 useBackDismiss(
@@ -66,7 +70,13 @@ async function save(): Promise<void> {
         <DialogDescription class="sr-only">{{ $t('calendars.description') }}</DialogDescription>
         <form class="flex flex-col gap-4" @submit.prevent="save">
           <UiField :label="$t('calendars.name')" for="calendar-name">
-            <UiInput id="calendar-name" v-model="name" maxlength="100" required autofocus />
+            <UiInput
+              id="calendar-name"
+              v-model="name"
+              maxlength="100"
+              required
+              :autofocus="!calendar || finePointer"
+            />
           </UiField>
           <div class="flex flex-col gap-2">
             <span class="ui-label">{{ $t('calendars.color') }}</span>

@@ -6,6 +6,7 @@ import { Check, Copy, Download, RefreshCw, Upload } from '@lucide/vue'
 import { calendarApi, calendarsQuery } from '@/api/calendar'
 import type { ImportResult, PaletteColor } from '@/api/client'
 import { useSubmit } from '@/composables/useSubmit'
+import { useMediaQuery } from '@/composables/useMediaQuery'
 import { relativeTime } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
 import { TIMED_PRESETS, describeReminder } from '@/reminders'
@@ -22,6 +23,8 @@ import { useBackDismiss } from '@/composables/useBackDismiss'
  * calendar of one's own, or the source and refresh state of a subscription (SPEC 7, 10).
  */
 const props = defineProps<{ calendarId: number | null }>()
+// A focused name would open a phone's keyboard over the colours, the likelier reason to come.
+const finePointer = useMediaQuery('(pointer: fine)')
 const open = defineModel<boolean>('open', { required: true })
 // Back on a touch screen closes it (SPEC 11, Interactions).
 useBackDismiss(
@@ -149,7 +152,13 @@ function when(iso: string): string {
     <div v-if="calendar" class="flex flex-col gap-8 pt-1 pb-2" data-testid="calendar-settings">
       <form class="flex flex-col gap-4" @submit.prevent="save">
         <UiField :label="$t('calendars.name')" for="settings-name">
-          <UiInput id="settings-name" v-model="name" maxlength="100" required autofocus />
+          <UiInput
+            id="settings-name"
+            v-model="name"
+            maxlength="100"
+            required
+            :autofocus="finePointer"
+          />
         </UiField>
         <div class="flex flex-col gap-2">
           <span class="ui-label">{{ $t('calendars.color') }}</span>
