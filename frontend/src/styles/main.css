@@ -302,8 +302,15 @@
      the screen it leaves, so the end of a form can be scrolled into view while typing. */
   max-height: calc(var(--viewport-height, 100dvh) - 48px);
   overflow: hidden;
+  /* iOS leaves a strip between the keyboard's floating bar and the sheet above it. A copy of the
+     sheet's surface, 80 px lower, fills it with the sheet rather than the dimmed page; it is not an
+     elevation shadow, and the overflow above would clip a pseudo-element doing the same. */
+  box-shadow:
+    var(--float),
+    0 80px 0 var(--bg);
 
   @media (min-width: 768px) {
+    box-shadow: var(--float);
     right: auto;
     top: 50%;
     bottom: auto;
