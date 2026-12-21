@@ -431,6 +431,7 @@
     "unsavedTitle": "Salvați modificările?",
     "unsavedMessage": "Ați modificat acest eveniment. Salvați modificările sau renunțați la ele și închideți editorul.",
     "discard": "Renunțați",
+    "keepEditing": "Continuați editarea",
     "title": "Titlu",
     "titlePlaceholder": "Adăugați un titlu",
     "calendar": "Calendar",

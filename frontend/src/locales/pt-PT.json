@@ -431,6 +431,7 @@
     "unsavedTitle": "Guardar as alterações?",
     "unsavedMessage": "Alterou este evento. Guarde as alterações ou rejeite-as e feche o editor.",
     "discard": "Rejeitar",
+    "keepEditing": "Continuar a editar",
     "title": "Título",
     "titlePlaceholder": "Adicionar um título",
     "calendar": "Calendário",

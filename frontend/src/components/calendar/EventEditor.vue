@@ -369,7 +369,7 @@ async function save(): Promise<void> {
         <div class="ui-dialog__actions">
           <UiButton variant="danger" @click="discard">{{ $t('event.discard') }}</UiButton>
           <span class="flex-1" />
-          <UiButton @click="askingToSave = false">{{ $t('common.cancel') }}</UiButton>
+          <UiButton @click="askingToSave = false">{{ $t('event.keepEditing') }}</UiButton>
           <UiButton variant="primary" data-save @click="saveFromPrompt">{{
             $t('common.save')
           }}</UiButton>

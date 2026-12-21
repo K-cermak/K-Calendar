@@ -431,6 +431,7 @@
     "unsavedTitle": "要保存更改吗？",
     "unsavedMessage": "你更改了此活动。请保存更改，或放弃更改并关闭编辑器。",
     "discard": "放弃",
+    "keepEditing": "继续编辑",
     "title": "标题",
     "titlePlaceholder": "添加标题",
     "calendar": "日历",

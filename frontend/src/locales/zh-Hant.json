@@ -431,6 +431,7 @@
     "unsavedTitle": "要儲存變更嗎？",
     "unsavedMessage": "你變更了這個活動。請儲存變更，或捨棄變更並關閉編輯器。",
     "discard": "捨棄",
+    "keepEditing": "繼續編輯",
     "title": "標題",
     "titlePlaceholder": "新增標題",
     "calendar": "日曆",

@@ -431,6 +431,7 @@
     "unsavedTitle": "Änderungen speichern?",
     "unsavedMessage": "Du hast diesen Termin geändert. Speichere die Änderungen oder verwirf sie und schließe den Editor.",
     "discard": "Verwerfen",
+    "keepEditing": "Weiter bearbeiten",
     "title": "Titel",
     "titlePlaceholder": "Titel hinzufügen",
     "calendar": "Kalender",

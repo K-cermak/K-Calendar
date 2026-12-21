@@ -431,6 +431,7 @@
     "unsavedTitle": "Değişiklikler kaydedilsin mi?",
     "unsavedMessage": "Bu etkinliği değiştirdiniz. Değişiklikleri kaydedin veya yok sayıp düzenleyiciyi kapatın.",
     "discard": "Yok say",
+    "keepEditing": "Düzenlemeye devam et",
     "title": "Başlık",
     "titlePlaceholder": "Başlık ekleyin",
     "calendar": "Takvim",

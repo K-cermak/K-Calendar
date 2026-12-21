@@ -431,6 +431,7 @@
     "unsavedTitle": "変更を保存しますか？",
     "unsavedMessage": "この予定は変更されています。変更を保存するか、破棄してエディタを閉じてください。",
     "discard": "破棄",
+    "keepEditing": "編集を続ける",
     "title": "タイトル",
     "titlePlaceholder": "タイトルを追加",
     "calendar": "カレンダー",

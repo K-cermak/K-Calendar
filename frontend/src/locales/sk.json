@@ -431,6 +431,7 @@
     "unsavedTitle": "Uložiť zmeny?",
     "unsavedMessage": "Túto udalosť ste zmenili. Zmeny uložte, alebo ich zahoďte a editor zatvorte.",
     "discard": "Zahodiť",
+    "keepEditing": "Pokračovať v úpravách",
     "title": "Názov",
     "titlePlaceholder": "Pridať názov",
     "calendar": "Kalendár",

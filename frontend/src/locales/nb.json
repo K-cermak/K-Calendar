@@ -431,6 +431,7 @@
     "unsavedTitle": "Vil du lagre endringene?",
     "unsavedMessage": "Du har endret denne hendelsen. Lagre endringene, eller forkast dem og lukk redigeringsvinduet.",
     "discard": "Forkast",
+    "keepEditing": "Fortsett å redigere",
     "title": "Tittel",
     "titlePlaceholder": "Legg til en tittel",
     "calendar": "Kalender",

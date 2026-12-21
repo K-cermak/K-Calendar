@@ -431,6 +431,7 @@
     "unsavedTitle": "Zapisać zmiany?",
     "unsavedMessage": "To wydarzenie zostało zmienione. Zapisz zmiany albo je odrzuć i zamknij edytor.",
     "discard": "Odrzuć",
+    "keepEditing": "Kontynuuj edycję",
     "title": "Tytuł",
     "titlePlaceholder": "Dodaj tytuł",
     "calendar": "Kalendarz",

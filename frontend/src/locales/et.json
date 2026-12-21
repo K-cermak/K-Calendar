@@ -431,6 +431,7 @@
     "unsavedTitle": "Kas salvestada muudatused?",
     "unsavedMessage": "Muutsid seda sündmust. Salvesta muudatused või loobu neist ja sulge redaktor.",
     "discard": "Loobu",
+    "keepEditing": "Jätka muutmist",
     "title": "Pealkiri",
     "titlePlaceholder": "Lisa pealkiri",
     "calendar": "Kalender",

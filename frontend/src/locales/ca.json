@@ -431,6 +431,7 @@
     "unsavedTitle": "Vols desar els canvis?",
     "unsavedMessage": "Has modificat aquest esdeveniment. Desa els canvis, o descarta’ls i tanca l’editor.",
     "discard": "Descarta",
+    "keepEditing": "Continua editant",
     "title": "Títol",
     "titlePlaceholder": "Afegeix un títol",
     "calendar": "Calendari",

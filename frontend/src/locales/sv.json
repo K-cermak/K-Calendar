@@ -431,6 +431,7 @@
     "unsavedTitle": "Spara ändringarna?",
     "unsavedMessage": "Du har ändrat den här händelsen. Spara ändringarna, eller förkasta dem och stäng redigeraren.",
     "discard": "Förkasta",
+    "keepEditing": "Fortsätt redigera",
     "title": "Rubrik",
     "titlePlaceholder": "Lägg till en rubrik",
     "calendar": "Kalender",

@@ -431,6 +431,7 @@
     "unsavedTitle": "Enregistrer les modifications ?",
     "unsavedMessage": "Vous avez modifié cet événement. Enregistrez les modifications, ou abandonnez-les et fermez l’éditeur.",
     "discard": "Abandonner",
+    "keepEditing": "Continuer la modification",
     "title": "Titre",
     "titlePlaceholder": "Ajouter un titre",
     "calendar": "Agenda",

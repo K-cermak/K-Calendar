@@ -431,6 +431,7 @@
     "unsavedTitle": "Vil du gemme dine ændringer?",
     "unsavedMessage": "Du har ændret denne begivenhed. Gem ændringerne, eller kassér dem og luk editoren.",
     "discard": "Kassér",
+    "keepEditing": "Fortsæt redigering",
     "title": "Titel",
     "titlePlaceholder": "Tilføj en titel",
     "calendar": "Kalender",

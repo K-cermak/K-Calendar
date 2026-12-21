@@ -399,7 +399,7 @@ The time grid scrolls to the current time on load and shows a line for now. All-
 ### Interactions
 
 - **Quick create**: clicking an empty slot, or dragging across a range, opens a small popover with a title field, the time already filled in, and a calendar selector. Enter or Save saves it, Cancel closes it. A "more options" link opens the full editor with what was typed so far. On a phone, tapping a slot or the floating button opens the full editor as a bottom sheet.
-- **Leaving the editor**: Esc, a click beside the editor and its close button close it at once when nothing changed. With changes they ask first: Save (the default, so Enter saves), Cancel (back to the editor) or Discard. The editor's own Cancel button discards without asking.
+- **Leaving the editor**: Esc, a click beside the editor and its close button close it at once when nothing changed. With changes they ask first: Save (the default, so Enter saves), Keep editing (back to the editor) or Discard. The editor's own Cancel button discards without asking.
 - **Event detail**: clicking an event opens a popover (bottom sheet on a phone) with its details and edit and delete actions.
 - **Drag and drop**: move between times and days, resize from the bottom edge, drag between the all-day strip and the grid. On touch devices a long press starts the drag, so that scrolling still works; the device gives a short buzz when the event is picked up, where it can (Android). (Decided by the owner after 0.4.)
 - **Search**: a field in the top bar (an icon that expands where the bar is short of room, as on a phone) with results in a dropdown as the user types.

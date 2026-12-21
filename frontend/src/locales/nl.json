@@ -431,6 +431,7 @@
     "unsavedTitle": "Wijzigingen opslaan?",
     "unsavedMessage": "Je hebt deze afspraak gewijzigd. Sla de wijzigingen op, of gooi ze weg en sluit de editor.",
     "discard": "Weggooien",
+    "keepEditing": "Verder bewerken",
     "title": "Titel",
     "titlePlaceholder": "Titel toevoegen",
     "calendar": "Agenda",

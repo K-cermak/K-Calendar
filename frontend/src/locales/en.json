@@ -431,6 +431,7 @@
     "unsavedTitle": "Save your changes?",
     "unsavedMessage": "You changed this event. Save the changes, or discard them and close the editor.",
     "discard": "Discard",
+    "keepEditing": "Keep editing",
     "title": "Title",
     "titlePlaceholder": "Add a title",
     "calendar": "Calendar",

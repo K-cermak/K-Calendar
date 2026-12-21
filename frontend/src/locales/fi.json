@@ -431,6 +431,7 @@
     "unsavedTitle": "Tallennetaanko muutokset?",
     "unsavedMessage": "Muutit tätä tapahtumaa. Tallenna muutokset tai hylkää ne ja sulje muokkain.",
     "discard": "Hylkää",
+    "keepEditing": "Jatka muokkaamista",
     "title": "Otsikko",
     "titlePlaceholder": "Lisää otsikko",
     "calendar": "Kalenteri",

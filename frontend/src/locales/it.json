@@ -431,6 +431,7 @@
     "unsavedTitle": "Salvare le modifiche?",
     "unsavedMessage": "Hai modificato questo evento. Salva le modifiche oppure scartale e chiudi l’editor.",
     "discard": "Scarta",
+    "keepEditing": "Continua a modificare",
     "title": "Titolo",
     "titlePlaceholder": "Aggiungi un titolo",
     "calendar": "Calendario",

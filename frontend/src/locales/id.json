@@ -431,6 +431,7 @@
     "unsavedTitle": "Simpan perubahan?",
     "unsavedMessage": "Anda mengubah acara ini. Simpan perubahan, atau buang perubahan dan tutup editor.",
     "discard": "Buang",
+    "keepEditing": "Lanjutkan mengedit",
     "title": "Judul",
     "titlePlaceholder": "Tambahkan judul",
     "calendar": "Kalender",

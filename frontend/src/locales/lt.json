@@ -431,6 +431,7 @@
     "unsavedTitle": "Išsaugoti pakeitimus?",
     "unsavedMessage": "Pakeitėte šį įvykį. Išsaugokite pakeitimus arba juos atmeskite ir uždarykite redaktorių.",
     "discard": "Atmesti",
+    "keepEditing": "Tęsti redagavimą",
     "title": "Pavadinimas",
     "titlePlaceholder": "Pridėkite pavadinimą",
     "calendar": "Kalendorius",

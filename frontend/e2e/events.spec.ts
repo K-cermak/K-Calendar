@@ -95,7 +95,7 @@ test('dragging an event moves it to another day and time', async ({ page, isMobi
   expect(moved.start).toBe(`${WEDNESDAY}T14:00:00`)
 })
 
-test('closing the editor with changes asks to save, cancel or discard', async ({
+test('closing the editor with changes asks to save, keep editing or discard', async ({
   page,
   isMobile,
 }) => {
@@ -130,7 +130,7 @@ test('closing the editor with changes asks to save, cancel or discard', async ({
     [field.x + 4, field.y + 4],
   )
   expect(reachesEditor).toBe(false)
-  await prompt.getByRole('button', { name: 'Cancel' }).click()
+  await prompt.getByRole('button', { name: 'Keep editing' }).click()
   await expect(editor.getByLabel('Title')).toHaveValue('Dentist at 8')
 
   await page.getByRole('button', { name: 'Close' }).click()
