@@ -326,6 +326,9 @@
       "madeAdmin": "Naudotojas {name} dabar turi administratoriaus teises",
       "adminRevoked": "Naudotojas {name} nebeturi administratoriaus teisių"
     },
+    "signIn": {
+      "title": "Prisijungimas"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Leisti bet kam susikurti paskyrą",

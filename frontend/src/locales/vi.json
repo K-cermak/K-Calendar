@@ -326,6 +326,9 @@
       "madeAdmin": "{name} giờ là quản trị viên",
       "adminRevoked": "{name} không còn là quản trị viên"
     },
+    "signIn": {
+      "title": "Đăng nhập"
+    },
     "registration": {
       "title": "Đăng ký",
       "label": "Cho phép bất kỳ ai tạo tài khoản",

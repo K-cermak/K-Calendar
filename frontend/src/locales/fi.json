@@ -326,6 +326,9 @@
       "madeAdmin": "Käyttäjällä {name} on nyt ylläpito-oikeudet",
       "adminRevoked": "Käyttäjällä {name} ei ole enää ylläpito-oikeuksia"
     },
+    "signIn": {
+      "title": "Kirjautuminen"
+    },
     "registration": {
       "title": "Rekisteröityminen",
       "label": "Salli kenen tahansa luoda tili",

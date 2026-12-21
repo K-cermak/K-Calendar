@@ -326,6 +326,9 @@
       "madeAdmin": "{name} agora tem direitos de administrador",
       "adminRevoked": "{name} não tem mais direitos de administrador"
     },
+    "signIn": {
+      "title": "Login"
+    },
     "registration": {
       "title": "Cadastro",
       "label": "Permitir que qualquer pessoa crie uma conta",

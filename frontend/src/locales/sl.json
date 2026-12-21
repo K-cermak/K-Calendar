@@ -326,6 +326,9 @@
       "madeAdmin": "{name} ima zdaj skrbniške pravice",
       "adminRevoked": "{name} nima več skrbniških pravic"
     },
+    "signIn": {
+      "title": "Prijava"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Dovoli, da si račun ustvari kdor koli",

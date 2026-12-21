@@ -326,6 +326,9 @@
       "madeAdmin": "{name} sada ima administratorska prava",
       "adminRevoked": "{name} više nema administratorska prava"
     },
+    "signIn": {
+      "title": "Prijava"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Dopusti svima izradu računa",

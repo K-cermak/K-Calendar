@@ -55,9 +55,31 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: '/admin',
-    name: 'admin',
     component: () => import('@/views/AdminView.vue'),
     meta: { admin: true },
+    children: [
+      { path: '', redirect: '/admin/users' },
+      {
+        path: 'users',
+        name: 'admin-users',
+        component: () => import('@/views/admin/AdminUsers.vue'),
+      },
+      {
+        path: 'sign-in',
+        name: 'admin-sign-in',
+        component: () => import('@/views/admin/AdminSignIn.vue'),
+      },
+      {
+        path: 'email',
+        name: 'admin-email',
+        component: () => import('@/views/admin/AdminEmail.vue'),
+      },
+      {
+        path: 'instance',
+        name: 'admin-instance',
+        component: () => import('@/views/admin/AdminInstance.vue'),
+      },
+    ],
   },
   {
     path: '/setup',

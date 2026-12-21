@@ -71,6 +71,25 @@ async function sampleWeek(page: Page): Promise<void> {
 
 const SETTINGS = ['/settings/profile', '/settings/security', '/settings/tokens', '/settings/device']
 
+// Each tab of the administration, with what shows that it has loaded: a Save button is disabled
+// until its settings arrive, and axe must not catch it turning on.
+const ADMIN: [string, (page: Page) => Promise<void>][] = [
+  ['/admin/users', (page) => expect(page.getByTestId('users')).toBeVisible()],
+  [
+    '/admin/sign-in',
+    (page) =>
+      expect(
+        page.getByTestId('instance-limits').getByRole('button', { name: 'Save' }),
+      ).toBeEnabled(),
+  ],
+  [
+    '/admin/email',
+    (page) =>
+      expect(page.getByTestId('smtp-settings').getByRole('button', { name: 'Save' })).toBeEnabled(),
+  ],
+  ['/admin/instance', (page) => expect(page.getByTestId('instance-status')).toBeVisible()],
+]
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`the calendar screens pass an accessibility check in the ${colorScheme} theme`, async ({
     page,
@@ -125,13 +144,11 @@ test('the administration and sign-in pages pass an accessibility check', async (
     await page.request.post('/api/v1/auth/login', {
       data: { email: admin.email, password: admin.password },
     })
-    await page.goto('/admin')
-    await expect(page.getByTestId('users')).toBeVisible()
-    // Its Save button is disabled until the settings load; axe must not catch it turning on.
-    await expect(
-      page.getByTestId('instance-limits').getByRole('button', { name: 'Save' }),
-    ).toBeEnabled()
-    await expectAccessible(page, `admin, ${colorScheme}`)
+    for (const [path, loaded] of ADMIN) {
+      await page.goto(path)
+      await loaded(page)
+      await expectAccessible(page, `${path}, ${colorScheme}`)
+    }
   }
 })
 
@@ -159,9 +176,11 @@ test.describe('at 360 px', () => {
     await page.request.post('/api/v1/auth/login', {
       data: { email: admin.email, password: admin.password },
     })
-    await page.goto('/admin')
-    await expect(page.getByTestId('users')).toBeVisible()
-    await expectNoSidewaysScroll(page, 'admin')
+    for (const [path, loaded] of ADMIN) {
+      await page.goto(path)
+      await loaded(page)
+      await expectNoSidewaysScroll(page, path)
+    }
   })
 })
 

@@ -326,6 +326,9 @@
       "madeAdmin": "{name} 現在是管理員",
       "adminRevoked": "{name} 不再是管理員"
     },
+    "signIn": {
+      "title": "登入"
+    },
     "registration": {
       "title": "註冊",
       "label": "允許任何人建立帳戶",

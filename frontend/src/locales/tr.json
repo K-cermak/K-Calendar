@@ -326,6 +326,9 @@
       "madeAdmin": "{name} artık yönetici",
       "adminRevoked": "{name} artık yönetici değil"
     },
+    "signIn": {
+      "title": "Oturum açma"
+    },
     "registration": {
       "title": "Kayıt",
       "label": "Herkesin hesap oluşturmasına izin ver",

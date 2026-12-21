@@ -326,6 +326,9 @@
       "madeAdmin": "Lietotājam {name} tagad ir administratora tiesības",
       "adminRevoked": "Lietotājam {name} vairs nav administratora tiesību"
     },
+    "signIn": {
+      "title": "Pieteikšanās"
+    },
     "registration": {
       "title": "Reģistrācija",
       "label": "Ļaut ikvienam izveidot kontu",

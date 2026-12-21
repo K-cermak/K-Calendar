@@ -8,7 +8,7 @@ test('an admin sets the sign-in length under Limits', async ({ page, isMobile })
     data: { email: admin.email, password: admin.password },
   })
   expect(login.ok()).toBe(true)
-  await page.goto('/admin')
+  await page.goto('/admin/sign-in')
   const form = page.getByTestId('instance-limits')
   const save = form.getByRole('button', { name: 'Save' })
   const days = form.getByLabel('Sign people out after inactivity (days)')
@@ -50,7 +50,7 @@ test('an admin sets up the mail server, whose password is never shown', async ({
     data: { email: admin.email, password: admin.password },
   })
   expect(login.ok()).toBe(true)
-  await page.goto('/admin')
+  await page.goto('/admin/email')
   const form = page.getByTestId('smtp-settings')
   const save = form.getByRole('button', { name: 'Save' })
   await expect(page.getByTestId('test-mail')).toHaveCount(0)
@@ -137,4 +137,39 @@ test('a change to a user says what it did, and a deactivation can be undone', as
   await expect(toast('Tester is now an admin').getByRole('button', { name: 'Undo' })).toHaveCount(0)
   await act('Remove admin rights')
   await expect(toast('Tester is no longer an admin')).toBeVisible()
+})
+
+test('the administration is split into tabs, which leave nothing to go back to', async ({
+  page,
+}) => {
+  await page.request.post('/api/v1/auth/login', {
+    data: { email: admin.email, password: admin.password },
+  })
+  await page.goto('/agenda')
+  await expect(page.getByTestId('range-title')).toBeVisible()
+  await page.getByTestId('account-menu').click()
+  await page.getByRole('menuitem', { name: 'Administration' }).click()
+  await expect(page).toHaveURL(/\/admin\/users$/)
+  await expect(page.getByTestId('users')).toBeVisible()
+  await expect(page.getByTestId('admin-tabs').getByRole('link')).toHaveText([
+    'Users',
+    'Sign-in',
+    'E-mail',
+    'Instance',
+  ])
+  const tabs: [string, string][] = [
+    ['sign-in', 'captcha-settings'],
+    ['email', 'smtp-settings'],
+    ['instance', 'instance-status'],
+  ]
+  for (const [tab, section] of tabs) {
+    await page.getByTestId(`admin-${tab}`).click()
+    await expect(page).toHaveURL(new RegExp(`/admin/${tab}$`))
+    await expect(page.getByTestId(section)).toBeVisible()
+    await expect(page.getByTestId('users')).toHaveCount(0)
+  }
+  await page.getByTestId('page-back').click()
+  await expect(page).toHaveURL(/\/agenda$/)
+  await page.goBack()
+  await expect(page).not.toHaveURL(/\/admin/)
 })

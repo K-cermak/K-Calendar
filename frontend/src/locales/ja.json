@@ -326,6 +326,9 @@
       "madeAdmin": "{name} は管理者になりました",
       "adminRevoked": "{name} は管理者ではなくなりました"
     },
+    "signIn": {
+      "title": "サインイン"
+    },
     "registration": {
       "title": "登録",
       "label": "誰でもアカウントを作成できるようにする",

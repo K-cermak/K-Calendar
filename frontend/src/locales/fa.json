@@ -326,6 +326,9 @@
       "madeAdmin": "{name} اکنون دسترسی سرپرست دارد",
       "adminRevoked": "{name} دیگر دسترسی سرپرست ندارد"
     },
+    "signIn": {
+      "title": "ورود"
+    },
     "registration": {
       "title": "ثبت‌نام",
       "label": "همه بتوانند حساب ایجاد کنند",

@@ -11,7 +11,7 @@ test('with ALTCHA on, signing in needs the solved check', async ({ browser }) =>
     data: { email: admin.email, password: admin.password },
   })
   expect(signIn.ok()).toBe(true)
-  await page.goto('/admin')
+  await page.goto('/admin/sign-in')
   const section = page.getByTestId('captcha-settings')
   await section.getByLabel('Captcha', { exact: true }).selectOption('altcha')
   await section.getByRole('button', { name: 'Save' }).click()

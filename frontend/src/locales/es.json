@@ -326,6 +326,9 @@
       "madeAdmin": "{name} ya tiene permisos de administrador",
       "adminRevoked": "{name} ya no tiene permisos de administrador"
     },
+    "signIn": {
+      "title": "Inicio de sesión"
+    },
     "registration": {
       "title": "Registro",
       "label": "Permitir que cualquiera cree una cuenta",

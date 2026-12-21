@@ -326,6 +326,9 @@
       "madeAdmin": "{name} hat jetzt Adminrechte",
       "adminRevoked": "{name} hat keine Adminrechte mehr"
     },
+    "signIn": {
+      "title": "Anmeldung"
+    },
     "registration": {
       "title": "Registrierung",
       "label": "Allen erlauben, ein Konto zu erstellen",

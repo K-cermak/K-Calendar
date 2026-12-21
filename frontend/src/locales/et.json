@@ -326,6 +326,9 @@
       "madeAdmin": "Kasutajal {name} on nüüd adminiõigused",
       "adminRevoked": "Kasutajal {name} pole enam adminiõigusi"
     },
+    "signIn": {
+      "title": "Sisselogimine"
+    },
     "registration": {
       "title": "Registreerimine",
       "label": "Luba kõigil konto luua",

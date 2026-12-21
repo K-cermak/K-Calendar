@@ -326,6 +326,9 @@
       "madeAdmin": "{name} 现在是管理员",
       "adminRevoked": "{name} 不再是管理员"
     },
+    "signIn": {
+      "title": "登录"
+    },
     "registration": {
       "title": "注册",
       "label": "允许任何人创建账号",

@@ -326,6 +326,9 @@
       "madeAdmin": "ל-{name} יש עכשיו הרשאות ניהול",
       "adminRevoked": "ל-{name} כבר אין הרשאות ניהול"
     },
+    "signIn": {
+      "title": "התחברות"
+    },
     "registration": {
       "title": "הרשמה",
       "label": "לאפשר לכל אחד ליצור חשבון",
