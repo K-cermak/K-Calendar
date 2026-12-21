@@ -45,7 +45,7 @@ function time(value: string): string {
           </template>
         </span>
         <span class="flex min-w-0 flex-1 flex-col">
-          <span class="truncate">{{ item.title || $t('event.noTitle') }}</span>
+          <span class="truncate" dir="auto">{{ item.title || $t('event.noTitle') }}</span>
           <!-- Names go under the title: beside it they would squeeze it out on a phone. -->
           <EventTags v-if="tagStyle === 'names'" :tags="item.tags" mode="names" class="mt-0.5" />
         </span>

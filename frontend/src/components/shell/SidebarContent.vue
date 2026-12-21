@@ -170,7 +170,7 @@ const row =
             >
               <Check v-if="calendar.is_visible" :size="12" class="stroke-[2.6]!" />
             </span>
-            <span class="truncate" :class="!calendar.is_visible && 'text-muted'">
+            <span class="truncate" :class="!calendar.is_visible && 'text-muted'" dir="auto">
               {{ calendar.name }}
             </span>
             <Rss
@@ -225,6 +225,7 @@ const row =
             <span
               class="truncate"
               :class="ui.tagFilter.length > 0 && !ui.tagFilter.includes(tag.id) && 'text-muted'"
+              dir="auto"
               >{{ tag.name }}</span
             >
           </button>

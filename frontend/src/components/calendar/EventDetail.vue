@@ -55,7 +55,7 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
         :style="{ background: colorVar(occurrence.color) }"
         aria-hidden="true"
       />
-      <h2 class="min-w-0 flex-1 text-base font-semibold tracking-[-0.01em] break-words">
+      <h2 class="min-w-0 flex-1 text-base font-semibold tracking-[-0.01em] break-words" dir="auto">
         {{ occurrence.title || $t('event.noTitle') }}
       </h2>
       <div class="-me-1 -mt-1 flex">
@@ -125,9 +125,9 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
       class="flex items-start gap-2 text-ink hover:text-accent pointer-coarse:py-2.5"
     >
       <MapPin :size="16" class="mt-0.5 text-muted" />
-      <span class="break-words">{{ occurrence.location }}</span>
+      <span class="break-words" dir="auto">{{ occurrence.location }}</span>
     </a>
-    <p v-if="parts.length" class="text-label break-words whitespace-pre-wrap">
+    <p v-if="parts.length" class="text-label break-words whitespace-pre-wrap" dir="auto">
       <template v-for="(part, i) in parts" :key="i">
         <a
           v-if="part.href"

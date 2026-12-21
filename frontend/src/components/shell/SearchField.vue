@@ -203,9 +203,11 @@ useBackDismiss(() => props.compact && expanded.value, close)
           aria-hidden="true"
         />
         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span class="truncate font-medium">{{ item.title || $t('event.noTitle') }}</span>
+          <span class="truncate font-medium" dir="auto">{{
+            item.title || $t('event.noTitle')
+          }}</span>
           <span class="font-mono text-meta text-muted">{{ when(item) }}</span>
-          <span v-if="item.location" class="truncate text-label text-muted">{{
+          <span v-if="item.location" class="truncate text-label text-muted" dir="auto">{{
             item.location
           }}</span>
           <span v-if="item.tags.length" class="mt-0.5 flex flex-wrap gap-1">

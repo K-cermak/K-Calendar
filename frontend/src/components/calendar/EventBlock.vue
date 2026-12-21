@@ -43,7 +43,7 @@ const timeText = computed(() => {
   >
     <span class="cal-event__body" :class="view === 'month' && 'cal-event__body--inline'">
       <span v-if="timeText && view === 'month'" class="cal-event__time">{{ timeText }}</span>
-      <span class="cal-event__title">{{ title }}</span>
+      <span class="cal-event__title" dir="auto">{{ title }}</span>
       <span v-if="timeText && view !== 'month'" class="cal-event__time">{{ timeText }}</span>
     </span>
     <!-- The month view is too dense for tags (SPEC 7). -->

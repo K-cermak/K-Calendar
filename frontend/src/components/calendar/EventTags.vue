@@ -30,7 +30,7 @@ const extra = computed(() => props.tags.length - shown.value.length)
         :style="{ '--tag-color': colorVar(tag.color) }"
       >
         <span class="cal-tag-marker" />
-        <span class="truncate">{{ tag.name }}</span>
+        <span class="truncate" dir="auto">{{ tag.name }}</span>
       </span>
     </template>
     <template v-else>
