@@ -1,13 +1,19 @@
 from collections.abc import Callable
 
+from alembic.config import Config
 from fastapi.testclient import TestClient
 
+from alembic import command
+from app.config import Settings
+from app.db import make_engine
+from app.migrations import ALEMBIC_DIR
 from tests.helpers import create_event
 
 
 def test_tags_are_created_on_first_use_with_distinct_colours(admin: TestClient) -> None:
     event = create_event(admin, tags=["travel", "kids", "Travel ", "deadline"])
-    assert [t["name"] for t in event["tags"]] == ["deadline", "kids", "travel"]
+    # New tags join the end of the user's order, in the order they were typed.
+    assert [t["name"] for t in event["tags"]] == ["travel", "kids", "deadline"]
     colours = [t["color"] for t in admin.get("/api/v1/tags").json()]
     assert len(set(colours)) == 3
     again = create_event(admin, tags=["TRAVEL"])
@@ -41,6 +47,21 @@ def test_rename_recolour_and_conflicts(admin: TestClient) -> None:
     assert same.json()["name"] == "children"
 
 
+def test_reorder_applies_everywhere_and_new_tags_go_last(admin: TestClient) -> None:
+    event = create_event(admin, tags=["a", "b", "c"])
+    a, b, c = (t["id"] for t in event["tags"])
+    ordered = admin.put("/api/v1/tags/order", json={"ids": [c, a, b]})
+    assert [t["id"] for t in ordered.json()] == [c, a, b]
+    assert [t["id"] for t in admin.get("/api/v1/tags").json()] == [c, a, b]
+    assert [t["id"] for t in admin.get(f"/api/v1/events/{event['id']}").json()["tags"]] == [c, a, b]
+    d = admin.post("/api/v1/tags", json={"name": "d"}).json()["id"]
+    assert [t["id"] for t in admin.get("/api/v1/tags").json()] == [c, a, b, d]
+    for wrong in ([c, a, b], [c, a, b, d, d], [c, a, b, d, 999]):
+        response = admin.put("/api/v1/tags/order", json={"ids": wrong})
+        assert response.status_code == 422, wrong
+        assert response.json()["code"] == "invalid_order"
+
+
 def test_deleting_a_tag_keeps_its_events(admin: TestClient) -> None:
     event = create_event(admin, tags=["kids"])
     tag_id = event["tags"][0]["id"]
@@ -67,6 +88,7 @@ def test_other_users_tags_are_not_found(admin: TestClient, make_user: Callable[.
     assert admin.get("/api/v1/tags").json() == []
     assert admin.patch(f"/api/v1/tags/{theirs}", json={"name": "x"}).status_code == 404
     assert admin.delete(f"/api/v1/tags/{theirs}").status_code == 404
+    assert admin.put("/api/v1/tags/order", json={"ids": [theirs]}).json()["code"] == "invalid_order"
     # The same name is a separate tag per user.
     mine = admin.post("/api/v1/tags", json={"name": "secret"})
     assert mine.status_code == 201
@@ -77,7 +99,22 @@ def test_tag_endpoints_need_a_session(client: TestClient) -> None:
     for method, path in [
         ("GET", "/api/v1/tags"),
         ("POST", "/api/v1/tags"),
+        ("PUT", "/api/v1/tags/order"),
         ("PATCH", "/api/v1/tags/1"),
         ("DELETE", "/api/v1/tags/1"),
     ]:
         assert client.request(method, path, json={}).status_code == 401, (method, path)
+
+
+def test_migration_keeps_the_alphabetical_order_and_the_links(admin: TestClient, settings: Settings) -> None:
+    event = create_event(admin, tags=["travel", "Kids", "deadline"])
+    config = Config()
+    config.set_main_option("script_location", str(ALEMBIC_DIR))
+    engine = make_engine(settings.database_path)
+    with engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.downgrade(config, "7d3f1a2b9c64")
+        command.upgrade(config, "head")
+    engine.dispose()
+    assert [t["name"] for t in admin.get("/api/v1/tags").json()] == ["deadline", "Kids", "travel"]
+    assert len(admin.get(f"/api/v1/events/{event['id']}").json()["tags"]) == 3

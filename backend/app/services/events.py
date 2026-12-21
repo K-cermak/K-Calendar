@@ -34,7 +34,7 @@ def tags_of(db: Session, event_ids: list[int]) -> dict[int, list[Tag]]:
         select(EventTag.event_id, Tag)
         .join(Tag, Tag.id == EventTag.tag_id)
         .where(EventTag.event_id.in_(event_ids))
-        .order_by(Tag.name_key)
+        .order_by(Tag.sort_order, Tag.id)
     )
     for event_id, tag in rows:
         result[event_id].append(tag)

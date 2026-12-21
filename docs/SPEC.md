@@ -161,7 +161,7 @@ Integer primary keys. Every timestamp column whose name ends in `_utc` holds UTC
 | `original_start` | Set on override rows: the local start of the occurrence being replaced (RECURRENCE-ID). |
 | `sequence`, `created_at_utc`, `updated_at_utc` | |
 
-**tags**: `user_id`, `name` (unique per user, compared case-insensitively), `color`. **event_tags**: join table. A tag is created the first time its name is used and stays until the user deletes it, so that its colour survives periods when no event carries it.
+**tags**: `user_id`, `name` (unique per user, compared case-insensitively), `color`, `sort_order`. **event_tags**: join table. A tag is created the first time its name is used and stays until the user deletes it, so that its colour survives periods when no event carries it.
 
 **reminders**: `event_id` (always a master or a single event, never an override), `minutes_before`, `next_fire_at_utc` (indexed, null when nothing is left to fire), `next_occurrence_start`.
 
@@ -301,6 +301,7 @@ Tags are a second, lighter way to group events across calendars ("travel", "kids
 
 - In the event editor the tag field autocompletes existing tags and creates a new one when the user types an unknown name. A new tag gets the palette colour least used among the user's tags, so the first few tags come out distinct without the user choosing anything.
 - The sidebar lists tags with their colour. Clicking one filters the calendar to events carrying it; several selected tags show events carrying any of them. A menu on each tag offers edit (name and colour) and delete. Deleting a tag removes it from its events and leaves the events alone.
+- Tags keep the order the user gives them, wherever they are listed: the sidebar, the filter chips, the tag field's suggestions, and the markers and chips on an event. A new tag goes to the end; tags that existed before tags had an order start out sorted by name. (Added by the owner after 0.4.)
 - A tag's colour never changes the colour of an event. An event is drawn in its own colour if it has one, otherwise in its calendar's colour. Tags appear as small colour markers on the event in the week, day and agenda views (at most three, then "+N"), and as labelled chips in the event detail and in search results. The month view is too dense for them and shows none. A choice in the profile, saved on the account like the theme, shows tags on events as these squares (the default), as squares with the names (in the agenda under the title, so a phone keeps room for it), or not at all; the chips in the event detail and search results stay either way.
 - In ICS, tags map to CATEGORIES, which carries only names. Imported names that match an existing tag reuse it; new ones are created with an automatic colour.
 
@@ -495,9 +496,9 @@ The main resources, as a guide to the shape rather than a complete list:
 | Public | `GET /config` (app name, version, whether first-run setup is still needed, which login methods are enabled, whether registration is open, VAPID public key, and the captcha: its provider, site key and whether sign-in and registration ask for it, or `null` when it is off), `GET /health` |
 | Auth | `POST /auth/setup`, `/auth/login`, `/auth/login/totp`, `/auth/logout`, `/auth/register`, `/auth/invite/*`, `/auth/password-reset/*`, `GET /auth/oidc/login`, `GET /auth/oidc/callback`, `GET /auth/captcha/challenge` |
 | Account | `GET`, `PATCH` and `DELETE /me`, `/me/password`, `/me/totp/*`, `/me/sessions`, `/me/tokens`, `/me/oidc`, `/me/push-subscriptions` |
-| Calendars | CRUD on `/calendars`, `/calendars/{id}/feed`, `/calendars/{id}/export`, `/calendars/{id}/import`, `/calendars/{id}/refresh` |
+| Calendars | CRUD on `/calendars`, `PUT /calendars/order`, `/calendars/{id}/feed`, `/calendars/{id}/export`, `/calendars/{id}/import`, `/calendars/{id}/refresh` |
 | Events | `GET /occurrences`, `POST /events`, `GET`, `PATCH` and `DELETE /events/{id}` with `scope` and `occurrence` parameters for series |
-| Tags | `GET` and `POST /tags`, `PATCH` and `DELETE /tags/{id}` |
+| Tags | `GET` and `POST /tags`, `PUT /tags/order`, `PATCH` and `DELETE /tags/{id}` |
 | Search | `GET /search?q=` |
 | Admin | `/admin/users`, `/admin/invites`, `/admin/settings`, `/admin/captcha`, `/admin/status`, `/admin/test-email` |
 

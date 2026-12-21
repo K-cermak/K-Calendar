@@ -1,13 +1,13 @@
 from collections import Counter
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.errors import ConflictError, InvalidInputError, NotFoundError
 from app.models import Tag, User
 from app.palette import PALETTE
-from app.schemas.calendar import TagCreate, TagOut, TagUpdate
+from app.schemas.calendar import TagCreate, TagOrder, TagOut, TagUpdate
 
 
 def to_out(tag: Tag) -> TagOut:
@@ -27,7 +27,7 @@ def _check_name(name: str) -> str:
 
 
 def list_for(db: Session, user: User) -> list[TagOut]:
-    rows = db.scalars(select(Tag).where(Tag.user_id == user.id).order_by(Tag.name_key))
+    rows = db.scalars(select(Tag).where(Tag.user_id == user.id).order_by(Tag.sort_order, Tag.id))
     return [to_out(tag) for tag in rows]
 
 
@@ -49,7 +49,14 @@ def _find(db: Session, user: User, name: str) -> Tag | None:
 
 
 def _new(db: Session, user: User, name: str, color: str | None) -> Tag:
-    tag = Tag(user_id=user.id, name=name, name_key=_key(name), color=color or least_used_color(db, user))
+    highest = db.scalar(select(func.max(Tag.sort_order)).where(Tag.user_id == user.id))
+    tag = Tag(
+        user_id=user.id,
+        name=name,
+        name_key=_key(name),
+        color=color or least_used_color(db, user),
+        sort_order=(highest if highest is not None else -1) + 1,
+    )
     db.add(tag)
     db.flush()
     return tag
@@ -91,6 +98,16 @@ def update(db: Session, user: User, tag_id: int, body: TagUpdate) -> TagOut:
         db.rollback()
         raise ConflictError("tag_exists", "A tag with this name already exists") from None
     return to_out(tag)
+
+
+def reorder(db: Session, user: User, body: TagOrder) -> list[TagOut]:
+    owned = {tag.id: tag for tag in db.scalars(select(Tag).where(Tag.user_id == user.id))}
+    if sorted(body.ids) != sorted(owned):
+        raise InvalidInputError("invalid_order", "List every tag exactly once")
+    for position, tag_id in enumerate(body.ids):
+        owned[tag_id].sort_order = position
+    db.commit()
+    return list_for(db, user)
 
 
 def delete(db: Session, user: User, tag_id: int) -> None:

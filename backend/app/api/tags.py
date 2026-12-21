@@ -2,7 +2,7 @@ from fastapi import APIRouter, status
 
 from app.api.deps import CurrentApiAuth
 from app.db import DbSession
-from app.schemas.calendar import TagCreate, TagOut, TagUpdate
+from app.schemas.calendar import TagCreate, TagOrder, TagOut, TagUpdate
 from app.services import tags
 
 router = APIRouter(prefix="/tags", tags=["tags"])
@@ -16,6 +16,12 @@ def list_tags(auth: CurrentApiAuth, db: DbSession) -> list[TagOut]:
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_tag(body: TagCreate, auth: CurrentApiAuth, db: DbSession) -> TagOut:
     return tags.create(db, auth.user, body)
+
+
+@router.put("/order")
+def reorder_tags(body: TagOrder, auth: CurrentApiAuth, db: DbSession) -> list[TagOut]:
+    """Sets the order tags are listed in everywhere; the list must hold every tag once."""
+    return tags.reorder(db, auth.user, body)
 
 
 @router.patch("/{tag_id}")

@@ -80,6 +80,10 @@ class CalendarOrder(BaseModel):
     ids: list[int] = Field(max_length=1000, description="Every calendar of the user, in the new order")
 
 
+class TagOrder(BaseModel):
+    ids: list[int] = Field(max_length=10_000, description="Every tag of the user, in the new order")
+
+
 class TagOut(BaseModel):
     id: int
     name: str

@@ -94,6 +94,7 @@ class Tag(Base):
     name: Mapped[str] = mapped_column(String(100))
     name_key: Mapped[str] = mapped_column(String(100))
     color: Mapped[str] = mapped_column(String(16))
+    sort_order: Mapped[int] = mapped_column(default=0, server_default="0")
 
 
 class EventTag(Base):
