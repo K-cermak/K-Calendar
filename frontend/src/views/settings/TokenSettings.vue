@@ -99,7 +99,7 @@ onMounted(load)
           <label
             v-for="value in ['read', 'write'] as const"
             :key="value"
-            class="flex cursor-pointer items-center gap-2"
+            class="flex cursor-pointer items-center gap-2 pointer-coarse:-ms-4 pointer-coarse:min-h-11 pointer-coarse:ps-4"
           >
             <input
               v-model="scope"

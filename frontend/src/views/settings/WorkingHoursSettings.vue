@@ -124,7 +124,7 @@ function save(): void {
           <button
             v-if="nextInterval(draft[day])"
             type="button"
-            class="text-label text-accent hover:underline"
+            class="ui-hit text-label text-accent hover:underline"
             @click="add(day)"
           >
             {{ $t('settings.workingHours.add') }}

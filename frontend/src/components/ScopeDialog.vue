@@ -42,7 +42,7 @@ watch(
           <label
             v-for="scope in ['this', 'following', 'all'] as const"
             :key="scope"
-            class="flex cursor-pointer items-center gap-3"
+            class="flex cursor-pointer items-center gap-3 pointer-coarse:-ms-4 pointer-coarse:min-h-11 pointer-coarse:ps-4"
             :class="scope === 'this' && !store.request.allowThis && 'cursor-not-allowed text-faint'"
           >
             <input

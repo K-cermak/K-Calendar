@@ -460,6 +460,7 @@ useEdgeBack(
             variant="ghost"
             size="sm"
             icon-only
+            class="ui-hit"
             :aria-label="$t('admin.invite.revoke')"
             @click="revokeInvite(invite)"
           >

@@ -376,7 +376,7 @@ function cancelDelete(): void {
   <section class="flex flex-col gap-4">
     <div class="flex items-center justify-between gap-4">
       <h2 class="ui-section-title">{{ $t('settings.sessions.title') }}</h2>
-      <UiButton v-if="sessions.length > 1" size="sm" @click="revokeOthers">
+      <UiButton v-if="sessions.length > 1" size="sm" class="ui-hit" @click="revokeOthers">
         {{ $t('settings.sessions.signOutOthers') }}
       </UiButton>
     </div>
@@ -401,7 +401,13 @@ function cancelDelete(): void {
             >
           </span>
         </div>
-        <UiButton v-if="!item.current" size="sm" variant="ghost" @click="revoke(item.id)">
+        <UiButton
+          v-if="!item.current"
+          size="sm"
+          variant="ghost"
+          class="ui-hit"
+          @click="revoke(item.id)"
+        >
           {{ $t('settings.sessions.signOut') }}
         </UiButton>
       </li>

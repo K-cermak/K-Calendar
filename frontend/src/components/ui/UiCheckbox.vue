@@ -8,7 +8,7 @@ const model = defineModel<boolean | 'indeterminate'>({ default: false })
 </script>
 
 <template>
-  <CheckboxRoot :id="id" v-model="model" :disabled="disabled" class="ui-checkbox">
+  <CheckboxRoot :id="id" v-model="model" :disabled="disabled" class="ui-checkbox ui-hit">
     <CheckboxIndicator>
       <Minus v-if="model === 'indeterminate'" :size="14" />
       <Check v-else :size="14" />
