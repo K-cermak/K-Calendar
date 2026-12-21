@@ -7,7 +7,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from 'reka-ui'
-import { X } from '@lucide/vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import branding from '@branding'
 import AppLogo from '@/components/AppLogo.vue'
@@ -121,7 +120,8 @@ useSwipe({
         :style="panelStyle"
         data-testid="drawer"
       >
-        <div class="flex h-14 shrink-0 items-center justify-between border-b border-line ps-4 pe-2">
+        <!-- No close button: a tap beside the drawer, a swipe back, Back and Esc close it (SPEC 11). -->
+        <div class="flex h-14 shrink-0 items-center border-b border-line px-4">
           <DialogTitle
             class="flex items-center gap-3 text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]"
           >
@@ -129,14 +129,6 @@ useSwipe({
             {{ branding.name }}
           </DialogTitle>
           <DialogDescription class="sr-only">{{ $t('shell.drawerDescription') }}</DialogDescription>
-          <button
-            type="button"
-            class="ui-icon-button"
-            :aria-label="$t('common.close')"
-            @click="open = false"
-          >
-            <X />
-          </button>
         </div>
         <slot />
       </DialogContent>

@@ -441,6 +441,16 @@ test('pulling the agenda down loads it again', async ({ page }) => {
   await expect(page.getByTestId('pull-to-refresh')).toHaveCount(0)
 })
 
+test('the drawer has no close button and closes with a tap beside it', async ({ page }) => {
+  await page.goto(`/agenda/${MONDAY}`)
+  await page.getByTestId('menu-button').click()
+  const drawer = page.getByTestId('drawer')
+  await expect(drawer).toBeVisible()
+  await expect(drawer.getByRole('button', { name: 'Close' })).toHaveCount(0)
+  await page.mouse.click(370, 400)
+  await expect(drawer).toHaveCount(0)
+})
+
 test('the drawer leaves new events to the floating button and leads to settings', async ({
   page,
 }) => {
