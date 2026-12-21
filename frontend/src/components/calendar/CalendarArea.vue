@@ -280,6 +280,7 @@ defineExpose({ newEvent })
     v-else-if="view === 'month'"
     :selected="anchor"
     :today="today"
+    :now="now"
     :occurrences="occurrences"
     :week-start="me.week_start"
     :locale="locale"
@@ -292,6 +293,7 @@ defineExpose({ newEvent })
     v-else
     :anchor="anchor"
     :today="today"
+    :now="now"
     :tz="me.timezone"
     :locale="locale"
     :time-format="me.time_format"

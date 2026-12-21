@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { EventTagStyle, Occurrence } from '@/api/client'
-import { formatTime, parseDateTime } from '@/dates'
+import { formatTime, hasEnded, parseDateTime, type PlainDateTime } from '@/dates'
 import { colorVar } from '@/palette'
 import EventTags from './EventTags.vue'
 
-/** One day's events as rows: colour, time in mono, title, tag markers (SPEC 11). */
+/** One day's events as rows: colour, time in mono, title, tag markers; past ones dimmed (SPEC 11). */
 const props = defineProps<{
   items: Occurrence[]
+  now: PlainDateTime | null
   locale: string
   timeFormat: '12' | '24'
   tagStyle: EventTagStyle
@@ -25,6 +26,7 @@ function time(value: string): string {
       <button
         type="button"
         class="ui-press flex w-full cursor-pointer items-baseline gap-3 px-2 py-1.5 text-start hover:bg-hover-tint pointer-coarse:py-3"
+        :class="hasEnded(item.end, now) && 'cal-past'"
         :data-testid="`agenda-${item.id}`"
         @click="emit('open', item, $event.currentTarget as HTMLElement)"
       >

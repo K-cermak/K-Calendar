@@ -6,7 +6,7 @@ import { queryClient } from '@/api/queryClient'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { useToastStore } from '@/stores/toast'
 import { api, call, type EventTagStyle, type Occurrence } from '@/api/client'
-import { formatDate, parseDate, type PlainDate } from '@/dates'
+import { formatDate, parseDate, type PlainDate, type PlainDateTime } from '@/dates'
 import UiSpinner from '@/components/ui/UiSpinner.vue'
 import AgendaDay from './AgendaDay.vue'
 import PullToRefresh from './PullToRefresh.vue'
@@ -16,6 +16,7 @@ import { groupByDay } from './groupByDay'
 const props = defineProps<{
   anchor: PlainDate
   today: PlainDate | null
+  now: PlainDateTime | null
   tz: string
   locale: string
   timeFormat: '12' | '24'
@@ -179,6 +180,7 @@ function dayLabel(day: string): string {
         </h2>
         <AgendaDay
           :items="group.items"
+          :now="now"
           :locale="locale"
           :time-format="timeFormat"
           :tag-style="tagStyle"

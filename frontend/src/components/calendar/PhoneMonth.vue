@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Occurrence, EventTagStyle } from '@/api/client'
-import { formatDate, type PlainDate, type WeekStart } from '@/dates'
+import { formatDate, type PlainDate, type PlainDateTime, type WeekStart } from '@/dates'
 import { groupByDay } from './groupByDay'
 import AgendaDay from './AgendaDay.vue'
 import MonthGrid from './MonthGrid.vue'
@@ -10,6 +10,7 @@ import MonthGrid from './MonthGrid.vue'
 const props = defineProps<{
   selected: PlainDate
   today: PlainDate | null
+  now: PlainDateTime | null
   occurrences: Occurrence[]
   weekStart: WeekStart
   locale: string
@@ -47,6 +48,7 @@ const selectedItems = computed(
     </h2>
     <AgendaDay
       :items="selectedItems"
+      :now="now"
       :locale="locale"
       :time-format="timeFormat"
       :tag-style="tagStyle"

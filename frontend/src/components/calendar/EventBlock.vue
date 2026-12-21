@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { EventTagStyle, Occurrence } from '@/api/client'
-import { formatTime, parseDateTime, type PlainDateTime } from '@/dates'
+import { formatTime, hasEnded, parseDateTime, type PlainDateTime } from '@/dates'
 import { colorVar } from '@/palette'
 import { useI18n } from 'vue-i18n'
 import EventTags from './EventTags.vue'
@@ -18,11 +18,7 @@ const props = defineProps<{
 }>()
 const { t } = useI18n()
 
-const past = computed(
-  () =>
-    !!props.now &&
-    props.occurrence.end <= props.now.toString().slice(0, props.occurrence.end.length),
-)
+const past = computed(() => hasEnded(props.occurrence.end, props.now))
 const title = computed(() => props.occurrence.title || t('event.noTitle'))
 // Formatted here from the wall-clock values: the grid leaves the time out of short events.
 const timeText = computed(() => {

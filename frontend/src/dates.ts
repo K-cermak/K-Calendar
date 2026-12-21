@@ -142,3 +142,11 @@ export function inclusiveEnd(exclusiveEnd: string): string {
 export function exclusiveEnd(inclusiveEnd: string): string {
   return parseDate(inclusiveEnd).add({ days: 1 }).toString()
 }
+
+/**
+ * Whether an occurrence that ends at `end` (a wall-clock time, or the exclusive end date of an
+ * all-day one) is over by the server's `now`. Both are in the display zone, so text compares.
+ */
+export function hasEnded(end: string, now: PlainDateTime | null): boolean {
+  return !!now && end <= now.toString().slice(0, end.length)
+}

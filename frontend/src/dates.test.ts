@@ -3,6 +3,7 @@ import type { CalendarView } from '@/router'
 import {
   exclusiveEnd,
   formatTime,
+  hasEnded,
   inclusiveEnd,
   parseDate,
   parseDateTime,
@@ -84,5 +85,22 @@ describe('formatting', () => {
     expect(brief('week', '2026-12-16', 'cs')).toBe('14. 12. – 20. 12.')
     expect(brief('week', '2026-12-16', 'de')).toBe('14.–20. Dez.')
     expect(brief('agenda', '2026-12-20', 'ar')).toBe('20–26 ديسمبر')
+  })
+})
+
+describe('hasEnded', () => {
+  const now = parseDateTime('2026-12-21T09:30:00.250')
+  it('is over once its end has passed', () => {
+    expect(hasEnded('2026-12-21T09:30:00', now)).toBe(true)
+    expect(hasEnded('2026-12-21T10:00:00', now)).toBe(false)
+  })
+
+  it('takes an all-day end as the day after it', () => {
+    expect(hasEnded('2026-12-21', now)).toBe(true)
+    expect(hasEnded('2026-12-22', now)).toBe(false)
+  })
+
+  it('is not over before the server has said what time it is', () => {
+    expect(hasEnded('2000-01-01T00:00:00', null)).toBe(false)
   })
 })

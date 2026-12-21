@@ -216,3 +216,27 @@ test('a tag filter stays in sight above the calendar, and comes off there', asyn
   await expect(eventBlock(page, 'Standup')).toBeVisible()
   await expect(eventBlock(page, 'Physio')).toBeVisible()
 })
+
+test('the agenda dims what is over by the server’s clock', async ({ page }) => {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(new Date())
+  const day = (offset: number) => {
+    const date = new Date(`${today}T12:00:00Z`)
+    date.setUTCDate(date.getUTCDate() + offset)
+    return date.toISOString().slice(0, 10)
+  }
+  await createEvent(page, {
+    title: 'Yesterday’s run',
+    start: `${day(-1)}T07:00:00`,
+    end: `${day(-1)}T08:00:00`,
+  })
+  await createEvent(page, {
+    title: 'Tomorrow’s run',
+    start: `${day(1)}T07:00:00`,
+    end: `${day(1)}T08:00:00`,
+  })
+  await page.goto(`/agenda/${day(-1)}`)
+  const row = (title: string) => page.locator('[data-testid^="agenda-"]').filter({ hasText: title })
+  await expect(row('Yesterday’s run')).toHaveClass(/cal-past/)
+  await expect(row('Tomorrow’s run')).toBeVisible()
+  await expect(row('Tomorrow’s run')).not.toHaveClass(/cal-past/)
+})

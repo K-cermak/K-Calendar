@@ -117,7 +117,9 @@
     background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   }
 
-  .cal-event--past {
+  /* An event that is over, in the grid and in the agenda. */
+  .cal-event--past,
+  .cal-past {
     opacity: 0.55;
   }
 
