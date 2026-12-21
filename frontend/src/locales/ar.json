@@ -483,6 +483,8 @@
     "deleteTitle": "هل تريد حذف الوسم {name}؟",
     "deleteMessage": "ستتم إزالته من أحداثه، وتبقى الأحداث كما هي.",
     "clearFilter": "عرض كل الأحداث",
+    "filterLabel": "مصفّاة حسب الوسوم",
+    "removeFilter": "إيقاف التصفية حسب {name}",
     "remove": "إزالة {name}",
     "placeholder": "إضافة وسوم",
     "createHint": "اضغط Enter لإنشاء «{name}»",

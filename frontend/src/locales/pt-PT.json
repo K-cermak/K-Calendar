@@ -483,6 +483,8 @@
     "deleteTitle": "Eliminar a etiqueta {name}?",
     "deleteMessage": "É removida dos seus eventos. Os eventos mantêm-se.",
     "clearFilter": "Mostrar todos os eventos",
+    "filterLabel": "Filtrado por etiquetas",
+    "removeFilter": "Deixar de filtrar por {name}",
     "remove": "Remover {name}",
     "placeholder": "Adicionar etiquetas",
     "createHint": "Prima Enter para criar «{name}»",

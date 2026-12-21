@@ -483,6 +483,8 @@
     "deleteTitle": "Ștergeți eticheta {name}?",
     "deleteMessage": "Va fi eliminată de pe evenimentele sale. Evenimentele rămân.",
     "clearFilter": "Afișați toate evenimentele",
+    "filterLabel": "Filtrat după etichete",
+    "removeFilter": "Nu mai filtra după {name}",
     "remove": "Eliminați {name}",
     "placeholder": "Adăugați etichete",
     "createHint": "Apăsați Enter pentru a crea „{name}”",

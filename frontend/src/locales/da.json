@@ -483,6 +483,8 @@
     "deleteTitle": "Vil du slette tagget {name}?",
     "deleteMessage": "Det fjernes fra sine begivenheder. Begivenhederne bevares.",
     "clearFilter": "Vis alle begivenheder",
+    "filterLabel": "Filtreret efter mærker",
+    "removeFilter": "Stop med at filtrere efter {name}",
     "remove": "Fjern {name}",
     "placeholder": "Tilføj tags",
     "createHint": "Tryk på Enter for at oprette »{name}«",

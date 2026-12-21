@@ -483,6 +483,8 @@
     "deleteTitle": "Ta bort taggen {name}?",
     "deleteMessage": "Den tas bort från sina händelser. Händelserna finns kvar.",
     "clearFilter": "Visa alla händelser",
+    "filterLabel": "Filtrerat efter taggar",
+    "removeFilter": "Sluta filtrera efter {name}",
     "remove": "Ta bort {name}",
     "placeholder": "Lägg till taggar",
     "createHint": "Tryck på Retur för att skapa ”{name}”",

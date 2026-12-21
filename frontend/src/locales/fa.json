@@ -483,6 +483,8 @@
     "deleteTitle": "برچسب {name} حذف شود؟",
     "deleteMessage": "این برچسب از رویدادهایش برداشته می‌شود. خود رویدادها باقی می‌مانند.",
     "clearFilter": "نمایش همه رویدادها",
+    "filterLabel": "فیلترشده بر اساس برچسب‌ها",
+    "removeFilter": "توقف فیلتر بر اساس {name}",
     "remove": "برداشتن {name}",
     "placeholder": "افزودن برچسب",
     "createHint": "برای ایجاد «{name}» کلید Enter را بزنید",

@@ -483,6 +483,8 @@
     "deleteTitle": "Poistetaanko tunniste {name}?",
     "deleteMessage": "Se poistetaan tapahtumistaan. Tapahtumat säilyvät.",
     "clearFilter": "Näytä kaikki tapahtumat",
+    "filterLabel": "Suodatettu tunnisteiden mukaan",
+    "removeFilter": "Lopeta suodatus tunnisteella {name}",
     "remove": "Poista {name}",
     "placeholder": "Lisää tunnisteita",
     "createHint": "Luo ”{name}” painamalla Enter",

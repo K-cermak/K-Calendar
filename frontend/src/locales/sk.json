@@ -483,6 +483,8 @@
     "deleteTitle": "Odstrániť štítok {name}?",
     "deleteMessage": "Štítok sa odoberie zo všetkých udalostí. Udalosti zostanú.",
     "clearFilter": "Zobraziť všetky udalosti",
+    "filterLabel": "Filtrované podľa štítkov",
+    "removeFilter": "Prestať filtrovať podľa {name}",
     "remove": "Odobrať {name}",
     "placeholder": "Pridať štítky",
     "createHint": "Stlačením Enter vytvoríte „{name}“",

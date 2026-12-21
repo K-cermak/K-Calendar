@@ -483,6 +483,8 @@
     "deleteTitle": "Den Tag {name} löschen?",
     "deleteMessage": "Er wird von seinen Terminen entfernt. Die Termine bleiben erhalten.",
     "clearFilter": "Alle Termine anzeigen",
+    "filterLabel": "Nach Tags gefiltert",
+    "removeFilter": "Nicht mehr nach {name} filtern",
     "remove": "{name} entfernen",
     "placeholder": "Tags hinzufügen",
     "createHint": "Drücke die Eingabetaste, um „{name}“ zu erstellen",

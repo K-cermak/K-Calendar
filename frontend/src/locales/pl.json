@@ -483,6 +483,8 @@
     "deleteTitle": "Usunąć tag {name}?",
     "deleteMessage": "Tag zostanie usunięty z wydarzeń. Wydarzenia pozostaną.",
     "clearFilter": "Pokaż wszystkie wydarzenia",
+    "filterLabel": "Filtrowane według tagów",
+    "removeFilter": "Przestań filtrować według {name}",
     "remove": "Usuń {name}",
     "placeholder": "Dodaj tagi",
     "createHint": "Naciśnij Enter, aby utworzyć „{name}”",

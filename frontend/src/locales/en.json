@@ -483,6 +483,8 @@
     "deleteTitle": "Delete the tag {name}?",
     "deleteMessage": "It is removed from its events. The events stay.",
     "clearFilter": "Show all events",
+    "filterLabel": "Filtered by tags",
+    "removeFilter": "Stop filtering by {name}",
     "remove": "Remove {name}",
     "placeholder": "Add tags",
     "createHint": "Press Enter to create “{name}”",

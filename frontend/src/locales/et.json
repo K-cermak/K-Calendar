@@ -483,6 +483,8 @@
     "deleteTitle": "Kas kustutada silt {name}?",
     "deleteMessage": "See eemaldatakse oma sündmustelt. Sündmused jäävad alles.",
     "clearFilter": "Näita kõiki sündmusi",
+    "filterLabel": "Filtreeritud siltide järgi",
+    "removeFilter": "Lõpeta filtreerimine sildi {name} järgi",
     "remove": "Eemalda {name}",
     "placeholder": "Lisa silte",
     "createHint": "Vajuta Enter, et luua „{name}“",

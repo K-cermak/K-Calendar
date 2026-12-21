@@ -483,6 +483,8 @@
     "deleteTitle": "Vai dzēst birku {name}?",
     "deleteMessage": "Tā tiks noņemta no saviem notikumiem. Notikumi paliks.",
     "clearFilter": "Rādīt visus notikumus",
+    "filterLabel": "Filtrēts pēc birkām",
+    "removeFilter": "Pārtraukt filtrēt pēc {name}",
     "remove": "Noņemt {name}",
     "placeholder": "Pievienot birkas",
     "createHint": "Nospiediet Enter, lai izveidotu „{name}”",

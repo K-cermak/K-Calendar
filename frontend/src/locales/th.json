@@ -483,6 +483,8 @@
     "deleteTitle": "ลบแท็ก {name} ใช่ไหม?",
     "deleteMessage": "แท็กจะถูกนำออกจากกิจกรรม แต่กิจกรรมยังคงอยู่",
     "clearFilter": "แสดงกิจกรรมทั้งหมด",
+    "filterLabel": "กรองตามแท็ก",
+    "removeFilter": "เลิกกรองตาม {name}",
     "remove": "นำ {name} ออก",
     "placeholder": "เพิ่มแท็ก",
     "createHint": "กด Enter เพื่อสร้าง “{name}”",

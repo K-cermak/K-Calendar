@@ -483,6 +483,8 @@
     "deleteTitle": "タグ「{name}」を削除しますか？",
     "deleteMessage": "タグは予定から外されますが、予定は残ります。",
     "clearFilter": "すべての予定を表示",
+    "filterLabel": "タグで絞り込み中",
+    "removeFilter": "{name} での絞り込みを解除",
     "remove": "{name} を外す",
     "placeholder": "タグを追加",
     "createHint": "Enter キーを押すと「{name}」を作成します",

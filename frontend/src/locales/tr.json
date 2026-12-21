@@ -483,6 +483,8 @@
     "deleteTitle": "{name} etiketi silinsin mi?",
     "deleteMessage": "Etiket, etkinliklerinden kaldırılır. Etkinlikler silinmez.",
     "clearFilter": "Tüm etkinlikleri göster",
+    "filterLabel": "Etiketlere göre filtrelendi",
+    "removeFilter": "{name} filtresini kaldır",
     "remove": "{name} etiketini kaldır",
     "placeholder": "Etiket ekleyin",
     "createHint": "“{name}” etiketini oluşturmak için Enter'a basın",

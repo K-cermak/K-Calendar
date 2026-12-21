@@ -483,6 +483,8 @@
     "deleteTitle": "Hapus tag {name}?",
     "deleteMessage": "Tag ini akan dilepas dari acaranya. Acaranya tetap ada.",
     "clearFilter": "Tampilkan semua acara",
+    "filterLabel": "Difilter menurut tag",
+    "removeFilter": "Berhenti memfilter menurut {name}",
     "remove": "Lepas {name}",
     "placeholder": "Tambahkan tag",
     "createHint": "Tekan Enter untuk membuat “{name}”",

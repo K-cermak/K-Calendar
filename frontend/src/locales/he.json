@@ -483,6 +483,8 @@
     "deleteTitle": "למחוק את התגית {name}?",
     "deleteMessage": "התגית תוסר מהאירועים שלה. האירועים יישארו.",
     "clearFilter": "הצגת כל האירועים",
+    "filterLabel": "מסונן לפי תגיות",
+    "removeFilter": "הפסקת הסינון לפי {name}",
     "remove": "הסרת {name}",
     "placeholder": "הוספת תגיות",
     "createHint": "יש להקיש Enter כדי ליצור את “{name}”",

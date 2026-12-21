@@ -483,6 +483,8 @@
     "deleteTitle": "{name} 태그를 삭제하시겠습니까?",
     "deleteMessage": "일정에서 태그가 제거됩니다. 일정은 그대로 유지됩니다.",
     "clearFilter": "모든 일정 표시",
+    "filterLabel": "태그로 필터링됨",
+    "removeFilter": "{name} 필터 해제",
     "remove": "{name} 제거",
     "placeholder": "태그 추가",
     "createHint": "Enter 키를 눌러 ‘{name}’ 만들기",

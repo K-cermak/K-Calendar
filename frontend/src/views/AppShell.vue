@@ -32,6 +32,7 @@ import UiSheet from '@/components/ui/UiSheet.vue'
 import InstallHint from '@/components/pwa/InstallHint.vue'
 import PhoneDrawer from '@/components/shell/PhoneDrawer.vue'
 import SidebarContent from '@/components/shell/SidebarContent.vue'
+import TagFilterBar from '@/components/shell/TagFilterBar.vue'
 import TopBar from '@/components/shell/TopBar.vue'
 
 const route = useRoute()
@@ -271,6 +272,7 @@ function pickDate(day: PlainDate): void {
         data-testid="calendar-area"
         :aria-busy="rangeLoading"
       >
+        <TagFilterBar />
         <CalendarArea
           v-if="me && nav.anchor.value"
           ref="area"

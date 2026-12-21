@@ -483,6 +483,8 @@
     "deleteTitle": "Vil du slette taggen {name}?",
     "deleteMessage": "Den fjernes fra hendelsene sine. Hendelsene blir værende.",
     "clearFilter": "Vis alle hendelser",
+    "filterLabel": "Filtrert etter etiketter",
+    "removeFilter": "Slutt å filtrere etter {name}",
     "remove": "Fjern {name}",
     "placeholder": "Legg til tagger",
     "createHint": "Trykk på Enter for å opprette «{name}»",

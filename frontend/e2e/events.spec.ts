@@ -186,3 +186,33 @@ test('a save that fails says so where the Save button is', async ({ page, isMobi
   await expect(page.getByTestId('editor-error')).toBeInViewport()
   await expect(page.getByTestId('editor-error')).toContainText('Could not reach the server')
 })
+
+test('a tag filter stays in sight above the calendar, and comes off there', async ({
+  page,
+  isMobile,
+}) => {
+  await createEvent(page, {
+    title: 'Physio',
+    start: `${MONDAY}T08:00:00`,
+    end: `${MONDAY}T09:00:00`,
+    tags: ['health'],
+  })
+  await createEvent(page, {
+    title: 'Standup',
+    start: `${MONDAY}T10:00:00`,
+    end: `${MONDAY}T10:30:00`,
+  })
+  await openGrid(page, isMobile, MONDAY)
+  if (isMobile) await page.getByTestId('menu-button').click()
+  await page.getByTestId('tag-list').getByRole('button', { name: 'health', exact: true }).click()
+  if (isMobile) await page.keyboard.press('Escape')
+  else await page.getByTestId('menu-button').click()
+
+  const bar = page.getByTestId('tag-filter-bar')
+  await expect(bar).toBeVisible()
+  await expect(eventBlock(page, 'Standup')).toHaveCount(0)
+  await bar.getByRole('button', { name: 'Stop filtering by health' }).click()
+  await expect(bar).toHaveCount(0)
+  await expect(eventBlock(page, 'Standup')).toBeVisible()
+  await expect(eventBlock(page, 'Physio')).toBeVisible()
+})

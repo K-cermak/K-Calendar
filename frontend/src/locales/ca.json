@@ -483,6 +483,8 @@
     "deleteTitle": "Vols suprimir l’etiqueta {name}?",
     "deleteMessage": "Es traurà dels seus esdeveniments. Els esdeveniments es conserven.",
     "clearFilter": "Mostra tots els esdeveniments",
+    "filterLabel": "Filtrat per etiquetes",
+    "removeFilter": "Deixa de filtrar per {name}",
     "remove": "Treu {name}",
     "placeholder": "Afegeix etiquetes",
     "createHint": "Prem Retorn per crear «{name}»",

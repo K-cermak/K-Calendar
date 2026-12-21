@@ -483,6 +483,8 @@
     "deleteTitle": "Eliminare il tag {name}?",
     "deleteMessage": "Verrà rimosso dai suoi eventi. Gli eventi restano.",
     "clearFilter": "Mostra tutti gli eventi",
+    "filterLabel": "Filtrato per tag",
+    "removeFilter": "Non filtrare più per {name}",
     "remove": "Rimuovi {name}",
     "placeholder": "Aggiungi tag",
     "createHint": "Premi Invio per creare “{name}”",

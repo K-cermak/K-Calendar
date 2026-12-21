@@ -483,6 +483,8 @@
     "deleteTitle": "De tag {name} verwijderen?",
     "deleteMessage": "Hij wordt van zijn afspraken gehaald. De afspraken blijven bestaan.",
     "clearFilter": "Alle afspraken tonen",
+    "filterLabel": "Gefilterd op labels",
+    "removeFilter": "Niet meer filteren op {name}",
     "remove": "{name} weghalen",
     "placeholder": "Tags toevoegen",
     "createHint": "Druk op Enter om ‘{name}’ te maken",

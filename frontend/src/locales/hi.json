@@ -483,6 +483,8 @@
     "deleteTitle": "टैग {name} मिटाएं?",
     "deleteMessage": "इसे इसके इवेंट से हटा दिया जाता है। इवेंट बने रहते हैं।",
     "clearFilter": "सभी इवेंट दिखाएं",
+    "filterLabel": "टैग के अनुसार फ़िल्टर किया गया",
+    "removeFilter": "{name} के अनुसार फ़िल्टर करना बंद करें",
     "remove": "{name} हटाएं",
     "placeholder": "टैग जोड़ें",
     "createHint": "“{name}” बनाने के लिए Enter दबाएं",

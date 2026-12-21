@@ -483,6 +483,8 @@
     "deleteTitle": "Видалити тег «{name}»?",
     "deleteMessage": "Тег буде прибрано з усіх подій. Самі події залишаться.",
     "clearFilter": "Показати всі події",
+    "filterLabel": "Відфільтровано за мітками",
+    "removeFilter": "Не фільтрувати за {name}",
     "remove": "Прибрати {name}",
     "placeholder": "Додайте теги",
     "createHint": "Натисніть Enter, щоб створити «{name}»",

@@ -483,6 +483,8 @@
     "deleteTitle": "Želite izbrisati oznako {name}?",
     "deleteMessage": "Odstranjena bo z dogodkov. Dogodki ostanejo.",
     "clearFilter": "Pokaži vse dogodke",
+    "filterLabel": "Filtrirano po oznakah",
+    "removeFilter": "Ne filtriraj več po {name}",
     "remove": "Odstrani {name}",
     "placeholder": "Dodajte oznake",
     "createHint": "Pritisnite Enter, da ustvarite „{name}“",

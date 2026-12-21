@@ -483,6 +483,8 @@
     "deleteTitle": "Xóa thẻ {name}?",
     "deleteMessage": "Thẻ sẽ được gỡ khỏi các sự kiện. Các sự kiện vẫn được giữ lại.",
     "clearFilter": "Hiện tất cả sự kiện",
+    "filterLabel": "Đang lọc theo thẻ",
+    "removeFilter": "Bỏ lọc theo {name}",
     "remove": "Gỡ {name}",
     "placeholder": "Thêm thẻ",
     "createHint": "Nhấn Enter để tạo “{name}”",

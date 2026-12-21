@@ -483,6 +483,8 @@
     "deleteTitle": "Ištrinti žymą {name}?",
     "deleteMessage": "Ji bus pašalinta iš savo įvykių. Įvykiai liks.",
     "clearFilter": "Rodyti visus įvykius",
+    "filterLabel": "Filtruojama pagal žymas",
+    "removeFilter": "Nebefiltruoti pagal {name}",
     "remove": "Pašalinti {name}",
     "placeholder": "Pridėti žymų",
     "createHint": "Paspauskite Enter, kad sukurtumėte „{name}“",

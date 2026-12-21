@@ -483,6 +483,8 @@
     "deleteTitle": "要删除标签 {name} 吗？",
     "deleteMessage": "该标签会从相关活动中移除，活动本身会保留。",
     "clearFilter": "显示所有活动",
+    "filterLabel": "按标签筛选",
+    "removeFilter": "取消按 {name} 筛选",
     "remove": "移除 {name}",
     "placeholder": "添加标签",
     "createHint": "按 Enter 键创建“{name}”",

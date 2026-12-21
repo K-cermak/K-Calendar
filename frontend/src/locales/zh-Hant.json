@@ -483,6 +483,8 @@
     "deleteTitle": "要刪除標籤「{name}」嗎？",
     "deleteMessage": "這個標籤會從相關活動中移除，活動本身會保留。",
     "clearFilter": "顯示所有活動",
+    "filterLabel": "依標籤篩選",
+    "removeFilter": "取消依 {name} 篩選",
     "remove": "移除 {name}",
     "placeholder": "新增標籤",
     "createHint": "按下 Enter 鍵建立「{name}」",

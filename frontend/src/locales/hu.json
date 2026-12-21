@@ -483,6 +483,8 @@
     "deleteTitle": "Törlöd ezt a címkét: {name}?",
     "deleteMessage": "A címke lekerül az eseményeiről. Az események megmaradnak.",
     "clearFilter": "Minden esemény megjelenítése",
+    "filterLabel": "Címkék szerint szűrve",
+    "removeFilter": "Szűrés megszüntetése: {name}",
     "remove": "Eltávolítás: {name}",
     "placeholder": "Címkék hozzáadása",
     "createHint": "Nyomj Entert a(z) „{name}” címke létrehozásához",
