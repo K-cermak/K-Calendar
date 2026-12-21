@@ -85,7 +85,8 @@ function selected(event: Event): string {
 
 <template>
   <section v-if="me" class="flex flex-col gap-5">
-    <h2 class="ui-section-title">{{ $t('settings.profile.title') }}</h2>
+    <!-- The tab above already says it; the heading stays for screen readers. -->
+    <h2 class="sr-only">{{ $t('settings.profile.title') }}</h2>
     <UiNotice v-if="error" tone="error">{{ error }}</UiNotice>
     <form @submit.prevent="saveName">
       <UiField :label="$t('account.displayName')" for="profile-name">
@@ -116,7 +117,7 @@ function selected(event: Event): string {
     <UiField :label="$t('settings.profile.language')" for="profile-language">
       <select
         id="profile-language"
-        class="ui-select"
+        class="ui-select w-full!"
         :value="me.locale"
         @change="update({ locale: selected($event) })"
       >
@@ -151,7 +152,7 @@ function selected(event: Event): string {
     >
       <select
         id="profile-view"
-        class="ui-select"
+        class="ui-select w-full!"
         :value="me.default_view"
         @change="update({ default_view: selected($event) as ProfileUpdate['default_view'] })"
       >

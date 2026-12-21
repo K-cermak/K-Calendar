@@ -65,7 +65,8 @@ async function installApp(): Promise<void> {
 
 <template>
   <section class="flex flex-col gap-4" data-testid="device-settings">
-    <h2 class="ui-section-title">{{ $t('settings.device.title') }}</h2>
+    <!-- The tab above already says it; the heading stays for screen readers. -->
+    <h2 class="sr-only">{{ $t('settings.device.title') }}</h2>
     <p class="text-muted">{{ $t('settings.device.intro') }}</p>
     <UiField
       :label="$t('settings.device.textSize')"

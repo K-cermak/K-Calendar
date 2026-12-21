@@ -31,7 +31,7 @@ const shown = computed(() =>
 
 <template>
   <ComboboxRoot v-model="model" ignore-filter open-on-click>
-    <ComboboxAnchor class="w-80 max-w-full">
+    <ComboboxAnchor class="w-full">
       <ComboboxInput
         :id="id"
         v-model="query"

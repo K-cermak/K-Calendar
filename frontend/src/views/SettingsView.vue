@@ -56,7 +56,7 @@ useEdgeBack(
     <!-- Sticky, with a background of its own: iOS colours the status bar from such an element at
          the top edge, and only that follows a change of theme without a restart. -->
     <header
-      class="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-bg px-4 pt-[calc(24px+env(safe-area-inset-top))] pb-2 sm:pt-[calc(40px+env(safe-area-inset-top))]"
+      class="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-bg px-4 pt-[calc(12px+env(safe-area-inset-top))] pb-2 sm:pt-[calc(40px+env(safe-area-inset-top))]"
     >
       <button
         type="button"

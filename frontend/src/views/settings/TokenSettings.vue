@@ -75,7 +75,8 @@ onMounted(load)
 
 <template>
   <section class="flex flex-col gap-4">
-    <h2 class="ui-section-title">{{ $t('settings.tokens.title') }}</h2>
+    <!-- The tab above already says it; the heading stays for screen readers. -->
+    <h2 class="sr-only">{{ $t('settings.tokens.title') }}</h2>
     <p class="text-muted">
       {{ $t('settings.tokens.intro') }}
       <a
