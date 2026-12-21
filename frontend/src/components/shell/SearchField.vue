@@ -92,6 +92,28 @@ function onKey(event: KeyboardEvent): void {
 
 const showField = computed(() => !props.compact || expanded.value)
 
+/*
+ * Folded into an icon, as on a phone, closing the keyboard blurs the field; the results stay, to
+ * be scrolled and read, until the search is closed or something beside it is touched.
+ */
+const root = ref<HTMLElement | null>(null)
+function onBlur(): void {
+  if (props.compact && text.value) return
+  open.value = false
+  if (props.compact) expanded.value = false
+}
+function closeFromOutside(event: PointerEvent): void {
+  if (root.value && !root.value.contains(event.target as Node)) close()
+}
+watch(
+  () => props.compact && expanded.value,
+  (on, _old, onCleanup) => {
+    if (!on) return
+    document.addEventListener('pointerdown', closeFromOutside, true)
+    onCleanup(() => document.removeEventListener('pointerdown', closeFromOutside, true))
+  },
+)
+
 // On a phone the open field lies over the top bar; Back closes it as its ✕ does.
 useBackDismiss(() => props.compact && expanded.value, close)
 </script>
@@ -111,6 +133,7 @@ useBackDismiss(() => props.compact && expanded.value, close)
        it; anchored to the field's end at a desktop width, they would run off the start edge. -->
   <div
     v-else
+    ref="root"
     :class="
       compact
         ? 'absolute inset-0 z-30 flex items-center bg-bg px-2 pt-[env(safe-area-inset-top)]'
@@ -139,7 +162,7 @@ useBackDismiss(() => props.compact && expanded.value, close)
         data-testid="search-input"
         @keydown="onKey"
         @focus="open = true"
-        @blur="((open = false), compact && !text && (expanded = false))"
+        @blur="onBlur"
       />
       <button
         v-if="compact || text"

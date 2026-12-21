@@ -59,8 +59,23 @@ test('search results stay on the screen', async ({ page }) => {
   const width = page.viewportSize()?.width ?? 0
   expect(box.x).toBeGreaterThanOrEqual(0)
   expect(box.x + box.width).toBeLessThanOrEqual(width)
+  // Closing the keyboard leaves the results to scroll through.
+  await page.getByTestId('search-input').blur()
+  await expect(results.getByRole('option')).toHaveCount(1)
   await results.getByRole('option').click()
   await expect(page.getByTestId('event-detail')).toBeVisible()
+})
+
+test('search closes with a touch beside it', async ({ page }) => {
+  await page.goto(`/agenda/${MONDAY}`)
+  await page.getByTestId('search-open').click()
+  await page.getByTestId('search-input').fill('nothing like it')
+  await page.getByTestId('search-input').blur()
+  await expect(page.getByTestId('search-results')).toBeVisible()
+  const area = await boxOf(page.getByTestId('calendar-area'))
+  await page.touchscreen.tap(area.x + area.width / 2, area.y + area.height - 40)
+  await expect(page.getByTestId('search-results')).toHaveCount(0)
+  await expect(page.getByTestId('search-open')).toBeVisible()
 })
 
 /** Waits until the history has an entry for each open layer, so Back has one to take. */
