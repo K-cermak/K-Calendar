@@ -164,8 +164,9 @@ function dayLabel(day: string): string {
       >
         {{ $t('agenda.empty') }}
       </p>
-      <!-- A wide screen puts the day beside its events, on the baseline of the first one. A phone
-         puts it above them, held at the top while they scroll, so the titles get the width. -->
+      <!-- A wide screen puts the day beside its events, on the baseline of the first one, in rows
+         no wider than about 960 px together, so the tag markers stay near the titles. A phone
+         puts the day above them, held at the top while they scroll, so the titles get the width. -->
       <section
         v-for="group in groups"
         :key="group.day"
@@ -184,7 +185,7 @@ function dayLabel(day: string): string {
           :locale="locale"
           :time-format="timeFormat"
           :tag-style="tagStyle"
-          class="flex-1 px-2 pb-2 sm:p-0"
+          class="flex-1 px-2 pb-2 sm:max-w-[832px] sm:p-0"
           @open="(o, el) => emit('open', o, el)"
         />
       </section>
