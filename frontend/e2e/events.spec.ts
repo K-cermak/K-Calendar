@@ -278,3 +278,17 @@ test('an event saved into a hidden calendar says so, and can show it', async ({
   await toast.getByRole('button', { name: 'Show' }).click()
   await expect(eventBlock(page, 'Old invoice')).toBeVisible()
 })
+
+test('a click on a time starts an hour, as a tap does on a phone', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'A phone opens the full editor, with an hour already.')
+  await openGrid(page, isMobile, MONDAY)
+  const slot = page.locator('.cal-fc-slot[data-time="13:30:00"]')
+  await slot.scrollIntoViewIfNeeded()
+  const lane = await page.locator(`.cal-fc-lane[data-date="${MONDAY}"]`).boundingBox()
+  const row = await slot.boundingBox()
+  await page.mouse.click(lane!.x + lane!.width / 2, row!.y + row!.height / 2)
+  const quick = page.getByTestId('quick-create')
+  await expect(quick).toContainText('13:30')
+  await expect(quick).toContainText('14:30')
+  await expect(page.getByTestId('selection-mirror')).toBeVisible()
+})

@@ -54,6 +54,11 @@ const coarse = useMediaQuery('(pointer: coarse)')
 
 // How long a finger rests on an event or an empty time before it picks it up.
 const LONG_PRESS_MS = 400
+// FullCalendar's default slot, which the grid keeps.
+const SLOT_MS = 30 * 60_000
+const HOUR_MS = 60 * 60_000
+// The element a click selected on, while the selection is widened to an hour.
+let clickTarget: HTMLElement | null = null
 
 /*
  * A finger that moves before the long press has picked an event up is swiping or scrolling, as
@@ -161,6 +166,21 @@ const options = computed<CalendarOptions>(() => ({
   events: events.value,
   eventsSet: scrollToNow,
   select: (info: DateSelectInfo) => {
+    // A click selects a single slot. It means an hour from there, as a tap on a phone and the new
+    // event button do, so a new event has one default length (an hour) however it is started.
+    const start = info.start.getTime()
+    const hourLater = new Date(start + HOUR_MS)
+    if (
+      !info.allDay &&
+      info.end.getTime() - start === SLOT_MS &&
+      hourLater.getUTCDate() === info.start.getUTCDate()
+    ) {
+      clickTarget = (info.jsEvent?.target as HTMLElement | null) ?? null
+      info.view.calendar.select(info.start, hourLater)
+      return
+    }
+    const target = (info.jsEvent?.target as HTMLElement | null) ?? clickTarget
+    clickTarget = null
     emit(
       'select',
       {
@@ -168,7 +188,7 @@ const options = computed<CalendarOptions>(() => ({
         end: wallClock(info.end, info.allDay),
         allDay: info.allDay,
       },
-      (info.jsEvent?.target as HTMLElement | null) ?? null,
+      target,
     )
   },
   dateClick: (info: DateClickInfo) => {
