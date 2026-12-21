@@ -16,9 +16,9 @@ import {
   type Freq,
   type Preset,
   type Weekday,
-  type Words,
 } from '@/recurrence'
 import UiInput from '@/components/ui/UiInput.vue'
+import { useRepeatWords, weekdayDate } from '@/composables/useWords'
 
 /** The repeat choice: presets for the start date, a custom rule, or a rule kept from elsewhere. */
 const props = defineProps<{ startDate: string; allDay: boolean }>()
@@ -28,14 +28,7 @@ const i18n = useI18n()
 const locale = computed(() => i18n.locale.value)
 const start = computed(() => parseDate(props.startDate))
 
-// Monday 2024-01-01 gives every weekday its own name in the user's language.
-const weekdayDate = (day: Weekday) => parseDate('2024-01-01').add({ days: WEEKDAYS.indexOf(day) })
-const words = computed<Words>(() => ({
-  t: (key, values, plural) =>
-    plural === undefined ? i18n.t(key, values ?? {}) : i18n.t(key, values ?? {}, plural),
-  weekday: (day) => formatDate(weekdayDate(day), locale.value, { weekday: 'long' }),
-  date: (iso) => formatDate(parseDate(iso), locale.value, { day: 'numeric', month: 'long' }),
-}))
+const words = useRepeatWords()
 
 const original = rule.value
 const choice = ref<Preset | 'unsupported'>(matchRule(rule.value, start.value))

@@ -10,6 +10,7 @@ export async function createEvent(
     location?: string
     tags?: string[]
     rrule?: string
+    reminders?: number[]
   },
 ): Promise<{ id: number }> {
   const calendars = (await (await page.request.get('/api/v1/calendars')).json()) as {

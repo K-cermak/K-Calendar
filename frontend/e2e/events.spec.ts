@@ -240,3 +240,19 @@ test('the agenda dims what is over by the server’s clock', async ({ page }) =>
   await expect(row('Tomorrow’s run')).toBeVisible()
   await expect(row('Tomorrow’s run')).not.toHaveClass(/cal-past/)
 })
+
+test('the detail says how an event repeats and when it reminds', async ({ page, isMobile }) => {
+  await createEvent(page, {
+    title: 'Choir',
+    start: `${MONDAY}T18:00:00`,
+    end: `${MONDAY}T19:30:00`,
+    rrule: 'FREQ=WEEKLY;BYDAY=MO,TH',
+    reminders: [10, 1440],
+  })
+  await openGrid(page, isMobile, MONDAY)
+  await eventBlock(page, 'Choir').first().click()
+  const detail = page.getByTestId('event-detail')
+  await expect(detail.getByTestId('detail-repeat')).toContainText('Every week, on Monday, Thursday')
+  await expect(detail.getByTestId('detail-reminders')).toContainText('10 minutes before')
+  await expect(detail.getByTestId('detail-reminders')).toContainText('1 day before')
+})

@@ -2,17 +2,21 @@
 import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
-import { Lock, MapPin, Pencil, Trash2, X } from '@lucide/vue'
+import { Bell, Lock, MapPin, Pencil, Repeat, Trash2, X } from '@lucide/vue'
 import { calendarsQuery } from '@/api/calendar'
-import type { Occurrence } from '@/api/client'
+import type { EventDetail, Occurrence } from '@/api/client'
 import { useMe } from '@/api/session'
+import { useReminderWords, useRepeatWords } from '@/composables/useWords'
 import { colorVar } from '@/palette'
+import { summarize } from '@/recurrence'
+import { describeReminder } from '@/reminders'
 import { describeSpan, linkify, mapsUrl } from '@/text'
 
 /** What the detail popover and the phone sheet show for one occurrence (SPEC 7, 11). */
 const props = defineProps<{
   occurrence: Occurrence
-  description: string | null
+  /** The event itself, once loaded: its description, repeat rule and reminders. */
+  event: EventDetail | null
   readOnly: boolean
 }>()
 const emit = defineEmits<{ edit: []; delete: []; close: [] }>()
@@ -26,7 +30,18 @@ const calendar = computed(() =>
 const when = computed(() =>
   me.value ? describeSpan(props.occurrence, locale.value, me.value.time_format) : '',
 )
-const parts = computed(() => (props.description ? linkify(props.description) : []))
+const parts = computed(() => (props.event?.description ? linkify(props.event.description) : []))
+const repeatWords = useRepeatWords()
+const reminderWords = useReminderWords()
+// Told from the server's rule as it stands, never worked out into dates here (SPEC 5).
+const repeats = computed(() =>
+  props.event?.rrule ? summarize(props.event.rrule, repeatWords.value) : '',
+)
+const reminders = computed(() =>
+  (props.event?.reminders ?? [])
+    .map((minutes) => describeReminder(minutes, props.occurrence.all_day, reminderWords.value))
+    .join(', '),
+)
 const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
 </script>
 
@@ -75,6 +90,26 @@ const editable = computed(() => !props.occurrence.read_only && !props.readOnly)
       </div>
     </div>
     <p class="ui-numeric -mt-2 ps-6 font-mono text-label text-muted">{{ when }}</p>
+    <p
+      v-if="repeats"
+      class="flex items-start gap-2 text-label text-muted"
+      data-testid="detail-repeat"
+    >
+      <Repeat :size="14" class="mt-0.5 shrink-0" aria-hidden="true" />
+      <span
+        ><span class="sr-only">{{ $t('repeat.label') }}: </span>{{ repeats }}</span
+      >
+    </p>
+    <p
+      v-if="reminders"
+      class="flex items-start gap-2 text-label text-muted"
+      data-testid="detail-reminders"
+    >
+      <Bell :size="14" class="mt-0.5 shrink-0" aria-hidden="true" />
+      <span
+        ><span class="sr-only">{{ $t('reminders.label') }}: </span>{{ reminders }}</span
+      >
+    </p>
     <p v-if="calendar" class="flex items-center gap-2 text-label text-muted">
       <span class="size-2" :style="{ background: colorVar(calendar.color) }" aria-hidden="true" />
       {{ calendar.name }}

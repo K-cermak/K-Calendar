@@ -1,36 +1,22 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { X } from '@lucide/vue'
-import { useMe } from '@/api/session'
-import { formatTime, parseDateTime } from '@/dates'
 import {
   ALL_DAY_PRESETS,
   TIMED_PRESETS,
   describeReminder,
   fromAllDay,
   fromUnit,
-  type ReminderWords,
   type TimedUnit,
 } from '@/reminders'
 import UiButton from '@/components/ui/UiButton.vue'
+import { useReminderWords } from '@/composables/useWords'
 
 /** The reminders of an event: common offsets, or a custom one (SPEC 8). */
 const props = defineProps<{ allDay: boolean }>()
 const model = defineModel<number[]>({ required: true })
 
-const i18n = useI18n()
-const me = useMe()
-const words = computed<ReminderWords>(() => ({
-  t: (key, values, plural) =>
-    plural === undefined ? i18n.t(key, values ?? {}) : i18n.t(key, values ?? {}, plural),
-  time: (value) =>
-    formatTime(
-      parseDateTime(`2000-01-01T${value}`),
-      i18n.locale.value,
-      me.value?.time_format ?? '24',
-    ),
-}))
+const words = useReminderWords()
 
 const presets = computed(() =>
   (props.allDay ? ALL_DAY_PRESETS : TIMED_PRESETS).filter((m) => !model.value.includes(m)),

@@ -321,7 +321,7 @@ defineExpose({ newEvent })
     <EventDetailView
       v-if="detail"
       :occurrence="detail"
-      :description="detailEvent.data.value?.description ?? null"
+      :event="detailEvent.data.value ?? null"
       :read-only="readOnly"
       @edit="editFromDetail"
       @delete="deleteFromDetail"
@@ -343,7 +343,7 @@ defineExpose({ newEvent })
         <EventDetailView
           v-if="detail"
           :occurrence="detail"
-          :description="detailEvent.data.value?.description ?? null"
+          :event="detailEvent.data.value ?? null"
           :read-only="readOnly"
           @edit="editFromDetail"
           @delete="deleteFromDetail"
