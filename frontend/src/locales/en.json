@@ -240,6 +240,7 @@
       "enterCode": "Enter the 6-digit code it shows",
       "confirm": "Turn on",
       "saveCodes": "Save these recovery codes somewhere safe. Each one signs you in once if you lose your phone. They are shown only now.",
+      "copyCodes": "Copy codes",
       "on": "On",
       "codesLeft": "{count} recovery code left | {count} recovery codes left",
       "codeOrRecovery": "Code from the app, or a recovery code",

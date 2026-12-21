@@ -240,6 +240,7 @@
       "enterCode": "输入应用显示的 6 位验证码",
       "confirm": "开启",
       "saveCodes": "请将这些恢复码保存在安全的地方。如果手机丢失，每个恢复码可用于登录一次。它们仅在此时显示。",
+      "copyCodes": "复制恢复码",
       "on": "已开启",
       "codesLeft": "剩余 {count} 个恢复码",
       "codeOrRecovery": "应用中的验证码或恢复码",

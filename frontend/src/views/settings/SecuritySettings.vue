@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { Check, Copy } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { api, call } from '@/api/client'
@@ -52,6 +53,20 @@ async function changePassword(): Promise<void> {
 const totp = ref<Schemas['TotpStatus'] | null>(null)
 const enrolment = ref<Schemas['TotpSetup'] | null>(null)
 const recoveryCodes = ref<string[] | null>(null)
+const codesCopied = ref(false)
+const codeList = ref<HTMLElement | null>(null)
+watch(recoveryCodes, () => (codesCopied.value = false))
+
+/** Copies the codes, one per line; without clipboard access it selects them to copy by hand. */
+async function copyCodes(): Promise<void> {
+  if (!recoveryCodes.value) return
+  try {
+    await navigator.clipboard.writeText(recoveryCodes.value.join('\n'))
+    codesCopied.value = true
+  } catch {
+    if (codeList.value) window.getSelection()?.selectAllChildren(codeList.value)
+  }
+}
 const code = ref('')
 const disablePassword = ref('')
 const turningOff = ref(false)
@@ -246,10 +261,17 @@ function cancelDelete(): void {
 
     <div v-if="recoveryCodes" class="flex flex-col gap-3" data-testid="recovery-codes">
       <UiNotice tone="warning">{{ $t('settings.totp.saveCodes') }}</UiNotice>
-      <ul class="ui-code grid grid-cols-2 gap-x-6 gap-y-1 border border-line p-4">
+      <ul ref="codeList" class="ui-code grid grid-cols-2 gap-x-6 gap-y-1 border border-line p-4">
         <li v-for="item in recoveryCodes" :key="item">{{ item }}</li>
       </ul>
-      <UiButton class="self-start" @click="recoveryCodes = null">{{ $t('common.done') }}</UiButton>
+      <div class="flex flex-wrap gap-2">
+        <UiButton data-testid="copy-codes" @click="copyCodes">
+          <Check v-if="codesCopied" :size="16" class="text-success" />
+          <Copy v-else :size="16" />
+          {{ $t('settings.totp.copyCodes') }}
+        </UiButton>
+        <UiButton @click="recoveryCodes = null">{{ $t('common.done') }}</UiButton>
+      </div>
     </div>
 
     <template v-else-if="enrolment">

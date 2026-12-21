@@ -240,6 +240,7 @@
       "enterCode": "Írd be az alkalmazásban megjelenő 6 jegyű kódot",
       "confirm": "Bekapcsolás",
       "saveCodes": "Mentsd el ezeket a helyreállítási kódokat egy biztonságos helyre. Ha elveszíted a telefonodat, mindegyikkel egyszer bejelentkezhetsz. Csak most jelennek meg.",
+      "copyCodes": "Kódok másolása",
       "on": "Bekapcsolva",
       "codesLeft": "{count} helyreállítási kód maradt | {count} helyreállítási kód maradt",
       "codeOrRecovery": "Kód az alkalmazásból vagy helyreállítási kód",

@@ -240,6 +240,7 @@
       "enterCode": "Saisissez le code à 6 chiffres affiché",
       "confirm": "Activer",
       "saveCodes": "Conservez ces codes de récupération en lieu sûr. Chacun vous permet de vous connecter une fois si vous perdez votre téléphone. Ils ne sont affichés que maintenant.",
+      "copyCodes": "Copier les codes",
       "on": "Activée",
       "codesLeft": "Il reste {count} code de récupération | Il reste {count} codes de récupération",
       "codeOrRecovery": "Code de l’application ou code de récupération",

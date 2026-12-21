@@ -240,6 +240,7 @@
       "enterCode": "Wpisz 6-cyfrowy kod wyświetlony w aplikacji",
       "confirm": "Włącz",
       "saveCodes": "Zapisz te kody zapasowe w bezpiecznym miejscu. Jeśli zgubisz telefon, każdy z nich pozwoli ci zalogować się jeden raz. Są wyświetlane tylko teraz.",
+      "copyCodes": "Kopiuj kody",
       "on": "Włączona",
       "codesLeft": "Został {count} kod zapasowy | Zostały {count} kody zapasowe | Zostało {count} kodów zapasowych",
       "codeOrRecovery": "Kod z aplikacji lub kod zapasowy",

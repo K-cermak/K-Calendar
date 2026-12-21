@@ -240,6 +240,7 @@
       "enterCode": "Anna sovelluksen näyttämä 6-numeroinen koodi",
       "confirm": "Ota käyttöön",
       "saveCodes": "Tallenna nämä palautuskoodit turvalliseen paikkaan. Kullakin niistä voit kirjautua kerran, jos kadotat puhelimesi. Ne näytetään vain nyt.",
+      "copyCodes": "Kopioi koodit",
       "on": "Käytössä",
       "codesLeft": "{count} palautuskoodi jäljellä | {count} palautuskoodia jäljellä",
       "codeOrRecovery": "Sovelluksen koodi tai palautuskoodi",

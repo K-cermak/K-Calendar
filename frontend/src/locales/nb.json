@@ -240,6 +240,7 @@
       "enterCode": "Skriv inn den sekssifrede koden som vises",
       "confirm": "Slå på",
       "saveCodes": "Lagre disse gjenopprettingskodene på et trygt sted. Hver kode logger deg inn én gang hvis du mister telefonen. De vises bare nå.",
+      "copyCodes": "Kopier kodene",
       "on": "På",
       "codesLeft": "{count} gjenopprettingskode igjen | {count} gjenopprettingskoder igjen",
       "codeOrRecovery": "Kode fra appen eller en gjenopprettingskode",

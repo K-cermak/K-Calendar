@@ -240,6 +240,7 @@
       "enterCode": "Introduza o código de 6 dígitos apresentado",
       "confirm": "Ativar",
       "saveCodes": "Guarde estes códigos de recuperação num local seguro. Se perder o telemóvel, cada um permite iniciar sessão uma vez. Só são apresentados agora.",
+      "copyCodes": "Copiar códigos",
       "on": "Ativado",
       "codesLeft": "Resta {count} código de recuperação | Restam {count} códigos de recuperação",
       "codeOrRecovery": "Código da aplicação ou código de recuperação",

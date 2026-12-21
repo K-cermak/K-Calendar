@@ -240,6 +240,7 @@
       "enterCode": "Įveskite programoje rodomą 6 skaitmenų kodą",
       "confirm": "Įjungti",
       "saveCodes": "Išsaugokite šiuos atkūrimo kodus saugioje vietoje. Jei prarasite telefoną, kiekvienu kodu galėsite vieną kartą prisijungti. Jie rodomi tik dabar.",
+      "copyCodes": "Kopijuoti kodus",
       "on": "Įjungta",
       "codesLeft": "Liko {count} atkūrimo kodas | Liko {count} atkūrimo kodai | Liko {count} atkūrimo kodų",
       "codeOrRecovery": "Kodas iš programos arba atkūrimo kodas",

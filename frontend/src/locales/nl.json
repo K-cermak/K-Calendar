@@ -240,6 +240,7 @@
       "enterCode": "Voer de 6-cijferige code in die de app toont",
       "confirm": "Aanzetten",
       "saveCodes": "Bewaar deze herstelcodes op een veilige plek. Met elke code kun je één keer inloggen als je je telefoon kwijtraakt. Ze worden alleen nu getoond.",
+      "copyCodes": "Codes kopiëren",
       "on": "Aan",
       "codesLeft": "Nog {count} herstelcode over | Nog {count} herstelcodes over",
       "codeOrRecovery": "Code uit de app of een herstelcode",

@@ -240,6 +240,7 @@
       "enterCode": "Nhập mã 6 chữ số hiển thị trong ứng dụng",
       "confirm": "Bật",
       "saveCodes": "Hãy lưu các mã khôi phục này ở nơi an toàn. Nếu bạn mất điện thoại, mỗi mã giúp bạn đăng nhập được một lần. Các mã chỉ hiển thị lúc này.",
+      "copyCodes": "Sao chép mã",
       "on": "Bật",
       "codesLeft": "Còn {count} mã khôi phục",
       "codeOrRecovery": "Mã từ ứng dụng hoặc mã khôi phục",

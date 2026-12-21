@@ -240,6 +240,7 @@
       "enterCode": "Uygulamanın gösterdiği 6 haneli kodu girin",
       "confirm": "Aç",
       "saveCodes": "Bu kurtarma kodlarını güvenli bir yere kaydedin. Telefonunuzu kaybederseniz her biriyle bir kez oturum açabilirsiniz. Kodlar yalnızca şimdi gösterilir.",
+      "copyCodes": "Kodları kopyala",
       "on": "Açık",
       "codesLeft": "{count} kurtarma kodu kaldı | {count} kurtarma kodu kaldı",
       "codeOrRecovery": "Uygulamadaki kod veya bir kurtarma kodu",

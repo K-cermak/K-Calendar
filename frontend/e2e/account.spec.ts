@@ -31,6 +31,11 @@ test('two-step verification is set up in settings and asked for at sign-in', asy
   const codes = page.getByTestId('recovery-codes').getByRole('listitem')
   await expect(codes).toHaveCount(10)
   const recovery = (await codes.first().textContent())!.trim()
+  // The codes copy as one per line, to be pasted into a password manager or a note.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.getByTestId('copy-codes').click()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied.split('\n')).toEqual((await codes.allTextContents()).map((code) => code.trim()))
   await page.getByRole('button', { name: 'Done' }).click()
   await expect(page.getByTestId('totp-settings')).toContainText('10 recovery codes left')
 

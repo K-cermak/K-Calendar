@@ -240,6 +240,7 @@
       "enterCode": "Sisesta rakenduses kuvatav 6-kohaline kood",
       "confirm": "Lülita sisse",
       "saveCodes": "Salvesta need taastekoodid turvalisse kohta. Kui kaotad telefoni, saad igaühega ühe korra sisse logida. Neid näidatakse ainult praegu.",
+      "copyCodes": "Kopeeri koodid",
       "on": "Sees",
       "codesLeft": "Alles on {count} taastekood | Alles on {count} taastekoodi",
       "codeOrRecovery": "Rakenduse kood või taastekood",

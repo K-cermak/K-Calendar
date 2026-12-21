@@ -240,6 +240,7 @@
       "enterCode": "Zadejte šestimístný kód, který aplikace zobrazí",
       "confirm": "Zapnout",
       "saveCodes": "Uložte si tyto záložní kódy na bezpečné místo. Pokud ztratíte telefon, každý z nich vás jednou přihlásí. Zobrazují se jen teď.",
+      "copyCodes": "Kopírovat kódy",
       "on": "Zapnuto",
       "codesLeft": "Zbývá {count} záložní kód | Zbývají {count} záložní kódy | Zbývá {count} záložních kódů",
       "codeOrRecovery": "Kód z aplikace nebo záložní kód",

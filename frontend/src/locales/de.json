@@ -240,6 +240,7 @@
       "enterCode": "Gib den angezeigten 6-stelligen Code ein",
       "confirm": "Aktivieren",
       "saveCodes": "Bewahre diese Wiederherstellungscodes an einem sicheren Ort auf. Mit jedem kannst du dich einmal anmelden, falls du dein Smartphone verlierst. Sie werden nur jetzt angezeigt.",
+      "copyCodes": "Codes kopieren",
       "on": "An",
       "codesLeft": "{count} Wiederherstellungscode übrig | {count} Wiederherstellungscodes übrig",
       "codeOrRecovery": "Code aus der App oder Wiederherstellungscode",

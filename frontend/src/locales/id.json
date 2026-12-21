@@ -240,6 +240,7 @@
       "enterCode": "Masukkan kode 6 digit yang ditampilkan",
       "confirm": "Aktifkan",
       "saveCodes": "Simpan kode pemulihan ini di tempat yang aman. Jika Anda kehilangan ponsel, setiap kode dapat digunakan sekali untuk login. Kode ini hanya ditampilkan sekarang.",
+      "copyCodes": "Salin kode",
       "on": "Aktif",
       "codesLeft": "Tersisa {count} kode pemulihan",
       "codeOrRecovery": "Kode dari aplikasi, atau kode pemulihan",

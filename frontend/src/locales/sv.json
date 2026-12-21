@@ -240,6 +240,7 @@
       "enterCode": "Ange den 6-siffriga koden som visas",
       "confirm": "Aktivera",
       "saveCodes": "Spara återställningskoderna på ett säkert ställe. Varje kod loggar in dig en gång om du tappar bort telefonen. De visas bara nu.",
+      "copyCodes": "Kopiera koderna",
       "on": "På",
       "codesLeft": "{count} återställningskod kvar | {count} återställningskoder kvar",
       "codeOrRecovery": "Kod från appen eller en återställningskod",

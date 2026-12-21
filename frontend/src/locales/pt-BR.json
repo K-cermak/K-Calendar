@@ -240,6 +240,7 @@
       "enterCode": "Digite o código de 6 dígitos exibido",
       "confirm": "Ativar",
       "saveCodes": "Guarde estes códigos de recuperação em um lugar seguro. Se você perder o celular, cada um permite fazer login uma vez. Eles só são mostrados agora.",
+      "copyCodes": "Copiar códigos",
       "on": "Ativada",
       "codesLeft": "{count} código de recuperação restante | {count} códigos de recuperação restantes",
       "codeOrRecovery": "Código do app ou código de recuperação",

@@ -240,6 +240,7 @@
       "enterCode": "Unesite 6-znamenkasti kôd koji prikazuje aplikacija",
       "confirm": "Uključi",
       "saveCodes": "Spremite ove pričuvne kodove na sigurno mjesto. Ako izgubite telefon, svakim se kodom možete jednom prijaviti. Prikazuju se samo sada.",
+      "copyCodes": "Kopiraj kodove",
       "on": "Uključeno",
       "codesLeft": "Preostao je {count} pričuvni kôd | Preostala su {count} pričuvna koda | Preostalo je {count} pričuvnih kodova",
       "codeOrRecovery": "Kôd iz aplikacije ili pričuvni kôd",

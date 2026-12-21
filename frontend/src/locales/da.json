@@ -240,6 +240,7 @@
       "enterCode": "Indtast den 6-cifrede kode, appen viser",
       "confirm": "Slå til",
       "saveCodes": "Gem disse gendannelseskoder et sikkert sted. Hver kode logger dig ind én gang, hvis du mister din telefon. De vises kun nu.",
+      "copyCodes": "Kopiér koderne",
       "on": "Til",
       "codesLeft": "{count} gendannelseskode tilbage | {count} gendannelseskoder tilbage",
       "codeOrRecovery": "Kode fra appen eller en gendannelseskode",

@@ -240,6 +240,7 @@
       "enterCode": "Ievadiet tajā redzamo 6 ciparu kodu",
       "confirm": "Ieslēgt",
       "saveCodes": "Saglabājiet šos atkopšanas kodus drošā vietā. Ja pazaudēsiet tālruni, ar katru no tiem varēsiet vienreiz pierakstīties. Tie tiek rādīti tikai tagad.",
+      "copyCodes": "Kopēt kodus",
       "on": "Ieslēgta",
       "codesLeft": "Atlikuši {count} atkopšanas kodi | Atlicis {count} atkopšanas kods | Atlikuši {count} atkopšanas kodi",
       "codeOrRecovery": "Kods no lietotnes vai atkopšanas kods",

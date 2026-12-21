@@ -240,6 +240,7 @@
       "enterCode": "Introduceți codul de 6 cifre afișat de aplicație",
       "confirm": "Activați",
       "saveCodes": "Salvați aceste coduri de recuperare într-un loc sigur. Dacă pierdeți telefonul, vă puteți conecta o dată cu fiecare dintre ele. Sunt afișate doar acum.",
+      "copyCodes": "Copiați codurile",
       "on": "Activat",
       "codesLeft": "A rămas {count} cod de recuperare | Au rămas {count} coduri de recuperare | Au rămas {count} de coduri de recuperare",
       "codeOrRecovery": "Cod din aplicație sau cod de recuperare",

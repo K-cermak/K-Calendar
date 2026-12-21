@@ -240,6 +240,7 @@
       "enterCode": "Introdueix el codi de 6 xifres que mostra",
       "confirm": "Activa",
       "saveCodes": "Desa aquests codis de recuperació en un lloc segur. Cadascun et permet iniciar la sessió una vegada si perds el telèfon. Només es mostren ara.",
+      "copyCodes": "Copia els codis",
       "on": "Activada",
       "codesLeft": "Queda {count} codi de recuperació | Queden {count} codis de recuperació",
       "codeOrRecovery": "Codi de l’aplicació o codi de recuperació",

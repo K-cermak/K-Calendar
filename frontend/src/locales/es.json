@@ -240,6 +240,7 @@
       "enterCode": "Introduce el código de 6 dígitos que muestra",
       "confirm": "Activar",
       "saveCodes": "Guarda estos códigos de recuperación en un lugar seguro. Si pierdes el teléfono, cada uno te permite iniciar sesión una vez. Solo se muestran ahora.",
+      "copyCodes": "Copiar códigos",
       "on": "Activada",
       "codesLeft": "Queda {count} código de recuperación | Quedan {count} códigos de recuperación",
       "codeOrRecovery": "Código de la app o código de recuperación",

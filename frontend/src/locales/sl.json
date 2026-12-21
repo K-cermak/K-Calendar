@@ -240,6 +240,7 @@
       "enterCode": "Vnesite 6-mestno kodo, ki jo prikaže aplikacija",
       "confirm": "Vklopi",
       "saveCodes": "Te obnovitvene kode shranite na varno mesto. Če izgubite telefon, se lahko z vsako prijavite enkrat. Prikazane so samo zdaj.",
+      "copyCodes": "Kopiraj kode",
       "on": "Vklopljeno",
       "codesLeft": "Ostaja še {count} obnovitvena koda | Ostajata še {count} obnovitveni kodi | Ostajajo še {count} obnovitvene kode | Ostaja še {count} obnovitvenih kod",
       "codeOrRecovery": "Koda iz aplikacije ali obnovitvena koda",
