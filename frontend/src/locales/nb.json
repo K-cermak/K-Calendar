@@ -607,7 +607,8 @@
     "off": "Slå av"
   },
   "offline": {
-    "banner": "Du er frakoblet. Du kan lese det som ble lastet inn tidligere, men du kan ikke gjøre endringer før du er på nett igjen."
+    "banner": "Du er frakoblet. Du kan lese det som ble lastet inn tidligere, men du kan ikke gjøre endringer før du er på nett igjen.",
+    "unreachable": "Serveren kan ikke nås. Du kan lese det som ble lastet inn tidligere, men du kan ikke gjøre endringer før den svarer igjen."
   },
   "pwa": {
     "updateReady": "En ny versjon er tilgjengelig.",

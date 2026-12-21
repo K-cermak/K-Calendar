@@ -607,7 +607,8 @@
     "off": "Désactiver"
   },
   "offline": {
-    "banner": "Vous êtes hors connexion. Vous pouvez consulter ce qui a déjà été chargé ; les modifications seront possibles une fois la connexion rétablie."
+    "banner": "Vous êtes hors connexion. Vous pouvez consulter ce qui a déjà été chargé ; les modifications seront possibles une fois la connexion rétablie.",
+    "unreachable": "Le serveur est injoignable. Vous pouvez consulter ce qui a déjà été chargé ; les modifications seront possibles dès qu’il répondra à nouveau."
   },
   "pwa": {
     "updateReady": "Une nouvelle version est disponible.",

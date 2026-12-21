@@ -607,7 +607,8 @@
     "off": "Desactiva"
   },
   "offline": {
-    "banner": "No tens connexió. Pots consultar el que s’havia carregat abans; no podràs fer canvis fins que tornis a estar en línia."
+    "banner": "No tens connexió. Pots consultar el que s’havia carregat abans; no podràs fer canvis fins que tornis a estar en línia.",
+    "unreachable": "No es pot connectar amb el servidor. Pots consultar el que s’havia carregat abans; no podràs fer canvis fins que torni a respondre."
   },
   "pwa": {
     "updateReady": "Hi ha una versió nova disponible.",

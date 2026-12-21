@@ -10,7 +10,13 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
-import { API_CACHE_NAME, occurrencesWithin, type OccurrenceList } from './offline'
+import {
+  API_CACHE_NAME,
+  FROM_CACHE_HEADER,
+  GATEWAY_FAILURES,
+  occurrencesWithin,
+  type OccurrenceList,
+} from './offline'
 
 declare const self: ServiceWorkerGlobalScope
 
@@ -34,6 +40,17 @@ const READABLE = [
   /^\/api\/v1\/occurrences(\/[^/]+)?$/,
   /^\/api\/v1\/events\/\d+$/,
 ]
+
+/** Tells the page that the server did not answer, so the app goes read-only (SPEC 12). */
+function fromCache(response: Response): Response {
+  const headers = new Headers(response.headers)
+  headers.set(FROM_CACHE_HEADER, '1')
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
+}
 
 function withTimeout(request: Request): Promise<Response> {
   const controller = new AbortController()
@@ -75,6 +92,8 @@ registerRoute(
     const cache = await caches.open(API_CACHE)
     try {
       const response = await withTimeout(request)
+      // A self-hosted server behind a proxy is out of reach as much as one without a network.
+      if (GATEWAY_FAILURES.includes(response.status)) throw new Error('gateway')
       if (response.ok) await cache.put(request, response.clone())
       // A refused session must not be answered from the cache later.
       if (response.status === 401) await caches.delete(API_CACHE)
@@ -83,7 +102,7 @@ registerRoute(
       const cached =
         (await cache.match(request)) ??
         (url.pathname === '/api/v1/occurrences' ? await fromWiderRange(cache, url) : undefined)
-      return cached ?? Response.error()
+      return cached ? fromCache(cached) : Response.error()
     }
   },
 )

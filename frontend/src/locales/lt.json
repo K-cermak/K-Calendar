@@ -607,7 +607,8 @@
     "off": "Išjungti"
   },
   "offline": {
-    "banner": "Esate neprisijungę prie interneto. Galite skaityti tai, kas įkelta anksčiau; keisti nieko negalima, kol vėl neprisijungsite."
+    "banner": "Esate neprisijungę prie interneto. Galite skaityti tai, kas įkelta anksčiau; keisti nieko negalima, kol vėl neprisijungsite.",
+    "unreachable": "Serveris nepasiekiamas. Galite skaityti tai, kas įkelta anksčiau; keisti nieko negalima, kol jis vėl neatsakys."
   },
   "pwa": {
     "updateReady": "Yra nauja versija.",

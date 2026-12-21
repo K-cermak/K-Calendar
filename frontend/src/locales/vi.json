@@ -607,7 +607,8 @@
     "off": "Tắt"
   },
   "offline": {
-    "banner": "Bạn đang ngoại tuyến. Bạn có thể xem những gì đã tải trước đó; chưa thể thay đổi gì cho đến khi bạn có kết nối trở lại."
+    "banner": "Bạn đang ngoại tuyến. Bạn có thể xem những gì đã tải trước đó; chưa thể thay đổi gì cho đến khi bạn có kết nối trở lại.",
+    "unreachable": "Không thể kết nối tới máy chủ. Bạn có thể xem những gì đã tải trước đó; chưa thể thay đổi gì cho đến khi máy chủ phản hồi trở lại."
   },
   "pwa": {
     "updateReady": "Đã có phiên bản mới.",

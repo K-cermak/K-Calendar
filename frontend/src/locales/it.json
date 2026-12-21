@@ -607,7 +607,8 @@
     "off": "Disattiva"
   },
   "offline": {
-    "banner": "Sei offline. Puoi consultare ciò che è stato caricato in precedenza; le modifiche non sono possibili finché non torni online."
+    "banner": "Sei offline. Puoi consultare ciò che è stato caricato in precedenza; le modifiche non sono possibili finché non torni online.",
+    "unreachable": "Il server non è raggiungibile. Puoi consultare ciò che è stato caricato in precedenza; le modifiche non sono possibili finché non risponde di nuovo."
   },
   "pwa": {
     "updateReady": "È disponibile una nuova versione.",

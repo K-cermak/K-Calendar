@@ -607,7 +607,8 @@
     "off": "Desativar"
   },
   "offline": {
-    "banner": "Está sem ligação. Pode ler o que foi carregado antes; não é possível fazer alterações até voltar a estar online."
+    "banner": "Está sem ligação. Pode ler o que foi carregado antes; não é possível fazer alterações até voltar a estar online.",
+    "unreachable": "Não é possível contactar o servidor. Pode ler o que foi carregado antes; não é possível fazer alterações até voltar a responder."
   },
   "pwa": {
     "updateReady": "Está disponível uma nova versão.",

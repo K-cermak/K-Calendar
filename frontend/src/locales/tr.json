@@ -607,7 +607,8 @@
     "off": "Kapat"
   },
   "offline": {
-    "banner": "Çevrimdışısınız. Daha önce yüklenenleri okuyabilirsiniz; yeniden çevrimiçi olana kadar değişiklik yapılamaz."
+    "banner": "Çevrimdışısınız. Daha önce yüklenenleri okuyabilirsiniz; yeniden çevrimiçi olana kadar değişiklik yapılamaz.",
+    "unreachable": "Sunucuya ulaşılamıyor. Daha önce yüklenenleri okuyabilirsiniz; sunucu yeniden yanıt verene kadar değişiklik yapılamaz."
   },
   "pwa": {
     "updateReady": "Yeni bir sürüm mevcut.",

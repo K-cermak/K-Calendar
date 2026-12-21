@@ -607,7 +607,8 @@
     "off": "Deaktivieren"
   },
   "offline": {
-    "banner": "Du bist offline. Du kannst lesen, was zuvor geladen wurde; Änderungen sind erst wieder möglich, wenn du online bist."
+    "banner": "Du bist offline. Du kannst lesen, was zuvor geladen wurde; Änderungen sind erst wieder möglich, wenn du online bist.",
+    "unreachable": "Der Server ist nicht erreichbar. Du kannst lesen, was zuvor geladen wurde; Änderungen sind erst wieder möglich, wenn er antwortet."
   },
   "pwa": {
     "updateReady": "Eine neue Version ist verfügbar.",

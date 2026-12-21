@@ -476,6 +476,7 @@ Offline is read-only:
 - The app shell is precached, so the app opens without a network. The captcha frame `/captcha.html` is never precached or served from the cache, because its Content-Security-Policy depends on its query (section 6, Captcha).
 - GET requests for the current user, calendars and occurrences are cached at runtime with a network-first strategy that falls back to the cache.
 - While online, the app quietly prefetches occurrences from one month back to three months ahead, so that an offline user has more than the last screen they looked at.
+- The app counts as offline both without a network and when the server cannot be reached (no answer in time, or a gateway error from a proxy in front of it), the usual case for a self-hosted server. The banner says which of the two it is, and writing stays off until a request gets through again; meanwhile the app tries the server now and then, and when it comes back into view.
 - When offline, show a banner, and disable everything that would write: no drag, no create, no edit buttons. Do not queue writes.
 
 Cached API responses are personal data. Clear all runtime caches on logout, and whenever the app notices that the logged-in user has changed.

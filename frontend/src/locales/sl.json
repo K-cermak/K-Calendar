@@ -607,7 +607,8 @@
     "off": "Izklopi"
   },
   "offline": {
-    "banner": "Nimate povezave. Berete lahko, kar je bilo naloženo prej; spremembe niso mogoče, dokler ne boste spet povezani."
+    "banner": "Nimate povezave. Berete lahko, kar je bilo naloženo prej; spremembe niso mogoče, dokler ne boste spet povezani.",
+    "unreachable": "Strežnik ni dosegljiv. Berete lahko, kar je bilo naloženo prej; spremembe niso mogoče, dokler se spet ne odzove."
   },
   "pwa": {
     "updateReady": "Na voljo je nova različica.",

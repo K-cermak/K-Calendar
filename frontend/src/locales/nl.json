@@ -607,7 +607,8 @@
     "off": "Uitzetten"
   },
   "offline": {
-    "banner": "Je bent offline. Je kunt lezen wat eerder is geladen; wijzigen kan pas weer als je online bent."
+    "banner": "Je bent offline. Je kunt lezen wat eerder is geladen; wijzigen kan pas weer als je online bent.",
+    "unreachable": "De server is niet bereikbaar. Je kunt lezen wat eerder is geladen; wijzigen kan pas weer als hij antwoordt."
   },
   "pwa": {
     "updateReady": "Er is een nieuwe versie beschikbaar.",

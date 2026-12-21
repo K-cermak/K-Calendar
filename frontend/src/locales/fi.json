@@ -607,7 +607,8 @@
     "off": "Poista käytöstä"
   },
   "offline": {
-    "banner": "Olet offline-tilassa. Voit lukea aiemmin ladattua sisältöä, mutta muutokset eivät ole mahdollisia ennen kuin olet taas verkossa."
+    "banner": "Olet offline-tilassa. Voit lukea aiemmin ladattua sisältöä, mutta muutokset eivät ole mahdollisia ennen kuin olet taas verkossa.",
+    "unreachable": "Palvelimeen ei saada yhteyttä. Voit lukea aiemmin ladattua sisältöä, mutta muutokset eivät ole mahdollisia ennen kuin palvelin vastaa taas."
   },
   "pwa": {
     "updateReady": "Uusi versio on saatavilla.",

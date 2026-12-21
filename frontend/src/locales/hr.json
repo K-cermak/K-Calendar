@@ -607,7 +607,8 @@
     "off": "Isključi"
   },
   "offline": {
-    "banner": "Niste povezani s mrežom. Možete čitati ono što je prethodno učitano; promjene nisu moguće dok se ponovno ne povežete."
+    "banner": "Niste povezani s mrežom. Možete čitati ono što je prethodno učitano; promjene nisu moguće dok se ponovno ne povežete.",
+    "unreachable": "Poslužitelj nije dostupan. Možete čitati ono što je prethodno učitano; promjene nisu moguće dok se ponovno ne javi."
   },
   "pwa": {
     "updateReady": "Dostupna je nova verzija.",

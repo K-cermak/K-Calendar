@@ -607,7 +607,8 @@
     "off": "Vypnúť"
   },
   "offline": {
-    "banner": "Ste offline. Môžete si prezerať, čo sa načítalo predtým; zmeny nebudú možné, kým nebudete znova online."
+    "banner": "Ste offline. Môžete si prezerať, čo sa načítalo predtým; zmeny nebudú možné, kým nebudete znova online.",
+    "unreachable": "Server nie je dostupný. Môžete si prezerať, čo sa načítalo predtým; zmeny nebudú možné, kým znova neodpovie."
   },
   "pwa": {
     "updateReady": "Je k dispozícii nová verzia.",

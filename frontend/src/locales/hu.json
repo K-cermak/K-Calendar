@@ -607,7 +607,8 @@
     "off": "Kikapcsolás"
   },
   "offline": {
-    "banner": "Offline vagy. A korábban betöltött tartalmat olvashatod, de módosítani csak akkor tudsz, ha újra online leszel."
+    "banner": "Offline vagy. A korábban betöltött tartalmat olvashatod, de módosítani csak akkor tudsz, ha újra online leszel.",
+    "unreachable": "A szerver nem érhető el. A korábban betöltött tartalmat olvashatod, de módosítani csak akkor tudsz, ha újra válaszol."
   },
   "pwa": {
     "updateReady": "Új verzió érhető el.",

@@ -607,7 +607,8 @@
     "off": "Wyłącz"
   },
   "offline": {
-    "banner": "Jesteś offline. Możesz przeglądać to, co zostało wczytane wcześniej; zmiany będą możliwe dopiero po powrocie do sieci."
+    "banner": "Jesteś offline. Możesz przeglądać to, co zostało wczytane wcześniej; zmiany będą możliwe dopiero po powrocie do sieci.",
+    "unreachable": "Serwer jest niedostępny. Możesz przeglądać to, co zostało wczytane wcześniej; zmiany będą możliwe, gdy znów odpowie."
   },
   "pwa": {
     "updateReady": "Dostępna jest nowa wersja.",

@@ -607,7 +607,8 @@
     "off": "Lülita välja"
   },
   "offline": {
-    "banner": "Sa oled võrguühenduseta. Saad lugeda varem laaditud sisu; muudatusi ei saa teha enne, kui oled taas võrgus."
+    "banner": "Sa oled võrguühenduseta. Saad lugeda varem laaditud sisu; muudatusi ei saa teha enne, kui oled taas võrgus.",
+    "unreachable": "Server pole kättesaadav. Saad lugeda varem laaditud sisu; muudatusi ei saa teha enne, kui server taas vastab."
   },
   "pwa": {
     "updateReady": "Saadaval on uus versioon.",

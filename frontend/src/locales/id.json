@@ -607,7 +607,8 @@
     "off": "Nonaktifkan"
   },
   "offline": {
-    "banner": "Anda sedang offline. Anda dapat membaca yang sudah dimuat sebelumnya; perubahan tidak dapat dilakukan sampai Anda kembali online."
+    "banner": "Anda sedang offline. Anda dapat membaca yang sudah dimuat sebelumnya; perubahan tidak dapat dilakukan sampai Anda kembali online.",
+    "unreachable": "Server tidak dapat dijangkau. Anda dapat membaca yang sudah dimuat sebelumnya; perubahan tidak dapat dilakukan sampai server merespons lagi."
   },
   "pwa": {
     "updateReady": "Versi baru tersedia.",

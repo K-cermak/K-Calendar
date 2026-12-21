@@ -6,6 +6,7 @@ import { router } from './router'
 import { i18n } from './i18n'
 import { isFailure } from './api/client'
 import { queryClient } from './api/queryClient'
+import { watchServer } from './api/reachability'
 import { sessionEnded } from './api/session'
 import { applyTheme, rememberedTheme } from './theme'
 import { applyTextSize, rememberedTextSize } from './textSize'
@@ -17,6 +18,7 @@ applyTheme(rememberedTheme())
 applyTextSize(rememberedTextSize())
 captureInstallPrompt()
 blockPageZoom()
+watchServer()
 // iOS Safari applies :active, the pressed state of rows and events, only below a touch listener.
 document.addEventListener('touchstart', () => {}, { passive: true })
 

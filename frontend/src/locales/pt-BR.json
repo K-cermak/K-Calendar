@@ -607,7 +607,8 @@
     "off": "Desativar"
   },
   "offline": {
-    "banner": "Você está off-line. Dá para ver o que já foi carregado; não é possível fazer alterações até você voltar a ficar on-line."
+    "banner": "Você está off-line. Dá para ver o que já foi carregado; não é possível fazer alterações até você voltar a ficar on-line.",
+    "unreachable": "Não foi possível acessar o servidor. Dá para ver o que já foi carregado; não é possível fazer alterações até ele voltar a responder."
   },
   "pwa": {
     "updateReady": "Uma nova versão está disponível.",

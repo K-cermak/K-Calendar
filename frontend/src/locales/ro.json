@@ -607,7 +607,8 @@
     "off": "Dezactivați"
   },
   "offline": {
-    "banner": "Sunteți offline. Puteți citi ce s-a încărcat anterior; modificările nu sunt posibile până când reveniți online."
+    "banner": "Sunteți offline. Puteți citi ce s-a încărcat anterior; modificările nu sunt posibile până când reveniți online.",
+    "unreachable": "Serverul nu poate fi accesat. Puteți citi ce s-a încărcat anterior; modificările nu sunt posibile până când răspunde din nou."
   },
   "pwa": {
     "updateReady": "Este disponibilă o versiune nouă.",

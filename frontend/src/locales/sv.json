@@ -607,7 +607,8 @@
     "off": "Stäng av"
   },
   "offline": {
-    "banner": "Du är offline. Du kan läsa det som lästes in tidigare; ändringar är inte möjliga förrän du är online igen."
+    "banner": "Du är offline. Du kan läsa det som lästes in tidigare; ändringar är inte möjliga förrän du är online igen.",
+    "unreachable": "Servern går inte att nå. Du kan läsa det som lästes in tidigare; ändringar är inte möjliga förrän den svarar igen."
   },
   "pwa": {
     "updateReady": "En ny version finns tillgänglig.",

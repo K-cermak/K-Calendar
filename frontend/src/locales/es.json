@@ -607,7 +607,8 @@
     "off": "Desactivar"
   },
   "offline": {
-    "banner": "No tienes conexión. Puedes consultar lo que se cargó antes; no podrás hacer cambios hasta que vuelvas a estar en línea."
+    "banner": "No tienes conexión. Puedes consultar lo que se cargó antes; no podrás hacer cambios hasta que vuelvas a estar en línea.",
+    "unreachable": "No se puede conectar con el servidor. Puedes consultar lo que se cargó antes; no podrás hacer cambios hasta que vuelva a responder."
   },
   "pwa": {
     "updateReady": "Hay una nueva versión disponible.",

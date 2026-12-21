@@ -607,7 +607,8 @@
     "off": "Izslēgt"
   },
   "offline": {
-    "banner": "Jūs esat bezsaistē. Varat lasīt iepriekš ielādēto saturu; izmaiņas nav iespējamas, līdz atjaunosies savienojums."
+    "banner": "Jūs esat bezsaistē. Varat lasīt iepriekš ielādēto saturu; izmaiņas nav iespējamas, līdz atjaunosies savienojums.",
+    "unreachable": "Serveris nav sasniedzams. Varat lasīt iepriekš ielādēto saturu; izmaiņas nav iespējamas, līdz tas atkal atbildēs."
   },
   "pwa": {
     "updateReady": "Pieejama jauna versija.",

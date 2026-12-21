@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { WifiOff } from '@lucide/vue'
-import { useOnline } from '@/composables/useOnline'
+import { ServerOff, WifiOff } from '@lucide/vue'
+import { useNetwork, useOnline } from '@/composables/useOnline'
 
 const online = useOnline()
+const network = useNetwork()
 </script>
 
 <template>
@@ -12,7 +13,12 @@ const online = useOnline()
     role="status"
     data-testid="offline-banner"
   >
-    <WifiOff :size="16" class="ui-notice__icon mt-0!" aria-hidden="true" />
-    <p class="text-label">{{ $t('offline.banner') }}</p>
+    <component
+      :is="network ? ServerOff : WifiOff"
+      :size="16"
+      class="ui-notice__icon mt-0!"
+      aria-hidden="true"
+    />
+    <p class="text-label">{{ $t(network ? 'offline.unreachable' : 'offline.banner') }}</p>
   </div>
 </template>
