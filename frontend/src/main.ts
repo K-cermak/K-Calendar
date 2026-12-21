@@ -12,12 +12,14 @@ import { applyTheme, rememberedTheme } from './theme'
 import { applyTextSize, rememberedTextSize } from './textSize'
 import { captureInstallPrompt } from './pwa'
 import { blockPageZoom } from './zoom'
+import { trackInputModality } from './inputModality'
 import './styles/main.css'
 
 applyTheme(rememberedTheme())
 applyTextSize(rememberedTextSize())
 captureInstallPrompt()
 blockPageZoom()
+trackInputModality()
 watchServer()
 // iOS Safari applies :active, the pressed state of rows and events, only below a touch listener.
 document.addEventListener('touchstart', () => {}, { passive: true })

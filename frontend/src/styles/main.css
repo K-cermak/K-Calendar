@@ -338,3 +338,10 @@
 .cal-delayed {
   animation: ui-fade 150ms 300ms both;
 }
+
+/* Focus rings are for the keyboard: after a tap or a click they stay off (src/inputModality.ts).
+   Outside the layers, so it wins over the rings of the shared files and of the grid. */
+html[data-input='pointer'] :focus-visible,
+html[data-input='pointer'] .cal-fc-event:focus-visible > * {
+  outline: none;
+}

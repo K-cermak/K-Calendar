@@ -125,3 +125,20 @@ test('the range title fits the top bar', async ({ page, isMobile }) => {
     }
   }
 })
+
+test('focus rings follow the keyboard, not taps', async ({ page }) => {
+  await page.goto('/agenda')
+  const menu = page.getByTestId('menu-button')
+  await expect(menu).toBeVisible()
+  const ring = () =>
+    page.evaluate(() => {
+      const focused = document.activeElement
+      return focused ? getComputedStyle(focused).outlineStyle : 'none'
+    })
+  // A focus a script moves after a tap, as Reka does, shows no ring.
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerdown')))
+  await menu.evaluate((element) => element.focus({ focusVisible: true }))
+  expect(await ring()).toBe('none')
+  await page.keyboard.press('Tab')
+  expect(await ring()).toBe('solid')
+})
