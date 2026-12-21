@@ -99,6 +99,7 @@ test('an admin sets up the mail server, whose password is never shown', async ({
 test('a change to a user says what it did, and a deactivation can be undone', async ({
   page,
   user,
+  isMobile,
 }) => {
   await page.request.post('/api/v1/auth/login', {
     data: { email: admin.email, password: admin.password },
@@ -115,6 +116,11 @@ test('a change to a user says what it did, and a deactivation can be undone', as
   await act('Deactivate')
   await expect(toast('Tester is deactivated')).toBeVisible()
   await expect(row).toContainText('Deactivated')
+  // On a phone the badges get a line under the address, which keeps the row's width.
+  const address = (await row.getByText(user.email).boundingBox())!
+  const badges = (await row.getByTestId('user-badges').boundingBox())!
+  if (isMobile) expect(badges.y).toBeGreaterThanOrEqual(address.y + address.height)
+  else expect(badges.y).toBeLessThan(address.y + address.height)
   await toast('Tester is deactivated').getByRole('button', { name: 'Undo' }).click()
   await expect(toast('Tester is active again')).toBeVisible()
   await expect(row).not.toContainText('Deactivated')
