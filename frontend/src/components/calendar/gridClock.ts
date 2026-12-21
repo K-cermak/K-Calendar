@@ -17,7 +17,16 @@ export function scrollTime(hour: number): string {
  */
 export function clockOptions(
   now: PlainDateTime | null,
-): Pick<CalendarOptions, 'now' | 'nowIndicator' | 'scrollTime'> {
+): Pick<CalendarOptions, 'nowIndicator' | 'scrollTime'> {
   if (!now) return { nowIndicator: false, scrollTime: scrollTime(9) }
-  return { now: now.toString(), nowIndicator: true, scrollTime: scrollTime(now.hour) }
+  return { nowIndicator: true, scrollTime: scrollTime(now.hour) }
+}
+
+/**
+ * The grid's `now`: the server's wall-clock time once it is in, taken as it is. FullCalendar keeps
+ * the first `now` it is given, but asks a function every time, so the server's clock takes over
+ * without the grid being drawn anew, which would drop a selection or a drag under way.
+ */
+export function serverNow(read: () => PlainDateTime | null): () => string | Date {
+  return () => read()?.toString() ?? new Date()
 }

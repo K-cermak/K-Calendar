@@ -1,19 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { parseDateTime } from '@/dates'
-import { clockOptions, scrollTime } from './gridClock'
+import { clockOptions, scrollTime, serverNow } from './gridClock'
 
 describe('clockOptions', () => {
-  it('shows no now line and no clock of its own before the server has answered', () => {
-    const options = clockOptions(null)
-    expect(options.nowIndicator).toBe(false)
-    expect(options).not.toHaveProperty('now')
+  it('shows no now line before the server has answered', () => {
+    expect(clockOptions(null).nowIndicator).toBe(false)
   })
 
-  it('takes the server wall-clock time as it is, without a zone conversion', () => {
+  it('shows the now line once the server has answered, and opens the grid near it', () => {
     const options = clockOptions(parseDateTime('2027-02-01T21:23:00'))
     expect(options.nowIndicator).toBe(true)
-    expect(options.now).toBe('2027-02-01T21:23:00')
     expect(options.scrollTime).toBe(scrollTime(21))
+  })
+})
+
+describe('serverNow', () => {
+  it('takes the latest server wall-clock time as it is, without a zone conversion', () => {
+    let now = parseDateTime('2027-02-01T21:23:00')
+    const read = serverNow(() => now)
+    expect(read()).toBe('2027-02-01T21:23:00')
+    now = parseDateTime('2027-02-01T21:24:00')
+    expect(read()).toBe('2027-02-01T21:24:00')
   })
 })
 

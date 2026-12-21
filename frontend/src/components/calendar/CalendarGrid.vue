@@ -25,7 +25,7 @@ import { toBusinessHours } from '@/workingHours'
 import EventBlock from './EventBlock.vue'
 import type { GridChange, GridSpan } from './types'
 import { calendarTheme } from './theme'
-import { clockOptions, scrollTime } from './gridClock'
+import { clockOptions, scrollTime, serverNow } from './gridClock'
 
 const props = defineProps<{
   view: 'month' | 'week' | 'day'
@@ -115,6 +115,8 @@ function occurrenceOf(event: { extendedProps: Record<string, unknown> }): Occurr
   return event.extendedProps.occurrence as Occurrence
 }
 
+const readNow = serverNow(() => props.now)
+
 const options = computed<CalendarOptions>(() => ({
   plugins: [calendarTheme, dayGridPlugin, timeGridPlugin, interactionPlugin],
   timeZone: 'UTC',
@@ -130,6 +132,7 @@ const options = computed<CalendarOptions>(() => ({
   moreLinkHint: (count: number) => t('agenda.moreHint', { count }, count),
   closeHint: t('common.close'),
   firstDay: props.weekStart === 'monday' ? 1 : 0,
+  now: readNow,
   ...clockOptions(props.now),
   // Only the time grid: the month view would shade whole days off, which reads as unavailable.
   businessHours:
@@ -206,12 +209,6 @@ watch(
 )
 
 /*
- * The grid is drawn anew once the server's clock is in: FullCalendar keeps the now it started
- * with, and without the clock that is the browser's, read as UTC wall-clock time.
- */
-const gridKey = computed(() => `${typeScale.value}:${props.now !== null}`)
-
-/*
  * The grid scrolls to the current time on load (SPEC 11), and keeps it there until the user
  * touches or scrolls it: once events are in, a taller all-day row shrinks the scroller and can
  * push the late hours out of view.
@@ -242,7 +239,12 @@ function stopObservingScroller(): void {
   scrollerSize = null
 }
 watch(userMoved, stopObservingScroller)
-watch(gridKey, stopObservingScroller)
+watch(typeScale, stopObservingScroller)
+// The clock may come after the events, which scrolled before it could.
+watch(
+  () => props.now !== null,
+  (known) => known && scrollToNow(),
+)
 onBeforeUnmount(stopObservingScroller)
 
 function weekday(date: Date): string {
@@ -256,7 +258,7 @@ defineExpose({ unselect: () => calendar.value?.getApi().unselect() })
   <!-- The grid measures its rows from the hour labels once, so a new text size draws it anew. -->
   <FullCalendar
     ref="calendar"
-    :key="gridKey"
+    :key="typeScale"
     :options="options"
     class="cal-grid"
     @pointerdown.capture="userMoved = true"
