@@ -387,6 +387,18 @@ test('a swipe from the left quarter opens the drawer, and one further right move
   await expect(drawer).toHaveCount(0)
 })
 
+test('the phone month leaves naming and moving the month to the top bar and swipes', async ({
+  page,
+}) => {
+  await page.goto(`/month/${MONDAY}`)
+  const month = page.getByTestId('month-dots')
+  await expect(month).toBeVisible()
+  await expect(month.getByRole('button', { name: 'Previous month' })).toHaveCount(0)
+  await expect(page.getByTestId('range-title')).toContainText('February 2027')
+  await swipe(page, 300, 60, 300)
+  await expect(page.getByTestId('range-title')).toContainText('March 2027')
+})
+
 test('pulling the agenda down loads it again', async ({ page }) => {
   await createEvent(page, { title: 'Gym', start: `${MONDAY}T07:00:00`, end: `${MONDAY}T08:00:00` })
   await page.goto(`/agenda/${MONDAY}`)

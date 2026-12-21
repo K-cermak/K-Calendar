@@ -39,6 +39,7 @@ const selectedItems = computed(
         :locale="locale"
         :dots="dots"
         large
+        headless
         @select="emit('select', $event)"
         @month="emit('select', $event)"
       />

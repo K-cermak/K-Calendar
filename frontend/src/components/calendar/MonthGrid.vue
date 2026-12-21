@@ -6,7 +6,8 @@ import { colorVar } from '@/palette'
 
 /**
  * A month of day numbers: the sidebar's mini month, and the phone's month view with coloured dots
- * for the events of each day (SPEC 11).
+ * for the events of each day (SPEC 11). `headless` leaves out the month's name and arrows, for a
+ * month the top bar already names and moves.
  */
 const props = defineProps<{
   selected: PlainDate
@@ -15,6 +16,7 @@ const props = defineProps<{
   locale: string
   dots?: Map<string, string[]>
   large?: boolean
+  headless?: boolean
 }>()
 const emit = defineEmits<{ select: [day: PlainDate]; month: [first: PlainDate] }>()
 
@@ -84,7 +86,7 @@ const MAX_DOTS = 3
 
 <template>
   <div class="flex flex-col gap-2" :data-testid="large ? 'month-dots' : 'mini-month'">
-    <div class="flex items-center justify-between">
+    <div v-if="!headless" class="flex items-center justify-between">
       <span class="font-medium">{{ title }}</span>
       <div class="flex">
         <button
@@ -105,7 +107,12 @@ const MAX_DOTS = 3
         </button>
       </div>
     </div>
-    <table ref="table" class="w-full table-fixed border-collapse text-center" @keydown="onKey">
+    <table
+      ref="table"
+      class="w-full table-fixed border-collapse text-center"
+      :aria-label="headless ? title : undefined"
+      @keydown="onKey"
+    >
       <thead>
         <tr>
           <th
