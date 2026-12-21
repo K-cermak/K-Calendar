@@ -453,7 +453,9 @@
     "readOnly": "읽기 전용",
     "deleted": "일정을 삭제했습니다",
     "moved": "일정을 옮겼습니다",
-    "moveFailed": "일정을 옮길 수 없습니다. {reason}"
+    "moveFailed": "일정을 옮길 수 없습니다. {reason}",
+    "savedHidden": "숨겨진 {calendar}에 저장했습니다",
+    "showCalendar": "표시"
   },
   "calendars": {
     "new": "새 캘린더",

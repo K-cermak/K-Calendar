@@ -453,7 +453,9 @@
     "readOnly": "Samo za branje",
     "deleted": "Dogodek je izbrisan",
     "moved": "Dogodek je premaknjen",
-    "moveFailed": "Dogodka ni bilo mogoče premakniti. {reason}"
+    "moveFailed": "Dogodka ni bilo mogoče premakniti. {reason}",
+    "savedHidden": "Shranjeno v {calendar}, ki je skrit",
+    "showCalendar": "Pokaži"
   },
   "calendars": {
     "new": "Nov koledar",

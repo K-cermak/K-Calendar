@@ -453,7 +453,9 @@
     "readOnly": "Tik skaityti",
     "deleted": "Įvykis ištrintas",
     "moved": "Įvykis perkeltas",
-    "moveFailed": "Įvykio perkelti nepavyko. {reason}"
+    "moveFailed": "Įvykio perkelti nepavyko. {reason}",
+    "savedHidden": "Išsaugota kalendoriuje {calendar}, kuris paslėptas",
+    "showCalendar": "Rodyti"
   },
   "calendars": {
     "new": "Naujas kalendorius",

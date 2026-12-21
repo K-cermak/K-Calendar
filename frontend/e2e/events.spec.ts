@@ -256,3 +256,25 @@ test('the detail says how an event repeats and when it reminds', async ({ page, 
   await expect(detail.getByTestId('detail-reminders')).toContainText('10 minutes before')
   await expect(detail.getByTestId('detail-reminders')).toContainText('1 day before')
 })
+
+test('an event saved into a hidden calendar says so, and can show it', async ({
+  page,
+  isMobile,
+}) => {
+  const created = await page.request.post('/api/v1/calendars', {
+    data: { name: 'Archive', color: 'graphite' },
+  })
+  const archive = (await created.json()) as { id: number }
+  await page.request.patch(`/api/v1/calendars/${archive.id}`, { data: { is_visible: false } })
+  await openGrid(page, isMobile, MONDAY)
+  const editor = await newEvent(page, isMobile)
+  await editor.getByLabel('Title').fill('Old invoice')
+  await editor.getByLabel('Calendar').selectOption({ label: 'Archive' })
+  await fillTimes(editor, MONDAY, '10:00', '11:00')
+  await editor.getByTestId('editor-save').click()
+  const toast = page.getByTestId('toast')
+  await expect(toast).toContainText('Saved to Archive, which is hidden')
+  await expect(eventBlock(page, 'Old invoice')).toHaveCount(0)
+  await toast.getByRole('button', { name: 'Show' }).click()
+  await expect(eventBlock(page, 'Old invoice')).toBeVisible()
+})

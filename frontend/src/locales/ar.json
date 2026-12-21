@@ -453,7 +453,9 @@
     "readOnly": "للقراءة فقط",
     "deleted": "تم حذف الحدث",
     "moved": "تم نقل الحدث",
-    "moveFailed": "تعذّر نقل الحدث. {reason}"
+    "moveFailed": "تعذّر نقل الحدث. {reason}",
+    "savedHidden": "حُفظ في {calendar}، وهو مخفي",
+    "showCalendar": "إظهار"
   },
   "calendars": {
     "new": "تقويم جديد",

@@ -453,7 +453,9 @@
     "readOnly": "सिर्फ़ पढ़ने के लिए",
     "deleted": "इवेंट मिटाया गया",
     "moved": "इवेंट को दूसरे समय पर ले जाया गया",
-    "moveFailed": "इवेंट को ले जाया नहीं जा सका। {reason}"
+    "moveFailed": "इवेंट को ले जाया नहीं जा सका। {reason}",
+    "savedHidden": "{calendar} में सहेजा गया, जो छिपा हुआ है",
+    "showCalendar": "दिखाएं"
   },
   "calendars": {
     "new": "नया कैलेंडर",

@@ -453,7 +453,9 @@
     "readOnly": "Chỉ đọc",
     "deleted": "Đã xóa sự kiện",
     "moved": "Đã di chuyển sự kiện",
-    "moveFailed": "Không thể di chuyển sự kiện. {reason}"
+    "moveFailed": "Không thể di chuyển sự kiện. {reason}",
+    "savedHidden": "Đã lưu vào {calendar}, lịch này đang bị ẩn",
+    "showCalendar": "Hiện"
   },
   "calendars": {
     "new": "Lịch mới",

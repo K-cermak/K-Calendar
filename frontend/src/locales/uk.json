@@ -453,7 +453,9 @@
     "readOnly": "Лише читання",
     "deleted": "Подію видалено",
     "moved": "Подію перенесено",
-    "moveFailed": "Не вдалося перенести подію. {reason}"
+    "moveFailed": "Не вдалося перенести подію. {reason}",
+    "savedHidden": "Збережено в календар {calendar}, який приховано",
+    "showCalendar": "Показати"
   },
   "calendars": {
     "new": "Новий календар",

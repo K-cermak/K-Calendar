@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuery } from '@tanstack/vue-query'
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui'
-import { calendarsQuery, eventApi, eventQuery } from '@/api/calendar'
+import { calendarsQuery, eventApi, eventQuery, useCalendarVisibility } from '@/api/calendar'
 import type { EventDetail, Me, Occurrence, OccurrenceList } from '@/api/client'
 import { queryClient } from '@/api/queryClient'
 import { useSubmit } from '@/composables/useSubmit'
@@ -41,6 +41,7 @@ const { t, locale } = useI18n()
 const toast = useToastStore()
 const scopes = useScopeStore()
 const calendars = useQuery(calendarsQuery)
+const visibility = useCalendarVisibility()
 const grid = ref<{ unselect: () => void } | null>(null)
 const action = useSubmit()
 
@@ -165,6 +166,16 @@ async function editFromDetail(): Promise<void> {
   )
   detailOpen.value = false
   openEditor({ kind: 'edit', event })
+}
+
+/** An event saved into a hidden calendar is out of sight at once, as if lost; say where it went. */
+function savedTo(event: EventDetail): void {
+  const calendar = calendars.data.value?.find((c) => c.id === event.calendar_id)
+  if (!calendar || calendar.is_visible) return
+  toast.show(t('event.savedHidden', { calendar: calendar.name }), {
+    label: t('event.showCalendar'),
+    run: () => visibility.mutateAsync({ id: calendar.id, visible: true }),
+  })
 }
 
 /**
@@ -309,8 +320,9 @@ defineExpose({ newEvent })
     :anchor="quickAnchor"
     @update:open="closedQuick"
     @more="(draft) => openEditor({ kind: 'create', draft })"
+    @saved="savedTo"
   />
-  <EventEditor v-model:open="editorOpen" :target="editorTarget" @delete="remove" />
+  <EventEditor v-model:open="editorOpen" :target="editorTarget" @saved="savedTo" @delete="remove" />
 
   <UiSheet
     v-if="compact"

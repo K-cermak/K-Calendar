@@ -453,7 +453,9 @@
     "readOnly": "Somente leitura",
     "deleted": "Evento excluído",
     "moved": "Evento movido",
-    "moveFailed": "Não foi possível mover o evento. {reason}"
+    "moveFailed": "Não foi possível mover o evento. {reason}",
+    "savedHidden": "Salvo em {calendar}, que está oculto",
+    "showCalendar": "Mostrar"
   },
   "calendars": {
     "new": "Nova agenda",

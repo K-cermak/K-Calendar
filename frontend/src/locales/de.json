@@ -453,7 +453,9 @@
     "readOnly": "Schreibgeschützt",
     "deleted": "Termin gelöscht",
     "moved": "Termin verschoben",
-    "moveFailed": "Der Termin konnte nicht verschoben werden. {reason}"
+    "moveFailed": "Der Termin konnte nicht verschoben werden. {reason}",
+    "savedHidden": "In {calendar} gespeichert, der ausgeblendet ist",
+    "showCalendar": "Einblenden"
   },
   "calendars": {
     "new": "Neuer Kalender",

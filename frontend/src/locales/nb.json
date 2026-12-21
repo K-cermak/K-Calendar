@@ -453,7 +453,9 @@
     "readOnly": "Skrivebeskyttet",
     "deleted": "Hendelsen er slettet",
     "moved": "Hendelsen er flyttet",
-    "moveFailed": "Hendelsen kunne ikke flyttes. {reason}"
+    "moveFailed": "Hendelsen kunne ikke flyttes. {reason}",
+    "savedHidden": "Lagret i {calendar}, som er skjult",
+    "showCalendar": "Vis"
   },
   "calendars": {
     "new": "Ny kalender",

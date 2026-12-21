@@ -453,7 +453,9 @@
     "readOnly": "Alleen-lezen",
     "deleted": "Afspraak verwijderd",
     "moved": "Afspraak verplaatst",
-    "moveFailed": "De afspraak kon niet worden verplaatst. {reason}"
+    "moveFailed": "De afspraak kon niet worden verplaatst. {reason}",
+    "savedHidden": "Opgeslagen in {calendar}, die verborgen is",
+    "showCalendar": "Tonen"
   },
   "calendars": {
     "new": "Nieuwe agenda",

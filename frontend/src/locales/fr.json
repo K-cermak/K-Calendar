@@ -453,7 +453,9 @@
     "readOnly": "Lecture seule",
     "deleted": "Événement supprimé",
     "moved": "Événement déplacé",
-    "moveFailed": "Impossible de déplacer l’événement. {reason}"
+    "moveFailed": "Impossible de déplacer l’événement. {reason}",
+    "savedHidden": "Enregistré dans {calendar}, qui est masqué",
+    "showCalendar": "Afficher"
   },
   "calendars": {
     "new": "Nouvel agenda",

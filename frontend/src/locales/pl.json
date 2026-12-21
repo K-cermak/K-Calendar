@@ -453,7 +453,9 @@
     "readOnly": "Tylko do odczytu",
     "deleted": "Usunięto wydarzenie",
     "moved": "Przeniesiono wydarzenie",
-    "moveFailed": "Nie udało się przenieść wydarzenia. {reason}"
+    "moveFailed": "Nie udało się przenieść wydarzenia. {reason}",
+    "savedHidden": "Zapisano w kalendarzu {calendar}, który jest ukryty",
+    "showCalendar": "Pokaż"
   },
   "calendars": {
     "new": "Nowy kalendarz",

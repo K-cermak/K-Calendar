@@ -453,7 +453,9 @@
     "readOnly": "לקריאה בלבד",
     "deleted": "האירוע נמחק",
     "moved": "האירוע הועבר",
-    "moveFailed": "לא ניתן היה להעביר את האירוע. {reason}"
+    "moveFailed": "לא ניתן היה להעביר את האירוע. {reason}",
+    "savedHidden": "נשמר ב{calendar}, שמוסתר",
+    "showCalendar": "הצגה"
   },
   "calendars": {
     "new": "לוח שנה חדש",

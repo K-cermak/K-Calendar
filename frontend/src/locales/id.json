@@ -453,7 +453,9 @@
     "readOnly": "Hanya baca",
     "deleted": "Acara dihapus",
     "moved": "Acara dipindahkan",
-    "moveFailed": "Acara tidak dapat dipindahkan. {reason}"
+    "moveFailed": "Acara tidak dapat dipindahkan. {reason}",
+    "savedHidden": "Disimpan ke {calendar}, yang disembunyikan",
+    "showCalendar": "Tampilkan"
   },
   "calendars": {
     "new": "Kalender baru",

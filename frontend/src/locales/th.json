@@ -453,7 +453,9 @@
     "readOnly": "อ่านอย่างเดียว",
     "deleted": "ลบกิจกรรมแล้ว",
     "moved": "ย้ายกิจกรรมแล้ว",
-    "moveFailed": "ย้ายกิจกรรมไม่ได้ {reason}"
+    "moveFailed": "ย้ายกิจกรรมไม่ได้ {reason}",
+    "savedHidden": "บันทึกลงใน {calendar} ซึ่งถูกซ่อนอยู่",
+    "showCalendar": "แสดง"
   },
   "calendars": {
     "new": "ปฏิทินใหม่",

@@ -453,7 +453,9 @@
     "readOnly": "唯讀",
     "deleted": "活動已刪除",
     "moved": "活動已移動",
-    "moveFailed": "無法移動活動。{reason}"
+    "moveFailed": "無法移動活動。{reason}",
+    "savedHidden": "已儲存到隱藏的 {calendar}",
+    "showCalendar": "顯示"
   },
   "calendars": {
     "new": "新增日曆",

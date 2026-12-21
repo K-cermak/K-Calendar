@@ -453,7 +453,9 @@
     "readOnly": "Iba na čítanie",
     "deleted": "Udalosť bola odstránená",
     "moved": "Udalosť bola presunutá",
-    "moveFailed": "Udalosť sa nepodarilo presunúť. {reason}"
+    "moveFailed": "Udalosť sa nepodarilo presunúť. {reason}",
+    "savedHidden": "Uložené do kalendára {calendar}, ktorý je skrytý",
+    "showCalendar": "Zobraziť"
   },
   "calendars": {
     "new": "Nový kalendár",

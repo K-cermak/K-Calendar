@@ -453,7 +453,9 @@
     "readOnly": "Skrivskyddad",
     "deleted": "Händelsen har tagits bort",
     "moved": "Händelsen har flyttats",
-    "moveFailed": "Det gick inte att flytta händelsen. {reason}"
+    "moveFailed": "Det gick inte att flytta händelsen. {reason}",
+    "savedHidden": "Sparad i {calendar}, som är dold",
+    "showCalendar": "Visa"
   },
   "calendars": {
     "new": "Ny kalender",

@@ -453,7 +453,9 @@
     "readOnly": "Doar citire",
     "deleted": "Evenimentul a fost șters",
     "moved": "Evenimentul a fost mutat",
-    "moveFailed": "Evenimentul nu a putut fi mutat. {reason}"
+    "moveFailed": "Evenimentul nu a putut fi mutat. {reason}",
+    "savedHidden": "Salvat în {calendar}, care este ascuns",
+    "showCalendar": "Afișați"
   },
   "calendars": {
     "new": "Calendar nou",

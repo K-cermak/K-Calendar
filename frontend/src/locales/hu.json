@@ -453,7 +453,9 @@
     "readOnly": "Csak olvasható",
     "deleted": "Esemény törölve",
     "moved": "Esemény áthelyezve",
-    "moveFailed": "Az eseményt nem sikerült áthelyezni. {reason}"
+    "moveFailed": "Az eseményt nem sikerült áthelyezni. {reason}",
+    "savedHidden": "Mentve ide: {calendar}, amely rejtett",
+    "showCalendar": "Megjelenítés"
   },
   "calendars": {
     "new": "Új naptár",

@@ -453,7 +453,9 @@
     "readOnly": "閲覧のみ",
     "deleted": "予定を削除しました",
     "moved": "予定を移動しました",
-    "moveFailed": "予定を移動できませんでした。{reason}"
+    "moveFailed": "予定を移動できませんでした。{reason}",
+    "savedHidden": "非表示の {calendar} に保存しました",
+    "showCalendar": "表示"
   },
   "calendars": {
     "new": "新しいカレンダー",

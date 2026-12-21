@@ -453,7 +453,9 @@
     "readOnly": "Vain luku",
     "deleted": "Tapahtuma poistettu",
     "moved": "Tapahtuma siirretty",
-    "moveFailed": "Tapahtumaa ei voitu siirtää. {reason}"
+    "moveFailed": "Tapahtumaa ei voitu siirtää. {reason}",
+    "savedHidden": "Tallennettu kalenteriin {calendar}, joka on piilotettu",
+    "showCalendar": "Näytä"
   },
   "calendars": {
     "new": "Uusi kalenteri",

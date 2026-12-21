@@ -453,7 +453,9 @@
     "readOnly": "Solo lectura",
     "deleted": "Evento eliminado",
     "moved": "Evento movido",
-    "moveFailed": "No se ha podido mover el evento. {reason}"
+    "moveFailed": "No se ha podido mover el evento. {reason}",
+    "savedHidden": "Guardado en {calendar}, que está oculto",
+    "showCalendar": "Mostrar"
   },
   "calendars": {
     "new": "Nuevo calendario",

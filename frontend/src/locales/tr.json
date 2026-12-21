@@ -453,7 +453,9 @@
     "readOnly": "Salt okunur",
     "deleted": "Etkinlik silindi",
     "moved": "Etkinlik taşındı",
-    "moveFailed": "Etkinlik taşınamadı. {reason}"
+    "moveFailed": "Etkinlik taşınamadı. {reason}",
+    "savedHidden": "Gizli olan {calendar} takvimine kaydedildi",
+    "showCalendar": "Göster"
   },
   "calendars": {
     "new": "Yeni takvim",

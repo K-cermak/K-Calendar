@@ -453,7 +453,9 @@
     "readOnly": "Kirjutuskaitstud",
     "deleted": "Sündmus on kustutatud",
     "moved": "Sündmus on teisaldatud",
-    "moveFailed": "Sündmust ei õnnestunud teisaldada. {reason}"
+    "moveFailed": "Sündmust ei õnnestunud teisaldada. {reason}",
+    "savedHidden": "Salvestatud kalendrisse {calendar}, mis on peidetud",
+    "showCalendar": "Näita"
   },
   "calendars": {
     "new": "Uus kalender",

@@ -453,7 +453,9 @@
     "readOnly": "只读",
     "deleted": "活动已删除",
     "moved": "活动已移动",
-    "moveFailed": "无法移动活动。{reason}"
+    "moveFailed": "无法移动活动。{reason}",
+    "savedHidden": "已保存到隐藏的 {calendar}",
+    "showCalendar": "显示"
   },
   "calendars": {
     "new": "新建日历",

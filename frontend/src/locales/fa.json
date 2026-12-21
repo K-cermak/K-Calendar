@@ -453,7 +453,9 @@
     "readOnly": "فقط خواندنی",
     "deleted": "رویداد حذف شد",
     "moved": "رویداد منتقل شد",
-    "moveFailed": "رویداد منتقل نشد. {reason}"
+    "moveFailed": "رویداد منتقل نشد. {reason}",
+    "savedHidden": "در {calendar} ذخیره شد که پنهان است",
+    "showCalendar": "نمایش"
   },
   "calendars": {
     "new": "تقویم جدید",

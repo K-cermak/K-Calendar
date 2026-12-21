@@ -453,7 +453,9 @@
     "readOnly": "Samo za čitanje",
     "deleted": "Događaj je izbrisan",
     "moved": "Događaj je premješten",
-    "moveFailed": "Događaj nije bilo moguće premjestiti. {reason}"
+    "moveFailed": "Događaj nije bilo moguće premjestiti. {reason}",
+    "savedHidden": "Spremljeno u {calendar}, koji je skriven",
+    "showCalendar": "Prikaži"
   },
   "calendars": {
     "new": "Novi kalendar",

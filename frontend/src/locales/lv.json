@@ -453,7 +453,9 @@
     "readOnly": "Tikai lasāms",
     "deleted": "Notikums dzēsts",
     "moved": "Notikums pārvietots",
-    "moveFailed": "Notikumu neizdevās pārvietot. {reason}"
+    "moveFailed": "Notikumu neizdevās pārvietot. {reason}",
+    "savedHidden": "Saglabāts kalendārā {calendar}, kas ir paslēpts",
+    "showCalendar": "Rādīt"
   },
   "calendars": {
     "new": "Jauns kalendārs",

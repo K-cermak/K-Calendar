@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui'
 import { calendarsQuery, eventApi } from '@/api/calendar'
+import type { EventDetail } from '@/api/client'
 import { useMe } from '@/api/session'
 import { useSubmit } from '@/composables/useSubmit'
 import { toBody, type Draft } from '@/eventDraft'
@@ -23,7 +24,7 @@ useBackDismiss(
     open.value = false
   },
 )
-const emit = defineEmits<{ more: [draft: Draft] }>()
+const emit = defineEmits<{ more: [draft: Draft]; saved: [event: EventDetail] }>()
 
 const me = useMe()
 const { locale } = useI18n()
@@ -72,7 +73,13 @@ function current(): Draft | null {
 async function save(): Promise<void> {
   const draft = current()
   if (!draft) return
-  if (await run(() => eventApi.create(toBody(draft)))) open.value = false
+  let saved: EventDetail | null = null
+  const ok = await run(async () => {
+    saved = await eventApi.create(toBody(draft))
+  })
+  if (!ok || !saved) return
+  emit('saved', saved)
+  open.value = false
 }
 
 function more(): void {

@@ -453,7 +453,9 @@
     "readOnly": "Només lectura",
     "deleted": "S’ha suprimit l’esdeveniment",
     "moved": "S’ha mogut l’esdeveniment",
-    "moveFailed": "No s’ha pogut moure l’esdeveniment. {reason}"
+    "moveFailed": "No s’ha pogut moure l’esdeveniment. {reason}",
+    "savedHidden": "Desat a {calendar}, que està amagat",
+    "showCalendar": "Mostra"
   },
   "calendars": {
     "new": "Calendari nou",

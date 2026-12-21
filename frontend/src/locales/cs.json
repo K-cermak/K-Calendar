@@ -453,7 +453,9 @@
     "readOnly": "Jen ke čtení",
     "deleted": "Událost byla smazána",
     "moved": "Událost byla přesunuta",
-    "moveFailed": "Událost se nepodařilo přesunout. {reason}"
+    "moveFailed": "Událost se nepodařilo přesunout. {reason}",
+    "savedHidden": "Uloženo do kalendáře {calendar}, který je skrytý",
+    "showCalendar": "Zobrazit"
   },
   "calendars": {
     "new": "Nový kalendář",
