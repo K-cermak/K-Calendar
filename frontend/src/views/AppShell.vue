@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuery } from '@tanstack/vue-query'
-import { Plus, Settings } from '@lucide/vue'
+import { Plus } from '@lucide/vue'
 import {
   calendarsQuery,
   occurrenceQuery,
@@ -309,7 +309,8 @@ function pickDate(day: PlainDate): void {
       </div>
     </UiSheet>
     <PhoneDrawer v-if="compact && me" ref="drawer" v-model:open="ui.drawerOpen">
-      <div class="flex flex-1 flex-col">
+      <!-- Settings are in the profile menu of the top bar, so the drawer does not repeat them. -->
+      <div class="flex flex-col pb-[env(safe-area-inset-bottom)]">
         <div
           class="ui-segmented mx-4 mt-4 flex! self-stretch!"
           role="radiogroup"
@@ -337,16 +338,6 @@ function pickDate(day: PlainDate): void {
           :show-new-event="false"
           @select="selectDay"
         />
-        <div class="mt-auto border-t border-line pb-[env(safe-area-inset-bottom)]">
-          <RouterLink
-            to="/settings"
-            class="ui-press flex min-h-12 items-center gap-3 px-4 hover:bg-hover-tint"
-            data-testid="drawer-settings"
-            @click="ui.drawerOpen = false"
-          >
-            <Settings :size="16" class="text-muted" /> {{ $t('settings.title') }}
-          </RouterLink>
-        </div>
       </div>
     </PhoneDrawer>
     <!-- A wrapper moves the button up above a toast, so the button keeps its own transitions. -->

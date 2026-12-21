@@ -451,20 +451,13 @@ test('the drawer has no close button and closes with a tap beside it', async ({ 
   await expect(drawer).toHaveCount(0)
 })
 
-test('the drawer leaves new events to the floating button and leads to settings', async ({
+test('the drawer leaves new events to the floating button and settings to the profile menu', async ({
   page,
 }) => {
   await page.goto(`/agenda/${MONDAY}`)
   await page.getByTestId('menu-button').click()
   const drawer = page.getByTestId('drawer')
+  await expect(drawer.getByTestId('calendar-list')).toBeVisible()
   await expect(drawer.getByTestId('new-event')).toHaveCount(0)
-  const settings = drawer.getByTestId('drawer-settings')
-  const panel = await boxOf(drawer)
-  const link = await boxOf(settings)
-  expect(link.y + link.height).toBeGreaterThan(panel.y + panel.height - 60)
-  await settings.click()
-  await expect(page).toHaveURL(/\/settings\//)
-  await page.goBack()
-  await expect(page).toHaveURL(/\/agenda\//)
-  await expect(drawer).toHaveCount(0)
+  await expect(drawer.getByRole('link', { name: 'Settings' })).toHaveCount(0)
 })
