@@ -43,5 +43,5 @@ export function useSubmit(overrides: Partial<Record<string, string>> = {}) {
     return ok ? result : null
   }
 
-  return { pending, error, failure, run, attempt }
+  return { pending, error, failure, run, attempt, describe }
 }

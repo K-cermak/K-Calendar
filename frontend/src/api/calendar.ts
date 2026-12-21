@@ -1,4 +1,10 @@
-import { keepPreviousData, queryOptions, useMutation, useQuery } from '@tanstack/vue-query'
+import {
+  keepPreviousData,
+  queryOptions,
+  useMutation,
+  useQuery,
+  type DataTag,
+} from '@tanstack/vue-query'
 import { computed, onScopeDispose, ref, type MaybeRefOrGetter, toValue } from 'vue'
 import { parseDateTime, type PlainDateTime } from '@/dates'
 import {
@@ -192,6 +198,9 @@ export const calendarApi = {
     return result
   },
   exportUrl: (id: number): string => `/api/v1/calendars/${id}/export`,
+  async reorder(ids: number[]): Promise<void> {
+    await call(() => api.PUT('/api/v1/calendars/order', { body: { ids } }))
+  },
 }
 
 export const tagApi = {
@@ -203,6 +212,49 @@ export const tagApi = {
     await call(() => api.DELETE('/api/v1/tags/{tag_id}', { params: { path: { tag_id: id } } }))
     await eventsChanged()
   },
+  // Events list their tags in this order too.
+  async reorder(ids: number[]): Promise<void> {
+    await call(() => api.PUT('/api/v1/tags/order', { body: { ids } }))
+    await eventsChanged()
+  },
+}
+
+/** Sorts a cached list by `ids`; what it returns puts the old order back. */
+function reorderCached<T extends { id: number }>(
+  key: DataTag<string[], T[], Error>,
+  ids: number[],
+): () => void {
+  const previous = queryClient.getQueryData(key)
+  queryClient.setQueryData(
+    key,
+    (items) => items && [...items].sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)),
+  )
+  return () => queryClient.setQueryData(key, previous)
+}
+
+/**
+ * Puts the calendars or the tags in a new order at once, before the server has it, so a dropped
+ * row stays where it was dropped; a failure puts the old order back and is passed on (SPEC 7).
+ */
+export function useListOrder(list: 'calendars' | 'tags', onError: (error: unknown) => void) {
+  const mutation = useMutation({
+    mutationFn: (ids: number[]) =>
+      list === 'calendars' ? calendarApi.reorder(ids) : tagApi.reorder(ids),
+    // One at a time, so that the server ends up with the last order, however fast rows move.
+    scope: { id: `order-${list}` },
+  })
+  return (ids: number[]): void => {
+    const restore =
+      list === 'calendars'
+        ? reorderCached(calendarsQuery.queryKey, ids)
+        : reorderCached(tagsQuery.queryKey, ids)
+    mutation.mutate(ids, {
+      onError: (error) => {
+        restore()
+        onError(error)
+      },
+    })
+  }
 }
 
 /** Shows or hides a calendar at once; the server keeps it for the user's other devices (SPEC 7). */

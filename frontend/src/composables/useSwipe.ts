@@ -2,6 +2,8 @@ import { onBeforeUnmount, onMounted, toValue, watch, type MaybeRefOrGetter } fro
 
 // A finger that has moved less than this has not yet shown which way it is going.
 export const SLOP_PX = 10
+// How long a finger rests on something before it picks it up: an event, an empty time, a list row.
+export const LONG_PRESS_MS = 400
 // A quick flick counts even when it is short.
 export const FLICK_PX_PER_MS = 0.5
 export const FLICK_MIN_PX = 24

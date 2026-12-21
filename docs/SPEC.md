@@ -293,7 +293,7 @@ Settings shows each token's scope, expiry and last use, and can revoke it. The i
 
 A new user gets one calendar called "Personal". Calendars can be created, renamed, recoloured, reordered, hidden and deleted (deleting asks for confirmation and removes its events). The colour picker offers the fixed palette from section 11.
 
-The sidebar on desktop, a drawer on mobile, lists calendars with a visibility toggle each, then tags as filters. Visibility is saved on the server so it follows the user across devices. Tag filters are a view state and are not saved. While any is on, the tags it shows are listed above the calendar (on a phone, under the top bar) as chips that each take theirs off, with an action that shows all events again, so a closed drawer or sidebar never hides that events are left out.
+The sidebar on desktop, a drawer on mobile, lists calendars with a visibility toggle each, then tags as filters. Visibility is saved on the server so it follows the user across devices. Calendars and tags are put in order by dragging them in that list; on a touch screen a long press picks a row up first, as it does an event in the grid, with the same short buzz where the device can. Their menus also offer Move up and Move down, for the keyboard and screen readers. The order is saved on the server too. (Added by the owner after 0.4.) Tag filters are a view state and are not saved. While any is on, the tags it shows are listed above the calendar (on a phone, under the top bar) as chips that each take theirs off, with an action that shows all events again, so a closed drawer or sidebar never hides that events are left out.
 
 ### Tags
 

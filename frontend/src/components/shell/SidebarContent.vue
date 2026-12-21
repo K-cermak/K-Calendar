@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuery } from '@tanstack/vue-query'
 import { DropdownMenuItem } from 'reka-ui'
@@ -10,8 +10,10 @@ import {
   tagApi,
   tagsQuery,
   useCalendarVisibility,
+  useListOrder,
 } from '@/api/calendar'
-import type { Calendar, Tag } from '@/api/client'
+import { isFailure, type Calendar, type Tag } from '@/api/client'
+import { useReorder } from '@/composables/useReorder'
 import { useSubmit } from '@/composables/useSubmit'
 import type { PlainDate, WeekStart } from '@/dates'
 import { colorVar } from '@/palette'
@@ -28,7 +30,7 @@ import UiMenu from '@/components/ui/UiMenu.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 
 /** What the desktop sidebar and the phone drawer share (SPEC 7, 11). */
-defineProps<{
+const props = defineProps<{
   selected: PlainDate | null
   today: PlainDate | null
   weekStart: WeekStart
@@ -48,6 +50,26 @@ const calendars = useQuery(calendarsQuery)
 const tags = useQuery(tagsQuery)
 const visibility = useCalendarVisibility()
 const action = useSubmit()
+
+function orderFailed(error: unknown): void {
+  toast.show(isFailure(error) ? action.describe(error) : t('errors.unknown'))
+}
+const calendarIds = computed(() => (calendars.data.value ?? []).map((c) => c.id))
+const tagIds = computed(() => (tags.data.value ?? []).map((tag) => tag.id))
+const calendarList = ref<HTMLElement | null>(null)
+const tagList = ref<HTMLElement | null>(null)
+const calendarOrder = useReorder({
+  list: calendarList,
+  ids: () => calendarIds.value,
+  enabled: () => !props.readOnly,
+  commit: useListOrder('calendars', orderFailed),
+})
+const tagOrder = useReorder({
+  list: tagList,
+  ids: () => tagIds.value,
+  enabled: () => !props.readOnly,
+  commit: useListOrder('tags', orderFailed),
+})
 
 const calendarDialog = ref(false)
 const editingCalendar = ref<Calendar | null>(null)
@@ -100,8 +122,9 @@ async function deleteTag(tag: Tag): Promise<void> {
   }
 }
 
+// Rows can be dragged, so a long press must neither select their text nor open the system's menu.
 const row =
-  'ui-press group flex min-h-9 items-center gap-2 ps-1 pointer-coarse:min-h-11 hover:bg-hover-tint'
+  'ui-press group flex min-h-9 select-none items-center gap-2 ps-1 [-webkit-touch-callout:none] pointer-coarse:min-h-11 hover:bg-hover-tint'
 </script>
 
 <template>
@@ -147,8 +170,15 @@ const row =
           </DropdownMenuItem>
         </UiMenu>
       </div>
-      <ul>
-        <li v-for="calendar in calendars.data.value" :key="calendar.id" :class="row">
+      <ul ref="calendarList">
+        <li
+          v-for="(calendar, index) in calendars.data.value"
+          :key="calendar.id"
+          :class="row"
+          :style="calendarOrder.style(calendar.id)"
+          :data-lifted="calendarOrder.lifted.value === calendar.id || undefined"
+          @pointerdown="calendarOrder.start($event, calendar.id)"
+        >
           <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1">
             <input
               type="checkbox"
@@ -200,6 +230,22 @@ const row =
             <DropdownMenuItem :class="menuItem" @select="openSettings(calendar)">
               {{ $t('calendars.settings') }}
             </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="index > 0"
+              :class="menuItem"
+              data-testid="move-up"
+              @select="calendarOrder.moveBy(calendar.id, -1)"
+            >
+              {{ $t('common.moveUp') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="index < calendarIds.length - 1"
+              :class="menuItem"
+              data-testid="move-down"
+              @select="calendarOrder.moveBy(calendar.id, 1)"
+            >
+              {{ $t('common.moveDown') }}
+            </DropdownMenuItem>
             <DropdownMenuItem :class="[menuItem, 'text-danger']" @select="deleteCalendar(calendar)">
               {{ $t('calendars.delete') }}
             </DropdownMenuItem>
@@ -211,8 +257,15 @@ const row =
     <section class="flex flex-col gap-1" data-testid="tag-list">
       <h2 class="text-label font-medium text-muted">{{ $t('shell.tags') }}</h2>
       <p v-if="!tags.data.value?.length" class="ui-meta">{{ $t('tags.empty') }}</p>
-      <ul>
-        <li v-for="tag in tags.data.value" :key="tag.id" :class="row">
+      <ul ref="tagList">
+        <li
+          v-for="(tag, index) in tags.data.value"
+          :key="tag.id"
+          :class="row"
+          :style="tagOrder.style(tag.id)"
+          :data-lifted="tagOrder.lifted.value === tag.id || undefined"
+          @pointerdown="tagOrder.start($event, tag.id)"
+        >
           <button
             type="button"
             class="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 self-stretch py-1 text-start"
@@ -242,6 +295,22 @@ const row =
             <template #trigger><EllipsisVertical :size="16" /></template>
             <DropdownMenuItem :class="menuItem" @select="editTag(tag)">
               {{ $t('tags.edit') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="index > 0"
+              :class="menuItem"
+              data-testid="move-up"
+              @select="tagOrder.moveBy(tag.id, -1)"
+            >
+              {{ $t('common.moveUp') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="index < tagIds.length - 1"
+              :class="menuItem"
+              data-testid="move-down"
+              @select="tagOrder.moveBy(tag.id, 1)"
+            >
+              {{ $t('common.moveDown') }}
             </DropdownMenuItem>
             <DropdownMenuItem :class="[menuItem, 'text-danger']" @select="deleteTag(tag)">
               {{ $t('tags.delete') }}

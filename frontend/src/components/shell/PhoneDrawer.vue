@@ -12,6 +12,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import branding from '@branding'
 import AppLogo from '@/components/AppLogo.vue'
 import { useBackDismiss } from '@/composables/useBackDismiss'
+import { reordering } from '@/composables/useReorder'
 import { reducedMotion, useSwipe } from '@/composables/useSwipe'
 import { openLayerCount } from '@/history'
 
@@ -90,13 +91,14 @@ useBackDismiss(
 )
 
 // A swipe back towards the left edge, on the drawer or beside it, closes it; not while something
-// opened from the drawer lies over it.
+// opened from the drawer lies over it, or while a finger moves a row of its lists.
 useSwipe({
   start: (_x, _y, target) =>
     open.value &&
     openLayerCount() <= 1 &&
     target instanceof Element &&
     !!target.closest('[data-testid="drawer"], [data-testid="drawer-overlay"]'),
+  allowed: () => !reordering(),
   direction: () => -1,
   threshold: () => 80,
   move: (distance) => follow(width() - distance),

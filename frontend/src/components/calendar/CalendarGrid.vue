@@ -18,7 +18,7 @@ import type { Occurrence, WorkingHours, EventTagStyle } from '@/api/client'
 import { PHONE_WEEK_DAYS, type PlainDateTime, type WeekStart } from '@/dates'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { justSwiped, setGridDrag } from '@/composables/useRangeSwipe'
-import { SLOP_PX } from '@/composables/useSwipe'
+import { LONG_PRESS_MS, SLOP_PX } from '@/composables/useSwipe'
 import { isRtl } from '@/i18n'
 import { typeScale } from '@/textSize'
 import { toBusinessHours } from '@/workingHours'
@@ -52,8 +52,6 @@ const emit = defineEmits<{
 const calendar = ref<InstanceType<typeof FullCalendar> | null>(null)
 const coarse = useMediaQuery('(pointer: coarse)')
 
-// How long a finger rests on an event or an empty time before it picks it up.
-const LONG_PRESS_MS = 400
 // FullCalendar's default slot, which the grid keeps.
 const SLOT_MS = 30 * 60_000
 const HOUR_MS = 60 * 60_000

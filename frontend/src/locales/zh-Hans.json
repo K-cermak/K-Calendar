@@ -4,6 +4,8 @@
     "cancel": "取消",
     "close": "关闭",
     "undo": "撤销",
+    "moveUp": "上移",
+    "moveDown": "下移",
     "save": "保存",
     "saved": "更改已保存",
     "add": "添加",

@@ -4,6 +4,8 @@
     "cancel": "Tühista",
     "close": "Sulge",
     "undo": "Võta tagasi",
+    "moveUp": "Liiguta üles",
+    "moveDown": "Liiguta alla",
     "save": "Salvesta",
     "saved": "Muudatused on salvestatud",
     "add": "Lisa",

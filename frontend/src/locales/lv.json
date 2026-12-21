@@ -4,6 +4,8 @@
     "cancel": "Atcelt",
     "close": "Aizvērt",
     "undo": "Atsaukt",
+    "moveUp": "Pārvietot uz augšu",
+    "moveDown": "Pārvietot uz leju",
     "save": "Saglabāt",
     "saved": "Izmaiņas saglabātas",
     "add": "Pievienot",

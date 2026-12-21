@@ -4,6 +4,8 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "undo": "Deshacer",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
     "save": "Guardar",
     "saved": "Cambios guardados",
     "add": "Añadir",
