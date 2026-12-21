@@ -440,3 +440,21 @@ test('pulling the agenda down loads it again', async ({ page }) => {
   await expect(page.getByText('Dentist')).toBeVisible()
   await expect(page.getByTestId('pull-to-refresh')).toHaveCount(0)
 })
+
+test('the drawer leaves new events to the floating button and leads to settings', async ({
+  page,
+}) => {
+  await page.goto(`/agenda/${MONDAY}`)
+  await page.getByTestId('menu-button').click()
+  const drawer = page.getByTestId('drawer')
+  await expect(drawer.getByTestId('new-event')).toHaveCount(0)
+  const settings = drawer.getByTestId('drawer-settings')
+  const panel = await boxOf(drawer)
+  const link = await boxOf(settings)
+  expect(link.y + link.height).toBeGreaterThan(panel.y + panel.height - 60)
+  await settings.click()
+  await expect(page).toHaveURL(/\/settings\//)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/agenda\//)
+  await expect(drawer).toHaveCount(0)
+})

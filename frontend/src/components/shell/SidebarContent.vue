@@ -35,6 +35,8 @@ defineProps<{
   locale: string
   readOnly: boolean
   showMiniMonth: boolean
+  /** The phone has its floating button instead. */
+  showNewEvent: boolean
 }>()
 const emit = defineEmits<{ select: [day: PlainDate]; newEvent: [] }>()
 
@@ -105,7 +107,7 @@ const row =
 <template>
   <div class="flex flex-col gap-6 p-4">
     <UiButton
-      v-if="!readOnly"
+      v-if="showNewEvent && !readOnly"
       variant="primary"
       class="self-start"
       data-testid="new-event"
