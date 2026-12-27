@@ -52,6 +52,13 @@ export const test = base.extend<{ user: User }>({
 export { expect }
 
 /** The day or week grid for a date: a week on a desktop, one day on a phone. */
+/** Waits until the history has an entry for each open layer, so Back has one to take. */
+export async function layers(page: Page, count: number): Promise<void> {
+  await expect
+    .poll(() => page.evaluate(() => (history.state as { layer?: number } | null)?.layer ?? 0))
+    .toBe(count)
+}
+
 export async function openGrid(page: Page, isMobile: boolean, date: string): Promise<void> {
   await page.goto(`/${isMobile ? 'day' : 'week'}/${date}`)
   await expect(page.locator('.cal-fc-lane').first()).toBeVisible()

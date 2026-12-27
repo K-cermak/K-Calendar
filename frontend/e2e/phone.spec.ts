@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { createEvent } from './api'
-import { MONDAY, expect, test } from './helpers'
+import { MONDAY, expect, layers, test } from './helpers'
 
 // Touch-screen behaviour that only a phone has: the floating button, sheets, the system Back.
 test.beforeEach(({ isMobile }) => {
@@ -77,13 +77,6 @@ test('search closes with a touch beside it', async ({ page }) => {
   await expect(page.getByTestId('search-results')).toHaveCount(0)
   await expect(page.getByTestId('search-open')).toBeVisible()
 })
-
-/** Waits until the history has an entry for each open layer, so Back has one to take. */
-async function layers(page: Page, count: number): Promise<void> {
-  await expect
-    .poll(() => page.evaluate(() => (history.state as { layer?: number } | null)?.layer ?? 0))
-    .toBe(count)
-}
 
 /** The day view, then the agenda through the drawer: a page inside the app to go back to. */
 async function agendaAfterDay(page: Page): Promise<void> {

@@ -29,6 +29,10 @@ test('a chosen language follows the user to another device', async ({ browser, u
   await language.selectOption('ar')
   await expect(phone.locator('html')).toHaveAttribute('dir', 'rtl')
   await expect(phone.locator('html')).toHaveAttribute('lang', 'ar')
+  // The phone shows the language before the server has it.
+  await expect
+    .poll(async () => ((await (await phone.request.get('/api/v1/me')).json()) as Me).locale)
+    .toBe('ar')
 
   const laptop = await signIn('cs-CZ')
   await expect(laptop.locator('html')).toHaveAttribute('lang', 'ar')
@@ -39,5 +43,6 @@ test('a chosen language follows the user to another device', async ({ browser, u
 })
 
 interface Me {
+  locale: string
   device_locale: string | null
 }
