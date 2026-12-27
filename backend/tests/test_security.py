@@ -50,7 +50,9 @@ def test_security_headers(client: TestClient) -> None:
 def test_api_docs_page_loads(client: TestClient) -> None:
     response = client.get("/api/v1/docs")
     assert response.status_code == 200
-    assert "cdn.jsdelivr.net" in response.headers["content-security-policy"]
+    csp = response.headers["content-security-policy"]
+    directives = {d.split()[0]: d.split()[1:] for d in csp.split(";") if d.strip()}
+    assert "https://cdn.jsdelivr.net" in directives["script-src"]
 
 
 def test_access_log_redacts_link_tokens() -> None:
