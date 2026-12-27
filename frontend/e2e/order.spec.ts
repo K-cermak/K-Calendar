@@ -81,6 +81,9 @@ test.describe('with a mouse', () => {
     await expect(row(page, 'tag-list', 'alpha').getByRole('button', { pressed: true })).toHaveCount(
       0,
     )
+    // The list moves before the server has the order; an event opened before then shows the old one.
+    await expect.poll(() => namesFromApi(page, '/api/v1/tags')).toEqual(['beta', 'gamma', 'alpha'])
+    await page.waitForLoadState('networkidle')
 
     await eventBlock(page, 'Packing').click()
     await expect(page.getByTestId('event-detail').locator('.cal-tag')).toHaveText([

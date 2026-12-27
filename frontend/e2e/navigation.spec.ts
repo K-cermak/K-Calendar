@@ -117,11 +117,13 @@ test('the range title fits the top bar', async ({ page, isMobile }) => {
       await page.goto(`/${view}/${day}`)
       const title = page.getByTestId('range-title')
       await expect(title).toBeVisible()
-      const fits = await title.evaluate((heading) => {
-        const shown = heading.querySelector('span:not(.sr-only)') ?? heading
-        return shown.clientWidth > 0 && shown.scrollWidth <= shown.clientWidth
-      })
-      expect(fits, `${view} at ${width} px`).toBe(true)
+      // The title starts in full and turns brief once it has measured that the full one overflows.
+      const fits = () =>
+        title.evaluate((heading) => {
+          const shown = heading.querySelector('span:not(.sr-only)') ?? heading
+          return shown.clientWidth > 0 && shown.scrollWidth <= shown.clientWidth
+        })
+      await expect.poll(fits, { message: `${view} at ${width} px` }).toBe(true)
     }
   }
 })
