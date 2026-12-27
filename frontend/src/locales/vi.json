@@ -285,6 +285,15 @@
       "confirmTitle": "Xóa tài khoản của bạn?",
       "confirmMessage": "Toàn bộ lịch, sự kiện, thẻ và lời nhắc của bạn sẽ bị xóa vĩnh viễn.",
       "lastAdmin": "Bạn là quản trị viên duy nhất. Hãy đặt người khác làm quản trị viên trước."
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "madeBy": "Được tạo bởi {author} ({company}) và phát hành dưới dạng phần mềm tự do, mã nguồn mở theo giấy phép MIT.",
+      "website": "Trang web",
+      "source": "Mã nguồn trên GitHub",
+      "report": "Báo cáo sự cố",
+      "notices": "Thông báo về phần mềm bên thứ ba",
+      "description": "Một lịch cá nhân nhỏ, tự lưu trữ, có sự kiện lặp lại và lời nhắc."
     }
   },
   "admin": {

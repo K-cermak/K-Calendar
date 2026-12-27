@@ -285,6 +285,15 @@
       "confirmTitle": "Je account verwijderen?",
       "confirmMessage": "Al je agenda's, afspraken, tags en herinneringen worden definitief verwijderd.",
       "lastAdmin": "Je bent de enige beheerder. Maak eerst iemand anders beheerder."
+    },
+    "about": {
+      "title": "Over",
+      "madeBy": "Gemaakt door {author} ({company}) en uitgebracht als vrije, opensourcesoftware onder de MIT-licentie.",
+      "website": "Website",
+      "source": "Broncode op GitHub",
+      "report": "Een probleem melden",
+      "notices": "Kennisgevingen voor software van derden",
+      "description": "Een kleine, zelfgehoste persoonlijke agenda met terugkerende afspraken en herinneringen."
     }
   },
   "admin": {

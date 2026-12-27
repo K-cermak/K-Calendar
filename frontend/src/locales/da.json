@@ -285,6 +285,15 @@
       "confirmTitle": "Vil du slette din konto?",
       "confirmMessage": "Alle dine kalendere, begivenheder, tags og påmindelser slettes permanent.",
       "lastAdmin": "Du er den eneste administrator. Gør først en anden til administrator."
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Lavet af {author} ({company}) og udgivet som fri, open source-software under MIT-licensen.",
+      "website": "Websted",
+      "source": "Kildekode på GitHub",
+      "report": "Rapportér et problem",
+      "notices": "Meddelelser om tredjepartssoftware",
+      "description": "En lille, selvhostet personlig kalender med gentagne begivenheder og påmindelser."
     }
   },
   "admin": {

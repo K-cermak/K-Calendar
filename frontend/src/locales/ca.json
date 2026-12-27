@@ -285,6 +285,15 @@
       "confirmTitle": "Vols suprimir el teu compte?",
       "confirmMessage": "Tots els teus calendaris, esdeveniments, etiquetes i recordatoris se suprimiran definitivament.",
       "lastAdmin": "Ets l’únic administrador. Primer fes administrador algú altre."
+    },
+    "about": {
+      "title": "Quant a",
+      "madeBy": "Creat per {author} ({company}) i publicat com a programari lliure i de codi obert amb la llicència MIT.",
+      "website": "Lloc web",
+      "source": "Codi font a GitHub",
+      "report": "Informa d’un problema",
+      "notices": "Avisos de programari de tercers",
+      "description": "Un petit calendari personal autoallotjat amb esdeveniments periòdics i recordatoris."
     }
   },
   "admin": {

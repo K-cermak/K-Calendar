@@ -285,6 +285,15 @@
       "confirmTitle": "Usunąć twoje konto?",
       "confirmMessage": "Wszystkie twoje kalendarze, wydarzenia, tagi i przypomnienia zostaną usunięte na zawsze.",
       "lastAdmin": "Jesteś jedynym administratorem. Najpierw nadaj uprawnienia administratora komuś innemu."
+    },
+    "about": {
+      "title": "O aplikacji",
+      "madeBy": "Autor: {author} ({company}). Wydane jako wolne oprogramowanie o otwartym kodzie źródłowym na licencji MIT.",
+      "website": "Strona internetowa",
+      "source": "Kod źródłowy w serwisie GitHub",
+      "report": "Zgłoś problem",
+      "notices": "Informacje o oprogramowaniu innych firm",
+      "description": "Mały osobisty kalendarz na własnym serwerze z wydarzeniami cyklicznymi i przypomnieniami."
     }
   },
   "admin": {

@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app import scheduler
-from app.api import admin, auth, calendars, events, feeds, me, oidc, public, tags
+from app.api import admin, auth, calendars, events, feeds, me, notices, oidc, public, tags
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -78,5 +78,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
     ):
         app.include_router(router, prefix=API_PREFIX)
     app.include_router(feeds.router)
-    install_spa(app, static_dir or DEFAULT_STATIC_DIR)
+    app.state.static_dir = static_dir or DEFAULT_STATIC_DIR
+    app.include_router(notices.router)
+    install_spa(app, app.state.static_dir)
     return app

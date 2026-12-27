@@ -285,6 +285,15 @@
       "confirmTitle": "Vil du slette kontoen din?",
       "confirmMessage": "Alle kalenderne, hendelsene, taggene og påminnelsene dine slettes permanent.",
       "lastAdmin": "Du er den eneste administratoren. Gjør noen andre til administrator først."
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Laget av {author} ({company}) og utgitt som fri programvare med åpen kildekode under MIT-lisensen.",
+      "website": "Nettsted",
+      "source": "Kildekode på GitHub",
+      "report": "Rapporter et problem",
+      "notices": "Merknader om tredjepartsprogramvare",
+      "description": "En liten, selvhostet personlig kalender med gjentakende hendelser og påminnelser."
     }
   },
   "admin": {

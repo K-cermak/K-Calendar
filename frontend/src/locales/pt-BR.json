@@ -285,6 +285,15 @@
       "confirmTitle": "Excluir sua conta?",
       "confirmMessage": "Todas as suas agendas, eventos, tags e lembretes serão excluídos permanentemente.",
       "lastAdmin": "Você é o único administrador. Torne outra pessoa administrador primeiro."
+    },
+    "about": {
+      "title": "Sobre",
+      "madeBy": "Criado por {author} ({company}) e publicado como software livre e de código aberto sob a licença MIT.",
+      "website": "Site",
+      "source": "Código-fonte no GitHub",
+      "report": "Relatar um problema",
+      "notices": "Avisos de software de terceiros",
+      "description": "Uma pequena agenda pessoal auto-hospedada, com eventos recorrentes e lembretes."
     }
   },
   "admin": {

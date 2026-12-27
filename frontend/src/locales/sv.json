@@ -285,6 +285,15 @@
       "confirmTitle": "Radera ditt konto?",
       "confirmMessage": "Alla dina kalendrar, händelser, taggar och påminnelser raderas permanent.",
       "lastAdmin": "Du är den enda administratören. Gör någon annan till administratör först."
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Skapad av {author} ({company}) och släppt som fri programvara med öppen källkod under MIT-licensen.",
+      "website": "Webbplats",
+      "source": "Källkod på GitHub",
+      "report": "Rapportera ett problem",
+      "notices": "Meddelanden om tredjepartsprogramvara",
+      "description": "En liten, egenvärdad personlig kalender med återkommande händelser och påminnelser."
     }
   },
   "admin": {

@@ -285,6 +285,15 @@
       "confirmTitle": "Eliminare il tuo account?",
       "confirmMessage": "Tutti i tuoi calendari, eventi, tag e promemoria verranno eliminati definitivamente.",
       "lastAdmin": "Sei l’unico amministratore. Prima rendi amministratore qualcun altro."
+    },
+    "about": {
+      "title": "Informazioni",
+      "madeBy": "Creato da {author} ({company}) e rilasciato come software libero e open source con licenza MIT.",
+      "website": "Sito web",
+      "source": "Codice sorgente su GitHub",
+      "report": "Segnala un problema",
+      "notices": "Avvisi sul software di terze parti",
+      "description": "Un piccolo calendario personale in self-hosting con eventi ricorrenti e promemoria."
     }
   },
   "admin": {

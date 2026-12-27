@@ -285,6 +285,15 @@
       "confirmTitle": "Delete your account?",
       "confirmMessage": "All your calendars, events, tags and reminders will be deleted forever.",
       "lastAdmin": "You are the only administrator. Make someone else an administrator first."
+    },
+    "about": {
+      "title": "About",
+      "madeBy": "Made by {author} ({company}) and released as free, open-source software under the MIT license.",
+      "website": "Website",
+      "source": "Source code on GitHub",
+      "report": "Report a problem",
+      "notices": "Third-party notices",
+      "description": "A small, self-hosted personal calendar with repeating events and reminders."
     }
   },
   "admin": {

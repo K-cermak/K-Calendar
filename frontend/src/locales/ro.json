@@ -285,6 +285,15 @@
       "confirmTitle": "Vă ștergeți contul?",
       "confirmMessage": "Toate calendarele, evenimentele, etichetele și mementourile vor fi șterse definitiv.",
       "lastAdmin": "Sunteți singurul administrator. Mai întâi faceți pe altcineva administrator."
+    },
+    "about": {
+      "title": "Despre",
+      "madeBy": "Creat de {author} ({company}) și publicat ca software liber și open source sub licența MIT.",
+      "website": "Site web",
+      "source": "Cod sursă pe GitHub",
+      "report": "Raportați o problemă",
+      "notices": "Notificări privind software-ul terț",
+      "description": "Un mic calendar personal găzduit pe propriul server, cu evenimente recurente și mementouri."
     }
   },
   "admin": {

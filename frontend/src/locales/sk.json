@@ -285,6 +285,15 @@
       "confirmTitle": "Odstrániť váš účet?",
       "confirmMessage": "Všetky vaše kalendáre, udalosti, štítky a pripomienky budú navždy odstránené.",
       "lastAdmin": "Ste jediný správca. Najprv urobte správcom niekoho ďalšieho."
+    },
+    "about": {
+      "title": "O aplikácii",
+      "madeBy": "Vytvoril {author} ({company}). Aplikácia je slobodný softvér s otvoreným zdrojovým kódom pod licenciou MIT.",
+      "website": "Web",
+      "source": "Zdrojový kód na GitHube",
+      "report": "Nahlásiť problém",
+      "notices": "Licencie softvéru tretích strán",
+      "description": "Malý osobný kalendár na vlastnom serveri s opakujúcimi sa udalosťami a pripomienkami."
     }
   },
   "admin": {

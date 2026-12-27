@@ -285,6 +285,15 @@
       "confirmTitle": "Törlöd a fiókodat?",
       "confirmMessage": "Az összes naptárad, eseményed, címkéd és emlékeztetőd véglegesen törlődik.",
       "lastAdmin": "Te vagy az egyetlen rendszergazda. Előbb tegyél meg rendszergazdának valaki mást."
+    },
+    "about": {
+      "title": "Névjegy",
+      "madeBy": "Készítette: {author} ({company}). Szabad, nyílt forráskódú szoftverként jelent meg MIT-licenc alatt.",
+      "website": "Weboldal",
+      "source": "Forráskód a GitHubon",
+      "report": "Probléma jelentése",
+      "notices": "Harmadik féltől származó szoftverek közleményei",
+      "description": "Kis, saját szerveren futó személyes naptár ismétlődő eseményekkel és emlékeztetőkkel."
     }
   },
   "admin": {

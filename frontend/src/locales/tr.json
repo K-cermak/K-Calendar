@@ -285,6 +285,15 @@
       "confirmTitle": "Hesabınız silinsin mi?",
       "confirmMessage": "Tüm takvimleriniz, etkinlikleriniz, etiketleriniz ve hatırlatıcılarınız kalıcı olarak silinecek.",
       "lastAdmin": "Tek yönetici sizsiniz. Önce başka birini yönetici yapın."
+    },
+    "about": {
+      "title": "Hakkında",
+      "madeBy": "{author} ({company}) tarafından geliştirildi ve MIT lisansıyla özgür, açık kaynaklı yazılım olarak yayımlandı.",
+      "website": "Web sitesi",
+      "source": "GitHub’daki kaynak kodu",
+      "report": "Sorun bildir",
+      "notices": "Üçüncü taraf yazılım bildirimleri",
+      "description": "Kendi sunucunuzda barındırılan, tekrarlanan etkinlikleri ve hatırlatıcıları olan küçük bir kişisel takvim."
     }
   },
   "admin": {

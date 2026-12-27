@@ -2,6 +2,8 @@
   "name": "K-Calendar",
   "short_name": "K-Calendar",
   "description": "A self-hosted personal calendar",
+  "website": "https://k-calendar.karlosoft.com/",
+  "repository": "https://github.com/K-cermak/K-Calendar",
   "theme_color": "#171717",
   "background_color": "#ffffff"
 }

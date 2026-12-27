@@ -285,6 +285,15 @@
       "confirmTitle": "Izbrisati vaš račun?",
       "confirmMessage": "Svi vaši kalendari, događaji, oznake i podsjetnici trajno će se izbrisati.",
       "lastAdmin": "Vi ste jedini administrator. Najprije postavite nekog drugog za administratora."
+    },
+    "about": {
+      "title": "O aplikaciji",
+      "madeBy": "Autor: {author} ({company}). Objavljeno kao slobodni softver otvorenog koda pod licencom MIT.",
+      "website": "Web-stranica",
+      "source": "Izvorni kod na GitHubu",
+      "report": "Prijavite problem",
+      "notices": "Obavijesti o softveru trećih strana",
+      "description": "Mali osobni kalendar na vlastitom poslužitelju s ponavljajućim događajima i podsjetnicima."
     }
   },
   "admin": {

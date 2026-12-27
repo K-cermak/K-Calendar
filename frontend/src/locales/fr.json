@@ -285,6 +285,15 @@
       "confirmTitle": "Supprimer votre compte ?",
       "confirmMessage": "Tous vos agendas, événements, étiquettes et rappels seront supprimés définitivement.",
       "lastAdmin": "Il n’y a pas d’autre administrateur que vous. Nommez d’abord quelqu’un d’autre administrateur."
+    },
+    "about": {
+      "title": "À propos",
+      "madeBy": "Créé par {author} ({company}) et publié en tant que logiciel libre et open source sous licence MIT.",
+      "website": "Site web",
+      "source": "Code source sur GitHub",
+      "report": "Signaler un problème",
+      "notices": "Mentions des logiciels tiers",
+      "description": "Un petit agenda personnel auto-hébergé, avec événements récurrents et rappels."
     }
   },
   "admin": {

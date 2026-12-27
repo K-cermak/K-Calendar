@@ -285,6 +285,15 @@
       "confirmTitle": "Eliminar a sua conta?",
       "confirmMessage": "Todos os seus calendários, eventos, etiquetas e lembretes serão eliminados definitivamente.",
       "lastAdmin": "É o único administrador. Torne primeiro outra pessoa administrador."
+    },
+    "about": {
+      "title": "Acerca",
+      "madeBy": "Criado por {author} ({company}) e publicado como software livre e de código aberto sob a licença MIT.",
+      "website": "Site",
+      "source": "Código-fonte no GitHub",
+      "report": "Comunicar um problema",
+      "notices": "Avisos de software de terceiros",
+      "description": "Um pequeno calendário pessoal alojado no seu próprio servidor, com eventos recorrentes e lembretes."
     }
   },
   "admin": {

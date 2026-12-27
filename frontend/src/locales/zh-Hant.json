@@ -285,6 +285,15 @@
       "confirmTitle": "要刪除你的帳戶嗎？",
       "confirmMessage": "你的所有日曆、活動、標籤和提醒都將遭到永久刪除。",
       "lastAdmin": "你是唯一的管理員。請先將其他人設為管理員。"
+    },
+    "about": {
+      "title": "關於",
+      "madeBy": "由 {author}（{company}）開發，以 MIT 授權條款作為自由開源軟體發布。",
+      "website": "網站",
+      "source": "GitHub 上的原始碼",
+      "report": "回報問題",
+      "notices": "第三方軟體聲明",
+      "description": "支援重複活動與提醒的小巧自架個人日曆。"
     }
   },
   "admin": {

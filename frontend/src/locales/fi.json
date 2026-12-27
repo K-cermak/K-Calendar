@@ -285,6 +285,15 @@
       "confirmTitle": "Poistetaanko tilisi?",
       "confirmMessage": "Kaikki kalenterisi, tapahtumasi, tunnisteesi ja muistutuksesi poistetaan pysyvästi.",
       "lastAdmin": "Olet ainoa ylläpitäjä. Tee ensin joku muu ylläpitäjäksi."
+    },
+    "about": {
+      "title": "Tietoja",
+      "madeBy": "Tekijä: {author} ({company}). Julkaistu vapaana avoimen lähdekoodin ohjelmistona MIT-lisenssillä.",
+      "website": "Verkkosivusto",
+      "source": "Lähdekoodi GitHubissa",
+      "report": "Ilmoita ongelmasta",
+      "notices": "Kolmansien osapuolten ohjelmistojen ilmoitukset",
+      "description": "Pieni omalla palvelimella toimiva henkilökohtainen kalenteri toistuvine tapahtumineen ja muistutuksineen."
     }
   },
   "admin": {

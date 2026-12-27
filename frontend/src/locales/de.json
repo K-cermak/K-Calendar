@@ -285,6 +285,15 @@
       "confirmTitle": "Dein Konto löschen?",
       "confirmMessage": "Alle deine Kalender, Termine, Tags und Erinnerungen werden endgültig gelöscht.",
       "lastAdmin": "Du bist der einzige Administrator. Mach zuerst jemand anderen zum Administrator."
+    },
+    "about": {
+      "title": "Über",
+      "madeBy": "Entwickelt von {author} ({company}) und als freie Open-Source-Software unter der MIT-Lizenz veröffentlicht.",
+      "website": "Website",
+      "source": "Quellcode auf GitHub",
+      "report": "Problem melden",
+      "notices": "Hinweise zu Drittanbieter-Software",
+      "description": "Ein kleiner, selbst gehosteter persönlicher Kalender mit wiederkehrenden Terminen und Erinnerungen."
     }
   },
   "admin": {

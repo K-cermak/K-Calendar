@@ -1,3 +1,4 @@
 from importlib.metadata import version
 
-VERSION = version("calendar-backend")
+PACKAGE = "calendar-backend"
+VERSION = version(PACKAGE)

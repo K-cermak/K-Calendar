@@ -285,6 +285,15 @@
       "confirmTitle": "Smazat váš účet?",
       "confirmMessage": "Všechny vaše kalendáře, události, štítky a připomenutí budou navždy smazány.",
       "lastAdmin": "Jste jediný správce. Nejdřív udělejte správcem někoho dalšího."
+    },
+    "about": {
+      "title": "O aplikaci",
+      "madeBy": "Vytvořil {author} ({company}). Aplikace je svobodný software s otevřeným zdrojovým kódem pod licencí MIT.",
+      "website": "Web",
+      "source": "Zdrojový kód na GitHubu",
+      "report": "Nahlásit problém",
+      "notices": "Licence softwaru třetích stran",
+      "description": "Malý osobní kalendář na vlastním serveru s opakovanými událostmi a připomínkami."
     }
   },
   "admin": {
