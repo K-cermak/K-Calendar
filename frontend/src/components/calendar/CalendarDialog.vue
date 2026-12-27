@@ -60,9 +60,9 @@ async function save(): Promise<void> {
     <DialogPortal>
       <DialogOverlay class="ui-overlay" />
       <DialogContent
-        @open-auto-focus="focusAutofocusField"
         class="ui-dialog"
         data-testid="calendar-dialog"
+        @open-auto-focus="focusAutofocusField"
       >
         <DialogTitle class="ui-dialog__title">
           {{ $t(calendar ? 'calendars.editTitle' : 'calendars.newTitle') }}

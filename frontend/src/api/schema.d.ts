@@ -1205,7 +1205,10 @@ export interface components {
         };
         /** Body_import_calendar */
         Body_import_calendar: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** CalendarCreate */

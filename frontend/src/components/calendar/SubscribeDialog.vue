@@ -70,9 +70,9 @@ async function save(): Promise<void> {
     <DialogPortal>
       <DialogOverlay class="ui-overlay" />
       <DialogContent
-        @open-auto-focus="focusAutofocusField"
         class="ui-dialog max-w-[480px]!"
         data-testid="subscribe-dialog"
+        @open-auto-focus="focusAutofocusField"
       >
         <DialogTitle class="ui-dialog__title">{{ $t('subscription.newTitle') }}</DialogTitle>
         <DialogDescription class="text-label text-muted">
