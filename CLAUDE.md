@@ -1,14 +1,32 @@
 # K-Calendar
 
-A simple, self-hosted personal calendar. Web app, installable on phones as a PWA, shipped as one Docker image, released as open source under MIT. Several people can have accounts on one instance, but nobody shares anything with anybody: every calendar belongs to exactly one user.
+A simple, self-hosted personal calendar. Web app, installable on phones as a PWA, shipped as one Docker image, released as open source under MIT. Several people can have accounts on one instance, but nobody shares anything with anybody: every calendar belongs to exactly one user. It is the second app of the owner's family, with K-Notes (quick notes) and K-Tasks (datasets and overview pages).
 
-"K-Calendar" is a working name. It lives only in `branding.json`; never hard-code it anywhere else.
+The app name lives only in `branding.json`; never hard-code it anywhere else.
 
 Read `docs/SPEC.md` before writing code. It is what we are building and why each decision was made, and the source of truth for behaviour, the data model and the time zone rules.
 
 The decisions in the SPEC were made with the project owner. Do not swap out the stack or re-open them. If the SPEC is silent, wrong, contradicts itself, or cannot work, stop, say so and propose a change to the SPEC before coding around it, however small the deviation.
 
 Anything listed under "Out of scope" in the SPEC stays out, even when it looks easy to add. The owner wants a small app.
+
+## Sibling projects
+
+K-Notes, K-Calendar and K-Tasks are one family of apps by the same owner, built on one shared core. The repositories sit side by side, each with its website next to it:
+
+| Directories | What it is |
+| --- | --- |
+| `../K-Notes`, `../K-Notes Web` | quick notes, offline with sync; the shared core started here |
+| `../K-Calendar`, `../K-Calendar Web` | events in time, changed only when online; reminders, e-mail and the background loop started here |
+| `../K-Tasks`, `../K-Tasks Web` | datasets and overview pages, offline with sync; the core of K-Notes with reminders and e-mail from K-Calendar |
+
+All three share accounts, sign-in, two-step verification, OIDC, invites, API tokens, the administration, the captcha, the PWA shell, gestures, the components in `frontend/src/components/ui`, the design files `tokens.css`, `base.css` and `ui.css`, the `just` recipes, CI, the release process and the structure of the README and the website. K-Notes and K-Tasks also share the offline sync engine (outbox, merge, blobs). K-Calendar and K-Tasks also share reminders, Web Push, SMTP, the time zone in the profile, the 13-hue palette and the server-side locale files.
+
+Port, don't reinvent. When you change something shared, keep the behaviour the same in every sibling that has it, unless a SPEC says otherwise: make the change there too when the owner asks for it, and otherwise say which siblings still need it. Each SPEC stays the source of truth for its own app; where one says "as in K-Notes", the K-Notes SPEC is the reference.
+
+The websites are small PHP pages on the Enplated Framework, with their texts in `lang/en.json`; each has its own git repository on `main`.
+
+Local test ports stay apart so the apps can be tested side by side: K-Notes uses 18000 for Playwright and 18200 for screenshots, K-Calendar 18100 and 18200, K-Tasks 18400, 18450 and 18322 for `just test-sync`. K-Notes and K-Calendar share 18200, so do not render their screenshots at the same time.
 
 ## Stack
 
@@ -25,6 +43,7 @@ Use the latest stable version of every dependency at the time you add it, and pi
 branding.json        app name, short name, description, theme and launch screen colours
 Dockerfile
 docker-compose.yml   example deployment
+SECURITY.md          how to report a vulnerability
 justfile
 backend/
   alembic/
@@ -61,12 +80,12 @@ private/             the owner's local notes; ignored by git, never commit or pu
 - The frontend never hand-writes API types. They come from `just api-types`.
 - Backend: `ruff` for lint and format, `pyright` for types. Frontend: `eslint`, `prettier`, `vue-tsc`.
 - The look is specified in SPEC section 11 "Visual design" and built into `tokens.css` and `ui.css`. Colours come from the design tokens only, corners are square, and surfaces are separated by hairlines rather than shadows.
-- The shared design files `frontend/src/styles/tokens.css`, `base.css` and `ui.css` come from the owner's K-Notes project and stay plain CSS so they can be kept in step with it. Use the `.ui-*` classes before styling an element by hand. Calendar-only styles go in `main.css` and `palette.css`.
+- The shared design files `frontend/src/styles/tokens.css`, `base.css` and `ui.css` come from K-Notes and stay plain CSS so they can be kept in step with K-Notes and K-Tasks. Use the `.ui-*` classes before styling an element by hand. Calendar-only styles go in `main.css` and `palette.css`.
 - Every string a user can see goes through i18n: `frontend/src/locales/en.json` for the UI, `backend/app/locales/en.json` for e-mails and push notifications. English is the source; every language listed in `frontend/src/locales/index.ts` ships on both sides, and a new or changed string must be translated into all of them in the same change.
 - Backend layering: routers in `app/api` stay thin, logic lives in `app/services`, routers do not query the database directly.
-- Migrations: every schema change is an Alembic migration, and a released migration is never edited. Until the first release the app is deployed nowhere, so the existing migrations are changed in place instead of adding new ones.
+- Migrations: every schema change is a new Alembic migration. A released migration is never edited.
 - Comments explain why, never what. No comments that restate the code.
-- Commits: small, one logical change each, Conventional Commits format (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Commit to the active branch, including `main`, unless told otherwise.
+- Commits: small, one logical change each, in the form `type: Message.` with a capital letter after the colon and a full stop at the end, e.g. `feat: Add the board layout.` Types: `feat`, `fix`, `test`, `docs`, `chore`, `ci`. Commit to the active branch, including `main`, unless told otherwise.
 - Everything in the repository is written in English: code, comments, docs, commit messages, and the source strings in `en.json`. The other locale files are the only exception.
 
 ## Commands
@@ -87,11 +106,11 @@ just icons            # render the PWA icons in frontend/public and the e-mail l
 just screenshots      # render the README and website screenshots into Images/ from the built image
 ```
 
-Toolchain: Python 3.15 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12. TypeScript stays on 6.0 until vue-tsc and typescript-eslint support 7. Playwright needs `pnpm exec playwright install chromium` once.
+Toolchain: Python 3.15 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12. TypeScript stays on 6.0 until vue-tsc and typescript-eslint support 7. Playwright needs `pnpm exec playwright install chromium` once. The environment gotchas and notes are in `private/Notes.md`.
 
 ## Releases
 
-The release steps are in `CONTRIBUTING.md` under "Releasing". GitHub releases are written by hand and always take this form:
+The release steps are in `CONTRIBUTING.md` under "Releasing" and in `private/Notes.md`. GitHub releases are written by hand and always take this form:
 
 Title: `K-Calendar {version}`
 
