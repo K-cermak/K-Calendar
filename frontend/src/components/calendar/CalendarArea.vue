@@ -67,12 +67,14 @@ function openEditor(target: EditorTarget): void {
   editorOpen.value = true
 }
 
-function onSelect(span: GridSpan, element: HTMLElement | null): void {
-  const draft = draftFor(span)
-  if (!draft) return
+async function onSelect(span: GridSpan, element: HTMLElement | null): Promise<void> {
   // The selection's own block is the best anchor; the element under the pointer is a whole lane.
   const mirror = document.querySelector('[data-testid="selection-mirror"]')
-  quickAnchor.value = (mirror ?? element)?.getBoundingClientRect() ?? null
+  const anchor = (mirror ?? element)?.getBoundingClientRect() ?? null
+  await calendarsLoaded()
+  const draft = draftFor(span)
+  if (!draft) return
+  quickAnchor.value = anchor
   quickDraft.value = draft
   quickOpen.value = true
 }
@@ -83,7 +85,8 @@ async function onDateClick(span: GridSpan): Promise<void> {
   if (draft) openEditor({ kind: 'create', draft })
 }
 
-// A tap that comes before the calendars have loaded still opens the editor, once they have.
+// A tap or a selection that comes before the calendars have loaded still opens the editor, once
+// they have.
 async function calendarsLoaded(): Promise<void> {
   if (!calendars.data.value) await calendars.suspense().catch(() => undefined)
 }

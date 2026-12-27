@@ -7,6 +7,7 @@ import {
   eventBlock,
   expect,
   fillTimes,
+  layers,
   newEvent,
   openGrid,
   selectTime,
@@ -22,6 +23,9 @@ test('quick create puts a new event in the grid', async ({ page, isMobile }) => 
     await editor.getByLabel('Title').fill('Coffee')
     await fillTimes(editor, MONDAY, '10:00', '11:00')
     await editor.getByTestId('editor-save').click()
+    await expect(editor).toHaveCount(0)
+    // Closing the editor steps back through the history, which would cut the reload short.
+    await layers(page, 0)
   } else {
     await selectTime(page, MONDAY, '10:00', '11:00')
     const quick = page.getByTestId('quick-create')
@@ -173,6 +177,23 @@ test('the chosen time stays marked while quick create is filled in', async ({ pa
   await selectTime(page, MONDAY, '10:00', '11:00')
   await quick.getByLabel('Title').click()
   await expect(page.getByTestId('selection-mirror')).toBeVisible()
+})
+
+test('a day chosen before the calendars have loaded still opens quick create', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'A phone opens the full editor instead of quick create.')
+  let release = (): void => undefined
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route('**/api/v1/calendars', async (route) => {
+    await held
+    await route.fallback()
+  })
+  await page.goto(`/month/${MONDAY}`)
+  await page.locator(`.cal-fc-cell[data-date="${WEDNESDAY}"]`).click()
+  release()
+  await expect(page.getByTestId('quick-create')).toBeVisible()
 })
 
 test('a save that fails says so where the Save button is', async ({ page, isMobile }) => {
