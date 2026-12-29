@@ -1,21 +1,22 @@
 import { MONDAY, eventBlock, expect, openGrid, test } from './helpers'
 
+const DAY = MONDAY.replaceAll('-', '')
 const ICS = [
   'BEGIN:VCALENDAR',
   'VERSION:2.0',
   'PRODID:-//e2e//EN',
   'BEGIN:VEVENT',
   'UID:e2e-one@example.com',
-  'DTSTAMP:20270101T000000Z',
-  'DTSTART;TZID=Europe/Prague:20270201T130000',
-  'DTEND;TZID=Europe/Prague:20270201T140000',
+  `DTSTAMP:${DAY}T000000Z`,
+  `DTSTART;TZID=Europe/Prague:${DAY}T130000`,
+  `DTEND;TZID=Europe/Prague:${DAY}T140000`,
   'SUMMARY:Imported lunch',
   'END:VEVENT',
   'BEGIN:VEVENT',
   'UID:e2e-two@example.com',
-  'DTSTAMP:20270101T000000Z',
-  'DTSTART:20270201T160000Z',
-  'DTEND:20270201T170000Z',
+  `DTSTAMP:${DAY}T000000Z`,
+  `DTSTART:${DAY}T160000Z`,
+  `DTEND:${DAY}T170000Z`,
   'SUMMARY:Imported call',
   'END:VEVENT',
   'END:VCALENDAR',

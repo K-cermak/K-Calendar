@@ -2,10 +2,28 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 
 export const admin = { name: 'Ada Admin', email: 'ada@example.com', password: 'admin-password' }
 
-/** A week away from any daylight saving change, so times read the same in every test. */
-export const MONDAY = '2027-02-01'
-export const TUESDAY = '2027-02-02'
-export const WEDNESDAY = '2027-02-03'
+/** `date` moved by whole days, as YYYY-MM-DD. */
+export function addDays(date: string, days: number): string {
+  const moved = new Date(`${date}T12:00:00Z`)
+  moved.setUTCDate(moved.getUTCDate() + days)
+  return moved.toISOString().slice(0, 10)
+}
+
+/**
+ * The first Monday of next February. It always lies ahead, so a new event typed onto it is never
+ * taken for one in the past, and its week is far from any daylight saving change, so times read
+ * the same in every test.
+ */
+function firstMondayOfNextFebruary(): string {
+  const first = new Date(Date.UTC(new Date().getUTCFullYear() + 1, 1, 1))
+  first.setUTCDate(1 + ((8 - first.getUTCDay()) % 7))
+  return first.toISOString().slice(0, 10)
+}
+
+export const MONDAY = firstMondayOfNextFebruary()
+export const TUESDAY = addDays(MONDAY, 1)
+export const WEDNESDAY = addDays(MONDAY, 2)
+export const YEAR = MONDAY.slice(0, 4)
 
 interface User {
   email: string

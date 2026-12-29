@@ -1,5 +1,5 @@
 import { createEvent } from './api'
-import { expect, test } from './helpers'
+import { MONDAY, addDays, expect, test } from './helpers'
 
 test('leaving settings does not leave settings pages to go back to', async ({ page }) => {
   await page.goto('/agenda')
@@ -33,9 +33,7 @@ test('with a mouse the sign-in form starts in the e-mail field', async ({ page, 
 
 test('the agenda title follows the week in view', async ({ page }) => {
   // Enough weeks after the one scrolled to that the list can bring it to the top.
-  const days = Array.from({ length: 10 }, (_, week) =>
-    new Date(Date.UTC(2027, 1, 1 + week * 7)).toISOString().slice(0, 10),
-  )
+  const days = Array.from({ length: 10 }, (_, week) => addDays(MONDAY, week * 7))
   for (const day of days) {
     for (const hour of ['08', '10', '12', '14', '16']) {
       await createEvent(page, {
@@ -45,21 +43,24 @@ test('the agenda title follows the week in view', async ({ page }) => {
       })
     }
   }
-  await page.goto('/agenda/2027-02-01')
+  const later = addDays(MONDAY, 14)
+  // The day of the month on its own, not inside the year.
+  const laterDay = new RegExp(`\\b${Number(later.slice(8))}\\b`)
+  await page.goto(`/agenda/${MONDAY}`)
   const title = page.getByTestId('range-title')
-  await expect(page.getByText('Busy 2027-02-01 08')).toBeVisible()
+  await expect(page.getByText(`Busy ${MONDAY} 08`)).toBeVisible()
   const first = await title.textContent()
   // The list may first have to load further before that day can scroll to the top.
   await expect
     .poll(async () => {
-      await page.getByTestId('agenda').evaluate((list) => {
-        const day = list.querySelector('section[data-day="2027-02-15"]') as HTMLElement
+      await page.getByTestId('agenda').evaluate((list, later) => {
+        const day = list.querySelector(`section[data-day="${later}"]`) as HTMLElement
         list.scrollTop += day.getBoundingClientRect().top - list.getBoundingClientRect().top + 2
-      })
+      }, later)
       return title.textContent()
     })
-    .toContain('15')
-  expect(first).not.toContain('15')
+    .toMatch(laterDay)
+  expect(first).not.toMatch(laterDay)
 })
 
 test('a larger text size enlarges the text and the grid rows, and stays on the device', async ({
@@ -67,14 +68,14 @@ test('a larger text size enlarges the text and the grid rows, and stays on the d
   isMobile,
 }) => {
   const slot = page.locator('.cal-fc-slot-header__inner').nth(10)
-  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  await page.goto(`/${isMobile ? 'day' : 'week'}/${MONDAY}`)
   const before = (await slot.boundingBox())?.height ?? 0
   await page.goto('/settings/device')
   await page.getByTestId('device-text-size').selectOption('xl')
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.body).fontSize))
     .toBe('17.5px')
-  await page.goto(`/${isMobile ? 'day' : 'week'}/2027-02-01`)
+  await page.goto(`/${isMobile ? 'day' : 'week'}/${MONDAY}`)
   await page.reload()
   await expect(slot).toBeVisible()
   expect((await slot.boundingBox())?.height ?? 0).toBeGreaterThan(before)

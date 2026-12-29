@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 import { createEvent } from './api'
-import { MONDAY, expect, layers, test } from './helpers'
+import { MONDAY, YEAR, addDays, expect, layers, test } from './helpers'
 
 // Touch-screen behaviour that only a phone has: the floating button, sheets, the system Back.
 test.beforeEach(({ isMobile }) => {
@@ -176,7 +176,7 @@ test('swiping through days does not fill the history', async ({ page }) => {
       })
     }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-    await expect(page).toHaveURL(new RegExp(`/day/2027-02-0${i + 2}`))
+    await expect(page).toHaveURL(new RegExp(`/day/${addDays(MONDAY, i + 1)}`))
   }
   expect(await page.evaluate(() => history.length)).toBe(before)
   // The finger lifting over the grid at the end of a swipe is not a tap on an empty time.
@@ -273,9 +273,13 @@ test('the top bar goes back to today and to any date', async ({ page }) => {
   await page.getByTestId('pick-date').click()
   const picker = page.getByTestId('date-picker')
   await expect(picker).toBeVisible()
-  await picker.getByRole('button', { name: /10 February 2027|February 10, 2027/ }).click()
+  const picked = addDays(MONDAY, 9)
+  const day = Number(picked.slice(8))
+  await picker
+    .getByRole('button', { name: new RegExp(`^${day} February ${YEAR}|February ${day}, ${YEAR}`) })
+    .click()
   await expect(picker).toHaveCount(0)
-  await expect(page).toHaveURL(/\/day\/2027-02-10$/)
+  await expect(page).toHaveURL(new RegExp(`/day/${picked}$`))
   await page.getByTestId('today').click()
   await expect(page).toHaveURL(/\/day$/)
 })
@@ -295,7 +299,7 @@ test('a swipe moves the agenda by a week', async ({ page }) => {
     })
   }
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  await expect(page).toHaveURL(/\/agenda\/2027-01-25$/)
+  await expect(page).toHaveURL(new RegExp(`/agenda/${addDays(MONDAY, -7)}$`))
 })
 
 async function swipe(page: Page, from: number, to: number, y: number, ms = 0): Promise<void> {
@@ -339,7 +343,9 @@ test('a slow swipe that starts on an event does not move it', async ({ page }) =
   await page.waitForTimeout(500)
   await expect(page.getByTestId('toast')).toHaveCount(0)
   const events = (await (
-    await page.request.get(`/api/v1/occurrences?start=${MONDAY}&end=2027-02-08&tz=Europe/Prague`)
+    await page.request.get(
+      `/api/v1/occurrences?start=${MONDAY}&end=${addDays(MONDAY, 7)}&tz=Europe/Prague`,
+    )
   ).json()) as { items: { title: string; start: string }[] }
   expect(events.items.find((o) => o.title === 'Advent concert')?.start).toBe(`${MONDAY}T10:00:00`)
 })
@@ -391,7 +397,7 @@ test('a swipe from the left quarter opens the drawer, and one further right move
   await swipe(page, 250, 20, 400)
   await expect(drawer).toHaveCount(0)
   await swipe(page, quarter + 20, quarter + 220, 400, 800)
-  await expect(page).toHaveURL(/\/day\/2027-01-31$/)
+  await expect(page).toHaveURL(new RegExp(`/day/${addDays(MONDAY, -1)}$`))
   await expect(drawer).toHaveCount(0)
 })
 
@@ -402,9 +408,9 @@ test('the phone month leaves naming and moving the month to the top bar and swip
   const month = page.getByTestId('month-dots')
   await expect(month).toBeVisible()
   await expect(month.getByRole('button', { name: 'Previous month' })).toHaveCount(0)
-  await expect(page.getByTestId('range-title')).toContainText('February 2027')
+  await expect(page.getByTestId('range-title')).toContainText(`February ${YEAR}`)
   await swipe(page, 300, 60, 300)
-  await expect(page.getByTestId('range-title')).toContainText('March 2027')
+  await expect(page.getByTestId('range-title')).toContainText(`March ${YEAR}`)
 })
 
 test('pulling the agenda down loads it again', async ({ page }) => {
