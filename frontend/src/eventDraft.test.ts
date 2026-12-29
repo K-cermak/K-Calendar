@@ -7,7 +7,9 @@ import {
   problem,
   toBody,
   toggleAllDay,
+  upcomingStart,
 } from './eventDraft'
+import { parseDate } from './dates'
 
 describe('drafts from the grid', () => {
   it('turns a selected time range into a timed draft', () => {
@@ -116,5 +118,33 @@ describe('editing', () => {
     const draft = draftFromEvent(event, 'UTC')
     expect(problem({ ...draft, endDate: '2026-07-09' })).toBe('endBeforeStart')
     expect(problem(toggleAllDay(draft, false))).toBeNull()
+  })
+})
+
+describe('the start of a new event around New Year', () => {
+  const today = parseDate('2026-12-29')
+
+  it('moves a past date with the year left as it was to the next year', () => {
+    expect(upcomingStart('2026-01-25', 2026, today)).toBe('2027-01-25')
+    expect(upcomingStart('2026-12-28', 2026, today)).toBe('2027-12-28')
+  })
+
+  it('keeps today and later dates', () => {
+    expect(upcomingStart('2026-12-29', 2026, today)).toBe('2026-12-29')
+    expect(upcomingStart('2026-12-31', 2026, today)).toBe('2026-12-31')
+    expect(upcomingStart('2027-01-25', 2027, today)).toBe('2027-01-25')
+  })
+
+  it('keeps a past year the user chose', () => {
+    expect(upcomingStart('2026-01-25', 2027, today)).toBe('2026-01-25')
+    expect(upcomingStart('2025-03-01', 2026, today)).toBe('2025-03-01')
+  })
+
+  it('keeps the date while today is unknown', () => {
+    expect(upcomingStart('2026-01-25', 2026, null)).toBe('2026-01-25')
+  })
+
+  it('lands 29 February on the last day of February', () => {
+    expect(upcomingStart('2028-02-29', 2028, parseDate('2028-03-01'))).toBe('2029-02-28')
   })
 })

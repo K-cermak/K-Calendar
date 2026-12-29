@@ -325,7 +325,13 @@ defineExpose({ newEvent })
     @more="(draft) => openEditor({ kind: 'create', draft })"
     @saved="savedTo"
   />
-  <EventEditor v-model:open="editorOpen" :target="editorTarget" @saved="savedTo" @delete="remove" />
+  <EventEditor
+    v-model:open="editorOpen"
+    :target="editorTarget"
+    :today="today"
+    @saved="savedTo"
+    @delete="remove"
+  />
 
   <UiSheet
     v-if="compact"

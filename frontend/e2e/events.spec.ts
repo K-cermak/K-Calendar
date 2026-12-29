@@ -335,3 +335,23 @@ test('a calendar’s name waits for a tap on a touch screen, but a new calendar 
   await page.getByTestId('new-calendar').click()
   await expect(page.locator('#calendar-name')).toBeFocused()
 })
+
+test('a new event typed into January at the end of the year lands in the next one', async ({
+  page,
+  isMobile,
+}) => {
+  await page.route('**/api/v1/me/clock*', (route) =>
+    route.fulfill({ json: { timezone: 'Europe/Prague', now: '2026-12-29T10:00:00' } }),
+  )
+  await openGrid(page, isMobile, '2026-12-29')
+  const editor = await newEvent(page, isMobile)
+  const start = editor.locator('#event-start-date')
+  await start.fill('2026-01-25')
+  await editor.getByLabel('Title').click()
+  await expect(start).toHaveValue('2027-01-25')
+  await expect(editor.locator('#event-end-date')).toHaveValue('2027-01-25')
+  // A past year chosen on purpose stays.
+  await start.fill('2026-01-25')
+  await editor.getByLabel('Title').click()
+  await expect(start).toHaveValue('2026-01-25')
+})

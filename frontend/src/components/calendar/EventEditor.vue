@@ -16,7 +16,16 @@ import { useMe } from '@/api/session'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useSubmit } from '@/composables/useSubmit'
 import { useBackDismiss } from '@/composables/useBackDismiss'
-import { draftFromEvent, moveStart, problem, toBody, toggleAllDay, type Draft } from '@/eventDraft'
+import type { PlainDate } from '@/dates'
+import {
+  draftFromEvent,
+  moveStart,
+  problem,
+  toBody,
+  toggleAllDay,
+  upcomingStart,
+  type Draft,
+} from '@/eventDraft'
 import { useScopeStore } from '@/stores/scope'
 import ColorPicker from './ColorPicker.vue'
 import ReminderField from './ReminderField.vue'
@@ -32,7 +41,7 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 import UiSheet from '@/components/ui/UiSheet.vue'
 
 /** The full event editor: a dialog on a wide screen, a bottom sheet on a phone (SPEC 7, 11). */
-const props = defineProps<{ target: EditorTarget | null }>()
+const props = defineProps<{ target: EditorTarget | null; today: PlainDate | null }>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ saved: [event: EventDetail]; delete: [event: EventDetail] }>()
 
@@ -147,6 +156,21 @@ const editing = computed(() => (props.target?.kind === 'edit' ? props.target.eve
 function setStartDate(value: string): void {
   if (draft.value && value) draft.value = moveStart(draft.value, value, draft.value.startTime)
 }
+
+// The year the start field showed when it took the focus, to tell a year left as it was from one
+// the user chose.
+let startYearOnFocus: number | null = null
+function rememberStartYear(): void {
+  startYearOnFocus = draft.value ? Number(draft.value.startDate.slice(0, 4)) : null
+}
+// Checked on leaving the field rather than on each change: while the day and month are being typed
+// the field reports half-finished dates that may lie in the past.
+function settleStartDate(): void {
+  const current = draft.value
+  if (!current || props.target?.kind !== 'create' || startYearOnFocus === null) return
+  const settled = upcomingStart(current.startDate, startYearOnFocus, props.today)
+  if (settled !== current.startDate) setStartDate(settled)
+}
 function setStartTime(value: string): void {
   if (draft.value && value) draft.value = moveStart(draft.value, draft.value.startDate, value)
 }
@@ -237,6 +261,8 @@ async function save(): Promise<void> {
             :value="draft.startDate"
             required
             @change="setStartDate(($event.target as HTMLInputElement).value)"
+            @focus="rememberStartYear"
+            @blur="settleStartDate"
           />
           <input
             v-if="!draft.all_day"

@@ -1,5 +1,5 @@
 import type { EventCreate, EventDetail, PaletteColor } from '@/api/client'
-import { exclusiveEnd, inclusiveEnd, parseDate, parseDateTime } from '@/dates'
+import { exclusiveEnd, inclusiveEnd, parseDate, parseDateTime, type PlainDate } from '@/dates'
 
 /** What the event editor edits. All-day end dates are inclusive here, as people think of them. */
 export interface Draft {
@@ -107,6 +107,25 @@ export function moveStart(draft: Draft, startDate: string, startTime: string): D
   const newEnd = newStart.add(oldEnd.since(oldStart))
   const [endDate, endTime] = split(newEnd.toString())
   return { ...draft, startDate, startTime, endDate, endTime }
+}
+
+/**
+ * The start date of a new event once the date field is left. Typing only the day and month keeps
+ * the year the field already showed, which around New Year puts the event in the past; a date
+ * before today whose year was left as it was therefore moves to the next year.
+ *
+ * @param startDate the date in the field, as YYYY-MM-DD
+ * @param yearBefore the year the field showed before this edit
+ * @param today today in the profile's zone, or null while unknown
+ */
+export function upcomingStart(
+  startDate: string,
+  yearBefore: number,
+  today: PlainDate | null,
+): string {
+  const start = parseDate(startDate)
+  if (!today || start.year !== yearBefore || startDate >= today.toString()) return startDate
+  return start.add({ years: 1 }).toString()
 }
 
 export type DraftProblem = 'endBeforeStart' | null
